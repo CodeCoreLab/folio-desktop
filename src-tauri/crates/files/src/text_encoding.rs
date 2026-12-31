@@ -1,10 +1,11 @@
 //! A text file's bytes as text, and back in the same encoding: UTF-8 (with
-//! or without a BOM), UTF-16 with a BOM, and GBK / GB18030, the Chinese
-//! files Windows Notepad and older editors write. The one decoder every
-//! reader of a document uses, so a file that opens also searches, indexes
-//! and reaches the AI.
+//! or without a BOM), UTF-16 with a BOM, GBK / GB18030, Big5, Shift-JIS
+//! and EUC-KR, the legacy files Windows Notepad and older editors write for
+//! Chinese, Japanese and Korean. The one decoder every reader of a document
+//! uses, so a file that opens also searches, indexes and reaches the AI.
 
-use encoding_rs::{Encoding, GB18030, GBK, UTF_16BE, UTF_16LE};
+use chardetng::{EncodingDetector, Iso2022JpDetection, Utf8Detection};
+use encoding_rs::{Encoding, BIG5, EUC_KR, GB18030, GBK, SHIFT_JIS, UTF_16BE, UTF_16LE};
 
 /// How a document's bytes are text. Shape shared with `TextEncoding` in
 /// `src/platform/bindings/files.ts`. A BOM is kept in the text as its
@@ -24,15 +25,27 @@ pub enum TextEncoding {
     /// the single byte 0x80, which GB18030 would write otherwise. Written
     /// as GBK; a character it lacks is refused, never replaced.
     Gbk,
+    /// Traditional Chinese (code page 950). Written as Big5; a character it
+    /// lacks is refused, never replaced.
+    Big5,
+    /// Japanese (code page 932). Written as Shift-JIS; a character it lacks
+    /// is refused, never replaced.
+    Shiftjis,
+    /// Korean (code page 949). Written as EUC-KR; a character it lacks is
+    /// refused, never replaced.
+    EucKr,
 }
 
 impl TextEncoding {
-    const ALL: [(Self, &'static str); 5] = [
+    const ALL: [(Self, &'static str); 8] = [
         (Self::Utf8, "utf8"),
         (Self::Utf16le, "utf16le"),
         (Self::Utf16be, "utf16be"),
         (Self::Gb18030, "gb18030"),
         (Self::Gbk, "gbk"),
+        (Self::Big5, "big5"),
+        (Self::Shiftjis, "shiftjis"),
+        (Self::EucKr, "euckr"),
     ];
 
     /// Its name as serialized: where it travels inside a string.
@@ -53,10 +66,46 @@ impl TextEncoding {
 /// taken for a legacy encoding.
 const BINARY_STARTS: [&[u8]; 2] = [b"%PDF-", b"PK\x03\x04"];
 
-/// `bytes` as text and its encoding: a BOM's, else UTF-8, else GB18030,
-/// else Windows' GBK, each only when every byte reads as such and writes
-/// back the same; None for anything else (binary). Never lossy: a byte
-/// that doesn't decode is no text of ours.
+/// The Chinese legacy encodings, in the order a file the bytes' statistics
+/// don't place is read in: GB18030, which holds every Chinese character,
+/// before Windows' GBK.
+const CHINESE: [(&Encoding, TextEncoding); 2] =
+    [(GB18030, TextEncoding::Gb18030), (GBK, TextEncoding::Gbk)];
+
+/// The other legacy CJK encodings, read only for bytes no Chinese encoding
+/// reads at all.
+const OTHERS: [(&Encoding, TextEncoding); 3] = [
+    (BIG5, TextEncoding::Big5),
+    (SHIFT_JIS, TextEncoding::Shiftjis),
+    (EUC_KR, TextEncoding::EucKr),
+];
+
+/// The legacy encodings `bytes`' statistics point at, in order: the
+/// detector's own, and for GBK (GB18030 has no detector of its own) both
+/// Chinese ones. Empty for anything it doesn't place among them - a
+/// Western single-byte file, say.
+fn guessed(bytes: &[u8]) -> Vec<(&'static Encoding, TextEncoding)> {
+    if bytes.len() < 2 {
+        return Vec::new();
+    }
+    let mut detector = EncodingDetector::new(Iso2022JpDetection::Deny);
+    detector.feed(bytes, true);
+    // UTF-8 is tried above, before anything else; ISO-2022-JP is a mail
+    // format whose escape sequences a document never holds.
+    let encoding = detector.guess(None, Utf8Detection::Deny);
+    if encoding == GBK {
+        return CHINESE.to_vec();
+    }
+    OTHERS
+        .into_iter()
+        .filter(|(decoder, _)| *decoder == encoding)
+        .collect()
+}
+
+/// `bytes` as text and its encoding: a BOM's, else UTF-8, else a legacy
+/// CJK encoding, each only when every byte reads as such and writes back
+/// the same; None for anything else (binary). Never lossy: a byte that
+/// doesn't decode is no text of ours.
 pub fn decode(bytes: &[u8]) -> Option<(String, TextEncoding)> {
     let with_bom = |encoding: &'static Encoding, kind| {
         let (text, malformed) = encoding.decode_without_bom_handling(&bytes[2..]);
@@ -74,18 +123,36 @@ pub fn decode(bytes: &[u8]) -> Option<(String, TextEncoding)> {
     if bytes.contains(&0) || BINARY_STARTS.iter().any(|s| bytes.starts_with(s)) {
         return None;
     }
-    // Only where the text writes back as the same bytes, else a save
-    // would alter what was never edited. GB18030 first, so a plain GBK
+    let reads = |(decoder, kind): (&'static Encoding, TextEncoding)| {
+        decoder
+            .decode_without_bom_handling_and_without_replacement(bytes)
+            .filter(|text| encode(text, kind).is_ok_and(|again| again == bytes))
+            .map(|text| (text.into_owned(), kind))
+    };
+    // Legacy text is ambiguous - GB18030 reads nearly any CJK bytes, back
+    // to the same bytes - so the bytes' statistics pick the family first:
+    // without them every Big5, Shift-JIS and EUC-KR file would read as
+    // GB18030 gibberish.
+    if let Some(found) = guessed(bytes).into_iter().find_map(reads) {
+        return Some(found);
+    }
+    // Then Chinese, as it always was: GB18030 before GBK, so a plain GBK
     // file (the same bytes in both) stays one every character fits in;
-    // Windows' GBK for a euro sign as 0x80. A3 A0 is neither's.
-    [(GB18030, TextEncoding::Gb18030), (GBK, TextEncoding::Gbk)]
-        .into_iter()
-        .find_map(|(decoder, kind)| {
-            decoder
-                .decode_without_bom_handling_and_without_replacement(bytes)
-                .filter(|text| encode(text, kind).is_ok_and(|again| again == bytes))
-                .map(|text| (text.into_owned(), kind))
-        })
+    // Windows' GBK for a euro sign as 0x80.
+    if let Some(found) = CHINESE.into_iter().find_map(reads) {
+        return Some(found);
+    }
+    // Bytes a Chinese encoding reads but can't write back the same (A3 A0
+    // among them) stay refused, never altered by a save. Only what no
+    // Chinese encoding reads at all is tried as Big5, Shift-JIS or EUC-KR.
+    if CHINESE.iter().any(|(decoder, _)| {
+        decoder
+            .decode_without_bom_handling_and_without_replacement(bytes)
+            .is_some()
+    }) {
+        return None;
+    }
+    OTHERS.into_iter().find_map(reads)
 }
 
 /// A far file's bytes as text (a phone's pick, read by its plugin), with
@@ -125,8 +192,10 @@ pub fn read_text(path: &std::path::Path) -> std::io::Result<String> {
 
 /// `text` in `encoding`'s bytes. A leading U+FEFF becomes that
 /// encoding's BOM; UTF-16 always has one, the only way it is read. Only
-/// GBK can't hold every character: such text is refused (`notInEncoding`),
-/// never written with stand-ins, nor in another encoding unasked.
+/// GB18030, UTF-8 and UTF-16 hold every character: text in GBK, Big5,
+/// Shift-JIS or EUC-KR that one of them lacks is refused
+/// (`notInEncoding`), never written with stand-ins, nor in another
+/// encoding unasked.
 pub fn encode(text: &str, encoding: TextEncoding) -> std::io::Result<Vec<u8>> {
     let bom = if text.starts_with('\u{FEFF}') {
         ""
@@ -140,15 +209,23 @@ pub fn encode(text: &str, encoding: TextEncoding) -> std::io::Result<Vec<u8>> {
         TextEncoding::Utf16be => utf16().flat_map(u16::to_be_bytes).collect(),
         // GB18030 maps every Unicode scalar: never a replacement.
         TextEncoding::Gb18030 => GB18030.encode(text).0.into_owned(),
-        TextEncoding::Gbk => match GBK.encode(text) {
-            (bytes, _, false) => bytes.into_owned(),
-            _ => {
-                return Err(std::io::Error::new(
-                    std::io::ErrorKind::InvalidData,
-                    crate::errors::error("notInEncoding"),
-                ))
+        TextEncoding::Gbk | TextEncoding::Big5 | TextEncoding::Shiftjis | TextEncoding::EucKr => {
+            let encoder = match encoding {
+                TextEncoding::Big5 => BIG5,
+                TextEncoding::Shiftjis => SHIFT_JIS,
+                TextEncoding::EucKr => EUC_KR,
+                _ => GBK,
+            };
+            match encoder.encode(text) {
+                (bytes, _, false) => bytes.into_owned(),
+                _ => {
+                    return Err(std::io::Error::new(
+                        std::io::ErrorKind::InvalidData,
+                        crate::errors::error("notInEncoding"),
+                    ))
+                }
             }
-        },
+        }
     })
 }
 
@@ -215,6 +292,66 @@ mod tests {
         // Edited, the euro sign stays one byte.
         let edited = encode(&format!("{text}再加一欧元：€"), encoding).unwrap();
         assert_eq!(edited.last(), Some(&0x80));
+    }
+
+    #[test]
+    fn big5_shift_jis_and_euc_kr_files_read_as_themselves_and_keep_their_bytes() {
+        for (text, encoding) in [
+            (
+                "# 繁體中文筆記\n\n這是一份用繁體中文寫的筆記，記錄每天的工作。\n",
+                TextEncoding::Big5,
+            ),
+            (
+                "# 日本語のテキスト\n\nこれは日本語で書かれたメモです。今日の作業を記録します。\n",
+                TextEncoding::Shiftjis,
+            ),
+            (
+                "# 한국어 노트\n\n이것은 한국어로 작성한 메모입니다. 오늘의 작업을 기록합니다.\n",
+                TextEncoding::EucKr,
+            ),
+        ] {
+            let bytes = encode(text, encoding).unwrap();
+            // GB18030 reads almost any CJK bytes, and writes them back as
+            // they were: the statistics have to tell them apart.
+            assert!(
+                GB18030
+                    .decode_without_bom_handling_and_without_replacement(&bytes)
+                    .is_some_and(|other| other != text),
+                "{encoding:?}"
+            );
+            assert_eq!(
+                decode(&bytes),
+                Some((text.to_string(), encoding)),
+                "{encoding:?}"
+            );
+            assert_eq!(encode(&decode(&bytes).unwrap().0, encoding).unwrap(), bytes);
+        }
+    }
+
+    #[test]
+    fn bytes_gb_cannot_read_fall_through_to_shift_jis() {
+        // A half-width katakana and a space: no GBK pair has an ASCII
+        // space for a trail byte.
+        assert_eq!(
+            decode(&[0xB1, 0x20]),
+            Some(("ｱ ".to_string(), TextEncoding::Shiftjis))
+        );
+    }
+
+    #[test]
+    fn a_character_a_legacy_cjk_encoding_lacks_is_refused_not_replaced() {
+        for encoding in [
+            TextEncoding::Gbk,
+            TextEncoding::Big5,
+            TextEncoding::Shiftjis,
+            TextEncoding::EucKr,
+        ] {
+            let err = encode("价格 😀", encoding).unwrap_err();
+            assert!(
+                crate::errors::is(&err.to_string(), "notInEncoding"),
+                "{encoding:?}: {err}"
+            );
+        }
     }
 
     #[test]

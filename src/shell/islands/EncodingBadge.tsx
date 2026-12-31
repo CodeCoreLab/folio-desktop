@@ -11,6 +11,9 @@ const NAMES: Record<TextEncoding, string> = {
   utf16be: "UTF-16 BE",
   gb18030: "GB18030",
   gbk: "GBK",
+  big5: "Big5",
+  shiftjis: "Shift-JIS",
+  euckr: "EUC-KR",
 };
 
 /** What the badge reads for `disk`: its encoding, a UTF-8 BOM said. */

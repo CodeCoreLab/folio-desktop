@@ -33,6 +33,15 @@ it("reads Windows' ANSI Chinese, its euro sign the byte 0x80, as GBK", () => {
   expect(decodeText(new Uint8Array([0xa3, 0xa0]))).toBeNull();
 });
 
+it("falls through to Shift-JIS for bytes GB can't read", () => {
+  // A half-width katakana and a space: no GBK pair has an ASCII space
+  // for a trail byte.
+  expect(decodeText(new Uint8Array([0xb1, 0x20]))).toEqual({
+    text: "ｱ ",
+    encoding: "shiftjis",
+  });
+});
+
 it("refuses what isn't text: a NUL, a PDF's or zip's start, a stray byte", () => {
   const bytes = (...b: number[]) => new Uint8Array(b);
   expect(decodeText(bytes(0x89, 0x50, 0x4e, 0x47, 0, 0xff))).toBeNull();

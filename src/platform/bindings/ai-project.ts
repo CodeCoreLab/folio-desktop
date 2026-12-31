@@ -601,5 +601,20 @@ export type TextEncoding = "utf8" | "utf16le" | "utf16be" |
  *  the single byte 0x80, which GB18030 would write otherwise. Written
  *  as GBK; a character it lacks is refused, never replaced.
  */
-"gbk";
+"gbk" | 
+/**
+ *  Traditional Chinese (code page 950). Written as Big5; a character it
+ *  lacks is refused, never replaced.
+ */
+"big5" | 
+/**
+ *  Japanese (code page 932). Written as Shift-JIS; a character it lacks
+ *  is refused, never replaced.
+ */
+"shiftjis" | 
+/**
+ *  Korean (code page 949). Written as EUC-KR; a character it lacks is
+ *  refused, never replaced.
+ */
+"euckr";
 

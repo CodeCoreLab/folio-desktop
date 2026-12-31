@@ -19,6 +19,9 @@ zip = { version = "9", default-features = false, features = ["deflate"] }
 quick-xml = "0.41"
 dom_query = { version = "0.28", default-features = false }
 encoding_rs = "0.8"
+# Which legacy CJK encoding a file without a BOM is in, by its bytes'
+# statistics (text_encoding.rs): GB18030 reads nearly any of them.
+chardetng = "1"
 codepage = "0.1"
 ignore = "0.4"
 # Settings › Editor › Text font: the families installed on this machine.

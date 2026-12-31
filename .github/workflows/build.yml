@@ -32,6 +32,43 @@ jobs:
       - name: Build frontend
         run: npm run build
 
+  rust:
+    name: Rust checks
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+          key: rust-checks
+      # The crate embeds dist/ (the frontend build is the last web step).
+      - run: npm ci
+      - run: npm run build
+      - name: Format
+        run: cargo fmt --all --check
+        working-directory: src-tauri
+      - name: Lint
+        run: cargo clippy --workspace --all-targets -- -D warnings
+        working-directory: src-tauri
+      # Also checks src/platform/bindings/*.ts against the Rust commands.
+      - name: Test
+        run: cargo test --workspace
+        working-directory: src-tauri
+
   desktop:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}

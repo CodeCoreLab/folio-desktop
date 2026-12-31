@@ -45,7 +45,13 @@ export function decodeText(
   }
   const utf8 = strict("utf-8", bytes);
   if (utf8 !== null) return { text: utf8, encoding: "utf8" };
-  if (bytes.includes(0) || BINARY_STARTS.some((s) => startsWith(bytes, s)))
+  // 0xFF is no legacy encoding's byte, though some browsers' decoders drop
+  // it rather than refuse the bytes.
+  if (
+    bytes.includes(0) ||
+    bytes.includes(0xff) ||
+    BINARY_STARTS.some((s) => startsWith(bytes, s))
+  )
     return null;
   // The browser's "gbk" decoder is its GB18030 one, and it has no encoder
   // to check a round trip: the cases the backend's check tells apart are
@@ -54,13 +60,26 @@ export function decodeText(
   // A2 E3 is Windows' single byte 0x80 (GBK).
   const gb = strict("gb18030", bytes);
   if (
-    gb === null ||
-    gb.includes("\uE5E5") ||
-    count(gb, "\u3000") !== pairs(bytes, 0xa1, 0xa1)
-  )
-    return null;
-  const gbk = count(gb, "€") !== pairs(bytes, 0xa2, 0xe3);
-  return { text: gb, encoding: gbk ? "gbk" : "gb18030" };
+    gb !== null &&
+    !gb.includes("\uE5E5") &&
+    count(gb, "\u3000") === pairs(bytes, 0xa1, 0xa1)
+  ) {
+    const gbk = count(gb, "€") !== pairs(bytes, 0xa2, 0xe3);
+    return { text: gb, encoding: gbk ? "gbk" : "gb18030" };
+  }
+  // Then Big5, Shift-JIS and EUC-KR, for what GB can't read at all. The
+  // backend's statistics tell those apart from GB on every file; a browser
+  // has none, so a file GB reads as text stays GB here (the backend is the
+  // one every document opened by the app decodes in).
+  for (const [label, encoding] of [
+    ["big5", "big5"],
+    ["shift_jis", "shiftjis"],
+    ["euc-kr", "euckr"],
+  ] as const) {
+    const text = strict(label, bytes);
+    if (text !== null) return { text, encoding };
+  }
+  return null;
 }
 
 const count = (text: string, char: string) => text.split(char).length - 1;
