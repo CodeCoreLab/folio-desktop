@@ -82,7 +82,7 @@ export const TUTORIAL_CLIPS = ["wysiwyg","blocks","modes-themes","sidebar-export
 
 /* Types */
 /**
- *  What Settings shows: `Outdated` is a script an older Textus wrote,
+ *  What Settings shows: `Outdated` is a script an older Folio wrote,
  *  which only opens the app.
  */
 export type CliStatus = "installed" | "outdated" | "missing";

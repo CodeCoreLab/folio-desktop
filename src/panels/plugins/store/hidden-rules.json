@@ -1,6 +1,6 @@
 {
-  "never": "^(?:\\.git|\\.git-credentials|\\.ssh|\\.aws|\\.gnupg|\\.docker|\\.kube|\\.config|\\.textus|\\.env.*|\\.netrc|\\.npmrc|\\.pypirc|\\.pgpass|\\.htpasswd|\\.vault-token|\\.terraformrc|.*_history|\\.?mcp\\.json|credentials.*|.*\\.(?:pem|key|p12|pfx))$",
-  "openFolders": [".textus"],
+  "never": "^(?:\\.git|\\.git-credentials|\\.ssh|\\.aws|\\.gnupg|\\.docker|\\.kube|\\.config|\\.folio|\\.env.*|\\.netrc|\\.npmrc|\\.pypirc|\\.pgpass|\\.htpasswd|\\.vault-token|\\.terraformrc|.*_history|\\.?mcp\\.json|credentials.*|.*\\.(?:pem|key|p12|pfx))$",
+  "openFolders": [".folio"],
   "openFiles": [
     ".obsidian/app.json",
     ".obsidian/appearance.json",
@@ -34,7 +34,7 @@
     ]
   },
   "inFolderCases": {
-    "open": ["notes/a.md", ".textus/sync.json", ".obsidian/app.json"],
+    "open": ["notes/a.md", ".folio/sync.json", ".obsidian/app.json"],
     "shut": [
       ".git/hooks/post-commit",
       ".git/config",
@@ -45,7 +45,7 @@
       ".obsidian/community-plugins.json",
       ".obsidian/plugins/x/main.js",
       "sub/.obsidian/app.json",
-      "sub/.textus/x.json"
+      "sub/.folio/x.json"
     ]
   }
 }

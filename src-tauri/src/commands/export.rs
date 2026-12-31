@@ -155,7 +155,7 @@ pub async fn export_pdf_native(
         "outputPath": output_path,
         "sheet": { "width": sheet.width, "height": sheet.height },
     });
-    tokio::task::spawn_blocking(move || tauri_plugin_textus_files::export_pdf(&app, args))
+    tokio::task::spawn_blocking(move || tauri_plugin_folio_files::export_pdf(&app, args))
         .await
         .map_err(|e| e.to_string())??;
     add_page_numbers(output_path, page_numbers).await

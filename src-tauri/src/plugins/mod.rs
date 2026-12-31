@@ -1,5 +1,5 @@
 //! The window's calls into `plugins`, each handing over what it was given
-//! and giving back the answer; the `textus-plugin://` scheme; and what the
+//! and giving back the answer; the `folio-plugin://` scheme; and what the
 //! plugins and the AI are told of the app at launch.
 
 pub(crate) mod access;
@@ -82,7 +82,7 @@ macro_rules! with_plugin_commands {
             $crate::plugins::ssh::plugin_ssh_close,
             $crate::plugins::git::git_trust_repository,
             $crate::plugins::catalog::plugin_install_catalog,
-            $crate::plugins::catalog::plugin_needs_textus,
+            $crate::plugins::catalog::plugin_needs_folio,
             $crate::plugins::dev::plugin_load_dev,
             $crate::plugins::install::plugin_uninstall,
             $crate::plugins::uri::plugin_take_uris,

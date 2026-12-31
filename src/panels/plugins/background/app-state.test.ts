@@ -43,7 +43,7 @@ afterEach(() => {
   told.length = 0;
 });
 
-describe("textus.app.state", () => {
+describe("folio.app.state", () => {
   it("on a phone, follows the app to the background and back", async () => {
     const { state, stop } = await watching(true);
     expect(state()).toBe("active");

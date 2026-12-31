@@ -72,7 +72,7 @@ export function EditorContextMenu({
   openAgentConversation: () => void;
   /** Sends a one-click action on the selection from Quick Ask. */
   runAiPreset: (preset: AiPreset) => void;
-  /** Asks Textus AI for a picture for the paragraph. */
+  /** Asks Folio AI for a picture for the paragraph. */
   illustrateParagraph: (at: { x: number; y: number }) => void;
   triggerCompletion: () => void;
   triggerGrammarCheck: () => void;
@@ -135,9 +135,9 @@ export function EditorContextMenu({
                           ]
                         : [],
                     // Each AI item only while its feature is on, and none while
-                    // Textus AI is off. The tour's practice tab always offers Ask
+                    // Folio AI is off. The tour's practice tab always offers Ask
                     // AI so its lessons work.
-                    addedLabel: t.menuTextusAi,
+                    addedLabel: t.menuFolioAi,
                     addedItems: [
                       ...(chat && !menu.phone
                         ? [{ label: t.askAi, onSelect: openAgentConversation }]

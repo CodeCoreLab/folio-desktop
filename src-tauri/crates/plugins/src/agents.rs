@@ -105,7 +105,7 @@ pub async fn agent_start(
     }
     let home = plugin_home(&plugins, &plugin)?;
     let manifest: Value = serde_json::from_slice(
-        &std::fs::read(home.join("textus-plugin.json")).map_err(|e| e.to_string())?,
+        &std::fs::read(home.join("folio-plugin.json")).map_err(|e| e.to_string())?,
     )
     .map_err(|e| e.to_string())?;
     let launch = launch(&manifest, &agent, &home.to_string_lossy())?;

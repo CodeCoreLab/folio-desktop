@@ -10,7 +10,7 @@ interface InlineRequest {
 
 /**
  * A plugin's inline completion: the grey text after the caret when typing
- * pauses. Settings › AI picks one source at a time, Textus AI or one of
+ * pauses. Settings › AI picks one source at a time, Folio AI or one of
  * these (`completionSource`, by `key`).
  */
 export interface InlineSource {
@@ -21,8 +21,8 @@ export interface InlineSource {
   provide(request: InlineRequest): Promise<string | null>;
 }
 
-/** Textus AI's own completion, as the setting names it. */
-export const TEXTUS_SOURCE = "textus";
+/** Folio AI's own completion, as the setting names it. */
+export const FOLIO_SOURCE = "folio";
 
 let sources: readonly InlineSource[] = [];
 const listeners = createSubscribers();
@@ -40,11 +40,11 @@ export function addInlineSource(source: InlineSource): () => void {
   };
 }
 
-/** What the setting names: Textus AI's own, a plugin's source, or null
+/** What the setting names: Folio AI's own, a plugin's source, or null
  *  for a plugin's that isn't there now - which offers nothing, never
- *  Textus AI in its place. */
-export function chosenSource(key: string): InlineSource | "textus" | null {
-  if (key === TEXTUS_SOURCE) return TEXTUS_SOURCE;
+ *  Folio AI in its place. */
+export function chosenSource(key: string): InlineSource | "folio" | null {
+  if (key === FOLIO_SOURCE) return FOLIO_SOURCE;
   return sources.find((s) => s.key === key) ?? null;
 }
 

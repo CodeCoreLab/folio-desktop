@@ -108,7 +108,7 @@ impl Connection {
                 json!({
                     "protocolVersion": PROTOCOL_VERSION,
                     "capabilities": {},
-                    "clientInfo": {"name": "Textus", "version": ::files::APP_VERSION},
+                    "clientInfo": {"name": "Folio", "version": ::files::APP_VERSION},
                 }),
                 START_TIMEOUT,
             ),
@@ -314,7 +314,7 @@ fn dispatch(waiting: &Waiting, message: Value) -> Option<Value> {
         return Some(if method == "ping" {
             json!({"jsonrpc": "2.0", "id": id, "result": {}})
         } else {
-            json!({"jsonrpc": "2.0", "id": id, "error": {"code": -32601, "message": "Not offered by Textus"}})
+            json!({"jsonrpc": "2.0", "id": id, "error": {"code": -32601, "message": "Not offered by Folio"}})
         });
     }
     let id = message["id"].as_u64()?;

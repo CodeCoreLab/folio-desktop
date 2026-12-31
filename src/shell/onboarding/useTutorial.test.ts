@@ -7,7 +7,7 @@ import { stepIndexOf, type TutorialStepId } from "./tutorial-steps";
 import { installTestLocalStorage } from "../dev/test-local-storage";
 import { sendTourSignal } from "../../platform/utils/events";
 
-const KEY = "textus-tutorial-progress";
+const KEY = "folio-tutorial-progress";
 const saved = () => JSON.parse(localStorage.getItem(KEY) ?? "null");
 
 function resumeAt(stepId: TutorialStepId) {
@@ -74,7 +74,7 @@ describe("the practice tab's AI", () => {
     expect(result.current.agentMode).toBe("write");
   });
 
-  it("stays muted with Textus AI off", () => {
+  it("stays muted with Folio AI off", () => {
     localStorage.setItem(
       KEY,
       JSON.stringify({ active: true, stepId: "ai-use", tabId: "practice" }),

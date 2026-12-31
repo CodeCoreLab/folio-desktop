@@ -3,7 +3,7 @@
 use super::*;
 
 const GOOD: &str = r#"{"id":"a.b","name":"A","version":"1.0.0","publisher":"a",
-    "engines":{"textus":"^1.3.0"}}"#;
+    "engines":{"folio":"^1.3.0"}}"#;
 
 /// `GOOD` with `field` set to `value` (JSON), or removed when it's `None`.
 fn with(field: &str, value: Option<&str>) -> String {
@@ -170,7 +170,7 @@ fn embeds_need_files_read() {
 }
 
 #[test]
-fn only_permissions_textus_has_can_be_asked_for() {
+fn only_permissions_folio_has_can_be_asked_for() {
     for p in [
         "files.read",
         "background",

@@ -5,7 +5,7 @@ import { NATIVE_VIEWPORT_EVENT } from "../platform/native-viewport";
 const { closeViews, openView } = await import("./editor-view-kit");
 
 afterEach(async () => {
-  delete window.__textusNative;
+  delete window.__folioNative;
   await closeViews();
 });
 
@@ -18,7 +18,7 @@ const resize = (height: number) => {
 };
 
 const keyboard = (px: number) => {
-  window.__textusNative = {
+  window.__folioNative = {
     top: 0,
     right: 0,
     bottom: 34,

@@ -239,7 +239,7 @@ const CLI_STATUS: Record<CliStatus, (t: Strings) => [string, string]> = {
 
 /**
  * Startup already tries a silent install; this row covers when that failed
- * (an older Textus's script, or none) and retries through an
+ * (an older Folio's script, or none) and retries through an
  * admin-privileged prompt.
  */
 export function CliCommandSection({ t }: { t: Strings }) {
@@ -283,7 +283,7 @@ export function CliCommandSection({ t }: { t: Strings }) {
 }
 
 /**
- * Make Textus the app that opens .md files. Windows only lets the user
+ * Make Folio the app that opens .md files. Windows only lets the user
  * choose, so there it opens Default apps and re-reads the status on return.
  */
 export function DefaultEditorSection({ t }: { t: Strings }) {

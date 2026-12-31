@@ -12,7 +12,7 @@ export const textBytes =
     (typeof value === "string" ? value.length * 2 : other);
 
 interface CacheOptions<K, V> {
-  /** Its line in the memory table (`window.__textusMemory()`): the owner
+  /** Its line in the memory table (`window.__folioMemory()`): the owner
    *  and what it keeps, "math: rendered formulas". */
   name: string;
   /** The most it keeps, in bytes as `weigh` counts them. */

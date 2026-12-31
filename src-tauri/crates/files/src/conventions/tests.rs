@@ -125,7 +125,7 @@ fn reads_logseq_foam_and_our_own_settings() {
     let ours = folder_with(&[
         (".obsidian/app.json", "{}"),
         (
-            ".textus/settings.json",
+            ".folio/settings.json",
             r#"{"conventions":{"linkStyle":"markdown","attachments":"./img","detected":"followed"}}"#,
         ),
     ]);
@@ -147,20 +147,20 @@ fn reads_the_project_settings_file_with_comments_and_flags_a_broken_one() {
     };
     assert_eq!(read(&[]), serde_json::json!({}));
     assert_eq!(
-        read(&[(".textus/settings.json", "\n")]),
+        read(&[(".folio/settings.json", "\n")]),
         serde_json::json!({})
     );
     assert_eq!(
-        read(&[(".textus/settings.json", "\u{feff}")]),
+        read(&[(".folio/settings.json", "\u{feff}")]),
         serde_json::json!({})
     );
     assert_eq!(
-        read(&[(".textus/settings.json", "{ // mine\n \"a\": 1, }")]),
+        read(&[(".folio/settings.json", "{ // mine\n \"a\": 1, }")]),
         serde_json::json!({ "a": 1 })
     );
     // Null, not {}: a write would otherwise replace the file's keys.
     assert_eq!(
-        read(&[(".textus/settings.json", "{ oops")]),
+        read(&[(".folio/settings.json", "{ oops")]),
         serde_json::Value::Null
     );
 }
@@ -201,7 +201,7 @@ fn puts_pictures_where_the_folder_keeps_attachments() {
         ("Files/img", "Files/img", "../Files/img/"),
     ];
     for (setting, dir, prefix) in cases {
-        let vault = folder_with(&[(".textus/settings.json", &conventions(setting))]);
+        let vault = folder_with(&[(".folio/settings.json", &conventions(setting))]);
         let doc = vault.path().join("notes/a.md");
         fs::write(&doc, "x").unwrap();
         let (folder, _) = attachment_folder(&doc).unwrap();
@@ -211,7 +211,7 @@ fn puts_pictures_where_the_folder_keeps_attachments() {
         );
         assert_eq!(folder.src("p.png"), format!("{prefix}p.png"), "{setting}");
     }
-    let escapes = folder_with(&[(".textus/settings.json", &conventions("../out"))]);
+    let escapes = folder_with(&[(".folio/settings.json", &conventions("../out"))]);
     let doc = escapes.path().join("notes/a.md");
     fs::write(&doc, "x").unwrap();
     assert!(attachment_folder(&doc).is_none());
@@ -240,7 +240,7 @@ fn follows_typora_copy_images_to_before_the_vault() {
 #[test]
 fn writes_an_embed_in_the_folders_link_form() {
     let vault = folder_with(&[(
-        ".textus/settings.json",
+        ".folio/settings.json",
         r#"{"conventions":{"linkStyle":"wiki","linkPath":"shortest"}}"#,
     )]);
     let doc = vault.path().join("notes/a.md");
@@ -269,13 +269,13 @@ fn never_writes_a_settings_file() {
         (".obsidian/app.json", "{}"),
         ("logseq/config.edn", "{}"),
         (".vscode/settings.json", "{}"),
-        (".textus/settings.json", "{}"),
+        (".folio/settings.json", "{}"),
     ]);
     let files = [
         ".obsidian/app.json",
         "logseq/config.edn",
         ".vscode/settings.json",
-        ".textus/settings.json",
+        ".folio/settings.json",
     ];
     let stamps = |d: &Path| files.map(|f| fs::metadata(d.join(f)).unwrap().modified().unwrap());
     let before = stamps(dir.path());

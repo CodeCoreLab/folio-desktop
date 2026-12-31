@@ -86,7 +86,7 @@ const face = (name: string, stack: string) =>
 
 /**
  * The rules a workshop theme adds over its starting theme: the variables
- * Textus reads (`--doc-font`, `--doc-mono-font`, `--doc-font-size`,
+ * Folio reads (`--doc-font`, `--doc-mono-font`, `--doc-font-size`,
  * `--doc-line-height`) and the `#write` rules a Typora theme needs, only for
  * what was changed. The reader's own size, leading and width in Settings
  * still win: they are set on the root over any theme.

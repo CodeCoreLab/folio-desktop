@@ -5460,7 +5460,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "tauri-plugin-textus-files"
+name = "tauri-plugin-folio-files"
 version = "0.1.0"
 dependencies = [
  "serde_json",
@@ -5642,8 +5642,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "textus"
-version = "1.5.3"
+name = "folio"
+version = "1.6.0"
 dependencies = [
  "ai",
  "aicompat",
@@ -5700,7 +5700,7 @@ dependencies = [
  "tauri-plugin-opener",
  "tauri-plugin-process",
  "tauri-plugin-single-instance",
- "tauri-plugin-textus-files",
+ "tauri-plugin-folio-files",
  "tauri-plugin-updater",
  "tauri-specta",
  "tempfile",
@@ -6996,7 +6996,7 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 [[package]]
 name = "wry"
 version = "0.57.4"
-source = "git+https://github.com/CatVinci-Studio/wry?rev=3cea3291564b034dbbfeb6a2e9a7e996449cb0cd#3cea3291564b034dbbfeb6a2e9a7e996449cb0cd"
+source = "git+https://github.com/CodeCoreLab/wry?rev=3cea3291564b034dbbfeb6a2e9a7e996449cb0cd#3cea3291564b034dbbfeb6a2e9a7e996449cb0cd"
 dependencies = [
  "base64 0.23.1",
  "block2",

@@ -1,4 +1,4 @@
-//! Plugins' AI tools as terminal commands: `textus <plugin> <tool>` with
+//! Plugins' AI tools as terminal commands: `folio <plugin> <tool>` with
 //! `--name value` options read against the tool's JSON schema.
 
 use serde_json::{Map, Value};
@@ -6,7 +6,7 @@ use serde_json::{Map, Value};
 /// A request's command for a plugin's word: `plugin:<word>`.
 pub const PLUGIN_PREFIX: &str = "plugin:";
 
-/// The request `textus help` sends for the plugin commands' lines.
+/// The request `folio help` sends for the plugin commands' lines.
 pub const LIST_TOOLS: &str = "help:plugins";
 
 pub(crate) use crate::plugins::ai_tools::short_name;
@@ -83,7 +83,7 @@ fn typed(kind: &str, value: &str, name: &str) -> Result<Value, String> {
     })
 }
 
-/// `textus <plugin> <tool> --a <string> [--b <number>]`, then what it does.
+/// `folio <plugin> <tool> --a <string> [--b <number>]`, then what it does.
 pub fn usage(plugin: &str, tool: &str, description: &str, schema: &Value) -> String {
     let required: Vec<&str> = schema
         .get("required")
@@ -92,7 +92,7 @@ pub fn usage(plugin: &str, tool: &str, description: &str, schema: &Value) -> Str
         .flatten()
         .filter_map(Value::as_str)
         .collect();
-    let mut line = format!("Usage: textus {} {tool}", short_name(plugin));
+    let mut line = format!("Usage: folio {} {tool}", short_name(plugin));
     if let Some(props) = schema.get("properties").and_then(Value::as_object) {
         for (name, prop) in props {
             let kind = prop.get("type").and_then(Value::as_str).unwrap_or("string");
@@ -168,10 +168,10 @@ mod tests {
 
     #[test]
     fn the_command_is_named_for_the_plugin_as_the_model_names_it() {
-        assert_eq!(short_name("catvinci.word-count"), "word-count");
-        let text = usage("catvinci.word-count", "count", "Counts words.", &schema());
+        assert_eq!(short_name("codecorelab.word-count"), "word-count");
+        let text = usage("codecorelab.word-count", "count", "Counts words.", &schema());
         assert!(text.starts_with(
-            "Usage: textus word-count count [--exact <boolean>] [--limit <integer>] --text <string>"
+            "Usage: folio word-count count [--exact <boolean>] [--limit <integer>] --text <string>"
         ));
     }
 }

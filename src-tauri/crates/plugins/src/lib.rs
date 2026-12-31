@@ -35,7 +35,7 @@ pub mod workspace;
 use std::path::PathBuf;
 
 /// The manifest's file name in a plugin's folder.
-pub const MANIFEST: &str = "textus-plugin.json";
+pub const MANIFEST: &str = "folio-plugin.json";
 
 /// `plugins/` in the app's data folder.
 pub fn plugins_root() -> Result<PathBuf, String> {
@@ -71,14 +71,14 @@ mod tests {
 
     #[test]
     fn an_id_is_publisher_dot_name() {
-        assert!(require_id("catvinci.pdf-viewer").is_ok());
+        assert!(require_id("codecorelab.pdf-viewer").is_ok());
         assert!(require_id("a1.b2").is_ok());
         for bad in [
             "pdf",
             "Catvinci.pdf",
-            "catvinci.",
+            "codecorelab.",
             ".pdf",
-            "catvinci.pdf.viewer",
+            "codecorelab.pdf.viewer",
             "../x.y",
             "a.b/c",
             "a.-b",

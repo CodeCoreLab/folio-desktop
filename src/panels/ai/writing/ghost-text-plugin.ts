@@ -134,7 +134,7 @@ export async function triggerGhostTextNow(
   );
 }
 
-/** Takes back the suggestion on offer, if any - Textus AI was turned off
+/** Takes back the suggestion on offer, if any - Folio AI was turned off
  *  while it showed. */
 export function dismissGhostText(view: EditorView): void {
   if (!ghostTextKey.getState(view.state)?.suggestion) return;
@@ -162,9 +162,9 @@ export function createGhostTextPlugin(options: {
   uiLanguage: () => string;
   /** A suggestion was taken (Tab, a tap) - the tour's completion lesson. */
   onAccept?: () => void;
-  /** The source chosen in Settings: Textus AI, a plugin's, or null for a
+  /** The source chosen in Settings: Folio AI, a plugin's, or null for a
    *  plugin's that isn't there now (nothing is offered). */
-  source?: () => InlineSource | "textus" | null;
+  source?: () => InlineSource | "folio" | null;
 }) {
   const debounced = createDebouncedTask(GHOST_TEXT_REST_MS);
   // Set by an accept: inserting the suggestion isn't typing, and shouldn't
@@ -396,11 +396,11 @@ export function createGhostTextPlugin(options: {
                 if (!options.enabled() || isReadOnly(view.state)) return;
                 if (rest.resting()) return;
                 let suggestion: string;
-                const source = options.source?.() ?? "textus";
+                const source = options.source?.() ?? "folio";
                 if (source === null) return;
                 try {
                   suggestion =
-                    source !== "textus"
+                    source !== "folio"
                       ? ((await source.provide({
                           before,
                           after,

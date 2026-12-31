@@ -4,7 +4,7 @@ import { themeSample } from "./theme-sample";
 const none = { bg: null, text: null, accent: null, font: null };
 
 describe("themeSample", () => {
-  it("reads the --doc-* variables of a Textus theme", () => {
+  it("reads the --doc-* variables of a Folio theme", () => {
     const css = `
       [data-content-theme="x"] { --doc-bg: #faf6ee; --doc-text: #2a2118;
         --doc-accent: #b4532a; --doc-font: "Iowan Old Style", serif; }`;

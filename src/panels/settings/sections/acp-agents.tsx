@@ -13,7 +13,7 @@ import { SettingRow } from "./controls";
 const showPlugins = () => sendAppEvent(SHOW_SIDEBAR_TAB_EVENT, "plugins");
 
 /**
- * Settings › Textus AI › External tools: the ACP agents plugins bring
+ * Settings › Folio AI › External tools: the ACP agents plugins bring
  * (Claude Code, Codex…), each opening its plugin's page; installed and
  * removed in the plugins panel.
  */

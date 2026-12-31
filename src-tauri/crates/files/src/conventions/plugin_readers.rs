@@ -14,7 +14,7 @@ use std::sync::Mutex;
 
 /// Apps the core names itself; no plugin may answer as one of them.
 const CORE_APPS: [&str; 13] = [
-    "textus",
+    "folio",
     "typora",
     "obsidian",
     "logseq",

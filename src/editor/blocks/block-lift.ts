@@ -123,12 +123,12 @@ export function blockLook(source: HTMLElement, view: EditorView) {
       // Numbered by a counter from the list's start: this item's number.
       if (list.tagName === "OL") {
         const before = Number.parseInt(
-          getComputedStyle(list).getPropertyValue("--textus-ol-start"),
+          getComputedStyle(list).getPropertyValue("--folio-ol-start"),
           10,
         );
         const index = [...list.children].indexOf(source);
         wrap.style.setProperty(
-          "--textus-ol-start",
+          "--folio-ol-start",
           String((Number.isNaN(before) ? 0 : before) + index),
         );
       }

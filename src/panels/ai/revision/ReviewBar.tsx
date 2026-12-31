@@ -72,7 +72,7 @@ interface BarNotes {
 
 /**
  * One bar over the bottom of the document for everything waiting in it:
- * the changes (Textus AI's, else the writer's own) and the review notes,
+ * the changes (Folio AI's, else the writer's own) and the review notes,
  * stepped through together in the document's order; then Accept or Reject
  * the changes, and mark the notes done or pick some to ask about. On a
  * phone, the AI sheet's collapsed form.

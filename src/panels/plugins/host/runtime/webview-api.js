@@ -1,14 +1,14 @@
-// A webview's runtime, last part: the theme and words, the `textus` a page is
+// A webview's runtime, last part: the theme and words, the `folio` a page is
 // given, its height and its links.
 
 // The window's theme as CSS variables, kept current: a plugin's page
-// styled with var(--ui-text), var(--ui-bg) follows Textus's theme and dark
+// styled with var(--ui-text), var(--ui-bg) follows Folio's theme and dark
 // mode. Its text rewritten only when it changed: pages redraw on that.
 function setTheme(css, dark) {
-  var style = document.getElementById("textus-theme");
+  var style = document.getElementById("folio-theme");
   if (!style) {
     style = document.createElement("style");
-    style.id = "textus-theme";
+    style.id = "folio-theme";
     (document.head || document.documentElement).prepend(style);
   }
   if (typeof css === "string" && style.textContent !== css)
@@ -83,14 +83,14 @@ window.addEventListener("pagehide", function () {
 // this script (frames.ts), so the page's own scripts have them at once.
 var locale = { language: "", l10n: {} };
 try {
-  locale = JSON.parse(document.getElementById("textus-locale").textContent);
+  locale = JSON.parse(document.getElementById("folio-locale").textContent);
 } catch {
   // A page made without them: English, and the keys.
 }
 var l10n = locale.l10n || {};
 
 var api = {
-  // The UI's language, as Textus's settings have it ("zh", "en").
+  // The UI's language, as Folio's settings have it ("zh", "en").
   language: locale.language || document.documentElement.lang || "en",
   // A string of the plugin's manifest in that language.
   t: function (key) {
@@ -105,7 +105,7 @@ var api = {
     send("message", { message: message });
   },
   // onDidReceiveMessage (1.7) as host.js's webview names it. onMessage
-  // stays while a published page calls it: catvinci.database's view.js.
+  // stays while a published page calls it: codecorelab.database's view.js.
   onMessage: function (callback) {
     return api.onDidReceiveMessage(callback);
   },
@@ -143,12 +143,12 @@ var api = {
     send("state", { state: value });
     return value;
   },
-  // Textus's own menu over the page - its look, keys and motion - for a
+  // Folio's own menu over the page - its look, keys and motion - for a
   // right-click or a dropdown. Items: { label, value, checked, danger,
   // disabled }, "separator", or { label, items } for a submenu. Gives
   // the chosen item's value (its label without one), or null.
   // A text field's actions, for a page that puts them in a menu of its
-  // own: textItems(field) gives them labelled in Textus's language (as
+  // own: textItems(field) gives them labelled in Folio's language (as
   // menu items, value the action), editText(field, action) does one.
   textItems: function (field) {
     return call("textItems", { selected: selectedIn(field) });
@@ -216,7 +216,7 @@ var api = {
 window.addEventListener("message", function receive(event) {
   if (event.source !== window.parent || app) return;
   var data = event.data;
-  if (!data || data.textus !== "init" || !event.ports[0]) return;
+  if (!data || data.folio !== "init" || !event.ports[0]) return;
   window.removeEventListener("message", receive);
   state = data.state === undefined ? null : data.state;
   api.language = data.language || "en";
@@ -366,7 +366,7 @@ document.addEventListener("click", function (event) {
   call("openLink", { url: link.href });
 });
 
-window.textus = api;
-window.acquireTextusApi = function () {
+window.folio = api;
+window.acquireFolioApi = function () {
   return api;
 };

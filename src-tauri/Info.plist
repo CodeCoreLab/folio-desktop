@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- macOS, merged over the Info.plist Tauri writes: the documents Textus
+<!-- macOS, merged over the Info.plist Tauri writes: the documents Folio
      opens, as bundle.fileAssociations declares them, with their own icon
      (cream paper and quill; icons/doc.icns, copied by bundle.macOS.files). -->
 <plist version="1.0">
@@ -8,7 +8,7 @@
   <!-- Why the system's Local Network prompt appears: a server the user set up
        on the home network, such as a NAS a sync plugin reaches. -->
   <key>NSLocalNetworkUsageDescription</key>
-  <string>Textus connects to servers you set up on your local network, such as a NAS you sync your notes with.</string>
+  <string>Folio connects to servers you set up on your local network, such as a NAS you sync your notes with.</string>
   <key>CFBundleDocumentTypes</key>
   <array>
     <dict>

@@ -69,7 +69,7 @@ function makeRecord(
   // Read, its id held to its folder's, in Rust; none with the problem.
   const manifest = plugin.manifest as PluginManifest | null;
   if (manifest) {
-    const compatible = fitsHere(manifest, plugin.needsTextus);
+    const compatible = fitsHere(manifest, plugin.needsFolio);
     return {
       id,
       origin,
@@ -304,7 +304,7 @@ export function runPluginCommand(
   return askPlugin(id, "$executeCommand", { command, args });
 }
 
-/** Runs a tool the plugin gave Textus AI, starting it first. */
+/** Runs a tool the plugin gave Folio AI, starting it first. */
 export function runPluginAiTool(
   id: string,
   name: string,
@@ -364,7 +364,7 @@ export async function resolveWebview(
     );
 }
 
-/** A code block as its plugin is shown it (textus CodeBlock). */
+/** A code block as its plugin is shown it (folio CodeBlock). */
 export interface CodeBlockSeen {
   language: string;
   source: string;

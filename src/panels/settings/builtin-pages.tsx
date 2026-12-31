@@ -20,7 +20,7 @@ const BUILT_IN: Record<
   ]),
 );
 
-/** Each Textus AI page, drawn dimmed and inert while Textus AI is off: its
+/** Each Folio AI page, drawn dimmed and inert while Folio AI is off: its
  *  rows stay readable and searchable. */
 const NEEDS_AI = new Map<
   ComponentType<SettingsPageProps>,
@@ -34,10 +34,10 @@ function needsAi(
   if (!Guarded) {
     Guarded = function NeedsAi(props: SettingsPageProps) {
       return (
-        <AiOffFence off={!props.settings.textusAi} t={props.t}>
+        <AiOffFence off={!props.settings.folioAi} t={props.t}>
           <Page
             {...props}
-            indexing={props.indexing || !props.settings.textusAi}
+            indexing={props.indexing || !props.settings.folioAi}
           />
         </AiOffFence>
       );

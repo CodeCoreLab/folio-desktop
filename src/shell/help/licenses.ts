@@ -1,9 +1,9 @@
-/** The open-source licenses of everything Textus is built from, written
+/** The open-source licenses of everything Folio is built from, written
  *  into each build under this name by vite.third-party-notices.ts. */
 const LICENSES_FILE = "open-source-licenses.md";
 
 const UNBUILT =
-  "# Open-source licenses\n\nThe list is written when Textus is built.\n";
+  "# Open-source licenses\n\nThe list is written when Folio is built.\n";
 
 /** The licenses document, from the app's own files. */
 export async function licensesText(): Promise<string> {

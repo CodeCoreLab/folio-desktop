@@ -11,7 +11,7 @@ interface ExtensionsAction {
   onSelect: () => void;
 }
 
-/** A list of things one adds to Textus - themes, skills, MCP servers:
+/** A list of things one adds to Folio - themes, skills, MCP servers:
  *  `top` (a switch over all of them), then what is installed - its search
  *  over both lists folded to a magnifier at its heading - its section's heading holding what
  *  acts on the list (⋯, the main action) and its "?" - what is available,

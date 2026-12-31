@@ -1,4 +1,4 @@
-// Writes the plugin API reference page from textus.d.ts, the API's one
+// Writes the plugin API reference page from folio.d.ts, the API's one
 // source of truth. `--check` fails when the page is out of date.
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -8,7 +8,7 @@ import * as prettier from "prettier";
 import ts from "typescript";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SOURCE = join(root, "docs/dev/textus.d.ts");
+const SOURCE = join(root, "docs/dev/folio.d.ts");
 const PAGE = join(root, "docs/dev/plugins/reference.md");
 // The skill an AI coding assistant loads carries the API with it.
 const SKILL_REFS = join(root, "docs/dev/plugins/skill/references");
@@ -58,24 +58,24 @@ function signature(node, text) {
     .trim();
 }
 
-/** The page, with links to textus.d.ts and the guide as they go from the
+/** The page, with links to folio.d.ts and the guide as they go from the
  *  folder it is written to: the skill's copy sits beside its own d.ts. */
-export async function reference(dts = "../textus.d.ts", guide = "guide.md") {
+export async function reference(dts = "../folio.d.ts", guide = "guide.md") {
   const text = readFileSync(SOURCE, "utf8");
   const file = ts.createSourceFile(SOURCE, text, ts.ScriptTarget.Latest, true);
   const out = [
     "# Plugin API reference",
     "",
-    `Made from [textus.d.ts](${dts}) by \`scripts/plugin-reference.mjs\` -`,
+    `Made from [folio.d.ts](${dts}) by \`scripts/plugin-reference.mjs\` -`,
     "change that file, then run the script; don't edit this page. How the",
     `parts fit together is in [the guide](${guide}).`,
     "",
-    "`textus` is a `Textus.Api`; `activate` is given a `PluginContext`;",
-    "a webview's page has `acquireTextusApi()`, a `WebviewApi`.",
+    "`folio` is a `Folio.Api`; `activate` is given a `PluginContext`;",
+    "a webview's page has `acquireFolioApi()`, a `WebviewApi`.",
     "",
   ];
   const visit = (node) => {
-    if (ts.isModuleDeclaration(node) && node.name.text === "Textus") {
+    if (ts.isModuleDeclaration(node) && node.name.text === "Folio") {
       for (const item of node.body.statements) {
         if (ts.isInterfaceDeclaration(item)) {
           out.push(`## ${item.name.text}`, "");
@@ -112,9 +112,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     [PAGE, await reference()],
     [
       join(SKILL_REFS, "reference.md"),
-      await reference("textus.d.ts", "../../guide.md"),
+      await reference("folio.d.ts", "../../guide.md"),
     ],
-    [join(SKILL_REFS, "textus.d.ts"), readFileSync(SOURCE, "utf8")],
+    [join(SKILL_REFS, "folio.d.ts"), readFileSync(SOURCE, "utf8")],
   ];
   if (process.argv.includes("--check")) {
     const stale = outputs.filter(

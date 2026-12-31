@@ -1,4 +1,4 @@
-//! `textus.ssh` for plugins (permission `ssh`, desktop): a folder on a server
+//! `folio.ssh` for plugins (permission `ssh`, desktop): a folder on a server
 //! read and written over SFTP, through the user's own ssh. A plugin reaches a
 //! host only once the user said yes to that plugin and host; its links close
 //! when it stops. Paths are the server's, absolute.

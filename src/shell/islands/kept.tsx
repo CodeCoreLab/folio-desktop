@@ -20,7 +20,7 @@ export function KeptWhileHidden({
 /** A document's editor is mounted only while its tab is in front of an
  *  island, as VS Code keeps one editor per group: shown again, it opens at
  *  its text with its undo history, caret and reading place. Kept out of
- *  sight only while Textus AI works in it (useHeldWhileBusy); let go as
+ *  sight only while Folio AI works in it (useHeldWhileBusy); let go as
  *  soon as that ends. */
 export function EditorKept({
   tabId,

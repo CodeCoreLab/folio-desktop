@@ -60,7 +60,7 @@ export interface CommandHandlers {
   onToggleAgentPanel: () => void;
   onToggleSplitView: () => void;
   onToggleZenMode: () => void;
-  onToggleTextusAi: () => void;
+  onToggleFolioAi: () => void;
   onToggleTypewriter: () => void;
   /** View › Dark Mode: light to dark and back, from what is shown. */
   onToggleAppearance: () => void;
@@ -68,7 +68,7 @@ export interface CommandHandlers {
   onTheme: (id: string) => void;
   toggleSourceMode: () => void;
   onOpenSettings: () => void;
-  /** Textus › Check for Updates…: Settings › About, checking. */
+  /** Folio › Check for Updates…: Settings › About, checking. */
   onCheckUpdates: () => void;
   /** Settings › Extensions › Plugins, at plugin `id`'s page if given. */
   onOpenPluginSettings: (id?: string) => void;
@@ -153,7 +153,7 @@ const edit =
  * all run a command by name (ui/registry/commands.ts).
  */
 export const RUNNERS: Record<string, Runner> = {
-  // Textus
+  // Folio
   "check-updates": (h) => h.onCheckUpdates(),
   settings: (h) => h.onOpenSettings(),
   quit: backend("quit"),
@@ -235,7 +235,7 @@ export const RUNNERS: Record<string, Runner> = {
   // View
   "toggle-sidebar": (h) => h.onToggleSidebar(),
   "toggle-agent-panel": (h) => h.onToggleAgentPanel(),
-  "toggle-textus-ai": (h) => h.onToggleTextusAi(),
+  "toggle-folio-ai": (h) => h.onToggleFolioAi(),
   "format-bar-top": (h) => h.onFormatBar("top"),
   "format-bar-left": (h) => h.onFormatBar("left"),
   "format-bar-right": (h) => h.onFormatBar("right"),

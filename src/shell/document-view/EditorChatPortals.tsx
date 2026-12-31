@@ -11,7 +11,7 @@ import { documentFacts } from "./document-facts";
 import type { AgentMode, Settings } from "../../platform/prefs/SettingsContext";
 import type { Strings } from "../../platform/i18n/strings";
 
-/** One tab's part in Textus AI's chats: in front, its document is what the
+/** One tab's part in Folio AI's chats: in front, its document is what the
  *  window's conversations work on; Quick Ask is drawn in the document's
  *  flow or, on a phone, above the keyboard. */
 export function EditorChatPortals({

@@ -31,7 +31,7 @@ e2e/fixtures/generated/
 src-tauri/crates/aicompat/data/model-capabilities.json
 # Golden output of the Word import (extract/docx.rs tests); its bytes are the test.
 src-tauri/crates/files/src/extract/testdata/*.md
-textus-plugins/
+folio-plugins/
 docs/dev/plugin-permissions.json
 # Plugins that come with the app, as their repository has them.
 src-tauri/builtin-plugins

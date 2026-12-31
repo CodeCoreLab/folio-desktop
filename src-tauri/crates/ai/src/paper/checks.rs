@@ -15,7 +15,7 @@ pub fn most(target: u32) -> u32 {
 }
 
 /// Where a web picture goes until one is found for it.
-pub const WEB_FIGURE_MARK: &str = "<!-- textus-figure web:";
+pub const WEB_FIGURE_MARK: &str = "<!-- folio-figure web:";
 
 /// A citation as the paper writes it, `[n](address)`: a web page's address,
 /// or a local file's path (`attached/…`, `references/…`).
@@ -403,10 +403,10 @@ pub fn problems(
             charts.len()
         )));
     }
-    let pictures = markdown.matches("](textus-picture:").count();
+    let pictures = markdown.matches("](folio-picture:").count();
     if pictures < count(FigureKind::Generated) {
         out.push(Problem::soft(format!(
-            "{} planned picture(s), {pictures} textus-picture line(s).",
+            "{} planned picture(s), {pictures} folio-picture line(s).",
             count(FigureKind::Generated)
         )));
     }

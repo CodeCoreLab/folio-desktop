@@ -9,7 +9,7 @@ import { invoke as __TAURI_INVOKE } from "@tauri-apps/api/core";
 /** Commands */
 export const commands = {
 	/**
-	 *  `textus.schedule.set`: adds or replaces one of the plugin's jobs.
+	 *  `folio.schedule.set`: adds or replaces one of the plugin's jobs.
 	 *  `root`, the folder open in the window, is kept only with files.read or project.data.
 	 */
 	schedule_set: (id: string, jobId: string, job: JobSpec_Deserialize, root: string | null) => __TAURI_INVOKE<ScheduledJob_Serialize>("schedule_set", { id, jobId, job, root }),
@@ -20,7 +20,7 @@ export const commands = {
 	schedule_take_runs: () => __TAURI_INVOKE<JobRun_Serialize[]>("schedule_take_runs"),
 	/**  The hidden window ran everything it took: it closes, unless more came. */
 	background_host_idle: () => __TAURI_INVOKE<void>("background_host_idle"),
-	/**  `textus.notify.show`, from a window's plugin host or a background run. */
+	/**  `folio.notify.show`, from a window's plugin host or a background run. */
 	notify_show: (id: string, notification: NotificationSpec_Deserialize, root: string | null) => __TAURI_INVOKE<null>("notify_show", { id, notification, root }),
 	/**  The file a clicked notification opens, taken by the window that shows it. */
 	notify_take_open: () => __TAURI_INVOKE<NotificationOpen_Serialize | null>("notify_take_open"),
@@ -29,7 +29,7 @@ export const commands = {
 
 /* Types */
 export type AppState = 
-/**  A Textus window has the focus. */
+/**  A Folio window has the focus. */
 "active" | 
 /**  Windows are open, none focused. */
 "inactive" | 
@@ -37,7 +37,7 @@ export type AppState =
 "background";
 
 export type CatchUp = 
-/**  A time missed fires once when Textus is next running. */
+/**  A time missed fires once when Folio is next running. */
 "once" | 
 /**  A time missed is let go. */
 "skip";

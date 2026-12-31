@@ -7,7 +7,7 @@ const BUDGET_BYTES = 1_000_000;
 
 export function startupBudget(): Plugin {
   return {
-    name: "textus-startup-budget",
+    name: "folio-startup-budget",
     apply: "build",
     generateBundle(_, bundle) {
       for (const chunk of Object.values(bundle)) {

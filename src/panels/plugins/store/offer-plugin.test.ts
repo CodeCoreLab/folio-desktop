@@ -30,7 +30,7 @@ function setup({
   return { deps, offer };
 }
 
-describe("textus.offerPlugin", () => {
+describe("folio.offerPlugin", () => {
   it("refuses an id the catalog has no official plugin for, without a card", async () => {
     const { deps, offer } = setup({ official: [] });
     expect(await offer({ id: "someones-plugin" })).toBe(false);

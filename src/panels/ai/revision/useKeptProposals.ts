@@ -58,7 +58,7 @@ export function useKeptProposals({
     if (!ready || !filePath || restored.current === filePath) return;
     let cancelled = false;
     written.current = null;
-    // What Textus AI wrote straight in shows marked again.
+    // What Folio AI wrote straight in shows marked again.
     void restoreBase(filePath);
     void ai
       .keptProposalsRead(filePath, workspaceRoot)
@@ -134,7 +134,7 @@ export function useKeptProposals({
   }, [previews, pictures, filePath, workspaceRoot, run, restoredFor]);
   useEffect(() => () => unsent.current?.(), []);
 
-  // What Textus AI changed in it while it wasn't open, placed here too.
+  // What Folio AI changed in it while it wasn't open, placed here too.
   useIncomingRevisions({
     run,
     filePath,

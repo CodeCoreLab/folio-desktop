@@ -5,7 +5,7 @@ import { resetUiStateForTests } from "../storage/ui-state";
 import { loadSettings } from "./settings-store";
 import { migrateTreeHidden } from "./tree-hidden-migration";
 
-const OLD = "textus-file-tree-hidden";
+const OLD = "folio-file-tree-hidden";
 
 beforeEach(() => {
   installTestLocalStorage();

@@ -6,6 +6,6 @@ import { canUseWindows } from "../platform/capabilities";
 export function useWindowTitle(activeTitle: string): void {
   useEffect(() => {
     if (!canUseWindows) return;
-    void setWindowTitle(`${activeTitle} - Textus`).catch(() => {});
+    void setWindowTitle(`${activeTitle} - Folio`).catch(() => {});
   }, [activeTitle]);
 }

@@ -21,7 +21,7 @@ export interface AiPreset {
   text: string;
 }
 
-/** The Textus AI actions every writer starts with, in order. `id` is the
+/** The Folio AI actions every writer starts with, in order. `id` is the
  *  skill it sends, so that skill's own switch is this button's. The web
  *  playground's AI keys its actions on them too (src/shell/playground/ai/). */
 export const AI_PRESETS = [

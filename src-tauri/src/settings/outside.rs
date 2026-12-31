@@ -1,5 +1,5 @@
 //! settings.json changed by another program (a hand edit, a tool that sets
-//! up Textus's AI, a synced folder): the fields it changed are taken into
+//! up Folio's AI, a synced folder): the fields it changed are taken into
 //! the live settings and every window hears them, as a window's own change
 //! is heard. Without this the next save of ours wrote the file whole again,
 //! over what was changed.

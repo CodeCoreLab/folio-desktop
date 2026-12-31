@@ -54,7 +54,7 @@ export async function sendMessage(
   };
   const trimmed = message.trim();
   const { busy, history, conversationId } = model.snapshot();
-  if (!trimmed || busy || !settings.textusAi) return undefined;
+  if (!trimmed || busy || !settings.folioAi) return undefined;
   // Files the reply changes are marked when it ends, however it ends.
   const revisions = settings.aiChangeMode === "revision";
   const provider = settings.aiProvider;
@@ -164,15 +164,15 @@ export async function sendMessage(
     if (!current()) return undefined;
     keepThought();
     model.setHistory((prev) => [...prev, ...newTurns]);
-    // What follows asks Textus AI's model, which an agent's chat doesn't use,
+    // What follows asks Folio AI's model, which an agent's chat doesn't use,
     // and is about a conversation that is kept: never a Quick Ask's.
     const after = [...history, ...newTurns];
     if (!agent && model.persist) {
       void rememberAfter(model, env, after, at + newTurns.length);
       void offerSkillAfter(model, env, after, at + newTurns.length);
-      model.next.suggestAfter(after, provider, chosen, settings.textusAi);
+      model.next.suggestAfter(after, provider, chosen, settings.folioAi);
     }
-    // Named by Textus AI's model, whoever answered.
+    // Named by Folio AI's model, whoever answered.
     if (model.persist) void nameAfter(model, env, after);
     void afterFileChanges(conversationId, newTurns, revisions);
     ended = "done";

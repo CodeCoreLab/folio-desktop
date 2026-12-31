@@ -1,16 +1,16 @@
 // Which tab Settings › Extensions opens on, kept apart from the page so
 // what links there needn't load it.
 
-import { hasTextusAi } from "../../../platform/capabilities";
+import { hasFolioAi } from "../../../platform/capabilities";
 
 /** Extensions is a phone's page (the sidebar's panels are the others'), where
  *  themes and skills have pages of their own in the list: it holds the plugins
- *  and, where there is Textus AI, Create. */
+ *  and, where there is Folio AI, Create. */
 export type ExtensionsTab = "plugins" | "create";
 
 /** What decides which tabs show. */
 interface ExtensionsPlace {
-  /** Textus AI is offered (not on iOS). */
+  /** Folio AI is offered (not on iOS). */
   ai: boolean;
 }
 
@@ -21,7 +21,7 @@ const TABS: [ExtensionsTab, (p: ExtensionsPlace) => boolean][] = [
 ];
 
 export function extensionsTabs(
-  place: ExtensionsPlace = { ai: hasTextusAi },
+  place: ExtensionsPlace = { ai: hasFolioAi },
 ): ExtensionsTab[] {
   return TABS.filter(([, shows]) => shows(place)).map(([id]) => id);
 }

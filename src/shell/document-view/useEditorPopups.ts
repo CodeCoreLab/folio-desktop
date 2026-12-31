@@ -4,7 +4,7 @@ import { editorViewCtx } from "@milkdown/kit/core";
 import { contextMenuTarget } from "../../editor/editor-menu";
 import { usePopupDismiss } from "./usePopupDismiss";
 import { useEditorWindowEvents } from "./useEditorWindowEvents";
-import { useTextusAiOff } from "./useTextusAiOff";
+import { useFolioAiOff } from "./useFolioAiOff";
 import type { EditorMenuState } from "./EditorContextMenu";
 import type { EditorSetup } from "./useEditorSetup";
 import type { EditorChat } from "./useEditorChat";
@@ -93,7 +93,7 @@ export function useEditorPopups({
     tabId,
     ready: run(() => true) === true,
   });
-  useTextusAiOff(run, settings.textusAi, {
+  useFolioAiOff(run, settings.folioAi, {
     quickAsk: inlineChat.hide,
     grammarCard: grammar.hide,
   });

@@ -4,7 +4,7 @@ fn a_written_plugin_is_the_users_own() {
         written_id(r#"{"id":"local.word-count"}"#).unwrap(),
         "local.word-count"
     );
-    assert!(written_id(r#"{"id":"catvinci.tasks"}"#)
+    assert!(written_id(r#"{"id":"codecorelab.tasks"}"#)
         .unwrap_err()
         .contains("someone else's"));
     assert!(written_id("{}").is_err());
@@ -48,7 +48,7 @@ fn a_manifest_needs_a_good_id_and_a_version() {
 fn installing_checks_the_whole_manifest() {
     let tmp = tempfile::tempdir().unwrap();
     let good = r#"{"id":"a.b","version":"1.0.0","name":"X","publisher":"a",
-        "engines":{"textus":"^1.3.0"},"permissions":["files.read"]}"#;
+        "engines":{"folio":"^1.3.0"},"permissions":["files.read"]}"#;
     std::fs::write(tmp.path().join(MANIFEST), good).unwrap();
     assert!(read_checked_manifest(tmp.path()).is_ok());
     let bad = good.replace("files.read", "shell");
@@ -76,7 +76,7 @@ fn a_package_may_hold_the_plugin_or_its_folder() {
 #[test]
 fn a_zip_naming_a_file_outside_itself_is_refused() {
     let tmp = tempfile::tempdir().unwrap();
-    let file = tmp.path().join("bad.textusplugin");
+    let file = tmp.path().join("bad.folioplugin");
     let mut zip = zip::ZipWriter::new(std::fs::File::create(&file).unwrap());
     zip.start_file("../escape.txt", zip::write::SimpleFileOptions::default())
         .unwrap();
@@ -90,7 +90,7 @@ fn a_zip_naming_a_file_outside_itself_is_refused() {
 #[test]
 fn a_zip_unpacks_its_files() {
     let tmp = tempfile::tempdir().unwrap();
-    let file = tmp.path().join("ok.textusplugin");
+    let file = tmp.path().join("ok.folioplugin");
     let mut zip = zip::ZipWriter::new(std::fs::File::create(&file).unwrap());
     let options = zip::write::SimpleFileOptions::default();
     zip.start_file(MANIFEST, options).unwrap();

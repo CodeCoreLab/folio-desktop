@@ -2,8 +2,8 @@ use super::*;
 use std::path::{Path, PathBuf};
 
 #[test]
-fn windows_lists_textus_under_open_with_without_taking_the_default() {
-    let exe = r"C:\Users\me\AppData\Local\Textus\Textus.exe";
+fn windows_lists_folio_under_open_with_without_taking_the_default() {
+    let exe = r"C:\Users\me\AppData\Local\Folio\Folio.exe";
     let values = registry::values(exe);
     let find = |key: &str, name: &str| {
         values
@@ -15,20 +15,20 @@ fn windows_lists_textus_under_open_with_without_taking_the_default() {
         assert_eq!(
             find(
                 &format!(r"Software\Classes\{ext}\OpenWithProgids"),
-                "Textus.Markdown"
+                "Folio.Markdown"
             ),
             Some(&registry::Data::Empty)
         );
         assert_eq!(
             find(
-                r"Software\Classes\Applications\Textus.exe\SupportedTypes",
+                r"Software\Classes\Applications\Folio.exe\SupportedTypes",
                 ext
             ),
             Some(&registry::Data::Text(String::new()))
         );
         assert_eq!(
-            find(r"Software\Textus\Capabilities\FileAssociations", ext),
-            Some(&registry::Data::Text("Textus.Markdown".into()))
+            find(r"Software\Folio\Capabilities\FileAssociations", ext),
+            Some(&registry::Data::Text("Folio.Markdown".into()))
         );
         // The extension's default value is not ours to set.
         assert!(find(&format!(r"Software\Classes\{ext}"), "").is_none());
@@ -37,26 +37,26 @@ fn windows_lists_textus_under_open_with_without_taking_the_default() {
     let open = registry::Data::Text(format!("\"{exe}\" \"%1\""));
     // Its documents show their own icon, installed beside it.
     assert_eq!(
-        find(r"Software\Classes\Textus.Markdown\DefaultIcon", ""),
+        find(r"Software\Classes\Folio.Markdown\DefaultIcon", ""),
         Some(&registry::Data::Text(
-            r#""C:\Users\me\AppData\Local\Textus\doc.ico""#.into()
+            r#""C:\Users\me\AppData\Local\Folio\doc.ico""#.into()
         ))
     );
     assert_eq!(
-        find(r"Software\Classes\Textus.Markdown\shell\open\command", ""),
+        find(r"Software\Classes\Folio.Markdown\shell\open\command", ""),
         Some(&open)
     );
     assert_eq!(
         find(
-            r"Software\Classes\Applications\Textus.exe\shell\open\command",
+            r"Software\Classes\Applications\Folio.exe\shell\open\command",
             ""
         ),
         Some(&open)
     );
     assert_eq!(
-        find(r"Software\RegisteredApplications", "Textus"),
+        find(r"Software\RegisteredApplications", "Folio"),
         Some(&registry::Data::Text(
-            r"Software\Textus\Capabilities".into()
+            r"Software\Folio\Capabilities".into()
         ))
     );
     // Everything stays under HKEY_CURRENT_USER's Software.
@@ -67,7 +67,7 @@ fn windows_lists_textus_under_open_with_without_taking_the_default() {
 fn windows_opens_default_apps_at_the_registered_name() {
     assert_eq!(
         registry::settings_uri(),
-        "ms-settings:defaultapps?registeredAppUser=Textus"
+        "ms-settings:defaultapps?registeredAppUser=Folio"
     );
 }
 
@@ -94,16 +94,16 @@ fn linux_finds_the_packaged_desktop_entry_in_search_order() {
     assert_eq!(
         installed_desktop_id(
             &dirs,
-            installed(&["/usr/share/applications/Textus.desktop"])
+            installed(&["/usr/share/applications/Folio.desktop"])
         ),
-        Some("Textus.desktop")
+        Some("Folio.desktop")
     );
     assert_eq!(
         installed_desktop_id(
             &dirs,
-            installed(&["/usr/share/applications/textus.desktop"])
+            installed(&["/usr/share/applications/folio.desktop"])
         ),
-        Some("textus.desktop")
+        Some("folio.desktop")
     );
     // An AppImage installs nothing.
     assert_eq!(installed_desktop_id(&dirs, installed(&[])), None);
@@ -112,10 +112,10 @@ fn linux_finds_the_packaged_desktop_entry_in_search_order() {
 #[test]
 fn linux_sets_both_markdown_mime_types() {
     assert_eq!(
-        xdg_mime_default_args("Textus.desktop"),
+        xdg_mime_default_args("Folio.desktop"),
         [
             "default",
-            "Textus.desktop",
+            "Folio.desktop",
             "text/markdown",
             "text/x-markdown"
         ]

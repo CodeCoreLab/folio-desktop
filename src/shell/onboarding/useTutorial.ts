@@ -81,7 +81,7 @@ function useWithinStep() {
 }
 
 export function useTutorial(
-  /** Textus AI's switch. */
+  /** Folio AI's switch. */
   aiOn = true,
 ) {
   const [progress, setProgress] = useKeptProgress();

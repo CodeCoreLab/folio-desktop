@@ -15,7 +15,7 @@ import type {
 } from "./manifest-types";
 
 /**
- * The Textus settings a plugin may say it needs: what each is called in
+ * The Folio settings a plugin may say it needs: what each is called in
  * Settings, whether this system has it, whether it is on, and how to turn
  * it on.
  */
@@ -64,7 +64,7 @@ export function turnOnRequirement(r: Requirement): Partial<Settings> {
  *  turning one on ends here. */
 export async function askForRequirements(id: string, t: Strings) {
   const record = pluginsSnapshot().records.find((r) => r.id === id);
-  // Its own switch, not "all plugins": what it asks for are Textus's settings.
+  // Its own switch, not "all plugins": what it asks for are Folio's settings.
   if (!record?.manifest || record.status !== "on") return;
   for (const need of requirementsHere(record.manifest)) {
     if (requirementMet(need, loadSettings())) continue;

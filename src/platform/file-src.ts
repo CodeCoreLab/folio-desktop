@@ -8,5 +8,5 @@ export function fileSrc(path: string): string {
 /** Where a plugin's own files are served (plugins/scheme.rs), ending in "/";
  *  null where nothing serves them (the dev browser's shim). */
 export function pluginFilesBase(): string | null {
-  return convertFileSrc("", "textus-plugin") || null;
+  return convertFileSrc("", "folio-plugin") || null;
 }

@@ -23,7 +23,7 @@ export interface PluginRecord {
   problem?: string;
   /** Where its files are, for one on disk. */
   dir?: string;
-  /** Installed from the catalog as CatVinci's own: Settings marks it Official. */
+  /** Installed from the catalog as CodeCoreLab's own: Settings marks it Official. */
   official: boolean;
 }
 

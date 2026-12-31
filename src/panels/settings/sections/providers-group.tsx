@@ -28,7 +28,7 @@ import { InAppProviders } from "./in-app-providers";
 const NEW_ENDPOINT = "";
 
 /**
- * The Providers group of Settings › Textus AI › Models: every provider in a
+ * The Providers group of Settings › Folio AI › Models: every provider in a
  * list - connected hosted ones first, the local ones after them, each with
  * its state - and beside it the one picked: how to sign in or its key, its
  * address, and its models; the user's own endpoints at the end. Which

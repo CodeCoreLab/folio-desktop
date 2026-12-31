@@ -25,7 +25,7 @@ import { blockHunks, type Hunk } from "./block-hunks";
 import { metaDecorations } from "../../../editor/meta-decorations";
 
 /**
- * A file Textus AI changed from General mode opens showing where: each
+ * A file Folio AI changed from General mode opens showing where: each
  * block it changed or added barred in the margin, a line where it removed
  * some, each with a button that puts that place back as it was.
  */
@@ -178,7 +178,7 @@ export function createAiFileChangesPlugin(docPath: () => string | null) {
               }
               const review = reviewOf(ctx, view.state.doc, base ?? "");
               if (!review) return;
-              // Every place put back: nothing of Textus AI's left here.
+              // Every place put back: nothing of Folio AI's left here.
               if (review.hunks.length === 0 && path) changesSettled(path);
               view.dispatch(
                 view.state.tr.setMeta(key, decorate(view, review, current)),

@@ -28,7 +28,7 @@ describe("the tab order across a reinstall", () => {
       ],
       0,
     );
-    const stored = JSON.parse(localStorage.getItem("textus-tab-order")!);
+    const stored = JSON.parse(localStorage.getItem("folio-tab-order")!);
     expect(stored.keys[0]).toBe("path:documents:Notes/a.md");
     expect(stored.keys.slice(2)).toEqual([
       "path:documents:all.base",
@@ -49,7 +49,7 @@ describe("the tab order across a reinstall", () => {
 
   it("moves an older build's whole path into this install's Documents", () => {
     localStorage.setItem(
-      "textus-tab-order",
+      "folio-tab-order",
       JSON.stringify({ keys: [`path:${OLD}/b.md`], active: "" }),
     );
     expect(readTabOrder(`${NEW}/`).keys).toEqual([`path:${NEW}/b.md`]);

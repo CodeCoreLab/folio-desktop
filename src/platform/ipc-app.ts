@@ -263,7 +263,7 @@ export const links = {
    *  clip or from the top. */
   openTutorialsPage: (language: Lang, clip?: string) =>
     backend.app.open_tutorials_page(clip ?? null, language),
-  /** About Textus's links and the theme gallery's website, by name. */
+  /** About Folio's links and the theme gallery's website, by name. */
   openAboutLink: (page: "github" | "discord" | "qq" | "themes" | "listing") =>
     backend.app.open_about_link(page),
   /** A web or mail link Ctrl/Cmd+clicked in a document. */
@@ -378,7 +378,7 @@ export const cli = {
     desktopQueryCommand(backend.app.cli_command_status, "missing" as const),
   installCliCommand: () =>
     desktopActionCommand(backend.app.install_cli_command),
-  /** This window takes `textus` requests (`cli-request`), or stops. */
+  /** This window takes `folio` requests (`cli-request`), or stops. */
   listening: (on: boolean) =>
     desktopActionCommand(backend.app.cli_listening, on),
   respond: (id: string, out: string, err: string, exit: number) =>

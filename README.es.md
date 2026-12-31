@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="src-tauri/icons/icon.png" alt="Textus" width="120" height="120" />
+  <img src="src-tauri/icons/icon.png" alt="Folio" width="120" height="120" />
 </p>
 
-<h1 align="center">Textus</h1>
+<h1 align="center">Folio</h1>
 
 <p align="center">
   <strong>El entorno integrado de escritura de nueva generación.</strong><br>
@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://textus.md"><strong>Sitio web</strong></a> ·
-  <a href="https://github.com/CatVinci-Studio/Textus/releases/latest"><strong>Descargar</strong></a>
+  <a href="https://github.com/CodeCoreLab/folio-desktop/releases/latest"><strong>Descargar</strong></a>
 </p>
 
 <p align="center">
@@ -28,40 +28,40 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/CatVinci-Studio/Textus/releases/latest"><img alt="version" src="https://img.shields.io/github/v/release/CatVinci-Studio/Textus"></a>
+  <a href="https://github.com/CodeCoreLab/folio-desktop/releases/latest"><img alt="version" src="https://img.shields.io/github/v/release/CodeCoreLab/folio-desktop"></a>
   <a href="./LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-yellow"></a>
-  <a href="https://github.com/CatVinci-Studio/Textus/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CatVinci-Studio/Textus/ci.yml?branch=main&label=CI"></a>
+  <a href="https://github.com/CodeCoreLab/folio-desktop/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CodeCoreLab/folio-desktop/ci.yml?branch=main&label=CI"></a>
   <a href="https://textus.md/discord"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white"></a>
   <a href="https://github.com/jaywcjlove/awesome-mac"><img alt="Awesome Mac" src="https://img.shields.io/badge/Awesome-Mac-FC60A8?logo=awesomelists&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/307610?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-307610" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/307610/daily?language=TypeScript" alt="CatVinci-Studio%2FTextus | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/307610?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-307610" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/307610/daily?language=TypeScript" alt="CodeCoreLab%2FFolio | Trendshift" width="250" height="55"/></a>
 </p>
 
 <p align="center">
-  <img src="docs/images/readme/es/hero.webp" alt="Textus con el primer capítulo de Don Quijote junto a las notas del lector sobre él. Textus AI propone cambios a las notas en el margen y fija un comentario de revisión junto a la novela." width="860" /><br>
+  <img src="docs/images/readme/es/hero.webp" alt="Folio con el primer capítulo de Don Quijote junto a las notas del lector sobre él. Folio AI propone cambios a las notas en el margen y fija un comentario de revisión junto a la novela." width="860" /><br>
   <sub><i>Don Quijote de la Mancha</i>, Miguel de Cervantes (1605)</sub>
 </p>
 
-## Consigue Textus
+## Consigue Folio
 
 Gratuito y de código abierto, con licencia MIT.
 
 | Plataforma            | Descargar                                                                                                  | Otras formas de instalar                                                                  |
 | --------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| macOS · Apple Silicon | [Descargar .dmg](https://github.com/CatVinci-Studio/Textus/releases/latest)                                | Homebrew: `brew install --cask textus`                                                    |
-| macOS · Intel         | [Descargar .dmg](https://github.com/CatVinci-Studio/Textus/releases/latest)                                | Homebrew: `brew install --cask textus`                                                    |
-| Windows · x64         | [Descargar .exe](https://github.com/CatVinci-Studio/Textus/releases/latest)                                | —                                                                                         |
-| Linux · x64           | [Descargar .AppImage](https://github.com/CatVinci-Studio/Textus/releases/latest) · También como .deb · .rpm | Arch Linux: el [repositorio `[catvinci]`](https://github.com/CatVinci-Studio/arch-repo) |
-| Android · arm64       | [Descargar .apk](https://github.com/CatVinci-Studio/Textus/releases/latest) | — |
+| macOS · Apple Silicon | [Descargar .dmg](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                                | Homebrew: `brew install --cask folio`                                                    |
+| macOS · Intel         | [Descargar .dmg](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                                | Homebrew: `brew install --cask folio`                                                    |
+| Windows · x64         | [Descargar .exe](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                                | —                                                                                         |
+| Linux · x64           | [Descargar .AppImage](https://github.com/CodeCoreLab/folio-desktop/releases/latest) · También como .deb · .rpm | Arch Linux: el [repositorio `[codecorelab]`](https://github.com/CodeCoreLab/arch-repo) |
+| Android · arm64       | [Descargar .apk](https://github.com/CodeCoreLab/folio-desktop/releases/latest) | — |
 | iPhone · iPad | [App Store](https://apps.apple.com/app/id6823757066) | — |
 
 Beta: en **Ajustes › Acerca de**, pon el **Canal de actualizaciones** en **Beta**.
 
-## Por qué Textus
+## Por qué Folio
 
-Los programadores tienen IDE: un solo lugar donde escribir código, revisarlo y usar sus herramientas. Quien escribe suele tomar prestado un editor de código o saltar entre varias aplicaciones. Textus reúne todo el proceso de escritura en un solo lugar.
+Los programadores tienen IDE: un solo lugar donde escribir código, revisarlo y usar sus herramientas. Quien escribe suele tomar prestado un editor de código o saltar entre varias aplicaciones. Folio reúne todo el proceso de escritura en un solo lugar.
 
 - **Markdown como lengua común.** En la era de la IA, Markdown es más que un formato de archivo: lo leen las personas, la IA y otras herramientas, así que tu trabajo pasa libremente de unas a otras.
 - **Pensado para escribir, no para programar.** Redactar, revisar y corregir van primero; no son funciones añadidas a un editor de código.
@@ -74,10 +74,10 @@ Los programadores tienen IDE: un solo lugar donde escribir código, revisarlo y 
 Lo que ves es lo que obtienes: Markdown que se maqueta mientras escribes, con tablas, código, fórmulas y diagramas, y borradores, notas y fuentes lado a lado. Exporta a PDF, Word, HTML y más.
 
 <p align="center">
-  <img src="docs/images/readme/es/writing.webp" alt="Textus con varios documentos lado a lado: tablas, un bloque de código, fórmulas y un diagrama maquetados mientras se escriben" width="860" />
+  <img src="docs/images/readme/es/writing.webp" alt="Folio con varios documentos lado a lado: tablas, un bloque de código, fórmulas y un diagrama maquetados mientras se escriben" width="860" />
 </p>
 
-## Textus AI
+## Folio AI
 
 Funciona con modelos en línea y locales, y participa en la propia escritura.
 
@@ -99,7 +99,7 @@ Para un uso avanzado, conecta servidores MCP o trae Claude Code y Codex al panel
 | **Vista rápida** | **Base de conocimiento** |
 | <img src="docs/images/readme/es/plugin-preview.webp" alt="Al detenerte sobre un enlace, esa nota aparece en una tarjeta" width="420" /> | <img src="docs/images/readme/es/plugin-database.webp" alt="Una página al estilo de Notion: sus entradas en una tabla, cada una una nota con sus propiedades" width="420" /> |
 
-Más complementos y temas: [textus.md/extensions](https://textus.md/es/extensions/).
+Más complementos y temas: [folio.md/extensions](https://textus.md/es/extensions/).
 
 ## Agradecimientos
 
@@ -109,14 +109,14 @@ Gracias a LINUX DO por ofrecer a los desarrolladores un lugar para compartir con
 
 ## Comunidad
 
-Únete en Discord, QQ o WeChat: [textus.md/community](https://textus.md/es/community/). Los errores y las sugerencias son bienvenidos en [GitHub Issues](https://github.com/CatVinci-Studio/Textus/issues). Para contribuir con código, empieza por [CONTRIBUTING.md](CONTRIBUTING.md).
+Únete en Discord, QQ o WeChat: [folio.md/community](https://textus.md/es/community/). Los errores y las sugerencias son bienvenidos en [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues). Para contribuir con código, empieza por [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Preguntas frecuentes
 
 <details>
-<summary><strong>¿Es gratis Textus?</strong></summary>
+<summary><strong>¿Es gratis Folio?</strong></summary>
 
-Sí, y siempre lo será. Es de código abierto con licencia MIT, sin cuenta ni suscripción. Si usas Textus AI, te cobra directamente tu proveedor; con un modelo local, nadie.
+Sí, y siempre lo será. Es de código abierto con licencia MIT, sin cuenta ni suscripción. Si usas Folio AI, te cobra directamente tu proveedor; con un modelo local, nadie.
 
 </details>
 
@@ -137,14 +137,14 @@ Nos importa mucho la memoria y la medimos en cada versión. Una ventana ocupa un
 <details>
 <summary><strong>¿Necesito una cuenta de IA?</strong></summary>
 
-No. El editor funciona por completo sin IA. Para usar Textus AI, conecta tu propio proveedor: inicia sesión con ChatGPT o Claude, añade una clave de API o ejecuta un modelo local con Ollama.
+No. El editor funciona por completo sin IA. Para usar Folio AI, conecta tu propio proveedor: inicia sesión con ChatGPT o Claude, añade una clave de API o ejecuta un modelo local con Ollama.
 
 </details>
 
 <details>
 <summary><strong>¿Funciona sin conexión?</strong></summary>
 
-El editor, sí, por completo. Textus AI necesita conectarse a tu proveedor, salvo que uses un modelo local.
+El editor, sí, por completo. Folio AI necesita conectarse a tu proveedor, salvo que uses un modelo local.
 
 </details>
 
@@ -157,13 +157,13 @@ Sí: archivos .md normales, con tablas, listas de tareas, notas al pie, fórmula
 
 ## Historial de estrellas
 
-<a href="https://star-history.com/#CatVinci-Studio/Textus&Date">
+<a href="https://star-history.com/#CodeCoreLab/folio-desktop&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=CatVinci-Studio/Textus&type=Date&theme=dark">
-    <img alt="Star history" src="https://api.star-history.com/svg?repos=CatVinci-Studio/Textus&type=Date">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=CodeCoreLab/folio-desktop&type=Date&theme=dark">
+    <img alt="Star history" src="https://api.star-history.com/svg?repos=CodeCoreLab/folio-desktop&type=Date">
   </picture>
 </a>
 
 ## Licencia
 
-[MIT](./LICENSE) © CatVinci Studio and the Textus contributors. El nombre y el logotipo: [TRADEMARKS.md](./TRADEMARKS.md).
+[MIT](./LICENSE) © CodeCoreLab and the Folio contributors. El nombre y el logotipo: [TRADEMARKS.md](./TRADEMARKS.md).

@@ -5,7 +5,7 @@ import { createSubscribers } from "../../../platform/utils/store";
 
 /**
  * The one card at the bottom right that suggests an official plugin: for
- * what a document holds, for a plugin that asked (textus.offerPlugin), or
+ * what a document holds, for a plugin that asked (folio.offerPlugin), or
  * for a file nothing opens. One shows at a time; it never takes the focus
  * and stays until the user answers. Later asks again next time, three times
  * at most; × never asks again for that situation, until restored in

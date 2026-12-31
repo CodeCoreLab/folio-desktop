@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { useDocumentReporting, useEditorFlush } from "./useDocumentReporting";
-import { useTextusEditor } from "./useTextusEditor";
+import { useFolioEditor } from "./useFolioEditor";
 import { useAiNotice } from "./useAiNotice";
 import { useQuickAskDecorations } from "./useQuickAskDecorations";
 import { useSettingsRedraw } from "./useSettingsRedraw";
@@ -152,7 +152,7 @@ export function useEditorSetup({
     onSelectionChangeRef,
     noMarginRef,
     reviewNotesRef,
-  } = useTextusEditor({
+  } = useFolioEditor({
     tabId,
     initialValue,
     reporting,

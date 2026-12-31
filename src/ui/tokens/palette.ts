@@ -100,7 +100,7 @@ const TYPORA_INTERFACE: Record<string, string> = {
 
 /** Also the id of the boot script's first-frame copy, so applying here
  *  replaces that one. */
-export const CHROME_STYLE_ID = "textus-imported-chrome";
+export const CHROME_STYLE_ID = "folio-imported-chrome";
 export function clearThemeChrome() {
   document.getElementById(CHROME_STYLE_ID)?.remove();
 }
@@ -144,7 +144,7 @@ export function themeChromeCss(css: string, dark: boolean): string | null {
     write.className = "ProseMirror";
     const link = doc.createElement("a");
     link.href = "#";
-    link.textContent = "Textus";
+    link.textContent = "Folio";
     write.appendChild(link);
     const milkdown = doc.createElement("div");
     milkdown.className = "milkdown";
@@ -174,7 +174,7 @@ export function themeChromeCss(css: string, dark: boolean): string | null {
       accent,
     );
     const documentStyle = view.getComputedStyle(write);
-    // Typora themes often style body/#write without Textus variables. Supply
+    // Typora themes often style body/#write without Folio variables. Supply
     // those variables for source view, code blocks and editor decorations too.
     for (const [key, fallback] of Object.entries({
       "--doc-bg": palette["--ui-bg"],

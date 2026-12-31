@@ -8,7 +8,7 @@ import { DEFAULT_SETTINGS } from "../../../platform/prefs/settings-table";
 
 vi.mock("../../../platform/capabilities", async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  hasTextusAi: true,
+  hasFolioAi: true,
   isDesktopApp: true,
 }));
 vi.mock("../../../platform/prefs/SettingsContext", async (importOriginal) => ({

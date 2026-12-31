@@ -1,4 +1,4 @@
-//! A paper kept with its project's data in Textus's config folder
+//! A paper kept with its project's data in Folio's config folder
 //! (ai::project_data), `papers/<id>/`, so a stopped run can resume and the
 //! user can read what the research found.
 
@@ -56,7 +56,7 @@ pub fn paper_dir(base: &Path, id: &str) -> Result<PathBuf, String> {
 /// The folder paper `id` is kept under: its project's data folder, or the
 /// scratch space while there is no project folder. A paper begun in scratch
 /// moves to the project the first time it is asked for there, and one an
-/// older Textus kept in the project's `.textus/papers/` moves out of it.
+/// older Folio kept in the project's `.folio/papers/` moves out of it.
 pub fn paper_root(
     doc_path: Option<&str>,
     workspace_root: Option<&str>,
@@ -199,7 +199,7 @@ pub fn keep_attachments(
     Ok(attached.is_dir().then_some(files))
 }
 
-/// A file attached as text by an older Textus, kept in materials.json.
+/// A file attached as text by an older Folio, kept in materials.json.
 #[derive(serde::Deserialize)]
 struct Material {
     name: String,

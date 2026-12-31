@@ -2,7 +2,7 @@
 name = "ai"
 version = "0.1.0"
 edition = "2021"
-description = "Textus AI without the app: the agent loop and its tools, providers and sign-ins, memory, papers, the writing rules, the web and MCP servers"
+description = "Folio AI without the app: the agent loop and its tools, providers and sign-ins, memory, papers, the writing rules, the web and MCP servers"
 
 [dependencies]
 aicompat = { path = "../aicompat" }

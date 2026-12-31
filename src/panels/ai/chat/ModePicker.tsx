@@ -48,7 +48,7 @@ export function ModePicker({
   holdFocus?: boolean;
 }) {
   const groups = models?.groups ?? [];
-  // An external agent works its own way: Textus AI's modes are for models.
+  // An external agent works its own way: Folio AI's modes are for models.
   const shownModes =
     modes.length > 1 && models?.provider !== AGENTS_GROUP ? modes : [];
   const agentOptions = models?.agentOptions?.options ?? [];

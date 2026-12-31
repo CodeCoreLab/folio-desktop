@@ -43,7 +43,7 @@ export interface PendingEditCallbacks {
 
 /**
  * The AI features that live in the text, each switched in Settings under
- * Textus AI's own switch, as the last plugins in the chain. The callbacks are
+ * Folio AI's own switch, as the last plugins in the chain. The callbacks are
  * ref-indirected: the chain is built at mount, before the handlers exist.
  */
 export function withAiPlugins(
@@ -77,7 +77,7 @@ export function withAiPlugins(
           enabled: () => {
             if (tour.current === "muted") return false;
             const source = chosenSource(settings.current.completionSource);
-            return source === "textus"
+            return source === "folio"
               ? aiFeatures(settings.current).completion
               : settings.current.enableCompletion && source !== null;
           },

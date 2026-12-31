@@ -1,9 +1,9 @@
 //! A writer's own notes and tracked changes for a document, never in the
-//! Markdown. Notes are kept in its project's `.textus/notes/`, by the
+//! Markdown. Notes are kept in its project's `.folio/notes/`, by the
 //! document's path in the project, so they go wherever the folder goes (Git
 //! included); a document in no project, and tracked changes, keep them in
 //! the app's data folder, named by a hash of the path. They follow a move
-//! made in Textus (doc_data); one made outside loses them.
+//! made in Folio (doc_data); one made outside loses them.
 
 use std::path::{Path, PathBuf};
 
@@ -23,7 +23,7 @@ fn part_file(path: &str, part: OwnPart, folder: Option<&str>) -> Result<PathBuf,
 }
 
 /// The projects `path` may keep its notes in, nearest first: each folder
-/// above it holding `.textus/` (up to the home folder), and `folder`, the
+/// above it holding `.folio/` (up to the home folder), and `folder`, the
 /// window's open one, when it holds the document.
 fn projects_of(path: &str, folder: Option<&str>) -> Vec<PathBuf> {
     let Some(dir) = Path::new(path).parent() else {
@@ -47,7 +47,7 @@ fn projects_of(path: &str, folder: Option<&str>) -> Vec<PathBuf> {
 }
 
 /// Where `part` of `path` is kept: notes in a project's
-/// `.textus/notes/<its path there>.json` - the one already holding them,
+/// `.folio/notes/<its path there>.json` - the one already holding them,
 /// else the nearest; everything else, and the notes of a document in no
 /// project, under the app's data folder.
 pub fn kept_file_in(data: &Path, path: &str, part: OwnPart, folder: Option<&str>) -> PathBuf {
@@ -190,9 +190,9 @@ mod tests {
             kept_file_in(data.path(), &doc, OwnPart::Notes, None),
             part_file_in(data.path(), &doc, OwnPart::Notes)
         );
-        // In the window's folder: its .textus, by the path in it.
+        // In the window's folder: its .folio, by the path in it.
         let kept = kept_file_in(data.path(), &doc, OwnPart::Notes, Some(root));
-        assert_eq!(kept, docs.path().join(".textus/notes/ch/a.md.json"));
+        assert_eq!(kept, docs.path().join(".folio/notes/ch/a.md.json"));
         // Tracked changes stay in the app's data folder.
         assert_eq!(
             kept_file_in(data.path(), &doc, OwnPart::Revisions, Some(root)),
@@ -204,17 +204,17 @@ mod tests {
         adopt_old_notes(data.path(), &doc, &kept);
         assert_eq!(std::fs::read_to_string(&kept).unwrap(), "[1]");
         assert!(!old.exists());
-        // Once .textus is there it is the project, with no folder open; a
+        // Once .folio is there it is the project, with no folder open; a
         // nearer one doesn't hide the notes already kept, but takes new ones.
         assert_eq!(kept_file_in(data.path(), &doc, OwnPart::Notes, None), kept);
-        std::fs::create_dir_all(docs.path().join("ch/.textus")).unwrap();
+        std::fs::create_dir_all(docs.path().join("ch/.folio")).unwrap();
         assert_eq!(kept_file_in(data.path(), &doc, OwnPart::Notes, None), kept);
         // Named as the folder is, with its own separator, as the app does.
         let b = docs.path().join("ch").join("b.md");
         let b = b.to_str().unwrap();
         assert_eq!(
             kept_file_in(data.path(), b, OwnPart::Notes, None),
-            docs.path().join("ch/.textus/notes/b.md.json")
+            docs.path().join("ch/.folio/notes/b.md.json")
         );
         // A folder opened brings its documents' old notes in.
         std::fs::write(b, "b").unwrap();
@@ -222,7 +222,7 @@ mod tests {
         std::fs::write(&old, "[2]").unwrap();
         adopt_folder_in(data.path(), root);
         assert!(!old.exists());
-        let moved = docs.path().join("ch/.textus/notes/b.md.json");
+        let moved = docs.path().join("ch/.folio/notes/b.md.json");
         assert_eq!(std::fs::read_to_string(moved).unwrap(), "[2]");
     }
 }

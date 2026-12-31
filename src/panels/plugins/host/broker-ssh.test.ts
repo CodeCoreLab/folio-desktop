@@ -16,7 +16,7 @@ import { sshHandlers } from "./broker-ssh";
 import type { PluginScope } from "./broker-scope";
 
 const scope = standIn<PluginScope>({
-  id: "catvinci.ssh",
+  id: "codecorelab.ssh",
   name: () => "SSH Folders",
   t: () => en,
 });
@@ -32,7 +32,7 @@ describe("a plugin reaching a server", () => {
       sshHandlers(scope)["ssh.connect"]({ host: "box" }),
     ).resolves.toBe(7);
     expect(confirm).toHaveBeenCalledTimes(1);
-    expect(ssh.allow).toHaveBeenCalledWith("catvinci.ssh", "box");
+    expect(ssh.allow).toHaveBeenCalledWith("codecorelab.ssh", "box");
   });
 
   it("says in words why ssh couldn't log in", async () => {

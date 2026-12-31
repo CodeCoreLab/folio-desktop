@@ -53,7 +53,7 @@ fn copy_files(from: &Path, to: &Path) -> Result<(), String> {
 }
 
 /// The plugin's own ids (its commands, views, settings) all start with its
-/// id, and Textus refuses a manifest whose ones don't: renamed in every
+/// id, and Folio refuses a manifest whose ones don't: renamed in every
 /// text file with it.
 fn rename_id(dir: &Path, from: &str, to: &str) -> Result<(), String> {
     const TEXT: [&str; 7] = ["json", "js", "mjs", "html", "css", "md", "txt"];
@@ -99,8 +99,8 @@ pub fn export_to(source: &Path, publisher: &str, folder: &Path) -> Result<PathBu
             "\"{publisher}\" can't be a publisher's name: use lowercase letters, digits and dashes."
         ));
     }
-    let text = std::fs::read_to_string(source.join("textus-plugin.json"))
-        .map_err(|e| format!("The plugin has no textus-plugin.json: {e}"))?;
+    let text = std::fs::read_to_string(source.join("folio-plugin.json"))
+        .map_err(|e| format!("The plugin has no folio-plugin.json: {e}"))?;
     let mut manifest: serde_json::Value = serde_json::from_str(&text).map_err(|e| e.to_string())?;
     let id = manifest["id"].as_str().unwrap_or_default().to_string();
     let (_, name) = id
@@ -114,14 +114,14 @@ pub fn export_to(source: &Path, publisher: &str, folder: &Path) -> Result<PathBu
     copy_files(source, &target)?;
     if new_id != id {
         rename_id(&target, &id, &new_id)?;
-        let renamed = std::fs::read_to_string(target.join("textus-plugin.json"))
+        let renamed = std::fs::read_to_string(target.join("folio-plugin.json"))
             .map_err(|e| e.to_string())?;
         manifest = serde_json::from_str(&renamed).map_err(|e| e.to_string())?;
     }
     manifest["id"] = new_id.clone().into();
     manifest["publisher"] = publisher.into();
     let pretty = serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())?;
-    std::fs::write(target.join("textus-plugin.json"), pretty + "\n").map_err(|e| e.to_string())?;
+    std::fs::write(target.join("folio-plugin.json"), pretty + "\n").map_err(|e| e.to_string())?;
     // A "%key%" value is a string of its l10n: English, else any language.
     let field = |key: &str| {
         let value = manifest[key].as_str().unwrap_or_default();
@@ -170,13 +170,13 @@ mod tests {
     fn plugin(dir: &Path) {
         std::fs::create_dir_all(dir.join("lib")).unwrap();
         std::fs::write(
-            dir.join("textus-plugin.json"),
+            dir.join("folio-plugin.json"),
             r#"{"id":"local.word-count","name":"%name%","publisher":"local","description":"Counts.","version":"0.1.0","l10n":{"en":{"name":"Word Count"}},"contributes":{"commands":[{"command":"local.word-count.count","title":"Count"}]}}"#,
         )
         .unwrap();
         std::fs::write(
             dir.join("host.js"),
-            r#"textus.commands.register("local.word-count.count", () => {});"#,
+            r#"folio.commands.register("local.word-count.count", () => {});"#,
         )
         .unwrap();
         std::fs::write(dir.join("lib/x.js"), "1").unwrap();
@@ -192,12 +192,12 @@ mod tests {
         let target = export_to(&source, "jane", &out).unwrap();
         assert_eq!(target, out.join("jane.word-count"));
         let manifest: serde_json::Value = serde_json::from_str(
-            &std::fs::read_to_string(target.join("textus-plugin.json")).unwrap(),
+            &std::fs::read_to_string(target.join("folio-plugin.json")).unwrap(),
         )
         .unwrap();
         assert_eq!(manifest["id"], "jane.word-count");
         assert_eq!(manifest["publisher"], "jane");
-        // Its own ids follow the new one, or Textus wouldn't load it.
+        // Its own ids follow the new one, or Folio wouldn't load it.
         assert_eq!(
             manifest["contributes"]["commands"][0]["command"],
             "jane.word-count.count"
@@ -224,11 +224,11 @@ mod tests {
         let tmp = tempfile::tempdir().unwrap();
         let source = tmp.path().join("src");
         plugin(&source);
-        let manifest = std::fs::read_to_string(source.join("textus-plugin.json"))
+        let manifest = std::fs::read_to_string(source.join("folio-plugin.json"))
             .unwrap()
             .replace(r#""l10n":{"en":"#, r#""l10n":{"zh":"#)
             .replace("Word Count", "字数统计");
-        std::fs::write(source.join("textus-plugin.json"), manifest).unwrap();
+        std::fs::write(source.join("folio-plugin.json"), manifest).unwrap();
         let target = export_to(&source, "jane", &tmp.path().join("out")).unwrap();
         let readme = std::fs::read_to_string(target.join("README.md")).unwrap();
         assert!(readme.starts_with("# 字数统计\n\nCounts."));

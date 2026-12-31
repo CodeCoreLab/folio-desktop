@@ -1,4 +1,4 @@
-//! Help > Report a Problem: what Textus runs on, and sending the report.
+//! Help > Report a Problem: what Folio runs on, and sending the report.
 
 use serde::Serialize;
 

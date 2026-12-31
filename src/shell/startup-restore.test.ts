@@ -185,7 +185,7 @@ describe("startup restore into the initial tab", () => {
     // The last window's tab order, kept as it closed (Cmd+Q): a phone's
     // way back, not a desktop's.
     localStorage.setItem(
-      "textus-tab-order",
+      "folio-tab-order",
       JSON.stringify({ keys: ["path:/docs/a.md"], active: "path:/docs/a.md" }),
     );
     const { tabs } = await restore(true, true);
@@ -196,7 +196,7 @@ describe("startup restore into the initial tab", () => {
   });
 
   it("a reloaded page comes back to the window's own session, not nothing", async () => {
-    sessionStorage.setItem("textus-window-started", "1");
+    sessionStorage.setItem("folio-window-started", "1");
     ipc.currentWindowSession.mockResolvedValue({ paths: ["/docs/a.md"] });
     const { tabs } = await restore(true, true);
     await waitFor(() =>
@@ -208,7 +208,7 @@ describe("startup restore into the initial tab", () => {
   it("a reloaded page keeps its plugin tabs, and its drafts under the new tabs only", async () => {
     const view = { plugin: "pdf", view: "reader", kind: "view" } as const;
     sessionStorage.setItem(
-      "textus-reload-tabs",
+      "folio-reload-tabs",
       JSON.stringify({
         active: 0,
         tabs: [
@@ -329,7 +329,7 @@ describe("startup restore into the initial tab", () => {
 
   it("brings a draft that was in front back in front, the files behind it", async () => {
     localStorage.setItem(
-      "textus-tab-order",
+      "folio-tab-order",
       JSON.stringify({ keys: ["path:/docs/a.md", "id:d1"], active: "id:d1" }),
     );
     ipc.takeDraftSnapshots.mockResolvedValue([
@@ -347,7 +347,7 @@ describe("startup restore into the initial tab", () => {
           ?.content,
       ).toBe("draft text"),
     );
-    localStorage.removeItem("textus-tab-order");
+    localStorage.removeItem("folio-tab-order");
   });
 
   it("keeps that order in the window's own model, which orders by island", async () => {
@@ -371,7 +371,7 @@ describe("startup restore into the initial tab", () => {
 
   it("a reloaded page keeps the tab in front at its place in the row", async () => {
     sessionStorage.setItem(
-      "textus-reload-tabs",
+      "folio-reload-tabs",
       JSON.stringify({
         active: 2,
         tabs: ["/docs/a.md", "/docs/b.md", "/docs/c.md", "/docs/d.md"].map(
@@ -502,7 +502,7 @@ describe("startup restore into the initial tab", () => {
     });
     lastIOSDocument.mockResolvedValue("/docs/b.md");
     localStorage.setItem(
-      "textus-tab-order",
+      "folio-tab-order",
       JSON.stringify({
         keys: ["path:/docs/a.md", "view:ai", "id:old-d", "path:/docs/b.md"],
         active: "path:/docs/a.md",
@@ -514,7 +514,7 @@ describe("startup restore into the initial tab", () => {
     const ai = {
       ...INITIAL,
       id: "ai",
-      view: { plugin: "textus", view: "ai", kind: "page" as const },
+      view: { plugin: "folio", view: "ai", kind: "page" as const },
     };
     const { tabs } = await restore(true, false, true, undefined, [ai]);
     await waitFor(() =>
@@ -609,7 +609,7 @@ describe("startup restore into the initial tab", () => {
   // drafts and the order its tabs were in.
   it("brings the drafts back in their tabs' order, the front one in front, kept once", async () => {
     localStorage.setItem(
-      "textus-tab-order",
+      "folio-tab-order",
       JSON.stringify({
         keys: ["id:old-b", "id:old-c", "id:old-a"],
         active: "id:old-c",
@@ -657,7 +657,7 @@ describe("startup restore into the initial tab", () => {
     const last = lastIOSDocument.getMockImplementation();
     lastIOSDocument.mockResolvedValue(null);
     localStorage.setItem(
-      "textus-tab-order",
+      "folio-tab-order",
       JSON.stringify({
         keys: ["path:/docs/a.md", "path:/docs/all.base"],
         active: "path:/docs/all.base",
@@ -724,9 +724,9 @@ describe("a window's islands, restored with its documents in one run", () => {
   });
 
   it("come back on a reload, over the tabs it kept", async () => {
-    sessionStorage.setItem("textus-window-started", "1");
+    sessionStorage.setItem("folio-window-started", "1");
     sessionStorage.setItem(
-      "textus-reload-tabs",
+      "folio-reload-tabs",
       JSON.stringify({
         active: 0,
         tabs: [

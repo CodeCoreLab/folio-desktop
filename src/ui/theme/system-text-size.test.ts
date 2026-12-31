@@ -22,12 +22,12 @@ describe("the system's text size as an Interface Size step", () => {
   });
 
   afterEach(() => {
-    delete window.__textusNative;
+    delete window.__folioNative;
   });
 
   it("asks the app, and has none to follow on a desktop", () => {
     expect(systemUiScale()).toBeNull();
-    window.__textusNative = {
+    window.__folioNative = {
       top: 0,
       right: 0,
       bottom: 0,

@@ -146,7 +146,7 @@ function useTreeRoot(
   return { treeRoot, setTree, setTreeRoot };
 }
 
-/** A plugin's textus.showFolder: a folder inside the open one, only. The
+/** A plugin's folio.showFolder: a folder inside the open one, only. The
  *  opened folder stays the root and opens down to it; without one, the
  *  tree narrows to it. */
 function useShowFolder(

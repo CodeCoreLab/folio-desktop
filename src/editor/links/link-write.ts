@@ -3,7 +3,7 @@ import { noteStem, realSlashed, relativePath } from "../../platform/utils/path";
 import type { LinksAmong } from "./link-targets";
 
 /**
- * How Textus writes a link to a file: in the folder's style, by its name
+ * How Folio writes a link to a file: in the folder's style, by its name
  * alone when the name leads back to it (asked of the backend's resolver,
  * `link-targets.ts`), else by its path.
  */
@@ -102,7 +102,7 @@ async function namedAs(
   return shown(rel);
 }
 
-/** The link Textus writes from `from` to `to` (both absolute):
+/** The link Folio writes from `from` to `to` (both absolute):
  *  `[[#Heading]]` within the same note. */
 export async function linkToTarget(
   files: LinkFiles,

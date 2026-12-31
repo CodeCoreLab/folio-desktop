@@ -6,7 +6,7 @@ import {
 } from "../../ai/revision/revision-display";
 import { Select } from "../../../ui/controls/Select";
 import {
-  TEXTUS_SOURCE,
+  FOLIO_SOURCE,
   useInlineSources,
 } from "../../../ui/registry/inline-sources";
 import type { SettingsPageProps } from "../pages/types";
@@ -46,7 +46,7 @@ export function RevisionDisplayRow({
   );
 }
 
-/** Where inline completion comes from: Textus AI or a plugin's source.
+/** Where inline completion comes from: Folio AI or a plugin's source.
  *  No row while there is nothing to choose between. */
 export function CompletionSourceRow({
   t,
@@ -55,7 +55,7 @@ export function CompletionSourceRow({
 }: SettingsPageProps) {
   const sources = useInlineSources();
   const chosen = settings.completionSource;
-  if (sources.length === 0 && chosen === TEXTUS_SOURCE) return null;
+  if (sources.length === 0 && chosen === FOLIO_SOURCE) return null;
   return (
     <SettingRow label={t.completionSourceLabel}>
       <Select
@@ -64,7 +64,7 @@ export function CompletionSourceRow({
         value={chosen}
         onChange={(e) => setSettings({ completionSource: e.target.value })}
       >
-        <option value={TEXTUS_SOURCE}>Textus AI</option>
+        <option value={FOLIO_SOURCE}>Folio AI</option>
         {sources.map((source) => (
           <option key={source.key} value={source.key}>
             {source.label}
@@ -72,7 +72,7 @@ export function CompletionSourceRow({
         ))}
         {/* A plugin's source that is off now: kept, and nothing offered,
             until another is picked. */}
-        {chosen !== TEXTUS_SOURCE && !sources.some((s) => s.key === chosen) && (
+        {chosen !== FOLIO_SOURCE && !sources.some((s) => s.key === chosen) && (
           <option value={chosen} disabled>
             {chosen.split("#")[0]}
           </option>

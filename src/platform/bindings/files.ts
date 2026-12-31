@@ -219,7 +219,7 @@ export const commands = {
 	/**  A document's or folder's conventions, for the editor and for plugins. */
 	folder_conventions: (path: string) => __TAURI_INVOKE<Conventions_Serialize>("folder_conventions", { path }),
 	/**
-	 *  A project's own settings file (`.textus/settings.json`) as a whole, read
+	 *  A project's own settings file (`.folio/settings.json`) as a whole, read
 	 *  as the conventions read it (comments and trailing commas allowed); {}
 	 *  when it isn't there or is empty, null when it doesn't read as settings.
 	 */
@@ -285,10 +285,10 @@ export const TEXT_DOCUMENT_EXTENSIONS = ["md","markdown","mdx","txt","text"] as 
 export const UNDO_FILE_BYTES = 8388608 as const;
 
 /* Types */
-/**  A folder's conventions; a field no app sets is left to Textus's settings. */
+/**  A folder's conventions; a field no app sets is left to Folio's settings. */
 export type Conventions = Conventions_Serialize | Conventions_Deserialize;
 
-/**  A folder's conventions; a field no app sets is left to Textus's settings. */
+/**  A folder's conventions; a field no app sets is left to Folio's settings. */
 export type Conventions_Deserialize = {
 	/**  The apps whose settings were found, nearest first. */
 	sources: Source[],
@@ -321,13 +321,13 @@ export type Conventions_Deserialize = {
 	ignore: string[],
 	/**
 	 *  Another app's settings found here and not yet taken or turned down:
-	 *  offered to the user, who may copy them into `.textus/settings.json`.
+	 *  offered to the user, who may copy them into `.folio/settings.json`.
 	 *  They never apply by themselves.
 	 */
 	detected?: Conventions_Deserialize | null,
 };
 
-/**  A folder's conventions; a field no app sets is left to Textus's settings. */
+/**  A folder's conventions; a field no app sets is left to Folio's settings. */
 export type Conventions_Serialize = {
 	/**  The apps whose settings were found, nearest first. */
 	sources: Source[],
@@ -360,7 +360,7 @@ export type Conventions_Serialize = {
 	ignore: string[],
 	/**
 	 *  Another app's settings found here and not yet taken or turned down:
-	 *  offered to the user, who may copy them into `.textus/settings.json`.
+	 *  offered to the user, who may copy them into `.folio/settings.json`.
 	 *  They never apply by themselves.
 	 */
 	detected: Conventions_Serialize | null,
@@ -800,7 +800,7 @@ export type SearchResult = {
 export type Setting<T> = {
 	value: T,
 	/**
-	 *  "textus", "typora", "obsidian", "logseq", "dendron", "foam",
+	 *  "folio", "typora", "obsidian", "logseq", "dendron", "foam",
 	 *  "vscode", "mkdocs", "hugo", "docusaurus", "jekyll", "quarto", "git".
 	 */
 	app: string,

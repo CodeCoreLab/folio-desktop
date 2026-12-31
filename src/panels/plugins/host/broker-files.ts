@@ -130,7 +130,7 @@ export function fileHandlers(p: PluginScope) {
       fs.folderConventions(within(p.root(), path)),
     ),
     // How the open folder writes something, kept in its own settings
-    // (.textus/settings.json) as Settings' own card keeps it.
+    // (.folio/settings.json) as Settings' own card keeps it.
     "files.setConvention": withParams(
       { key: "string", value: "unknown" },
       async ({ key: name, value }) => {
@@ -142,7 +142,7 @@ export function fileHandlers(p: PluginScope) {
           : null;
         if (!says)
           throw new Error(`${name} isn't a convention a plugin can set.`);
-        // Kept in the folder's own settings file: only what Textus reads.
+        // Kept in the folder's own settings file: only what Folio reads.
         if (value != null && !says.includes(value as string))
           throw new Error(`${name} is one of: ${says.join(", ")}.`);
         await updateProjectSettings(p.root(), "conventions", (now) => ({
@@ -463,7 +463,7 @@ function relOf(root: string, path: string): string {
 
 /** The tab open on `path` (as given or under `root`), when it is one a
  *  plugin may reach as it may the file: in the open folder, and in nothing
- *  hidden there but the folder's own .textus - the backend's rule
+ *  hidden there but the folder's own .folio - the backend's rule
  *  (access.rs in_folder). Else null, and the call goes to the backend,
  *  which says no where it should. */
 export function openDocument(root: string, path: string) {

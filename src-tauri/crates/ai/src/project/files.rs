@@ -1,4 +1,4 @@
-//! The project folder's files as Textus AI reads them: which are text,
+//! The project folder's files as Folio AI reads them: which are text,
 //! the walk over them, and reading one whole or in parts (documents
 //! through extract/, cached) or as an image.
 
@@ -366,20 +366,20 @@ pub fn excerpt(rel: &str, text: &str, range: LineRange) -> String {
     reply.trim_end().to_string()
 }
 
-/// read_file of an image, within the size every provider accepts. Textus can't
+/// read_file of an image, within the size every provider accepts. Folio can't
 /// shrink an image, so a larger one is refused with why.
 pub fn read_image(root: &Path, rel: &str) -> Result<aicompat::agent::ImageAttachment, String> {
     let (path, rel) = resolve(root, rel)?;
     let ext = ::files::extract::extension_of(&path);
     let Some(mime) = ::files::extract::image_mime(&ext) else {
         return Err(format!(
-            "`{rel}` isn't an image Textus can show (PNG, JPEG, GIF or WebP) - read_file reads text and documents."
+            "`{rel}` isn't an image Folio can show (PNG, JPEG, GIF or WebP) - read_file reads text and documents."
         ));
     };
     let size = size_of(&path);
     if size > ::files::extract::MAX_IMAGE_BYTES {
         return Err(format!(
-            "`{rel}` is too large to show ({}; the limit is {}), and Textus can't make images smaller - ask the user for a smaller copy.",
+            "`{rel}` is too large to show ({}; the limit is {}), and Folio can't make images smaller - ask the user for a smaller copy.",
             megabytes(size),
             megabytes(::files::extract::MAX_IMAGE_BYTES)
         ));

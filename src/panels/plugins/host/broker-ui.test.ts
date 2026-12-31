@@ -44,7 +44,7 @@ describe("commands.setContext", () => {
     expect(pluginWhenKeys()).toEqual({});
   });
 
-  it("refuses another's keys and Textus's", () => {
+  it("refuses another's keys and Folio's", () => {
     const { setContext } = scopeOf("a.notes", []);
     expect(() => setContext({ key: "b.sync.on", value: true })).toThrow();
     expect(() => setContext({ key: "isMac", value: true })).toThrow();
@@ -53,9 +53,9 @@ describe("commands.setContext", () => {
 });
 
 describe("commands.execute", () => {
-  it("runs Textus's commands and the plugin's own", async () => {
+  it("runs Folio's commands and the plugin's own", async () => {
     const { execute, runCommand } = scopeOf("a.notes", []);
-    await execute({ command: "textus.save", args: [] });
+    await execute({ command: "folio.save", args: [] });
     await execute({ command: "a.notes.add", args: [] });
     expect(runCommand).toHaveBeenCalledTimes(2);
   });
@@ -80,14 +80,14 @@ describe("ui.pick as a command line", () => {
   it("counts its Enter as a key pressed, for the editor ops that follow", async () => {
     const { held } = await import("../contributions/key-holder");
     held.owner = {
-      plugin: "catvinci.vim",
+      plugin: "codecorelab.vim",
       name: "Vim",
       capture: { mode: "some", keys: [] },
       deliver: () => {},
       lastKeyAt: 0,
     };
     const scope = standIn<PluginScope>({
-      id: "catvinci.vim",
+      id: "codecorelab.vim",
       name: () => "Vim",
       need: () => {},
       deps: { pickWithCommands: () => Promise.resolve("12") },

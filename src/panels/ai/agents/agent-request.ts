@@ -22,7 +22,7 @@ export function agentFolder(
   );
 }
 
-/** One message to `agent`, streamed into the chat as Textus AI's are. */
+/** One message to `agent`, streamed into the chat as Folio AI's are. */
 export function agentRequest(o: {
   agent: ExternalAgent;
   conversation: string;

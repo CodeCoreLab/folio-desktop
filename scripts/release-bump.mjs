@@ -40,13 +40,13 @@ const VERSION_LINES = {
   "package.json": [/^( {2}"version": ")[^"]*(")/m],
   "package-lock.json": [
     /^( {2}"version": ")[^"]*(")/m,
-    /^( {4}"": \{\n {6}"name": "textus",\n {6}"version": ")[^"]*(")/m,
+    /^( {4}"": \{\n {6}"name": "folio",\n {6}"version": ")[^"]*(")/m,
   ],
   "src-tauri/Cargo.toml": [
-    /^(\[package\]\nname = "textus"\nversion = ")[^"]*(")/m,
+    /^(\[package\]\nname = "folio"\nversion = ")[^"]*(")/m,
   ],
   "src-tauri/Cargo.lock": [
-    /^(\[\[package\]\]\nname = "textus"\nversion = ")[^"]*(")/m,
+    /^(\[\[package\]\]\nname = "folio"\nversion = ")[^"]*(")/m,
   ],
   "src-tauri/tauri.conf.json": [/^( {2}"version": ")[^"]*(")/m],
 };

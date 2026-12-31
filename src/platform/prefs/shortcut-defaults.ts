@@ -11,7 +11,7 @@ export type ShortcutAction =
   | "triggerCompletion"
   | "triggerGrammarCheck"
   | "toggleFloatingChat"
-  | "toggleTextusAi"
+  | "toggleFolioAi"
   | "toggleSidebar"
   | "toggleAgentPanel"
   | "toggleSplitView"

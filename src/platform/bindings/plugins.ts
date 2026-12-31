@@ -15,7 +15,7 @@ export const commands = {
 	plugin_export: (id: string, publisher: string, folder: string) => __TAURI_INVOKE<string>("plugin_export", { id, publisher, folder }),
 	/**  Settings › Plugins › Plugins, the switch for all of them. */
 	plugins_set_all: (on: boolean) => __TAURI_INVOKE<null>("plugins_set_all", { on }),
-	/**  Whether Textus AI is on, and the plugin's yes and tokens this month. */
+	/**  Whether Folio AI is on, and the plugin's yes and tokens this month. */
 	plugin_ai_status: (plugin: string) => __TAURI_INVOKE<PluginAiStatus>("plugin_ai_status", { plugin }),
 	/**
 	 *  The user's yes to a plugin's first call; `more` also allows another
@@ -44,12 +44,12 @@ export const commands = {
 	 */
 	plugins_installed: () => __TAURI_INVOKE<InstalledPlugin_Serialize[]>("plugins_installed"),
 	/**
-	 *  A manifest Textus AI wrote, read as an installed one would be: what the
+	 *  A manifest Folio AI wrote, read as an installed one would be: what the
 	 *  window shows of it before it is installed.
 	 */
 	plugin_manifest_read: (text: string) => __TAURI_INVOKE<PluginManifest_Serialize>("plugin_manifest_read", { text }),
 	/**
-	 *  Copies a plugin folder or unpacks a `.textusplugin` into `plugins/<id>/`,
+	 *  Copies a plugin folder or unpacks a `.folioplugin` into `plugins/<id>/`,
 	 *  replacing an earlier version. Its switch and grants are left as they were.
 	 */
 	plugin_install: (path: string) => __TAURI_INVOKE<InstalledPlugin_Serialize>("plugin_install", { path }),
@@ -70,7 +70,7 @@ export const commands = {
 	 */
 	plugin_uninstall: (id: string) => __TAURI_INVOKE<null>("plugin_uninstall", { id }),
 	/**
-	 *  The picker for Install from file… (`.textusplugin`s or zips, several at
+	 *  The picker for Install from file… (`.folioplugin`s or zips, several at
 	 *  once) or, with `folder`, Load a plugin folder….
 	 */
 	plugin_pick_package: (folder: boolean, filterName: string) => __TAURI_INVOKE<string[] | null>("plugin_pick_package", { folder, filterName }),
@@ -104,14 +104,14 @@ export const commands = {
 	skill_install_catalog: (name: string) => __TAURI_INVOKE<string>("skill_install_catalog", { name }),
 	/**
 	 *  Installs `id` from the catalog last fetched after checking its package,
-	 *  marked Official when the catalog says it is CatVinci's.
+	 *  marked Official when the catalog says it is CodeCoreLab's.
 	 */
 	plugin_install_catalog: (id: string) => __TAURI_INVOKE<InstalledPlugin_Serialize>("plugin_install_catalog", { id }),
 	/**
-	 *  The Textus a plugin's engine range asks for, when not this one: for a
+	 *  The Folio a plugin's engine range asks for, when not this one: for a
 	 *  plugin written in Create mode, before it is installed.
 	 */
-	plugin_needs_textus: (range: string) => __TAURI_INVOKE<string | null>("plugin_needs_textus", { range }),
+	plugin_needs_folio: (range: string) => __TAURI_INVOKE<string | null>("plugin_needs_folio", { range }),
 	/**
 	 *  When a developer's plugin folder last changed (newest file, in ms, ignoring
 	 *  node_modules and .git), so the window reloads it. None for other plugins.
@@ -156,13 +156,13 @@ export const commands = {
 
 /* Types */
 /**
- *  An AI agent on the user's computer that Textus AI's panel can talk to.
+ *  An AI agent on the user's computer that Folio AI's panel can talk to.
  *  `{pluginDir}` in `args` and `env` is the plugin's own folder.
  */
 export type AgentContribution = AgentContribution_Serialize | AgentContribution_Deserialize;
 
 /**
- *  An AI agent on the user's computer that Textus AI's panel can talk to.
+ *  An AI agent on the user's computer that Folio AI's panel can talk to.
  *  `{pluginDir}` in `args` and `env` is the plugin's own folder.
  */
 export type AgentContribution_Deserialize = {
@@ -178,14 +178,14 @@ export type AgentContribution_Deserialize = {
 	/**  Its mode that asks before each change, where its names don't say. */
 	askMode?: string | null,
 	/**
-	 *  The sign-in method Textus may run for it; "" for none. Unset: one it
+	 *  The sign-in method Folio may run for it; "" for none. Unset: one it
 	 *  runs itself.
 	 */
 	signIn?: string | null,
 };
 
 /**
- *  An AI agent on the user's computer that Textus AI's panel can talk to.
+ *  An AI agent on the user's computer that Folio AI's panel can talk to.
  *  `{pluginDir}` in `args` and `env` is the plugin's own folder.
  */
 export type AgentContribution_Serialize = {
@@ -201,7 +201,7 @@ export type AgentContribution_Serialize = {
 	/**  Its mode that asks before each change, where its names don't say. */
 	askMode?: string,
 	/**
-	 *  The sign-in method Textus may run for it; "" for none. Unset: one it
+	 *  The sign-in method Folio may run for it; "" for none. Unset: one it
 	 *  runs itself.
 	 */
 	signIn?: string,
@@ -280,7 +280,7 @@ export type AgentOutput_Serialize =
 { type: "exit"; code: number | null; stderr: string };
 
 /**
- *  A tool the plugin gives Textus AI: what the model is told and its
+ *  A tool the plugin gives Folio AI: what the model is told and its
  *  arguments as a JSON schema.
  */
 export type AiToolContribution = {
@@ -338,7 +338,7 @@ export type CatalogEntry_Deserialize = {
 	 */
 	unlisted?: boolean,
 	/**
-	 *  Its earlier versions, newest first, for a Textus the newest needs a
+	 *  Its earlier versions, newest first, for a Folio the newest needs a
 	 *  newer one than (fitting.rs).
 	 */
 	versions?: EarlierVersion_Deserialize[],
@@ -384,15 +384,15 @@ export type CatalogEntry_Serialize = {
 	 */
 	unlisted: boolean,
 	/**
-	 *  Its earlier versions, newest first, for a Textus the newest needs a
+	 *  Its earlier versions, newest first, for a Folio the newest needs a
 	 *  newer one than (fitting.rs).
 	 */
 	versions: EarlierVersion_Serialize[],
 	/**
-	 *  The Textus it needs, when not this one (fitting.rs): set here, never
+	 *  The Folio it needs, when not this one (fitting.rs): set here, never
 	 *  read from the catalog.
 	 */
-	needsTextus: string | null,
+	needsFolio: string | null,
 };
 
 /**  Code blocks of a language the plugin draws in the document. */
@@ -401,7 +401,7 @@ export type CodeBlockContribution = CodeBlockContribution_Serialize | CodeBlockC
 /**  Code blocks of a language the plugin draws in the document. */
 export type CodeBlockContribution_Deserialize = {
 	language: string,
-	/**  What the block is called where Textus names it ("Task query"). */
+	/**  What the block is called where Folio names it ("Task query"). */
 	title?: string | null,
 	/**  "none": the block sits on the page without a figure's box. */
 	frame?: BlockFrame | null,
@@ -423,7 +423,7 @@ export type CodeBlockContribution_Deserialize = {
 /**  Code blocks of a language the plugin draws in the document. */
 export type CodeBlockContribution_Serialize = {
 	language: string,
-	/**  What the block is called where Textus names it ("Task query"). */
+	/**  What the block is called where Folio names it ("Task query"). */
 	title?: string,
 	/**  "none": the block sits on the page without a figure's box. */
 	frame?: BlockFrame,
@@ -456,22 +456,22 @@ export type CommandContribution_Deserialize = {
 	command: string,
 	title: string,
 	/**
-	 *  Runs one of Textus's commands with these arguments, at once and with
+	 *  Runs one of Folio's commands with these arguments, at once and with
 	 *  no code of the plugin's: what a / item or a key must do before the
 	 *  next key comes.
 	 */
-	runs?: TextusRun | null,
+	runs?: FolioRun | null,
 };
 
 export type CommandContribution_Serialize = {
 	command: string,
 	title: string,
 	/**
-	 *  Runs one of Textus's commands with these arguments, at once and with
+	 *  Runs one of Folio's commands with these arguments, at once and with
 	 *  no code of the plugin's: what a / item or a key must do before the
 	 *  next key comes.
 	 */
-	runs?: TextusRun,
+	runs?: FolioRun,
 };
 
 /**
@@ -540,7 +540,7 @@ export type Contributes_Deserialize = {
 	agents: AgentContribution_Deserialize[],
 	/**  Suggested, once, for a document with these. */
 	suggestFor: SuggestKind[],
-	/**  The `/` menu lists Textus's own blocks while this plugin is on. */
+	/**  The `/` menu lists Folio's own blocks while this plugin is on. */
 	blockMenu: boolean,
 	snippets: SnippetContribution_Deserialize[],
 	walkthroughs: WalkthroughContribution_Deserialize[],
@@ -572,7 +572,7 @@ export type Contributes_Serialize = {
 	agents: AgentContribution_Serialize[],
 	/**  Suggested, once, for a document with these. */
 	suggestFor: SuggestKind[],
-	/**  The `/` menu lists Textus's own blocks while this plugin is on. */
+	/**  The `/` menu lists Folio's own blocks while this plugin is on. */
 	blockMenu: boolean,
 	snippets: SnippetContribution_Serialize[],
 	walkthroughs: WalkthroughContribution_Serialize[],
@@ -631,25 +631,25 @@ export type DocumentTypeContribution_Serialize = {
 	keep: VerbatimRules | null,
 };
 
-/**  An earlier version the catalog keeps (textus-plugins scripts/history.mjs). */
+/**  An earlier version the catalog keeps (folio-plugins scripts/history.mjs). */
 export type EarlierVersion = EarlierVersion_Serialize | EarlierVersion_Deserialize;
 
-/**  An earlier version the catalog keeps (textus-plugins scripts/history.mjs). */
+/**  An earlier version the catalog keeps (folio-plugins scripts/history.mjs). */
 export type EarlierVersion_Deserialize = {
 	version: string,
-	/**  Its `engines.textus`. */
-	textus: string,
+	/**  Its `engines.folio`. */
+	folio: string,
 	permissions?: string[],
 	url: string,
 	sha256: string,
 	size?: number,
 };
 
-/**  An earlier version the catalog keeps (textus-plugins scripts/history.mjs). */
+/**  An earlier version the catalog keeps (folio-plugins scripts/history.mjs). */
 export type EarlierVersion_Serialize = {
 	version: string,
-	/**  Its `engines.textus`. */
-	textus: string,
+	/**  Its `engines.folio`. */
+	folio: string,
 	permissions: string[],
 	url: string,
 	sha256: string,
@@ -682,7 +682,7 @@ export type FileIconThemeContribution = {
 };
 
 /**
- *  Where a floating view may be: on the desktop, in Textus's window, or
+ *  Where a floating view may be: on the desktop, in Folio's window, or
  *  either, as the user picks.
  */
 export type FloatingPlace = "desktop" | "window" | "either";
@@ -728,10 +728,10 @@ export type InstalledPlugin_Deserialize = {
 	/**  Loaded from a folder in developer mode, not copied in. */
 	dev: boolean,
 	/**
-	 *  The Textus its `engines.textus` asks for, when not this one; None
+	 *  The Folio its `engines.folio` asks for, when not this one; None
 	 *  when it runs here (catalog/fitting.rs reads the range).
 	 */
-	needsTextus?: string | null,
+	needsFolio?: string | null,
 };
 
 /**  One installed plugin, as Settings › Plugins lists it. */
@@ -748,10 +748,10 @@ export type InstalledPlugin_Serialize = {
 	/**  Loaded from a folder in developer mode, not copied in. */
 	dev: boolean,
 	/**
-	 *  The Textus its `engines.textus` asks for, when not this one; None
+	 *  The Folio its `engines.folio` asks for, when not this one; None
 	 *  when it runs here (catalog/fitting.rs reads the range).
 	 */
-	needsTextus: string | null,
+	needsFolio: string | null,
 };
 
 export type KeybindingContribution = {
@@ -813,7 +813,7 @@ export type MenuId = "editor/context" | "editor/slash" | "file/context" | "tab/c
 export type PageZoom = "css" | "scale" | "page" | "fixed";
 
 export type PluginAiStatus = {
-	/**  Textus AI is on. */
+	/**  Folio AI is on. */
 	on: boolean,
 	allowed: boolean,
 	used: number,
@@ -842,7 +842,7 @@ export type PluginEntry_Deserialize = {
 	/**  A plugin loaded from a folder in developer mode: that folder. */
 	devPath?: string | null,
 	/**
-	 *  Installed from the catalog as CatVinci's own: Settings marks it Official.
+	 *  Installed from the catalog as CodeCoreLab's own: Settings marks it Official.
 	 *  Never set by the window.
 	 */
 	official?: boolean,
@@ -865,7 +865,7 @@ export type PluginEntry_Serialize = {
 	/**  A plugin loaded from a folder in developer mode: that folder. */
 	devPath?: string,
 	/**
-	 *  Installed from the catalog as CatVinci's own: Settings marks it Official.
+	 *  Installed from the catalog as CodeCoreLab's own: Settings marks it Official.
 	 *  Never set by the window.
 	 */
 	official?: boolean,
@@ -884,7 +884,7 @@ export type PluginExportItem = {
 	label: string,
 };
 
-/**  A plugin's files as text, by path in the plugin, as Textus AI writes them. */
+/**  A plugin's files as text, by path in the plugin, as Folio AI writes them. */
 export type PluginFile = {
 	path: string,
 	text: string,
@@ -898,7 +898,7 @@ export type PluginManifest_Deserialize = {
 	version: string,
 	publisher: string,
 	/**
-	 *  Who made it, as a name to show ("CatVinci Studio"); the publisher id
+	 *  Who made it, as a name to show ("CodeCoreLab"); the publisher id
 	 *  where there is none.
 	 */
 	author?: string | null,
@@ -906,7 +906,7 @@ export type PluginManifest_Deserialize = {
 	icon?: string | null,
 	license?: string | null,
 	repository?: string | null,
-	/**  The Textus versions it works with: "^1.2.0", ">=1.2.0". */
+	/**  The Folio versions it works with: "^1.2.0", ">=1.2.0". */
 	engine: string,
 	/**
 	 *  Where it runs. Unset, everywhere, unless it works in the background
@@ -928,12 +928,12 @@ export type PluginManifest_Deserialize = {
 	permissions: string[],
 	requires: Requirement_Deserialize[],
 	/**
-	 *  Does nothing without Textus AI (its tools only): where there is none
+	 *  Does nothing without Folio AI (its tools only): where there is none
 	 *  (iOS), the store doesn't list it.
 	 */
-	needsTextusAi: boolean,
+	needsFolioAi: boolean,
 	/**
-	 *  Where the store lists it; none (or one this Textus doesn't know):
+	 *  Where the store lists it; none (or one this Folio doesn't know):
 	 *  under Other.
 	 */
 	category?: string | null,
@@ -948,7 +948,7 @@ export type PluginManifest_Serialize = {
 	version: string,
 	publisher: string,
 	/**
-	 *  Who made it, as a name to show ("CatVinci Studio"); the publisher id
+	 *  Who made it, as a name to show ("CodeCoreLab"); the publisher id
 	 *  where there is none.
 	 */
 	author?: string,
@@ -956,7 +956,7 @@ export type PluginManifest_Serialize = {
 	icon?: string,
 	license?: string,
 	repository?: string,
-	/**  The Textus versions it works with: "^1.2.0", ">=1.2.0". */
+	/**  The Folio versions it works with: "^1.2.0", ">=1.2.0". */
 	engine: string,
 	/**
 	 *  Where it runs. Unset, everywhere, unless it works in the background
@@ -978,12 +978,12 @@ export type PluginManifest_Serialize = {
 	permissions: string[],
 	requires: Requirement_Serialize[],
 	/**
-	 *  Does nothing without Textus AI (its tools only): where there is none
+	 *  Does nothing without Folio AI (its tools only): where there is none
 	 *  (iOS), the store doesn't list it.
 	 */
-	needsTextusAi: boolean,
+	needsFolioAi: boolean,
 	/**
-	 *  Where the store lists it; none (or one this Textus doesn't know):
+	 *  Where the store lists it; none (or one this Folio doesn't know):
 	 *  under Other.
 	 */
 	category?: string,
@@ -1038,20 +1038,20 @@ export type PluginsState_Serialize = {
 	seeded?: string[],
 };
 
-/**  A Textus setting a plugin needs on to do all it does. */
+/**  A Folio setting a plugin needs on to do all it does. */
 export type RequiredSetting = "runInBackground";
 
-/**  A Textus setting a plugin needs on to do all it does. */
+/**  A Folio setting a plugin needs on to do all it does. */
 export type Requirement = Requirement_Serialize | Requirement_Deserialize;
 
-/**  A Textus setting a plugin needs on to do all it does. */
+/**  A Folio setting a plugin needs on to do all it does. */
 export type Requirement_Deserialize = {
 	setting: RequiredSetting,
 	/**  Why, in the plugin's words: "%needsBackground%". */
 	reason?: string | null,
 };
 
-/**  A Textus setting a plugin needs on to do all it does. */
+/**  A Folio setting a plugin needs on to do all it does. */
 export type Requirement_Serialize = {
 	setting: RequiredSetting,
 	/**  Why, in the plugin's words: "%needsBackground%". */
@@ -1154,13 +1154,13 @@ export type SettingsPage = {
 };
 
 /**
- *  A view is drawn by Textus from the plugin's items ("list"), or is a page
+ *  A view is drawn by Folio from the plugin's items ("list"), or is a page
  *  of the plugin's own ("webview").
  */
 export type SidebarTabContribution = SidebarTabContribution_Serialize | SidebarTabContribution_Deserialize;
 
 /**
- *  A view is drawn by Textus from the plugin's items ("list"), or is a page
+ *  A view is drawn by Folio from the plugin's items ("list"), or is a page
  *  of the plugin's own ("webview").
  */
 export type SidebarTabContribution_Deserialize = {
@@ -1172,7 +1172,7 @@ export type SidebarTabContribution_Deserialize = {
 };
 
 /**
- *  A view is drawn by Textus from the plugin's items ("list"), or is a page
+ *  A view is drawn by Folio from the plugin's items ("list"), or is a page
  *  of the plugin's own ("webview").
  */
 export type SidebarTabContribution_Serialize = {
@@ -1195,13 +1195,13 @@ export type SkillEntry_Deserialize = {
 	author?: string,
 	official?: boolean,
 	/**
-	 *  The panel modes it works in (its file's `textus-modes`); Write's
+	 *  The panel modes it works in (its file's `folio-modes`); Write's
 	 *  when the catalog doesn't say.
 	 */
 	modes?: AgentMode_Deserialize[],
 	/**
 	 *  Its name and one-line hint by UI language code, for the market to
-	 *  show (its file's `textus-label-<code>`).
+	 *  show (its file's `folio-label-<code>`).
 	 */
 	labels?: { [key in string]: SkillLabel },
 	url: string,
@@ -1221,13 +1221,13 @@ export type SkillEntry_Serialize = {
 	author: string,
 	official: boolean,
 	/**
-	 *  The panel modes it works in (its file's `textus-modes`); Write's
+	 *  The panel modes it works in (its file's `folio-modes`); Write's
 	 *  when the catalog doesn't say.
 	 */
 	modes: AgentMode_Serialize[],
 	/**
 	 *  Its name and one-line hint by UI language code, for the market to
-	 *  show (its file's `textus-label-<code>`).
+	 *  show (its file's `folio-label-<code>`).
 	 */
 	labels: { [key in string]: SkillLabel },
 	url: string,
@@ -1292,7 +1292,7 @@ export type StatusItemContribution_Serialize = {
 };
 
 /**
- *  What a document can hold that a plugin works with, so Textus suggests
+ *  What a document can hold that a plugin works with, so Folio suggests
  *  it for a document that does.
  */
 export type SuggestKind = "wikilinks";
@@ -1321,7 +1321,7 @@ export type TextFileContribution_Serialize = {
 	language: string | null,
 };
 
-export type TextusRun = {
+export type FolioRun = {
 	command: string,
 	args: Value[],
 };
@@ -1370,7 +1370,7 @@ export type ViewContribution_Serialize = {
 	zoom?: PageZoom,
 };
 
-/**  A view drawn by Textus from the plugin's items, or a page of its own. */
+/**  A view drawn by Folio from the plugin's items, or a page of its own. */
 export type ViewType = "list" | "webview";
 
 /**  Steps for after it is installed, on its page in Settings. */

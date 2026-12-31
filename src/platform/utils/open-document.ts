@@ -10,7 +10,7 @@ import { createSubscribers } from "./store";
 export interface OpenRequest {
   /** A link's `#heading`, scrolled to once the tab shows. */
   anchor?: string;
-  /** A link to a file of any type: one Textus can't show is offered to the
+  /** A link to a file of any type: one Folio can't show is offered to the
    *  system's app for it instead, after asking. */
   linked?: boolean;
   /** Reopening it: at its last caret. */

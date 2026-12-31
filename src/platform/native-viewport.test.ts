@@ -19,12 +19,12 @@ const told = (patch: Partial<NativeViewport>): NativeViewport => {
     fontScale: 1,
     ...patch,
   };
-  window.__textusNative = viewport;
+  window.__folioNative = viewport;
   window.dispatchEvent(new Event(NATIVE_VIEWPORT_EVENT));
   return viewport;
 };
 
-afterEach(() => delete window.__textusNative);
+afterEach(() => delete window.__folioNative);
 
 describe("what the app says about the page's window", () => {
   it("puts the insets on the root, the foot's under the keyboard taken away", () => {

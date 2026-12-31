@@ -7,7 +7,7 @@ import { pressAi } from "../islands/ai-tabs";
 
 /**
  * The docked AI panel: its state, its button and its way out. `aiOn` is
- * Textus AI's switch: off, the panel closes and its button does nothing.
+ * Folio AI's switch: off, the panel closes and its button does nothing.
  * `beside` is the room the rail and an open sidebar take.
  */
 export function useAgentDock(

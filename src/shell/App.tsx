@@ -44,7 +44,7 @@ import { lazyComponent } from "../platform/lazy/lazy-component";
 import { viewModeNow } from "../ui/registry/menu/command-state";
 import { usePanelsReport } from "../panels/plugins/panels-state";
 
-// The folder's rows show what Textus AI changed in their files.
+// The folder's rows show what Folio AI changed in their files.
 provideAiFileMarks();
 
 // The phone's own parts load on the phone, not with every desktop window.
@@ -122,8 +122,8 @@ function App() {
     docPath: activeTab.path,
     fixedShortcuts: fixedShortcutGroups(t, platformName()),
     pluginCommands: commands()
-      // Textus's own (Save, Close Tab) have their keys under File.
-      .filter((c) => !c.id.startsWith("textus."))
+      // Folio's own (Save, Close Tab) have their keys under File.
+      .filter((c) => !c.id.startsWith("folio."))
       .map((c) => ({ id: c.id, title: c.title(t), shortcut: c.shortcut })),
   };
   // Each page tab draws its panel's page (tabs/page-panels.tsx).

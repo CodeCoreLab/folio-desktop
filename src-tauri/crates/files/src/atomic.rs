@@ -207,7 +207,7 @@ mod tests;
 
 /// `from` (a file or a folder) moved to `to`, its folder made first; to
 /// another volume, copied as it is and the original removed once the copy is
-/// whole. For the app's own data, or a file Textus AI made.
+/// whole. For the app's own data, or a file Folio AI made.
 pub fn move_or_copy(from: &std::path::Path, to: &std::path::Path) -> std::io::Result<()> {
     if let Some(parent) = to.parent() {
         std::fs::create_dir_all(parent)?;

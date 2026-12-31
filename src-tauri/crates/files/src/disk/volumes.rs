@@ -133,7 +133,7 @@ mod tests {
     #[test]
     fn a_drive_unmounted_is_said_gone_by_its_name() {
         let dir = tempfile::tempdir().unwrap();
-        let share = dir.path().join("TextusFakeShare");
+        let share = dir.path().join("FolioFakeShare");
         std::fs::create_dir(&share).unwrap();
         // Its own device while mounted: anything but the folder's now.
         let mounted = device(&share).unwrap().wrapping_add(1);
@@ -142,7 +142,7 @@ mod tests {
         assert_eq!(
             why_unreadable(&folder),
             Some(Unreadable::DriveGone {
-                drive: "TextusFakeShare".into()
+                drive: "FolioFakeShare".into()
             })
         );
         // Gone altogether, mount point and all: the same.
@@ -150,7 +150,7 @@ mod tests {
         assert_eq!(
             why_unreadable(&folder),
             Some(Unreadable::DriveGone {
-                drive: "TextusFakeShare".into()
+                drive: "FolioFakeShare".into()
             })
         );
     }

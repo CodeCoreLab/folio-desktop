@@ -25,7 +25,7 @@ pub fn start(
 ) -> Result<Piped, String> {
     let path = super::path::login_path();
     let resolved = super::path::find_program(program, &path).ok_or_else(|| {
-        format!("`{program}` isn't installed, or isn't on the PATH Textus sees ({path})")
+        format!("`{program}` isn't installed, or isn't on the PATH Folio sees ({path})")
     })?;
     let mut command = tokio::process::Command::from(::files::spawn::quiet_command(resolved));
     command

@@ -9,7 +9,7 @@ use super::types::*;
 use serde_json::Value;
 use std::collections::{BTreeMap, HashSet};
 
-/// The fences Textus draws itself (its diagrams, and math): a plugin can't
+/// The fences Folio draws itself (its diagrams, and math): a plugin can't
 /// take them. The diagrams are data the window reads too.
 static BUILT_IN_BLOCKS: std::sync::LazyLock<Vec<String>> = std::sync::LazyLock::new(|| {
     let diagrams: Vec<String> = serde_json::from_str(include_str!(
@@ -56,22 +56,22 @@ fn floating_side(value: Option<&Value>, what: &str) -> Read<u32> {
     Ok(side.round() as u32)
 }
 
-/// The entries among a kind's names: a later Textus's are left out.
+/// The entries among a kind's names: a later Folio's are left out.
 fn known<T>(names: Vec<String>, named: fn(&str) -> Option<T>) -> Vec<T> {
     names.iter().filter_map(|n| named(n)).collect()
 }
 
-/// A command's `runs`: one of Textus's own commands ("textus.…") and its
+/// A command's `runs`: one of Folio's own commands ("folio.…") and its
 /// arguments.
-fn textus_run(raw: &Value, at: &str) -> Read<TextusRun> {
+fn folio_run(raw: &Value, at: &str) -> Read<FolioRun> {
     let o = object(raw, at)?;
     let command = text(o.get("command"), &format!("{at}.command"))?;
-    if !command.starts_with("textus.") {
+    if !command.starts_with("folio.") {
         return Err(format!(
-            "{at}.command must be one of Textus's (\"textus.…\")."
+            "{at}.command must be one of Folio's (\"folio.…\")."
         ));
     }
-    Ok(TextusRun {
+    Ok(FolioRun {
         command,
         args: list(o.get("args"), &format!("{at}.args"))?.to_vec(),
     })
@@ -100,7 +100,7 @@ pub fn contributes(raw: Option<&Value>, id: &str) -> Read<Contributes> {
             title: text(o.get("title"), &format!("{at}.title"))?,
             runs: o
                 .get("runs")
-                .map(|r| textus_run(r, &format!("{at}.runs")))
+                .map(|r| folio_run(r, &format!("{at}.runs")))
                 .transpose()?,
         })
     })?;
@@ -267,7 +267,7 @@ pub fn contributes(raw: Option<&Value>, id: &str) -> Read<Contributes> {
             place,
         })
     })?;
-    // A kind this Textus doesn't know is a later one's: left out.
+    // A kind this Folio doesn't know is a later one's: left out.
     let suggest_for = known(
         texts(c.get("suggestFor"), "contributes.suggestFor")?,
         SuggestKind::named,
@@ -349,7 +349,7 @@ fn custom_editor(o: &Json, at: &str, id: &str) -> Read<CustomEditorContribution>
     })
 }
 
-/// How a page takes the zoom; a way this Textus doesn't know is a later
+/// How a page takes the zoom; a way this Folio doesn't know is a later
 /// one's, left out (the page then zooms as by default).
 fn page_zoom(o: &Json) -> Option<PageZoom> {
     o.get("zoom")
@@ -370,7 +370,7 @@ fn code_block(o: &Json, at: &str) -> Read<CodeBlockContribution> {
     }
     if BUILT_IN_BLOCKS.contains(&language) {
         return Err(format!(
-            "{at}.language \"{language}\" is drawn by Textus itself."
+            "{at}.language \"{language}\" is drawn by Folio itself."
         ));
     }
     fn only<T>(

@@ -20,7 +20,7 @@ import { LINK } from "../markdown/link-source";
 import { CODE_SPAN, codeParts, codeSource } from "../marks/code-source";
 
 /**
- * What Enter, Shift+Enter and Mod+Enter do across Textus's container blocks:
+ * What Enter, Shift+Enter and Mod+Enter do across Folio's container blocks:
  * the commands behind the block rules of the typing table (block-rules.ts),
  * which says when each is asked. They follow one rule: Enter on an empty
  * line leaves the block, Mod+Enter leaves it from anywhere.

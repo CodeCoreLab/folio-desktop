@@ -155,7 +155,7 @@ pub fn floating_window_position(app: tauri::AppHandle, view: String) -> Option<(
 }
 
 /// The editor window a floating view belongs to, brought to the front: a
-/// view on the desktop opens Textus from its menu.
+/// view on the desktop opens Folio from its menu.
 #[tauri::command]
 #[cfg_attr(test, specta::specta)]
 pub fn show_floating_owner(app: tauri::AppHandle, owner: String) {
@@ -176,8 +176,8 @@ mod tests {
     #[test]
     fn a_view_id_becomes_a_label_tauri_takes() {
         assert_eq!(
-            floating_label("catvinci.desk-pet.pet"),
-            "floating-catvinci_desk-pet_pet"
+            floating_label("codecorelab.desk-pet.pet"),
+            "floating-codecorelab_desk-pet_pet"
         );
     }
 }

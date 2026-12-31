@@ -159,7 +159,7 @@ export type ColorSwatchMode = (typeof COLOR_SWATCH_MODES)[number];
 
 /// In the order the menus list them, the default first.
 export const REVISION_DISPLAYS = ["final", "original", "inline"] as const;
-/** How Textus AI's changes land: as revisions to review (the open document
+/** How Folio AI's changes land: as revisions to review (the open document
  *  and the folder's other files alike), or written straight in. */
 export const AI_CHANGE_MODES = ["revision", "direct"] as const;
 export type AiChangeMode = (typeof AI_CHANGE_MODES)[number];
@@ -178,7 +178,7 @@ export const COMPLETION_TONES: CompletionTone[] = [
   "concise",
 ];
 
-/// What Textus's own web_search uses when the chat model can't search.
+/// What Folio's own web_search uses when the chat model can't search.
 /// "auto" takes the first saved key of those search-services.json marks.
 export type SearchService = "auto" | Backend;
 
@@ -203,7 +203,7 @@ export interface UserThemeMeta {
   workshop?: boolean;
 }
 
-/** What Textus AI made and the user installed from a reply's card: a
+/** What Folio AI made and the user installed from a reply's card: a
  *  plugin (its manifest id), a user theme (its `UserThemeMeta.id`) or a
  *  global skill (its name). Each still lives in its own store; this only
  *  remembers which of them came from Create, for its "Made here" list. */

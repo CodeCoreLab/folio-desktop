@@ -33,7 +33,7 @@ fn ready(
 }
 
 /// What git said, put so the writer knows what to do: signing in is the
-/// usual cause, and Textus never asks for a password itself.
+/// usual cause, and Folio never asks for a password itself.
 fn explained(said: String) -> String {
     let lower = said.to_lowercase();
     let signing_in = [

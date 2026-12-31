@@ -284,7 +284,7 @@ async function start(
     const init = await session.connection.request<Initialized>("initialize", {
       protocolVersion: PROTOCOL_VERSION,
       clientCapabilities: CLIENT_CAPABILITIES,
-      clientInfo: { name: "Textus", version: await appVersion() },
+      clientInfo: { name: "Folio", version: await appVersion() },
     });
     const can = capabilitiesOf(init, agent);
     session.images = can.images;
@@ -404,7 +404,7 @@ export async function runAgentExchange(o: {
     session = undefined;
   }
   if (!session) {
-    // Stop, Textus AI turned off or the tab closed while it starts: the
+    // Stop, Folio AI turned off or the tab closed while it starts: the
     // exchange ends now, and the agent once it is up.
     let giveUp = () => {};
     const gaveUp = new Promise<never>((_, reject) => {

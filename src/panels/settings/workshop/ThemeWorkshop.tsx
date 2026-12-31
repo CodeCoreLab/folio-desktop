@@ -132,7 +132,7 @@ export function ThemeWorkshop({
           {making.made && (
             <div className="theme-workshop-made" role="status">
               <span>{fill(t.workshopMade, { name: making.made.name })}</span>
-              {settings.textusAi && (
+              {settings.folioAi && (
                 <button
                   type="button"
                   className="tx-button text-button settings-inline-button"

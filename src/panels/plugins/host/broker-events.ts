@@ -40,7 +40,7 @@ export function fileEventReadable(data: unknown, root: string | null): boolean {
   return paths.some((path) => inOpenFolder(root, absoluteIn(root, path)));
 }
 
-/** The events that keep a plugin's `textus.env` current. */
+/** The events that keep a plugin's `folio.env` current. */
 export const ENV_EVENTS = ["language", "theme", "appState"] as const;
 
 /** The events a plugin can listen to, and the permission each needs.

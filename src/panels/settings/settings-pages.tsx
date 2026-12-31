@@ -4,7 +4,7 @@ import {
   canExportPdf,
   canExportWithPandoc,
   canRunExternalAgents,
-  hasTextusAi,
+  hasFolioAi,
   isMobileApp,
 } from "../../platform/capabilities";
 import { lucide } from "../../ui/controls/icons";
@@ -24,7 +24,7 @@ const NAV_ICON = 15;
 
 /** A Settings page: its id, its name in the list, its icon (a page of its
  *  own's), the group it is listed under (Appearance's, Editing's, Files',
- *  Textus AI's, Advanced's), whether this platform shows it, and its component. Plugins add
+ *  Folio AI's, Advanced's), whether this platform shows it, and its component. Plugins add
  *  theirs the same way. */
 export interface SettingsPageDef {
   id: string;
@@ -56,7 +56,7 @@ export const SETTINGS_GROUPS: Record<
   },
 };
 
-const ai = () => hasTextusAi;
+const ai = () => hasFolioAi;
 
 const BUILT_IN: SettingsPageDef[] = [
   // The dozen most changed, each row its own page's too.
@@ -132,7 +132,7 @@ const BUILT_IN: SettingsPageDef[] = [
   {
     id: "mcp",
     group: "ai",
-    available: () => hasTextusAi && !isMobileApp && canRunExternalAgents,
+    available: () => hasFolioAi && !isMobileApp && canRunExternalAgents,
     label: (t) => t.navExternalTools,
   },
   // A phone's: there plugins, themes and skills are managed in Settings;

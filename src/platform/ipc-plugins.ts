@@ -17,7 +17,7 @@ import { dirname } from "./utils/path";
 /** A package picked in the Files app, copied where the install can read it
  *  by path; null when cancelled. */
 async function pickFilesPackage(): Promise<string[] | null> {
-  const url = await nativeFiles.pickDocument(["textusplugin", "zip"]);
+  const url = await nativeFiles.pickDocument(["folioplugin", "zip"]);
   if (!url) return null;
   const name = decodeURIComponent(url.slice(url.lastIndexOf("/") + 1));
   const copy = await nativeFiles.scratchPath(name);
@@ -88,7 +88,7 @@ export const agentsIpc = {
 
 export const plugins = {
   state: () => backend.plugins.plugins_state(),
-  /** A plugin's use of the user's AI model: Textus AI on, the user's yes,
+  /** A plugin's use of the user's AI model: Folio AI on, the user's yes,
    *  tokens this month. */
   aiStatus: (plugin: string) => backend.plugins.plugin_ai_status(plugin),
   aiAllow: (plugin: string, more: boolean) =>
@@ -123,7 +123,7 @@ export const plugins = {
     backend.plugins.plugin_set(id, enabled, granted),
   installed: () => backend.plugins.plugins_installed(),
   install: (path: string) => backend.plugins.plugin_install(path),
-  /** A plugin from its files' text (what Textus AI writes), installed as a
+  /** A plugin from its files' text (what Folio AI writes), installed as a
    *  package is. */
   installFiles: (files: PluginFile[]) =>
     backend.plugins.plugin_install_files(files),
@@ -132,9 +132,9 @@ export const plugins = {
   /** Export for Publishing: the new folder's path. */
   exportPlugin: (id: string, publisher: string, folder: string) =>
     backend.plugins.plugin_export(id, publisher, folder),
-  /** textus:// links waiting for a window, taken. */
+  /** folio:// links waiting for a window, taken. */
   takeUris: () => backend.plugins.plugin_take_uris(),
-  /** The plugins Textus offers, fetched now and kept for next time. */
+  /** The plugins Folio offers, fetched now and kept for next time. */
   catalog: () => backend.plugins.plugin_catalog(),
   /** The catalog as last fetched, if one was kept. */
   cachedCatalog: () => backend.plugins.plugin_catalog_cached(),
@@ -148,9 +148,9 @@ export const plugins = {
   /** Downloads one from the catalog, checks it and installs it. */
   installFromCatalog: (id: string) =>
     backend.plugins.plugin_install_catalog(id),
-  /** The Textus an engine range asks for, when not this one; null when
+  /** The Folio an engine range asks for, when not this one; null when
    *  this one is in it. */
-  needsTextus: (range: string) => backend.plugins.plugin_needs_textus(range),
+  needsFolio: (range: string) => backend.plugins.plugin_needs_folio(range),
   /** A manifest's text read as an installed one is (Rust decides every
    *  rule); rejects saying what is wrong. */
   readManifest: (text: string) => backend.plugins.plugin_manifest_read(text),
@@ -346,7 +346,7 @@ export const plugins = {
   ) => backend.plugins.plugin_store_delete(id, scope, root, path),
   /** When a developer's plugin folder last changed (ms), or null. */
   devStamp: (id: string) => backend.plugins.plugin_dev_stamp(id),
-  /** The tools this window's plugins give Textus AI. */
+  /** The tools this window's plugins give Folio AI. */
   aiToolsSet: (tools: Generated.PluginAiTool[]) =>
     backend.plugins.plugin_ai_tools_set(tools),
   aiToolResult: (callId: string, text: string | null, error: string | null) =>

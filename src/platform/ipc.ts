@@ -84,7 +84,7 @@ export const ai = {
    *  model (null: the provider's default). */
   canThinkDeeper: (provider: string, model: string | null) =>
     backend.ai.ai_can_think_deeper(provider, model),
-  /** The services Settings › Textus AI › Image model offers. */
+  /** The services Settings › Folio AI › Image model offers. */
   listImageProviders: (): Promise<ImageProviderEntry[]> =>
     backend.ai.list_image_providers(),
   /** A picture generate_image made, waiting for Accept or Reject. */
@@ -175,7 +175,7 @@ export const ai = {
     blocks: SentBlock[];
     docPath: string | null;
     /** The folder opened or chosen, or null for none. Decides where
-     *  .textus/ is read from and how far file tools may reach. */
+     *  .folio/ is read from and how far file tools may reach. */
     workspaceRoot: string | null;
     /** The conversation, whose attached files the file tools read. */
     conversation: string;
@@ -212,7 +212,7 @@ export const ai = {
     ) as Promise<AgentTurn[]>;
   },
   /** What the Web search button can do with this provider and model: its
-   *  own search, or the search service Textus would use (none: needs setup). */
+   *  own search, or the search service Folio would use (none: needs setup). */
   webSearchStatus: (
     provider: string,
     model: string | null,
@@ -241,7 +241,7 @@ export const ai = {
     backend.ai.ai_file_changes(conversation, ids),
   setFileChanges: (conversation: string, ids: string[], on: boolean) =>
     backend.ai.ai_set_file_changes(conversation, ids, on),
-  /** Creates `.textus/<rel>` from `template` if missing; returns its path. */
+  /** Creates `.folio/<rel>` from `template` if missing; returns its path. */
   ensureProjectFile: (
     docPath: string | null,
     workspaceRoot: string | null,
@@ -373,7 +373,7 @@ export const ai = {
     workspaceRoot: string | null,
     document: string,
   ) => backend.ai.library_use(docPath, workspaceRoot, document),
-  /** "Learn my style": writes the project's .textus/style.md from the
+  /** "Learn my style": writes the project's .folio/style.md from the
    *  picked samples and returns its path. */
   learnStyle: (args: {
     provider: string;

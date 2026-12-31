@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { invoke } from "@tauri-apps/api/core";
 import { gateAiRequests } from "./ai-gate";
-import { TEXTUS_AI_OFF as AI_OFF } from "./bindings/ai";
+import { FOLIO_AI_OFF as AI_OFF } from "./bindings/ai";
 import { ai, auth, IpcError } from "./ipc";
 
 vi.mock("@tauri-apps/api/core", () => ({
@@ -51,7 +51,7 @@ describe("requests to an AI service", () => {
   });
 
   it.each(requests)(
-    "%s never reaches Rust while Textus AI is off",
+    "%s never reaches Rust while Folio AI is off",
     async (command, send) => {
       gateAiRequests(() => false);
       const refused = await send().catch((err: unknown) => err);

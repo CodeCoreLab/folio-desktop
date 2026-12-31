@@ -348,7 +348,7 @@ mod tests {
             std::env::var_os("TRASH_TEST_DIR").map(Into::into),
         ];
         for dir in dirs.into_iter().flatten() {
-            let file = dir.join(format!("textus-trash-test-{}.md", std::process::id()));
+            let file = dir.join(format!("folio-trash-test-{}.md", std::process::id()));
             std::fs::write(&file, "back").unwrap();
             let (places, error) = trash_keeping_places(std::slice::from_ref(&file), |_| Ok(()));
             assert_eq!(error, None);

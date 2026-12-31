@@ -106,7 +106,7 @@ export function tabTitle(tab: DocTab, t: Strings): string {
   // A folder opened as one document is named as the folder.
   if (tab.path) return basename(folderDocumentAround(tab.path) ?? tab.path);
   if (showsStartPage(tab)) return t.startPageTab;
-  // Textus's own pages, named in the window's language.
+  // Folio's own pages, named in the window's language.
   if (tab.view?.kind === "page")
     return tab.view.view === "settings"
       ? (pageTitles.get("settings")?.(tab.view.state, t) ?? t.settingsTitle)

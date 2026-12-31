@@ -126,11 +126,11 @@ export function CreateChat({
           </span>
           <h2 className="create-studio-title">{t.createTitle}</h2>
           <p className="create-studio-intro">
-            {settings.textusAi ? t.createIntro : t.createAiOff}
+            {settings.folioAi ? t.createIntro : t.createAiOff}
           </p>
         </div>
       )}
-      {(settings.textusAi || !empty) && (
+      {(settings.folioAi || !empty) && (
         <ChatBody
           document={NO_DOCUMENT}
           selectedText={null}
@@ -173,7 +173,7 @@ export function CreateChat({
           onRejectAll={() => {}}
         />
       )}
-      {empty && settings.textusAi && (
+      {empty && settings.folioAi && (
         <ul className="create-studio-examples" aria-label={t.createExamples}>
           {EXAMPLES.map(([k, key]) => (
             <li key={key}>

@@ -83,7 +83,7 @@ function useIdleTimers() {
 }
 
 /** Choosing another tab writes the one left behind; leaving the window
- *  (another app, another Textus window) or hiding the page (minimised; on
+ *  (another app, another Folio window) or hiding the page (minimised; on
  *  iOS, going to the background) writes everything. */
 function useFlushOnLeave(
   activeTabId: string,

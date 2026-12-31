@@ -19,7 +19,7 @@ const running = () => {
   return { host, notify };
 };
 
-describe("a plugin's textus.env", () => {
+describe("a plugin's folio.env", () => {
   it("follows the window's language and theme though it never listened", () => {
     const { host, notify } = running();
     emitPluginEvent("language", "de");

@@ -70,7 +70,7 @@ impl Store {
             // profile nor write it (see `unreadable`).
             Err(e) => {
                 eprintln!(
-                    "textus: cannot read {}: {e}; using defaults for this session and leaving the file alone",
+                    "folio: cannot read {}: {e}; using defaults for this session and leaving the file alone",
                     path.display()
                 );
                 unreadable = true;
@@ -144,7 +144,7 @@ impl Store {
             // schedules another write instead of being left unwritten.
             store.flush_scheduled.store(false, Ordering::Release);
             if let Err(e) = store.flush() {
-                eprintln!("textus: cannot write {}: {e}", store.path.display());
+                eprintln!("folio: cannot write {}: {e}", store.path.display());
             }
         });
     }

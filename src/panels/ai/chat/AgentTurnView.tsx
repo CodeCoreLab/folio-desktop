@@ -146,7 +146,7 @@ export function AgentTurnView({
           )}
           <ReplyThemes text={turn.text} labels={labels} />
           {/\nname:/.test(turn.text) && <ReplySkills text={turn.text} />}
-          {turn.text.includes("textus-plugin.json") && (
+          {turn.text.includes("folio-plugin.json") && (
             <Suspense fallback={null}>
               <ReplyPlugins text={turn.text} labels={labels} />
             </Suspense>

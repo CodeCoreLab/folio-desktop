@@ -181,7 +181,7 @@ export const SplitViewIcon = lucide(Columns2, 14);
 export const ReadingViewIcon = lucide(BookOpenText, 14);
 
 const AiSparkles = lucide(Sparkles, 16);
-/** Textus AI's own button: sparkles, struck through while Textus AI is
+/** Folio AI's own button: sparkles, struck through while Folio AI is
  *  off. */
 export function AssistantIcon({
   className,

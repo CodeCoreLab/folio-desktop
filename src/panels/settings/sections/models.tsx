@@ -11,19 +11,19 @@ import { writingProviderOf } from "../../../platform/prefs/settings-types";
 import { ImageModelSection } from "./image-model";
 import { AgentModelSection, WritingModelSection } from "./agent";
 import { Select } from "../../../ui/controls/Select";
-import { useTextusAi } from "../../ai/TextusAiSwitch";
+import { useFolioAi } from "../../ai/FolioAiSwitch";
 import { Connect } from "./connect";
 import { ProvidersGroup } from "./providers-group";
 import { orderProviders } from "../../ai/provider-order";
 import { canGenerateImages } from "../../../platform/capabilities";
 
-/** Textus AI's own switch: in reach while the rest of its pages is off. */
-export function TextusAiRow({ t }: SettingsPageProps) {
-  const ai = useTextusAi();
+/** Folio AI's own switch: in reach while the rest of its pages is off. */
+export function FolioAiRow({ t }: SettingsPageProps) {
+  const ai = useFolioAi();
   return (
     <ToggleRow
       label={AI_NAME}
-      help={t.textusAiSwitchHelp}
+      help={t.folioAiSwitchHelp}
       checked={ai.on}
       onChange={ai.set}
     />
@@ -34,12 +34,12 @@ export function TextusAiRow({ t }: SettingsPageProps) {
  * The model each use takes - chat, writing help, images - on one row each:
  * its provider and its model together; then the providers, to sign in to
  * one. A provider not connected yet has a Connect… beside its row that
- * selects it in the list below. With Textus AI off it shows dimmed.
+ * selects it in the list below. With Folio AI off it shows dimmed.
  */
 export function ModelsRows(props: SettingsPageProps) {
   const { t, settings } = props;
   return (
-    <AiOffFence off={!settings.textusAi} t={t} note={false}>
+    <AiOffFence off={!settings.folioAi} t={t} note={false}>
       <ModelChoices t={t} />
       <ProvidersGroup {...props} />
     </AiOffFence>

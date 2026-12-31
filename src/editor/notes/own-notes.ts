@@ -11,7 +11,7 @@ interface PlacedNote {
 }
 
 /** A writer's note as kept: its words plus a little text before them, to tell
- *  repeats apart. No positions, as the file can change outside Textus. */
+ *  repeats apart. No positions, as the file can change outside Folio. */
 export interface StoredOwnNote {
   id: string;
   comment: string;

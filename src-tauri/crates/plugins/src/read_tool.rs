@@ -25,7 +25,7 @@ fn spec() -> ToolSpec {
         parameters: json!({
             "type": "object",
             "properties": {
-                "id": { "type": "string", "description": "The plugin's id, e.g. catvinci.tasks." },
+                "id": { "type": "string", "description": "The plugin's id, e.g. codecorelab.tasks." },
                 "path": { "type": "string", "description": "A file of the plugin, relative to its folder, e.g. host.js." }
             },
         }),
@@ -66,7 +66,7 @@ pub fn answer(installed: &[InstalledPlugin], arguments: &str) -> String {
     if path.is_empty() {
         let files = files_of(dir);
         return format!(
-            "Plugin `{id}` ({}). Its manifest, textus-plugin.json:\n{}\n\nIts files:\n{}",
+            "Plugin `{id}` ({}). Its manifest, folio-plugin.json:\n{}\n\nIts files:\n{}",
             describe(plugin),
             plugin.text.trim(),
             files.join("\n")
@@ -169,7 +169,7 @@ mod tests {
             json!({ "id": id, "name": "Tasks", "version": "1.1.0", "publisher": publisher })
                 .to_string();
         std::fs::create_dir_all(dir.join("lib")).unwrap();
-        std::fs::write(dir.join("textus-plugin.json"), &manifest).unwrap();
+        std::fs::write(dir.join("folio-plugin.json"), &manifest).unwrap();
         std::fs::write(dir.join("host.js"), "exports.activate = () => {};").unwrap();
         std::fs::write(dir.join("lib/a.js"), "x").unwrap();
         std::fs::write(dir.join("icon.png"), [0x89u8, 0x50, 0xff, 0xfe]).unwrap();
@@ -179,26 +179,26 @@ mod tests {
     #[test]
     fn the_model_reads_the_list_a_plugin_and_its_files() {
         let tmp = tempfile::tempdir().unwrap();
-        let tasks = plugin(&tmp.path().join("tasks"), "catvinci.tasks", "catvinci");
+        let tasks = plugin(&tmp.path().join("tasks"), "codecorelab.tasks", "codecorelab");
         let mine = plugin(&tmp.path().join("mine"), "local.mine", "local");
         let all = vec![tasks, mine];
         let listed = answer(&all, "{}");
-        assert!(listed.contains("- catvinci.tasks: Tasks 1.1.0, by catvinci - a change is a copy"));
+        assert!(listed.contains("- codecorelab.tasks: Tasks 1.1.0, by codecorelab - a change is a copy"));
         assert!(listed.contains("- local.mine: Tasks 1.1.0, the user's own"));
-        let one = answer(&all, r#"{"id":"catvinci.tasks"}"#);
-        assert!(one.contains("\"publisher\":\"catvinci\"") && one.contains("host.js (28 bytes)"));
+        let one = answer(&all, r#"{"id":"codecorelab.tasks"}"#);
+        assert!(one.contains("\"publisher\":\"codecorelab\"") && one.contains("host.js (28 bytes)"));
         assert!(one.contains("lib/a.js (1 bytes)"));
-        let file = answer(&all, r#"{"id":"catvinci.tasks","path":"host.js"}"#);
+        let file = answer(&all, r#"{"id":"codecorelab.tasks","path":"host.js"}"#);
         assert!(file.ends_with("exports.activate = () => {};"));
         // Not text, not its own, not there.
-        assert!(answer(&all, r#"{"id":"catvinci.tasks","path":"icon.png"}"#).contains("isn't text"));
+        assert!(answer(&all, r#"{"id":"codecorelab.tasks","path":"icon.png"}"#).contains("isn't text"));
         assert!(
-            answer(&all, r#"{"id":"catvinci.tasks","path":"../mine/host.js"}"#)
+            answer(&all, r#"{"id":"codecorelab.tasks","path":"../mine/host.js"}"#)
                 .contains("isn't a file of this plugin")
         );
         // Hidden, as the listing leaves it out.
         std::fs::write(tmp.path().join("tasks/.env"), "TOKEN=1").unwrap();
-        assert!(answer(&all, r#"{"id":"catvinci.tasks","path":".env"}"#)
+        assert!(answer(&all, r#"{"id":"codecorelab.tasks","path":".env"}"#)
             .contains("isn't a file of this plugin"));
         assert!(answer(&all, r#"{"id":"x.y"}"#).starts_with("No plugin `x.y`"));
     }

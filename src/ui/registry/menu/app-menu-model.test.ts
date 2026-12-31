@@ -125,20 +125,20 @@ describe("the View menu's on/off items", () => {
     },
   );
 
-  it("leave the document's own actions to its ⋯ on a phone, and the sidebar and Textus AI to the bar's buttons", () => {
+  it("leave the document's own actions to its ⋯ on a phone, and the sidebar and Folio AI to the bar's buttons", () => {
     const phone = flatten(buildMobileMenu(t)).map((item) => item.label);
     expect(phone).toContain(t.menuSave);
     expect(phone).not.toContain(t.menuShare);
     expect(phone).not.toContain(t.menuFindReplace);
     expect(phone).not.toContain(t.menuToggleSidebar);
-    expect(phone).not.toContain(t.menuTextusAi);
+    expect(phone).not.toContain(t.menuFolioAi);
     expect(buildMobileMenu(t).filter((n) => n === "separator")).toHaveLength(1);
   });
 
   it("show what is on", () => {
     const view = buildAppMenu(t, shortcuts, NO_RECENTS, {
       sidebar: true,
-      textusAi: false,
+      folioAi: false,
       zen: true,
       fullscreen: true,
     });
@@ -229,10 +229,10 @@ describe("the View menu's on/off items", () => {
     ]);
   });
 
-  it("keep Textus AI's switch out of View, name its panel Textus AI, and keep it out of reach while off", () => {
-    const items = (checks: { textusAi?: boolean }) =>
+  it("keep Folio AI's switch out of View, name its panel Folio AI, and keep it out of reach while off", () => {
+    const items = (checks: { folioAi?: boolean }) =>
       flatten(buildAppMenu(t, shortcuts, NO_RECENTS, checks));
-    const panel = (checks: { textusAi?: boolean }) =>
+    const panel = (checks: { folioAi?: boolean }) =>
       items(checks).find(
         (item) =>
           item.action !== undefined &&
@@ -245,13 +245,13 @@ describe("the View menu's on/off items", () => {
         (item) =>
           item.action !== undefined &&
           "native" in item.action &&
-          item.action.native === "toggle-textus-ai",
+          item.action.native === "toggle-folio-ai",
       ),
     ).toBe(false);
-    expect(panel({})?.label).toBe("Textus AI");
-    expect(nativeMenuChecks({})).not.toHaveProperty("toggle-textus-ai");
+    expect(panel({})?.label).toBe("Folio AI");
+    expect(nativeMenuChecks({})).not.toHaveProperty("toggle-folio-ai");
     expect(panel({})?.disabled).toBe(false);
-    expect(panel({ textusAi: false })?.disabled).toBe(true);
+    expect(panel({ folioAi: false })?.disabled).toBe(true);
   });
 
   it("on a phone opens another folder, as the desktop's File menu does", () => {
@@ -490,7 +490,7 @@ describe("what a platform leaves out", () => {
   it("leaves out on an iPad what can't work there: the AI panel and guide, the welcome, a report, Pandoc", async () => {
     const labels = (nodes: MenuNode[]) => flatten(nodes).map((e) => e.label);
     const gone = [
-      t.menuTextusAi,
+      t.menuFolioAi,
       t.menuHelpAgent,
       t.menuHelpWelcome,
       t.menuHelpReport,
@@ -501,7 +501,7 @@ describe("what a platform leaves out", () => {
     vi.resetModules();
     vi.doMock("../../../platform/capabilities", async (importOriginal) => ({
       ...(await importOriginal<object>()),
-      hasTextusAi: false,
+      hasFolioAi: false,
       isDesktopApp: false,
       canExportWithPandoc: false,
     }));

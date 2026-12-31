@@ -43,7 +43,7 @@ async function until(what, seconds, check) {
   }
 }
 
-const dir = mkdtempSync(join(tmpdir(), "textus-drive-"));
+const dir = mkdtempSync(join(tmpdir(), "folio-drive-"));
 const doc = join(dir, "driven.md");
 writeFileSync(doc, "# Driven\n\nStarted on this line.\n");
 

@@ -58,7 +58,7 @@ class Listeners {
   }
 }
 
-export const listenerCtx = createSlice(new Listeners(), "textusListener");
+export const listenerCtx = createSlice(new Listeners(), "folioListener");
 
 /** How long typing rests before a change is told, by what telling last
  *  took (ms): a stall on a large block is a small share of the time. */
@@ -95,7 +95,7 @@ export const listener: MilkdownPlugin = (ctx) => {
       cost = performance.now() - start;
     };
     const plugin = new Plugin({
-      key: new PluginKey("TEXTUS_LISTENER"),
+      key: new PluginKey("FOLIO_LISTENER"),
       view: (view) => ({
         update: () => {
           for (const fn of list.drawn) fn(view);

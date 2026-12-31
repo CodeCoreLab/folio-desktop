@@ -1,4 +1,4 @@
-//! Textus's files, without the app: writing a file so it is whole or
+//! Folio's files, without the app: writing a file so it is whole or
 //! untouched (`atomic`), the model of what is on disk and the one stream
 //! of what changed there (`disk`), walking a folder as its ignore rules
 //! say (`walk`), and other formats read as Markdown (`extract`). Nothing
@@ -7,7 +7,7 @@
 
 /// The app's version (build.rs reads it from the app's Cargo.toml), for
 /// every library: their own CARGO_PKG_VERSION is the library's.
-pub const APP_VERSION: &str = env!("TEXTUS_VERSION");
+pub const APP_VERSION: &str = env!("FOLIO_VERSION");
 
 pub mod atomic;
 pub mod conventions;

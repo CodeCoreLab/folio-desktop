@@ -57,7 +57,7 @@ function fillPendingHtml(
 }
 
 /** A waiting picture's placeholder, as an address the document renderer's
- *  HTML policy keeps (it drops blob: and textus-generated:). */
+ *  HTML policy keeps (it drops blob: and folio-generated:). */
 const PICTURE_STAND_IN = "https://textus.invalid/generated/";
 
 /** New text between two blocks, rendered as the blocks it will be, as
@@ -73,7 +73,7 @@ function fillPendingBlocks(el: HTMLElement, source: string) {
       return [pendingDiagram(part, previous[diagrams++])];
     const html = document.createElement("template");
     html.innerHTML = renderDocumentHtml(
-      part.text.replace(/textus-generated:/g, PICTURE_STAND_IN),
+      part.text.replace(/folio-generated:/g, PICTURE_STAND_IN),
     );
     for (const img of html.content.querySelectorAll("img")) {
       const src = img.getAttribute("src") ?? "";

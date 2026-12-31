@@ -8,8 +8,8 @@ import {
   windowInfo,
 } from "../store/plugin-records";
 
-/** The plugin's own words when it needs an open folder (textus.files,
- *  textus.metadata). */
+/** The plugin's own words when it needs an open folder (folio.files,
+ *  folio.metadata). */
 const NEEDS_FOLDER = /No folder is open/;
 
 /**

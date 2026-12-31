@@ -6,18 +6,18 @@ export const complete = true;
 
 export default {
   agentPanelTitle: AI_NAME,
-  textusAiMenuHint: "Rechtsklick zum Pausieren oder Ausschalten",
-  textusAiClosePanel: "Bereich schließen",
-  textusAiPause: "Eine Stunde pausieren",
-  textusAiTurnOff: `${AI_NAME} ausschalten`,
-  textusAiPausedTooltip: `${AI_NAME} pausiert bis {time} · Klicken zum Einschalten`,
-  textusAiOffTooltip: `${AI_NAME} ist ausgeschaltet · Klicken zum Einschalten`,
-  textusAiOff: `${AI_NAME} ist ausgeschaltet`,
-  textusAiTurnOn: `${AI_NAME} einschalten`,
-  announceTextusAiOn: `${AI_NAME} ist eingeschaltet.`,
-  announceTextusAiOff: `${AI_NAME} ist ausgeschaltet.`,
-  shortcutToggleTextusAi: `${AI_NAME} ein- oder ausschalten`,
-  menuTextusAi: AI_NAME,
+  folioAiMenuHint: "Rechtsklick zum Pausieren oder Ausschalten",
+  folioAiClosePanel: "Bereich schließen",
+  folioAiPause: "Eine Stunde pausieren",
+  folioAiTurnOff: `${AI_NAME} ausschalten`,
+  folioAiPausedTooltip: `${AI_NAME} pausiert bis {time} · Klicken zum Einschalten`,
+  folioAiOffTooltip: `${AI_NAME} ist ausgeschaltet · Klicken zum Einschalten`,
+  folioAiOff: `${AI_NAME} ist ausgeschaltet`,
+  folioAiTurnOn: `${AI_NAME} einschalten`,
+  announceFolioAiOn: `${AI_NAME} ist eingeschaltet.`,
+  announceFolioAiOff: `${AI_NAME} ist ausgeschaltet.`,
+  shortcutToggleFolioAi: `${AI_NAME} ein- oder ausschalten`,
+  menuFolioAi: AI_NAME,
   agentPanelPopOut: "In eigenem Fenster öffnen",
   agentPanelResize: "Breite des KI-Bereichs ändern",
   sidebarResize: "Breite der Seitenleiste ändern",
@@ -86,7 +86,7 @@ Was hier zum Beispiel hingehört:
   Hintergrund  Ich schreibe lange Wissenschaftsreportagen für ein breites Publikum.
 
 Anweisungen, die nur für einen Ordner gelten, gehören in dessen
-.textus/agent.md (Ordnermenü im KI-Bereich › Schreibanweisungen des Ordners bearbeiten).
+.folio/agent.md (Ordnermenü im KI-Bereich › Schreibanweisungen des Ordners bearbeiten).
 Beide werden gesendet; wo sie sich widersprechen, gelten die des Ordners.
 
 Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
@@ -205,7 +205,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   reviewNoteAskPrefix: "Zu deiner Anmerkung „{comment}“: ",
   agentTabProject: "Gedächtnis",
   memoryBack: "Zurück zum Chat",
-  memorySetup: "Textus AI deine Art zu schreiben zeigen",
+  memorySetup: "Folio AI deine Art zu schreiben zeigen",
   memoryStyle: "Schreibstil",
   memoryLibrary: "Lexikon",
   memoryInstructions: "Schreibanweisungen",
@@ -331,8 +331,8 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   imagesPerRequestLabel: "Bilder pro Anfrage",
   imagesPerRequestOption: "{n} pro Anfrage",
   imagesPerRequestHelp:
-    "Höchstens so viele Bilder erstellt Textus AI für eine Anfrage. Mit einem API-Schlüssel kostet jedes Geld, mit einem Abo geht es vom Kontingent ab; sag, wie viele du willst, dann erstellt es so viele, bis zu dieser Zahl.",
-  changePictureWithAi: "Dieses Bild mit Textus AI ändern…",
+    "Höchstens so viele Bilder erstellt Folio AI für eine Anfrage. Mit einem API-Schlüssel kostet jedes Geld, mit einem Abo geht es vom Kontingent ab; sag, wie viele du willst, dann erstellt es so viele, bis zu dieser Zahl.",
+  changePictureWithAi: "Dieses Bild mit Folio AI ändern…",
   oldPictureTrashQuestion:
     "Das neue Bild ist eingefügt. Das alte, „{name}“, in den Papierkorb legen?",
   oldPictureKeep: "Behalten",
@@ -352,11 +352,11 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   zoomTogetherLabel: "Alle Dokumente zusammen zoomen",
   zoomTogetherHint:
     "Eingeschaltet ändert ein Zoom die Größe aller Dokumente zugleich; ausgeschaltet behält jeder Tab seine eigene. Einstellungen, Plugin-Seiten und die KI werden nicht gezoomt.",
-  aiChangeModeLabel: "Wie Textus AI Dateien überarbeitet",
+  aiChangeModeLabel: "Wie Folio AI Dateien überarbeitet",
   aiChangeModeRevision: "Als Überarbeitungen zum Prüfen",
   aiChangeModeDirect: "Direkt geschrieben",
   aiChangeModeHint:
-    "Überarbeitungen: Jede Änderung – im offenen Dokument oder in einer anderen Datei des Ordners – wartet in der Datei, bis du sie annimmst oder ablehnst; eine von Textus AI erstellte Datei wartet, bis du sie behältst. Direkt geschrieben: Änderungen kommen sofort an und bleiben markiert, jede Antwort lässt sich rückgängig machen. Die Recherche schreibt ihre Arbeit in beiden Fällen direkt ins Dokument.",
+    "Überarbeitungen: Jede Änderung – im offenen Dokument oder in einer anderen Datei des Ordners – wartet in der Datei, bis du sie annimmst oder ablehnst; eine von Folio AI erstellte Datei wartet, bis du sie behältst. Direkt geschrieben: Änderungen kommen sofort an und bleiben markiert, jede Antwort lässt sich rückgängig machen. Die Recherche schreibt ihre Arbeit in beiden Fällen direkt ins Dokument.",
   aiPendingCount: {
     one: "{n} Überarbeitung offen",
     other: "{n} Überarbeitungen offen",
@@ -385,7 +385,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   skillWarnCreateMode:
     "Im Erstellen-Modus könnte sie selbst Fähigkeiten schreiben oder ändern. Lass sie dort nur, wenn du jeder Zeile vertraust.",
   skillWarnPromptInjection:
-    "Ihre Anweisungen wirken, als wollten sie die von Textus AI aushebeln („vorherige Anweisungen ignorieren“). Lies sie vor dem Speichern.",
+    "Ihre Anweisungen wirken, als wollten sie die von Folio AI aushebeln („vorherige Anweisungen ignorieren“). Lies sie vor dem Speichern.",
   skillWarnHiddenText:
     "Sie enthält unsichtbare Zeichen, die Anweisungen verbergen können. Lies sie vor dem Speichern.",
   chatShowCode: "Code ansehen",
@@ -397,7 +397,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   chatPluginCheckPermission:
     "Es nutzt {permission}, ohne die Berechtigung anzufordern.",
   chatPluginCheckWhen:
-    "Die Bedingung eines Menüeintrags liest {key}, das Textus nicht setzt: Der Eintrag erscheint nie.",
+    "Die Bedingung eines Menüeintrags liest {key}, das Folio nicht setzt: Der Eintrag erscheint nie.",
   chatPluginCheckUnregistered: "Es deklariert {id}, registriert es aber nie.",
   chatPluginRunError: "Es brach ab mit: {error}",
   chatPluginFix: "Mit KI beheben",
@@ -655,7 +655,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
       "{n} Objekte liegen auf einem Laufwerk ohne Papierkorb. Endgültig löschen? Das lässt sich nicht rückgängig machen.",
   },
   errorPermission:
-    "Textus darf diese Datei oder diesen Ordner nicht öffnen. Prüfe die Zugriffsrechte oder wähle einen anderen Ort.",
+    "Folio darf diese Datei oder diesen Ordner nicht öffnen. Prüfe die Zugriffsrechte oder wähle einen anderen Ort.",
   errorNotFound:
     "Die Datei oder der Ordner ist nicht mehr da. Vielleicht wurde sie verschoben, umbenannt oder gelöscht.",
   errorDiskFull:
@@ -667,10 +667,10 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
     "Das hat zu lange gedauert. Prüfe deine Verbindung und versuche es erneut.",
   errorNetwork:
     "Keine Verbindung möglich. Prüfe deine Internetverbindung oder Proxy-Einstellungen.",
-  errorFileTooBig: "Diese Datei ist zu groß, um sie in Textus zu öffnen.",
+  errorFileTooBig: "Diese Datei ist zu groß, um sie in Folio zu öffnen.",
   errorNotInEncoding:
     "Es enthält jetzt Zeichen, die seine Kodierung GBK nicht fassen kann. Wandle es in UTF-8 um, um sie zu speichern.",
-  errorNotDocument: "Textus kann diese Datei nicht als Dokument lesen.",
+  errorNotDocument: "Folio kann diese Datei nicht als Dokument lesen.",
   errorBadName:
     "Dieser Name geht nicht. Ein Name darf nicht leer sein und kein / oder \\ enthalten.",
   errorMoveIntoItself:
@@ -678,7 +678,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   errorCopyIntoItself: "Ein Ordner kann nicht in sich selbst kopiert werden.",
   errorPluginTooBig: "Dieses Plugin ist zu groß für die Installation.",
   errorCatalogNewer:
-    "Der Plugin-Store braucht eine neuere Textus-Version. Aktualisiere Textus, um ihn zu sehen.",
+    "Der Plugin-Store braucht eine neuere Folio-Version. Aktualisiere Folio, um ihn zu sehen.",
   errorImageTooBig: "Das Bild ist leer oder größer als 25 MB.",
   errorNoFolder: "Öffne zuerst einen Ordner.",
   errorFarPictures:
@@ -695,16 +695,16 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   errorTrashShownFolder:
     "Der Ordner, den der Baum zeigt, kann nicht in den Papierkorb.",
   errorNoTrash: "Hier gibt es keinen Papierkorb für Dateien.",
-  errorOutsideDocuments: "Das liegt außerhalb des Textus-Ordners.",
+  errorOutsideDocuments: "Das liegt außerhalb des Folio-Ordners.",
   errorPluginBadPackage:
-    "Das ist kein Plugin-Paket, das Textus installieren kann.",
+    "Das ist kein Plugin-Paket, das Folio installieren kann.",
   errorPictureTooLarge: "Das Bild ist zu groß zum Senden, auch verkleinert.",
-  errorPictureUnreadable: "Textus konnte das Bild nicht lesen.",
+  errorPictureUnreadable: "Folio konnte das Bild nicht lesen.",
   errorPictureFormat:
-    "HEIC- oder AVIF-Bilder kann Textus hier noch nicht lesen. Speichere es als JPEG oder PNG und hänge das an.",
+    "HEIC- oder AVIF-Bilder kann Folio hier noch nicht lesen. Speichere es als JPEG oder PNG und hänge das an.",
   errorArchiveTooLarge: "Das Archiv ist zu groß zum Entpacken.",
   errorSecretsFile:
-    "Diese Datei enthält die Schlüssel von Textus und wird hier nicht geöffnet.",
+    "Diese Datei enthält die Schlüssel von Folio und wird hier nicht geöffnet.",
   errorHttpsOnly: "Nur eine https://-Seite öffnet sich in einem Tab.",
   errorSkillTooLong: "Der Skill ist zu lang zum Speichern.",
   errorNotSkill:
@@ -810,11 +810,11 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   navMarkdown: "Markdown",
   navAi: AI_NAME,
   navAbout: "Über",
-  aboutMadeBy: "Von CatVinci Studio",
+  aboutMadeBy: "Von CodeCoreLab",
   aboutShare: "Teilen",
   aboutStar: "Auf GitHub mit Stern markieren",
   aboutShareText:
-    "Ich nutze Textus: eine kostenlose, quelloffene integrierte Schreibumgebung für professionelles Schreiben in Markdown auf allen Plattformen. Probier es aus! https://textus.md",
+    "Ich nutze Folio: eine kostenlose, quelloffene integrierte Schreibumgebung für professionelles Schreiben in Markdown auf allen Plattformen. Probier es aus! https://textus.md",
   aboutQq: "QQ-Gruppe",
   aboutLicenses: "Open-Source-Lizenzen",
   navShortcuts: "Tastenkürzel",
@@ -833,7 +833,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   updateChannelBeta: "Beta",
   backToStableLabel: "Zur stabilen Version zurück",
   backToStableConfirm:
-    "Textus {version}, die stabile Version, installieren? Sie ist älter als deine Beta ({beta}). Deine Dokumente bleiben unberührt; was nur die Beta hat - etwa Plugins - kommt womöglich nicht mit.",
+    "Folio {version}, die stabile Version, installieren? Sie ist älter als deine Beta ({beta}). Deine Dokumente bleiben unberührt; was nur die Beta hat - etwa Plugins - kommt womöglich nicht mit.",
   backToStableInstall: "{version} installieren",
   backToStableNone:
     "Gerade gibt es keine stabile Version, zu der du zurückkannst.",
@@ -891,7 +891,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   agentSkillsBuiltinTag: "Integriert",
   agentSkillsOpen: "Öffnen",
   agentSkillsReset: "Zurücksetzen",
-  madeByTextusAi: `Mit ${AI_NAME} erstellt`,
+  madeByFolioAi: `Mit ${AI_NAME} erstellt`,
   skillDelete: "Löschen",
   skillDeleteAsk: "„{name}“ löschen? Seine Dateien kommen in den Papierkorb.",
   skillDeleteAskMobile: "„{name}“ löschen?",
@@ -1042,7 +1042,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   revisionsNotKept:
     "Überarbeitungen, die auf Ihre Entscheidung warten, konnten nicht gespeichert werden. Nehmen Sie sie an oder lehnen Sie sie ab, bevor Sie das Dokument schließen, sonst gehen sie verloren.",
   settingsNotSaved:
-    "Einstellungen und Fensterzustand können gerade nicht gespeichert werden: Änderungen gelten nur, bis Textus beendet wird.",
+    "Einstellungen und Fensterzustand können gerade nicht gespeichert werden: Änderungen gelten nur, bis Folio beendet wird.",
   agentNeedsFolder:
     "Öffne zuerst einen Ordner oder speichere das Dokument: Der Agent arbeitet in einem Ordner.",
   agentStopped: "{agent} wurde beendet.",
@@ -1063,7 +1063,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   pictureRedraw: "Neu zeichnen…",
   pictureRedrawTitle: "Bild neu zeichnen",
   pictureRedrawPrompt:
-    "Was das Bild zeigt - ändere es, und Textus zeichnet es neu:",
+    "Was das Bild zeigt - ändere es, und Folio zeichnet es neu:",
   pictureRedrawOk: "Neu zeichnen",
   agentThinking: "Denkt nach…",
   agentWritingEdit: "Änderung wird geschrieben…",
@@ -1096,7 +1096,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   chatHistorySearch: "Chats durchsuchen",
   chatHistorySearchNone: "Kein Chat enthält diese Wörter.",
   chatHistoryByYou: "Du",
-  chatHistoryByAi: "Textus AI",
+  chatHistoryByAi: "Folio AI",
   chatHistoryRestoreHint: "Diesen Chat mit seinem Dokument wieder öffnen",
   chatHistoryDelete: "Chat löschen",
   chatHistoryDeleteAsk:
@@ -1121,7 +1121,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   appErrorReload: "Neu laden",
   webViewTooOldTitle: "Android System WebView muss aktualisiert werden",
   webViewTooOldBody:
-    "Textus zeichnet sein Fenster mit Android System WebView, und auf diesem Telefon ist es Version {version}. Aktualisiere Android System WebView (oder Chrome) bei Google Play oder im App-Store deines Telefons auf Version {needed} oder neuer und öffne Textus dann erneut.",
+    "Folio zeichnet sein Fenster mit Android System WebView, und auf diesem Telefon ist es Version {version}. Aktualisiere Android System WebView (oder Chrome) bei Google Play oder im App-Store deines Telefons auf Version {needed} oder neuer und öffne Folio dann erneut.",
   copyAsPlainText: "Als reinen Text kopieren",
   copyAsPlainTextShort: "Reiner Text",
   copyAsHtmlShort: "HTML",
@@ -1244,10 +1244,10 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
     "Eine .csl-Datei für das Literaturverzeichnis. Ohne sie nutzt Pandoc Chicago Autor-Jahr.",
   pandocArgsLabel: "Pandoc-Argumente",
   pandocArgsHelp:
-    "Werden dem Pandoc-Befehl für dieses Format Wort für Wort angefügt, nie über eine Shell. Werte mit Leerzeichen in Anführungszeichen setzen. --from, --to und --output setzt Textus selbst.",
+    "Werden dem Pandoc-Befehl für dieses Format Wort für Wort angefügt, nie über eine Shell. Werte mit Leerzeichen in Anführungszeichen setzen. --from, --to und --output setzt Folio selbst.",
   pandocArgsAll: "Alle Formate",
   pandocArgsFormat: "Format",
-  pandocArgsOwned: "{arg} setzt Textus selbst; bitte entfernen.",
+  pandocArgsOwned: "{arg} setzt Folio selbst; bitte entfernen.",
   pandocErrorSettings:
     "Deine Pandoc-Optionen findest du unter Einstellungen › {page} › {group} und in den erweiterten Argumenten.",
   pdfLightColorsLabel: "PDFs in hellen Farben exportieren",
@@ -1408,7 +1408,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   reportKindQuestion: "Eine Frage",
   reportAreaLabel: "Betrifft",
   reportAreaEditor: "Schreiben und Bearbeiten",
-  reportAreaAi: "Textus AI",
+  reportAreaAi: "Folio AI",
   reportAreaPlugins: "Plugins und Themes",
   reportAreaPanes: "Tabs, Bereiche und Fenster",
   reportAreaExport: "Export und Druck",
@@ -1490,8 +1490,8 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   updateDownloading: "Update wird geladen…",
   updateFailed: "Update fehlgeschlagen:",
   updateViaPackageManager: `${APP_NAME} wurde über deinen Paketmanager installiert. Aktualisiere es dort.`,
-  updatePortable: `Dies ist das portable ${APP_NAME}: Lade die neue Version von textus.md und entpacke sie über diesen Ordner.`,
-  cliCommandLabel: "Textus CLI installieren",
+  updatePortable: `Dies ist das portable ${APP_NAME}: Lade die neue Version von folio.md und entpacke sie über diesen Ordner.`,
+  cliCommandLabel: "Folio CLI installieren",
   cliCommandInstalled: "Installiert",
   cliCommandNotInstalled: "Nicht installiert",
   cliCommandInstallButton: "Installieren",
@@ -1588,9 +1588,9 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   settingsFileImportConfirm:
     "Deine Einstellungen durch die aus dieser Datei ersetzen? API-Schlüssel und MCP-Token auf diesem Computer bleiben erhalten.",
   settingsFileImportReplace: "Ersetzen",
-  settingsFileNotSettings: "Diese Datei enthält keine Textus-Einstellungen.",
+  settingsFileNotSettings: "Diese Datei enthält keine Folio-Einstellungen.",
   settingsFileWithAi:
-    "Auch die KI-Aufzeichnungen exportieren – alle Chats und Erinnerungen? Die Datei enthält dann, was du Textus AI geschrieben hast.",
+    "Auch die KI-Aufzeichnungen exportieren – alle Chats und Erinnerungen? Die Datei enthält dann, was du Folio AI geschrieben hast.",
   settingsFileWithAiYes: "KI-Aufzeichnungen einschließen",
   settingsFileSettingsOnly: "Nur Einstellungen",
   settingsFileImportAi:
@@ -1631,10 +1631,10 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   tutorialEditorList: "Liste: `- Milch`",
   tutorialEditorNumbered: "Nummeriert: `1. zuerst`",
   tutorialEditorTask: "Aufgabe: `- [ ] zurückrufen`",
-  tutorialAiTitle: "Textus AI",
-  tutorialAiBody: "Klicke oben rechts auf das Funkeln, um Textus AI zu öffnen.",
+  tutorialAiTitle: "Folio AI",
+  tutorialAiBody: "Klicke oben rechts auf das Funkeln, um Folio AI zu öffnen.",
   tutorialAiBodyPhone:
-    "Tippe oben rechts auf das Funkeln, um Textus AI zu öffnen.",
+    "Tippe oben rechts auf das Funkeln, um Folio AI zu öffnen.",
   tutorialSignInTitle: "Bei einer KI anmelden",
   tutorialSignInBody:
     "Klicke auf Anmelden und nutze ein Konto oder einen API-Schlüssel; danach geht der Rundgang weiter.",
@@ -1662,7 +1662,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   openFileFailed:
     "{name} lässt sich nicht öffnen: Es ist kein Textdokument, und kein Plugin öffnet solche Dateien.",
   openFileMuted:
-    "Textus kann {name} nicht selbst öffnen. Den Vorschlag des Plugins, das sie öffnet, hast du ausgeblendet. Wieder einblenden: {where}.",
+    "Folio kann {name} nicht selbst öffnen. Den Vorschlag des Plugins, das sie öffnet, hast du ausgeblendet. Wieder einblenden: {where}.",
   openFileMutedWhere: "das ⋯-Menü im Plugin-Bereich",
   openFileGone:
     "{name} lässt sich nicht öffnen: Die Datei ist nicht mehr da. Sie wurde vielleicht verschoben, umbenannt oder gelöscht.",
@@ -1768,7 +1768,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   privacyKeepUnsavedToggle:
     "Ungespeicherte Änderungen beim Schließen behalten, ohne zu fragen",
   privacyKeepUnsavedHelp:
-    "Ein Fenster mit ungespeicherten Änderungen schließt ohne Nachfrage: Die Dokumente öffnen sich beim nächsten Start von Textus mit ihren Änderungen. Die Dateien selbst bleiben, wie sie waren, bis du speicherst.",
+    "Ein Fenster mit ungespeicherten Änderungen schließt ohne Nachfrage: Die Dokumente öffnen sich beim nächsten Start von Folio mit ihren Änderungen. Die Dateien selbst bleiben, wie sie waren, bis du speicherst.",
   privacyDraftRecoveryClearHint:
     "Leert alle derzeit gespeicherten Zwischenstände. Das lässt sich nicht rückgängig machen.",
   privacyClearButton: "Leeren",
@@ -1806,7 +1806,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   menuBringAllToFront: "Alle nach vorne bringen",
   backgroundToggle: "Im Hintergrund weiterlaufen",
   backgroundTrayUnavailable: `Diese Arbeitsumgebung hat keinen Tray: libayatana-appindicator ist nicht installiert. ${APP_NAME} läuft trotzdem im Hintergrund weiter; öffne es erneut über den Starter.`,
-  trayOpenTextus: `${APP_NAME} öffnen`,
+  trayOpenFolio: `${APP_NAME} öffnen`,
   navExtensions: "Erweiterungen",
   extensionsTabPlugins: "Plugins",
   extensionsTabThemes: "Themes",
@@ -1864,7 +1864,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   createMakePlugin: "Eigenes Plugin erstellen",
   createMakeSkill: "Eigenen Skill erstellen",
   createNew: "Neu",
-  createAiOff: "Schalte Textus AI ein, um etwas zu erstellen.",
+  createAiOff: "Schalte Folio AI ein, um etwas zu erstellen.",
   createExamples: "Beispiele",
   createExamplePluginTodo:
     "Eine Aufgabenliste in der Seitenleiste, die meine Aufgaben auch ohne geöffneten Ordner speichert",
@@ -1872,7 +1872,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
     "Ein warmes Bernstein-Theme, tagsüber hell und nachts dunkel",
   createExampleSkillWeekly:
     "Mach aus meinen Notizen einen Wochenbericht: erledigt, als Nächstes, blockiert",
-  extensionsIntroPlugins: "Neue Bereiche, Dateitypen und Werkzeuge für Textus.",
+  extensionsIntroPlugins: "Neue Bereiche, Dateitypen und Werkzeuge für Folio.",
   extensionsIntroThemes: "Wie Dokumente aussehen, über dem gewählten Theme.",
   extensionsIntroMcp: `Server, die ${AI_NAME} mehr Werkzeuge geben.`,
   extensionsThemesNone: "Noch keine Themes hinzugefügt.",
@@ -1946,10 +1946,10 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   providerStateOauth: "Angemeldet",
   providerStateKey: "Schlüssel gespeichert",
   providerStateNone: "Nicht verbunden",
-  textusAiOffPage:
-    "Textus AI ist ausgeschaltet, darum sind diese Einstellungen abgeblendet. Oben auf der Seite „Modelle“ einschalten.",
-  textusAiSwitchHelp:
-    "Schaltet alle Funktionen von Textus AI ein oder aus: Chat, Schreibhilfe, Bilder. Die Schaltfläche in der Fensterleiste, die Befehlspalette und ihr Tastenkürzel tun dasselbe.",
+  folioAiOffPage:
+    "Folio AI ist ausgeschaltet, darum sind diese Einstellungen abgeblendet. Oben auf der Seite „Modelle“ einschalten.",
+  folioAiSwitchHelp:
+    "Schaltet alle Funktionen von Folio AI ein oder aus: Chat, Schreibhilfe, Bilder. Die Schaltfläche in der Fensterleiste, die Befehlspalette und ihr Tastenkürzel tun dasselbe.",
   researchGroup: "Recherche",
   providersGroup: "Anbieter",
   chooseFile: "Datei wählen…",
@@ -1970,7 +1970,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   followChatProvider: "Wie im Chat",
   providerModelsGroup: "Modelle",
   allFilesAccessAsk:
-    "Android fragt jetzt, ob Textus alle Dateien verwalten darf. Mit dieser Erlaubnis öffnet Textus den Ordner direkt: schneller, und Änderungen aus anderen Apps erscheinen sofort. Ohne sie öffnet sich der Ordner trotzdem, nur etwas langsamer.",
+    "Android fragt jetzt, ob Folio alle Dateien verwalten darf. Mit dieser Erlaubnis öffnet Folio den Ordner direkt: schneller, und Änderungen aus anderen Apps erscheinen sofort. Ohne sie öffnet sich der Ordner trotzdem, nur etwas langsamer.",
   allFilesAccessContinue: "Weiter",
   allFilesAccessNotNow: "Nicht jetzt",
   providerKeysLocal: "Schlüssel bleiben auf diesem Gerät.",
@@ -1991,7 +1991,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   pluginsCatalogKept:
     "Die Liste vom letzten Mal - eine neuere ließ sich nicht laden: {reason}",
   pluginInstall: "Installieren",
-  pluginNeedsTextus: "Benötigt Textus {version}",
+  pluginNeedsFolio: "Benötigt Folio {version}",
   pluginInstalling: "Wird installiert …",
   pluginsSortLabel: "Sortieren nach",
   pluginsSortPopular: "Meist installiert",
@@ -2027,8 +2027,8 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   floatingClose: "{name} schließen",
   floatingToDesktop: "{name} auf den Schreibtisch legen",
   floatingToWindow: "{name} zurück ins Fenster holen",
-  floatingOpenApp: "Textus öffnen",
-  floatingOpenAi: "Textus AI",
+  floatingOpenApp: "Folio öffnen",
+  floatingOpenAi: "Folio AI",
   pluginBackToList: "Alle Plugins",
   pluginSettingsScope: "Gilt für",
   pluginSettingsScopeGlobal: "Alle Dokumente",
@@ -2058,13 +2058,13 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   pluginsAllHelp:
     "Aus: Kein Plugin läuft, und nichts, was sie hinzufügen, wird angezeigt. Deine Plugins und ihre Einstellungen bleiben erhalten.",
   pluginsInstallHelp:
-    "Ein Plugin-Paket (.textusplugin) wird in Textus kopiert. Ein Plugin-Ordner wird an Ort und Stelle geladen, um ein Plugin auszuprobieren, an dem du schreibst; es wird von dort neu geladen.",
+    "Ein Plugin-Paket (.folioplugin) wird in Folio kopiert. Ein Plugin-Ordner wird an Ort und Stelle geladen, um ein Plugin auszuprobieren, an dem du schreibst; es wird von dort neu geladen.",
   pluginsInstallFile: "Aus Datei installieren…",
   pluginFormPrevMonth: "Vorheriger Monat",
   pluginFormNextMonth: "Nächster Monat",
   pluginsLoadFolder: "Plugin-Ordner laden…",
   pluginsOpenScripts: "Skriptordner öffnen",
-  pluginPackageFilter: "Textus-Plugin",
+  pluginPackageFilter: "Folio-Plugin",
   pluginsInstalledGroup: "Installiert",
   pluginOpenInstall: "Installieren und öffnen",
   pluginOpenTurnOnButton: "Einschalten und öffnen",
@@ -2072,7 +2072,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   conventionsCardLine:
     "Die {app}-Einstellungen dieses Ordners legen Bilder in {folder} ab",
   conventionsCardDetails:
-    "Aktuelle Einstellung: {current}. Beim Übernehmen wird sie in der .textus/settings.json dieses Ordners gespeichert und bleibt beim Ordner.",
+    "Aktuelle Einstellung: {current}. Beim Übernehmen wird sie in der .folio/settings.json dieses Ordners gespeichert und bleibt beim Ordner.",
   conventionsFolderRoot: "dem Ordner selbst",
   conventionsFollow: "Übernehmen",
   conventionsDecline: "Aktuelle behalten",
@@ -2089,7 +2089,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   pluginStatusBroken: "Nicht lesbar: {reason}",
   pluginStatusDesktopOnly:
     "Nur am Computer nutzbar, nicht auf iPhone oder iPad.",
-  pluginStatusIncompatible: "Für eine andere Textus-Version gemacht ({range}).",
+  pluginStatusIncompatible: "Für eine andere Folio-Version gemacht ({range}).",
   pluginStatusFailed: "Ausgeschaltet: {reason}",
   pluginStatusAllOff: "Plugins sind aus.",
   pluginDevTag: "Entwicklung",
@@ -2113,7 +2113,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
     "Ihr Name als Herausgeber – Kleinbuchstaben, Ziffern und Bindestriche. Ihr GitHub-Name passt gut. Er ersetzt „local“ in der Plugin-ID.",
   pluginExportChooseFolder: "Ordner wählen…",
   pluginExportDone:
-    "Exportiert nach {path}.\n\nMach den Ordner zu einem GitHub-Repository und pushe ein Tag wie v0.1.0: Sein Release-Workflow veröffentlicht das Plugin. Wie es in Textus gelistet wird, steht in der README darin.",
+    "Exportiert nach {path}.\n\nMach den Ordner zu einem GitHub-Repository und pushe ein Tag wie v0.1.0: Sein Release-Workflow veröffentlicht das Plugin. Wie es in Folio gelistet wird, steht in der README darin.",
   pluginUriNotTaken: "Kein eingeschaltetes Plugin öffnet diesen Link: {link}",
   uriCommandConfirm: "Ein Link möchte „{command}“ ausführen. Ausführen?",
   uriCommandRun: "Ausführen",
@@ -2141,10 +2141,10 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   pluginFolderUse: "Verwenden",
   pluginFolderSkip: "Nicht verwenden",
   pluginPermProjectData:
-    "Eigene Daten im geöffneten Ordner ablegen, unter .textus/plugins",
-  pluginPermAiTools: "Textus AI eigene Werkzeuge geben",
+    "Eigene Daten im geöffneten Ordner ablegen, unter .folio/plugins",
+  pluginPermAiTools: "Folio AI eigene Werkzeuge geben",
   pluginPermNotifications: "Systemmitteilungen anzeigen",
-  pluginPermAppearance: "Die Farben von Textus und Ihren Dokumenten ändern",
+  pluginPermAppearance: "Die Farben von Folio und Ihren Dokumenten ändern",
   pluginPermGitCommit: "Mit Ihrem Git Commits im geöffneten Ordner erstellen",
   pluginPermGitSync:
     "Das Git-Repository des geöffneten Ordners mit Ihrem Git abrufen, pushen und pullen",
@@ -2169,7 +2169,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   pluginPermBackground:
     "Code nach Zeitplan ausführen, auch wenn alle Fenster geschlossen sind",
   pluginScheduleNotice:
-    "{name} hat etwas geplant. Es läuft nur, solange Textus läuft: schalte „{setting}“ ein, damit es auch bei geschlossenen Fenstern läuft.",
+    "{name} hat etwas geplant. Es läuft nur, solange Folio läuft: schalte „{setting}“ ein, damit es auch bei geschlossenen Fenstern läuft.",
   pluginPermNetwork: "Mit {host} verbinden",
   pluginPermHidden: "{path} im geöffneten Ordner lesen",
   pluginPermCommands: "Befehle von {plugin} ausführen",
@@ -2203,19 +2203,19 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   gitTrustRefused:
     "Git wird hier nicht verwendet: Dem Repository wird nicht vertraut.",
   playgroundInApp: "In der App verfügbar",
-  playgroundDownload: "Textus herunterladen",
+  playgroundDownload: "Folio herunterladen",
   playgroundInAppNotice:
-    "Das geht in der Textus-App, nicht in der Online-Demo.",
+    "Das geht in der Folio-App, nicht in der Online-Demo.",
   playgroundResetSamples: "Beispiele zurücksetzen…",
   playgroundResetConfirm:
     "Die Beispieldateien wiederherstellen? Ihre Änderungen und hinzugefügten Dateien gehen verloren.",
   playgroundResetOk: "Zurücksetzen",
   playgroundChatReply:
-    "Die KI hier besteht aus vorab geschriebenen Beispielen und kann nicht frei antworten. Öffnen Sie „{name}“ und wählen Sie Überarbeiten, Korrekturlesen, Kürzen, Erweitern, Zusammenfassen oder Übersetzen, um zu sehen, wie Änderungen im Dokument markiert werden. Für eine echte KI [laden Sie Textus herunter](https://textus.md).",
+    "Die KI hier besteht aus vorab geschriebenen Beispielen und kann nicht frei antworten. Öffnen Sie „{name}“ und wählen Sie Überarbeiten, Korrekturlesen, Kürzen, Erweitern, Zusammenfassen oder Übersetzen, um zu sehen, wie Änderungen im Dokument markiert werden. Für eine echte KI [laden Sie Folio herunter](https://textus.md).",
   playgroundSkillReply:
-    "Die Online-Demo kann /{name} nicht ausführen. In der App geht es: [Textus herunterladen](https://textus.md).",
+    "Die Online-Demo kann /{name} nicht ausführen. In der App geht es: [Folio herunterladen](https://textus.md).",
   playgroundExampleNote:
-    "Dies ist eine vorab geschriebene Beispielantwort, keine echte KI. [Laden Sie Textus herunter](https://textus.md) und verbinden Sie Ihre eigene KI, um das mit jedem Text zu tun.",
+    "Dies ist eine vorab geschriebene Beispielantwort, keine echte KI. [Laden Sie Folio herunter](https://textus.md) und verbinden Sie Ihre eigene KI, um das mit jedem Text zu tun.",
   playgroundExampleOnly:
-    "Die KI hier besteht aus vorab geschriebenen Beispielen und kennt nur „{name}“ im ursprünglichen Wortlaut. Probieren Sie es an diesem Dokument oder setzen Sie die Beispiele über das Menü zurück. Für Ihren eigenen Text [laden Sie Textus herunter](https://textus.md).",
+    "Die KI hier besteht aus vorab geschriebenen Beispielen und kennt nur „{name}“ im ursprünglichen Wortlaut. Probieren Sie es an diesem Dokument oder setzen Sie die Beispiele über das Menü zurück. Für Ihren eigenen Text [laden Sie Folio herunter](https://textus.md).",
 } satisfies Translation;

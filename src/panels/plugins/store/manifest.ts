@@ -2,7 +2,7 @@ import { pluginString } from "../host/plugin-string";
 import type { PluginManifest } from "./manifest-types";
 
 /**
- * A plugin's manifest, `textus-plugin.json`: read and checked in Rust
+ * A plugin's manifest, `folio-plugin.json`: read and checked in Rust
  * (src-tauri/crates/plugins/src/manifest) before any of the plugin runs or is
  * shown; the window gets it read (`InstalledPlugin.manifest`, the catalog's
  * entries, `plugins.readManifest`). User-facing strings may be `%key%`,

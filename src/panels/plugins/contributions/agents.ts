@@ -3,7 +3,7 @@ import { createSubscribers } from "../../../platform/utils/store";
 
 /**
  * The AI agents on this computer that on plugins name (`contributes.agents`)
- * and were granted `agents` for: what Textus AI's model menu offers beside
+ * and were granted `agents` for: what Folio AI's model menu offers beside
  * the models. Gone with the plugin.
  */
 
@@ -19,7 +19,7 @@ export interface ExternalAgent {
   provider?: string;
   /** Its mode that asks first, as its plugin names it. */
   askMode?: string;
-  /** The sign-in Textus may run for it; "" for none (manifest). */
+  /** The sign-in Folio may run for it; "" for none (manifest). */
   signIn?: string;
 }
 

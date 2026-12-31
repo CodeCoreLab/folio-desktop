@@ -1,10 +1,10 @@
 name: release
 
 # Publishes the plugin when a version tag is pushed (v0.1.0, v0.2.0...):
-# its files at that tag, zipped, as a GitHub release Textus can install.
+# its files at that tag, zipped, as a GitHub release Folio can install.
 # The zip holds exactly what the tag holds - less this folder and
 # .gitignore - so anyone can check a release against its source, as
-# the Textus plugin listing does.
+# the Folio plugin listing does.
 on:
   push:
     tags: ["v*"]
@@ -22,10 +22,10 @@ jobs:
       - name: Check the version
         run: |
           set -euo pipefail
-          id=$(jq -r .id textus-plugin.json)
-          version=$(jq -r .version textus-plugin.json)
+          id=$(jq -r .id folio-plugin.json)
+          version=$(jq -r .version folio-plugin.json)
           if [ "v$version" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::The tag is $GITHUB_REF_NAME but textus-plugin.json says $version."
+            echo "::error::The tag is $GITHUB_REF_NAME but folio-plugin.json says $version."
             exit 1
           fi
           echo "ID=$id" >> "$GITHUB_ENV"

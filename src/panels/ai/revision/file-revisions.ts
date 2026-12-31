@@ -13,7 +13,7 @@ import { blockHunks } from "./block-hunks";
 import { createSubscribers } from "../../../platform/utils/store";
 
 /**
- * What Textus AI left in a file it didn't have open (aiChangeMode): a change
+ * What Folio AI left in a file it didn't have open (aiChangeMode): a change
  * kept as revisions until the file's editor places them, a file it made
  * waiting to be kept, its text before a change written straight in. Kept
  * beside the file's undecided proposals, in the app's data, and marked in
@@ -35,9 +35,9 @@ interface IncomingRevision {
 interface FileRevisions {
   version: 1;
   incoming: IncomingRevision[];
-  /** Made by Textus AI, waiting to be kept. */
+  /** Made by Folio AI, waiting to be kept. */
   created?: boolean;
-  /** Its text before Textus AI wrote straight in. */
+  /** Its text before Folio AI wrote straight in. */
   base?: string;
 }
 
@@ -145,7 +145,7 @@ export function proposalsKept(path: string): Promise<void> {
   return updateFileRevisions(path, () => undefined);
 }
 
-/** Told a file's path when what Textus AI left in it changed. */
+/** Told a file's path when what Folio AI left in it changed. */
 const revisionsChanged = createSubscribers<[path: string]>();
 export const onFileRevisions = revisionsChanged.subscribe;
 
@@ -159,7 +159,7 @@ function readMarks(): Record<string, AiFileMark> {
   return stored && typeof stored === "object" ? { ...stored } : {};
 }
 
-/** What Textus AI left in `path`, as the tree and its tab show it; kept
+/** What Folio AI left in `path`, as the tree and its tab show it; kept
  *  for every window, each changing only its own file's. */
 function setAiFileMark(path: string, patch: AiFileMark): void {
   const next = { ...marks[path], ...patch };
@@ -227,12 +227,12 @@ export function keepAsRevisions(change: {
   });
 }
 
-/** A file Textus AI made, waiting to be kept. */
+/** A file Folio AI made, waiting to be kept. */
 export function keepAsCreated(file: string): Promise<void> {
   return updateFileRevisions(file, (kept) => ({ ...kept, created: true }));
 }
 
-/** A file Textus AI made, kept by the writer or gone to the Trash: no
+/** A file Folio AI made, kept by the writer or gone to the Trash: no
  *  longer waiting. */
 export function forgetCreated(file: string): Promise<void> {
   return updateFileRevisions(file, (kept) => {
@@ -242,7 +242,7 @@ export function forgetCreated(file: string): Promise<void> {
 }
 
 /** A change that met the writer's own edits, let go of: the card no
- *  longer lists it, nor does Textus AI hear of it. */
+ *  longer lists it, nor does Folio AI hear of it. */
 export function dismissConflicts(file: string): Promise<void> {
   return updateFileRevisions(file, (kept) => ({
     ...kept,

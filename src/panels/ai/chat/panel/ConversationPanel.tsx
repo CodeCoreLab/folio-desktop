@@ -43,7 +43,7 @@ import { buttonScope } from "../quick-ask/button-scope";
 const NO_DOCUMENT: DocumentSnapshot = { markdown: "", blocks: [] };
 
 /** No document to propose into: the AI's changes go to files, marked as
- *  Textus AI's are. */
+ *  Folio AI's are. */
 const NO_DOCUMENT_CHAT: DocumentPanel["chat"] = {
   selectedText: null,
   proposalStatus: () => "expired",

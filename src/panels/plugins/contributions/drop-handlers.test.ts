@@ -45,7 +45,7 @@ describe("a plugin's drop handler", () => {
     expect(() => dropMatch({ kinds: "image" })).toThrow();
   });
 
-  it("answers in plugin id order; null lets the next, then Textus, write it", async () => {
+  it("answers in plugin id order; null lets the next, then Folio, write it", async () => {
     addDropHandler(
       "b.two",
       "1",

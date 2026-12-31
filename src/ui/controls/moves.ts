@@ -10,7 +10,7 @@ import { measure, play, slide } from "../motion/flip";
 import { copyOf } from "../motion/copy";
 import { BEAT_KEPT_MS } from "../../platform/utils/timing";
 
-/** The few moves everything in Textus is made of: enter, exit, and mark (tint
+/** The few moves everything in Folio is made of: enter, exit, and mark (tint
  *  what is about to change, then `land`). Only opacity and transform animate;
  *  each move ends at once where motionAllowed() says no. */
 

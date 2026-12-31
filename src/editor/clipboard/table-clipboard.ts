@@ -10,7 +10,7 @@ import { tellCopied } from "../clipboard-note/copied";
 /**
  * A copied table as Word, Pages, WeChat and the spreadsheets read one: a
  * head row in <thead>, lines round every cell, and a cell's text without
- * the paragraph each one holds (which spaced rows out there). Textus reads
+ * the paragraph each one holds (which spaced rows out there). Folio reads
  * it back as the same table.
  */
 

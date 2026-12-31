@@ -3,8 +3,8 @@
    glyph. Numbering is a CSS counter, since data-label can lag. */
 .milkdown ol {
   /* Declared here, or a nested list would inherit its parent's start. */
-  --textus-ol-start: 0;
-  counter-reset: textus-ol var(--textus-ol-start);
+  --folio-ol-start: 0;
+  counter-reset: folio-ol var(--folio-ol-start);
 }
 
 /* No `position: relative` on the item: WebKit removes a positioned element
@@ -30,7 +30,7 @@
 }
 
 .milkdown ol > li {
-  counter-increment: textus-ol;
+  counter-increment: folio-ol;
 }
 
 /* No `color`: lists would read dimmer than the prose. */
@@ -42,7 +42,7 @@
 
 /* The gap is the trailing NBSP, as in the native marker. */
 .milkdown ol > li::before {
-  content: counter(textus-ol) ".\00a0";
+  content: counter(folio-ol) ".\00a0";
   transform: translateX(-100%);
   white-space: nowrap;
 }

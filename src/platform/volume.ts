@@ -84,7 +84,7 @@ async function eachInTurn(
   return { places, error: undefined };
 }
 
-/** A folder the backend can't read sets nothing: Textus's settings apply. */
+/** A folder the backend can't read sets nothing: Folio's settings apply. */
 const NO_CONVENTIONS: Generated.Conventions_Serialize = {
   sources: [],
   linkStyle: null,

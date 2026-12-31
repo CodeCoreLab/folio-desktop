@@ -12,7 +12,7 @@ use std::collections::BTreeMap;
 #[allow(unused_imports)]
 use std::sync::Mutex;
 
-/// Whether Textus AI is on, and the plugin's yes and tokens this month.
+/// Whether Folio AI is on, and the plugin's yes and tokens this month.
 #[tauri::command]
 #[cfg_attr(test, specta::specta)]
 pub fn plugin_ai_status(plugin: String) -> Result<PluginAiStatus, String> {

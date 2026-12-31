@@ -317,8 +317,8 @@
         },
         {
           "id": "toggle-agent-panel",
-          "label": "menuTextusAi",
-          "en": "Textus AI",
+          "label": "menuFolioAi",
+          "en": "Folio AI",
           "setting": "toggleAgentPanel",
           "check": true
         },

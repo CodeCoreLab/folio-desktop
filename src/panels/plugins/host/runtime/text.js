@@ -1,9 +1,9 @@
 // Dates in Moment-style formats and templates filled in as Obsidian and its
-// Templater plugin fill them: textus.dates and textus.templates (the host
+// Templater plugin fill them: folio.dates and folio.templates (the host
 // runtime); Templater's own tags are in text-templater.js.
 // Kept on one object of its own, so a plugin's own copy of these never
 // meets it. Plain JavaScript, put into the host frame as is.
-var __textusText = {};
+var __folioText = {};
 (function (root) {
   "use strict";
 
@@ -370,4 +370,4 @@ var __textusText = {};
       return (WEEKS[base(language)] || ISO)[0];
     },
   };
-})(__textusText);
+})(__folioText);

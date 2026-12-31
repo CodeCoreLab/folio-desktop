@@ -23,7 +23,7 @@ export interface SettingsPageProps {
   phone: boolean;
   /** Whether the window has room for the AI's margin. */
   marginAvailable: boolean;
-  /** Goes to another page of Settings (Textus AI's Skills row to
+  /** Goes to another page of Settings (Folio AI's Skills row to
    *  Extensions). */
   openPage: (id: string) => void;
   /** Opens a guide as a document, closing Settings first. */

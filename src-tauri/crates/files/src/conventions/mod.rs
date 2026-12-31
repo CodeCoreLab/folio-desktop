@@ -25,7 +25,7 @@ const MAX_ASCENT: usize = 32;
 #[serde(rename_all = "camelCase")]
 pub struct Setting<T> {
     pub value: T,
-    /// "textus", "typora", "obsidian", "logseq", "dendron", "foam",
+    /// "folio", "typora", "obsidian", "logseq", "dendron", "foam",
     /// "vscode", "mkdocs", "hugo", "docusaurus", "jekyll", "quarto", "git".
     pub app: String,
     /// The folder whose settings these are.
@@ -63,7 +63,7 @@ pub struct TemplateFormats {
     pub time: Option<String>,
 }
 
-/// A folder's conventions; a field no app sets is left to Textus's settings.
+/// A folder's conventions; a field no app sets is left to Folio's settings.
 #[derive(Serialize, Clone, Debug, Default, PartialEq)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
@@ -96,10 +96,10 @@ pub struct Conventions {
     /// Paths the app hides (Obsidian's excluded files).
     pub ignore: Vec<String>,
     /// Another app's settings found here and not yet taken or turned down:
-    /// offered to the user, who may copy them into `.textus/settings.json`.
+    /// offered to the user, who may copy them into `.folio/settings.json`.
     /// They never apply by themselves.
     pub detected: Option<Box<Conventions>>,
-    /// `.textus/settings.json` says whether the other app's settings were
+    /// `.folio/settings.json` says whether the other app's settings were
     /// taken or turned down: nothing more to offer.
     #[serde(skip)]
     pub decided: bool,
@@ -220,7 +220,7 @@ pub fn of_folder(dir: &Path) -> Conventions {
 }
 
 /// The folder's conventions in three tiers: the project's own
-/// `.textus/settings.json` applies; other apps' settings are only detected,
+/// `.folio/settings.json` applies; other apps' settings are only detected,
 /// to offer; where `/` points and where wikilinks are found are read from
 /// any app, since they only make links open.
 fn read_folder(dir: &Path) -> Conventions {
@@ -232,7 +232,7 @@ fn read_folder(dir: &Path) -> Conventions {
             .filter_map(move |read| read(d))
             .chain(plugin_readers::at(d))
     }) {
-        if found.sources.first().is_some_and(|s| s.app == "textus") {
+        if found.sources.first().is_some_and(|s| s.app == "folio") {
             ours = ours.or(found);
         } else {
             if ours.link_root.is_none() {
@@ -299,11 +299,11 @@ pub async fn folder_conventions(path: String) -> Result<Conventions, String> {
         .map_err(|e| e.to_string())
 }
 
-/// A project's own settings file (`.textus/settings.json`) as a whole, read
+/// A project's own settings file (`.folio/settings.json`) as a whole, read
 /// as the conventions read it (comments and trailing commas allowed); {}
 /// when it isn't there or is empty, null when it doesn't read as settings.
 pub async fn project_settings_read(root: String) -> serde_json::Value {
-    let file = Path::new(&root).join(".textus").join("settings.json");
+    let file = Path::new(&root).join(".folio").join("settings.json");
     crate::runtime::spawn_blocking(move || {
         text::json(&file).unwrap_or_else(|| {
             let empty = text::read(&file).is_some_and(|t| t.trim().is_empty());

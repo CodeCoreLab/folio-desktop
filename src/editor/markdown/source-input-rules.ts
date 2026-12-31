@@ -8,7 +8,7 @@ import { $inputRule } from "@milkdown/kit/utils";
 import { plainTextRun } from "./link-input-rule";
 
 /**
- * Markup typed out becomes the node Textus reads it as from a file, or
+ * Markup typed out becomes the node Folio reads it as from a file, or
  * saving would escape it (`<br>` as `\<br>`, `[^1]` as `\[^1]`).
  */
 

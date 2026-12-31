@@ -64,8 +64,8 @@ describe("the languages", () => {
     expect(localeLoaded("en")).toBe(true);
     await loadLocale("ko");
     expect(localeLoaded("ko")).toBe(true);
-    expect(resolveStrings("ko").textusAiClosePanel).toBe(
-      LOCALES.ko.default.textusAiClosePanel,
+    expect(resolveStrings("ko").folioAiClosePanel).toBe(
+      LOCALES.ko.default.folioAiClosePanel,
     );
   });
 });
@@ -139,7 +139,7 @@ describe.each(LANGS.filter((lang) => lang !== "en"))("%s", (lang) => {
     "quickAskPosition",
     "acpAgentsGroup",
     "agentPanelTitle",
-    "menuTextusAi",
+    "menuFolioAi",
     "navAi",
     "tutorialAiTitle",
     "navMarkdown",

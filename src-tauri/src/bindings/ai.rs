@@ -18,7 +18,7 @@ pub(super) fn group() -> Group {
             // input types are.
             .typ::<crate::ai::client::CompletionRequest>()
             .typ::<crate::ai::client::GrammarRequest>()
-            .constant("TEXTUS_AI_OFF", crate::ai::TEXTUS_AI_OFF)
+            .constant("FOLIO_AI_OFF", crate::ai::FOLIO_AI_OFF)
             .constant("PROVIDER_CATALOG", crate::ai::catalog::PROVIDER_CATALOG),
     )
 }

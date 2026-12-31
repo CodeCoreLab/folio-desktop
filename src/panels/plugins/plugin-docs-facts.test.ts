@@ -17,7 +17,7 @@ const DOCS = [
   "docs/dev/plugins/publishing.md",
   "docs/dev/plugins/versions.md",
   "docs/dev/plugins/skill/SKILL.md",
-  "docs/dev/textus.d.ts",
+  "docs/dev/folio.d.ts",
   "src-tauri/crates/ai/src/skills/plugin.md",
 ];
 
@@ -25,15 +25,15 @@ it("states the API version the runtime answers", () => {
   const version = /API_VERSION = "([\d.]+)"/.exec(
     read("src/panels/plugins/host/runtime/host-core.js"),
   )![1];
-  expect(read("docs/dev/textus.d.ts")).toContain(
-    `The Textus plugin API, ${version}:`,
+  expect(read("docs/dev/folio.d.ts")).toContain(
+    `The Folio plugin API, ${version}:`,
   );
-  expect(read("docs/dev/textus.d.ts")).toContain(
+  expect(read("docs/dev/folio.d.ts")).toContain(
     `This API's version: "${version}"`,
   );
 });
 
-it("names only menu conditions Textus sets", () => {
+it("names only menu conditions Folio sets", () => {
   for (const doc of DOCS)
     for (const m of read(doc).matchAll(/`(\w+) [=!]= /g))
       expect(WHEN_KEYS, `${doc}: ${m[1]}`).toContain(m[1]);
@@ -78,7 +78,7 @@ it("names only list icons the list view draws", () => {
   const view = read("src/panels/plugins/views/list-row-icon.tsx");
   const drawn = /const ICONS:[^\n]* = \{([^}]*)\}/.exec(view)![1];
   const named = /One of the app's icons \(([^)]*)\)/.exec(
-    read("docs/dev/textus.d.ts").replace(/\s*\*\s*/g, " "),
+    read("docs/dev/folio.d.ts").replace(/\s*\*\s*/g, " "),
   )![1];
   for (const [, icon] of named.matchAll(/"(\w+)"/g))
     expect(drawn, icon).toMatch(new RegExp(`\\b${icon}:`));
@@ -129,23 +129,23 @@ it("links only files that exist", () => {
 });
 
 it("names only calls the API has", () => {
-  // Every name textus.d.ts declares; each part of a `textus.<area>.<call>`
-  // in the docs must be one. (`textus.save`, one part, is a command's id.)
+  // Every name folio.d.ts declares; each part of a `folio.<area>.<call>`
+  // in the docs must be one. (`folio.save`, one part, is a command's id.)
   const declared = new Set(
     [
-      ...read("docs/dev/textus.d.ts").matchAll(
+      ...read("docs/dev/folio.d.ts").matchAll(
         /^\s+(?:readonly )?(\w+)\??[(:<]/gm,
       ),
     ].map((m) => m[1]),
   );
   const unknown = DOCS.filter((d) => d.endsWith(".md")).flatMap((doc) =>
-    [...read(doc).matchAll(/\btextus\.(?!d\.ts|md\b)((?:\w+\.)*\w+)/g)]
+    [...read(doc).matchAll(/\bfolio\.(?!d\.ts|md\b)((?:\w+\.)*\w+)/g)]
       .filter(
         (m) =>
           m[1].includes(".") &&
           m[1].split(".").some((part) => !declared.has(part)),
       )
-      .map((m) => `${doc}: textus.${m[1]}`),
+      .map((m) => `${doc}: folio.${m[1]}`),
   );
   expect(unknown).toEqual([]);
 });

@@ -1,9 +1,9 @@
 import { useState } from "react";
 import type { Strings } from "../../../platform/i18n/strings";
 
-/** Passes Textus on: the system's share sheet where the page has one
+/** Passes Folio on: the system's share sheet where the page has one
  *  (iPhone, iPad), else the words copied, `copied` then true. */
-export function useShareTextus(t: Strings) {
+export function useShareFolio(t: Strings) {
   const [copied, setCopied] = useState(false);
   const share = () => {
     const text = t.aboutShareText;

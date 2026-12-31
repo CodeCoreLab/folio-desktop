@@ -655,20 +655,20 @@ fn propose_edit_refuses_a_clause_replaced_by_one_latin_token() {
     }
     let out = edit(
         &ctx("名称：乐维斯"),
-        r#"{"action":"replace","anchor":"乐维斯","text":"Textus"}"#,
+        r#"{"action":"replace","anchor":"乐维斯","text":"Folio"}"#,
     );
     assert!(out.starts_with("Edit proposed"), "{out}");
 }
 
 #[test]
 fn a_rewrite_that_changes_nothing_is_refused() {
-    let doc = ctx("Textus is great.\n\nIt ships soon.");
-    let same = r#"{"action":"replace","anchor":"Textus is great.","text":"Textus is great.\n"}"#;
+    let doc = ctx("Folio is great.\n\nIt ships soon.");
+    let same = r#"{"action":"replace","anchor":"Folio is great.","text":"Folio is great.\n"}"#;
     let out = edit(&doc, same);
     assert!(out.starts_with("Not proposed"), "{out}");
     assert!(out.contains("nothing would change"), "{out}");
     // Not counted as proposed: a real rewrite of it still stands.
-    let real = r#"{"action":"replace","anchor":"Textus is great.","text":"Textus is good."}"#;
+    let real = r#"{"action":"replace","anchor":"Folio is great.","text":"Folio is good."}"#;
     assert!(edit(&doc, real).starts_with("Edit proposed"));
     // Spaces are a change: a hard break at a line's end.
     let doc = ctx("One line.\n\nIt ships soon.");
@@ -678,10 +678,10 @@ fn a_rewrite_that_changes_nothing_is_refused() {
 
 #[test]
 fn a_second_proposal_for_the_same_passage_is_refused() {
-    let doc = ctx("Textus is great.\n\nTextus is fast.\n\nIt ships soon.");
-    let ctx2 = ctx("Textus is great.");
+    let doc = ctx("Folio is great.\n\nFolio is fast.\n\nIt ships soon.");
+    let ctx2 = ctx("Folio is great.");
     let ctx = doc;
-    let first = r#"{"action":"replace","anchor":"Textus is great.","text":"Textus is good."}"#;
+    let first = r#"{"action":"replace","anchor":"Folio is great.","text":"Folio is good."}"#;
     assert!(edit(&ctx, first).starts_with("Edit proposed"));
     assert!(edit(&ctx, first).starts_with("Not proposed"));
     // Inside the first passage, too: the block it is in.
@@ -690,12 +690,12 @@ fn a_second_proposal_for_the_same_passage_is_refused() {
     // Another passage and an insertion beside the first stand.
     for args in [
         r#"{"action":"replace","anchor":"It ships soon.","text":"It ships in May."}"#,
-        r#"{"action":"insert_after","anchor":"Textus is great.","text":" Really."}"#,
+        r#"{"action":"insert_after","anchor":"Folio is great.","text":" Really."}"#,
     ] {
         assert!(edit(&ctx, args).starts_with("Edit proposed"), "{args}");
     }
     // A refused call (words in no block) doesn't count as proposed.
-    let missing = r#"{"action":"replace","anchor":"Textus is slow.","text":"x"}"#;
+    let missing = r#"{"action":"replace","anchor":"Folio is slow.","text":"x"}"#;
     assert!(edit(&ctx2, missing).starts_with("Not proposed"));
 }
 
@@ -711,7 +711,7 @@ fn the_size_note_counts_like_measure_text() {
 
 #[test]
 fn words_inside_a_block_are_named_by_their_sentence_not_quoted() {
-    let doc = ctx("Textus is great. Textus is fast.\n\nTextus is new.");
+    let doc = ctx("Folio is great. Folio is fast.\n\nFolio is new.");
     let first = doc.document.blocks[0].id.clone();
     // Quoted, even once in the block, they are asked for by id.
     let out = said(propose_edit(
@@ -728,7 +728,7 @@ fn words_inside_a_block_are_named_by_their_sentence_not_quoted() {
     let out = said(propose_edit(&doc, &args));
     assert!(out.starts_with("Edit proposed"), "{out}");
     let v: serde_json::Value = serde_json::from_str(&args).unwrap();
-    assert_eq!(v["text"], "Textus is great. It is fast.");
+    assert_eq!(v["text"], "Folio is great. It is fast.");
     // Without a block, document text isn't edited.
     let out = said(propose_edit(
         &doc,
@@ -740,26 +740,26 @@ fn words_inside_a_block_are_named_by_their_sentence_not_quoted() {
 #[test]
 fn a_text_puts_each_picture_it_was_given_in_once() {
     let mut ledger = ProposalLedger::default();
-    assert_eq!(ledger.pictures_problem("![a](textus-generated:zz)"), None);
+    assert_eq!(ledger.pictures_problem("![a](folio-generated:zz)"), None);
     ledger.add_picture("k3f9qz".into());
     ledger.add_picture("p08mxa".into());
-    let both = "One.\n\n![a](textus-generated:k3f9qz)\n\nTwo.\n\n![b](textus-generated:p08mxa)";
+    let both = "One.\n\n![a](folio-generated:k3f9qz)\n\nTwo.\n\n![b](folio-generated:p08mxa)";
     assert_eq!(ledger.pictures_problem(both), None);
-    let twice = "![a](textus-generated:k3f9qz)\n\n![b](textus-generated:k3f9qz)";
+    let twice = "![a](folio-generated:k3f9qz)\n\n![b](folio-generated:k3f9qz)";
     let why = ledger.pictures_problem(twice).unwrap();
     assert!(why.contains("twice") && why.contains("p08mxa"), "{why}");
     let wrong = ledger
-        .pictures_problem("![a](textus-generated:k3f9qy)")
+        .pictures_problem("![a](folio-generated:k3f9qy)")
         .unwrap();
     assert!(wrong.contains("no picture of this request"), "{wrong}");
 }
 
 #[test]
-fn a_result_says_its_picture_ids_are_textus_own() {
+fn a_result_says_its_picture_ids_are_folio_own() {
     let mut ledger = ProposalLedger::default();
     assert_eq!(ledger.pictures_placed("One."), "");
     ledger.add_picture("k3f9qz".into());
-    let note = ledger.pictures_placed("One.\n\n![a](textus-generated:k3f9qz)");
+    let note = ledger.pictures_placed("One.\n\n![a](folio-generated:k3f9qz)");
     assert!(note.contains("nothing to fix"), "{note}");
     assert_eq!(ledger.pictures_placed("One."), "");
 }

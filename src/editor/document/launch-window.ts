@@ -17,7 +17,7 @@ let taken: Promise<WindowSession | null> | null = null;
 
 /** Set once a window has started: its sessionStorage outlives a reload of
  *  the page, not the window. */
-const STARTED = "textus-window-started";
+const STARTED = "folio-window-started";
 
 let wasReloaded: boolean | undefined;
 

@@ -1,4 +1,4 @@
-//! `textus-plugin://localhost/<id>/<path>`: a plugin's own files, by URL, for
+//! `folio-plugin://localhost/<id>/<path>`: a plugin's own files, by URL, for
 //! its sandboxed frames. Inlined as `data:` URLs instead, a large module
 //! (PlantUML's 3 MB engine) took WebKit gigabytes to load.
 
@@ -9,7 +9,7 @@ use std::path::Path;
 use tauri::http::{header, Request, Response, StatusCode};
 use tauri::UriSchemeResponder;
 
-pub const SCHEME: &str = "textus-plugin";
+pub const SCHEME: &str = "folio-plugin";
 
 /// Answers one request off the main thread. A web page in a tab
 /// (`crate::commands::web_page`) gets nothing: plugins' files are the app's.

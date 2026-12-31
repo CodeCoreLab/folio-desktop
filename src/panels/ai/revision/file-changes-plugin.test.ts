@@ -54,7 +54,7 @@ const paragraphs = (n: number, changed: Record<number, string> = {}) =>
     "\n\n",
   );
 
-describe("Textus AI's changes to a file, marked in it", () => {
+describe("Folio AI's changes to a file, marked in it", () => {
   it("marks each place in a long document, not the whole, and follows typing", async () => {
     // 1,200 blocks a side: past what one table diffs.
     noteBase(FILE, paragraphs(1200));

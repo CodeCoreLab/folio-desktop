@@ -258,7 +258,7 @@ export const DEFAULT_SIDEBAR_TAB = BUILT_IN[0].id;
 /** The panel a folder opened is shown in. */
 export const FOLDER_PANEL = BUILT_IN.find((tab) => tab.showsFolder)!.id;
 
-/** Textus's own tabs (Files, Outline, Search, Plugins): always first,
+/** Folio's own tabs (Files, Outline, Search, Plugins): always first,
  *  apart from the ones plugins add. */
 export function isOwnTab(id: string): boolean {
   return (
@@ -270,7 +270,7 @@ export function isOwnTab(id: string): boolean {
 reserveSidebarTabIds(isOwnTab);
 
 /** The tabs, in the header's order: as the user dragged them, a tab new
- *  since then where it comes - Textus's own before any a plugin adds. */
+ *  since then where it comes - Folio's own before any a plugin adds. */
 export function sidebarTabs(): SidebarTabDef[] {
   const all = railTabs();
   return [
@@ -279,7 +279,7 @@ export function sidebarTabs(): SidebarTabDef[] {
   ];
 }
 
-/** The tabs as the rail shows them: plugins' pinned among Textus's own.
+/** The tabs as the rail shows them: plugins' pinned among Folio's own.
  *  A tablet's layout is the desktop's, and so are its tabs. */
 export function railTabs(): SidebarTabDef[] {
   const phone = isPhoneLayout();

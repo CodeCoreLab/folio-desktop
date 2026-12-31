@@ -1,5 +1,5 @@
-//! Whether a Textus window is in front, open behind others, or none is open,
-//! for `textus.app.state`. Moving from one window to another is a blur then
+//! Whether a Folio window is in front, open behind others, or none is open,
+//! for `folio.app.state`. Moving from one window to another is a blur then
 //! a focus; the state is read once both have landed.
 
 use std::sync::Mutex;
@@ -13,7 +13,7 @@ const SETTLE_MS: u64 = 100;
 #[cfg_attr(test, derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub enum AppState {
-    /// A Textus window has the focus.
+    /// A Folio window has the focus.
     Active,
     /// Windows are open, none focused.
     Inactive,
@@ -21,7 +21,7 @@ pub enum AppState {
     Background,
 }
 
-/// A window of the user's: not one Textus keeps out of sight.
+/// A window of the user's: not one Folio keeps out of sight.
 pub fn is_user_window(label: &str) -> bool {
     use crate::commands::chat_window::CHAT_LABEL_PREFIX;
     use crate::windows::is_editor_window;

@@ -15,7 +15,7 @@ for (const test of [
   const result = spawnSync("cargo", ["test", "--lib", test], {
     cwd: join(root, "src-tauri"),
     stdio: "inherit",
-    env: { ...process.env, TEXTUS_WRITE_BINDINGS: "1" },
+    env: { ...process.env, FOLIO_WRITE_BINDINGS: "1" },
   });
   if (result.error) {
     console.error(`could not run cargo: ${result.error.message}`);

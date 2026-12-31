@@ -1,4 +1,4 @@
-//! The file types opened as documents besides Textus's own: Markdown in
+//! The file types opened as documents besides Folio's own: Markdown in
 //! another dress, so search, a file list and a folder's metadata read
 //! them as Markdown too. Whoever adds such types (the app's extensions)
 //! sets the list; everything that reads files asks here.

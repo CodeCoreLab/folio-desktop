@@ -7,7 +7,7 @@ import {
   canToggleFullscreen,
   canUseWindows,
   hasDocumentsList,
-  hasTextusAi,
+  hasFolioAi,
   isDesktopApp,
   isMobileApp,
   isPlayground,
@@ -20,8 +20,8 @@ export interface MenuChecks {
   formatBar?: boolean;
   /** Which edge the format bar is on, when shown. */
   formatBarSide?: FormatBarSide;
-  /** Textus AI's master switch; unset counts as on. */
-  textusAi?: boolean;
+  /** Folio AI's master switch; unset counts as on. */
+  folioAi?: boolean;
   sourceMode?: boolean;
   splitView?: boolean;
   typewriter?: boolean;
@@ -79,7 +79,7 @@ const barOn = (checks: MenuChecks) =>
 /**
  * Every command's state, by its name in the command table (commands.json):
  * what a platform leaves out (on an iPad what it can't do - windows,
- * quitting, updating itself, Textus AI - and what About leaves to the
+ * quitting, updating itself, Folio AI - and what About leaves to the
  * desktop), what stays off, and what is checked. The one place it is
  * written: the drawn menu, the native bar's check marks, the palette and
  * the keys all ask here.
@@ -87,8 +87,8 @@ const barOn = (checks: MenuChecks) =>
 const COMMAND_STATE: Record<string, CommandState> = {
   "toggle-sidebar": { checked: (checks) => !!checks.sidebar },
   "toggle-agent-panel": {
-    leftOut: !hasTextusAi,
-    disabled: (checks) => checks.textusAi === false,
+    leftOut: !hasFolioAi,
+    disabled: (checks) => checks.folioAi === false,
     checked: (checks) => !!checks.agentPanel,
   },
   "format-bar-top": { checked: (checks) => barOn(checks) === "top" },
@@ -109,7 +109,7 @@ const COMMAND_STATE: Record<string, CommandState> = {
   },
   "toggle-appearance": { checked: (checks) => !!checks.dark },
   "track-changes": { checked: (checks) => !!checks.trackChanges },
-  "help-doc:agent": { leftOut: !hasTextusAi },
+  "help-doc:agent": { leftOut: !hasFolioAi },
   "help-doc:welcome": { leftOut: !isDesktopApp },
   "help-report": { leftOut: !isDesktopApp },
   "new-window": { leftOut: !canUseWindows },

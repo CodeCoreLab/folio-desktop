@@ -13,7 +13,7 @@ import type { MenuChecks } from "../../ui/registry/menu/command-state";
 import { AppMenuButton } from "./WindowControls";
 import { MenuBar } from "../menu/MenuBar";
 import { Tooltip } from "../../ui/controls/Tooltip";
-import { TextusAiButton } from "../../panels/ai/TextusAiSwitch";
+import { FolioAiButton } from "../../panels/ai/FolioAiSwitch";
 import { AgentButtons } from "../../panels/ai/agents/AgentButtons";
 import { canUseWindows } from "../../platform/capabilities";
 import { LockIcon, SidebarToggleIcon } from "../../ui/controls/icons";
@@ -64,7 +64,7 @@ export function WindowBar({
   /** The sidebar's shortcut, as shown in the button's tooltip. */
   sidebarShortcut: string;
   onToggleSidebar: () => void;
-  /** The AI panel can be opened: Textus AI is on, and so is its chat. */
+  /** The AI panel can be opened: Folio AI is on, and so is its chat. */
   showAgentToggle: boolean;
   agentOpen: boolean;
   /** The AI panel's shortcut, as shown in the button's tooltip. */
@@ -150,10 +150,10 @@ export function WindowBar({
               <PluginStatusItems />
             </Suspense>
           )}
-          {/* Struck through while Textus AI is off; right-click pauses or
+          {/* Struck through while Folio AI is off; right-click pauses or
           turns it off. */}
           <AgentButtons aiOpen={agentOpen} onToggleAi={onToggleAgent} />
-          <TextusAiButton
+          <FolioAiButton
             className="window-bar-toggle"
             panelOpen={agentOpen}
             showPanel={showAgentToggle}

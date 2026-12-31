@@ -122,7 +122,7 @@ export function ShortcutsPage({
       title: t.shortcutAiGroupLabel,
       rows: (
         [
-          "toggleTextusAi",
+          "toggleFolioAi",
           "triggerCompletion",
           "triggerGrammarCheck",
           "toggleFloatingChat",

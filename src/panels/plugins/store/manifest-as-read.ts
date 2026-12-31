@@ -19,7 +19,7 @@ export function manifestAsRead(
     ...rest
   } = fields as Record<string, unknown> & {
     main?: string | string[];
-    engines?: { textus?: string };
+    engines?: { folio?: string };
     contributes?: Record<string, unknown>;
   };
   const background =
@@ -37,10 +37,10 @@ export function manifestAsRead(
     activationEvents: [],
     permissions: [],
     requires: [],
-    needsTextusAi: false,
+    needsFolioAi: false,
     l10n: {},
     ...rest,
-    engine: engines?.textus ?? "*",
+    engine: engines?.folio ?? "*",
     ...(main === undefined
       ? {}
       : { main: typeof main === "string" ? [main] : main }),

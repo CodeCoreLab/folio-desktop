@@ -3,7 +3,7 @@ import { trackDrag } from "../../ui/drag/pointer-drag";
 import { holdToDrag } from "../../ui/drag/hold-drag";
 import { liftedCopy } from "../../ui/drag/ghost";
 
-/** The line between Textus's own (and pinned) icons and the plugins'. */
+/** The line between Folio's own (and pinned) icons and the plugins'. */
 export const RAIL_DIVIDER = "rail-divider";
 
 /**
@@ -12,7 +12,7 @@ export const RAIL_DIVIDER = "rail-divider";
  * place stays open for it, and a lifted copy follows the pointer - the
  * scrolling group would clip the icon itself. `onDrop` hears the order
  * the column now has (the line among the ids). `staysAbove`: the icon may
- * not go under the line (Textus's own).
+ * not go under the line (Folio's own).
  */
 export function railDrag(
   down: PointerEvent,
@@ -47,7 +47,7 @@ export function railDrag(
   const indexAt = (y: number) => {
     if (!state) return 0;
     const to = passedCount(state.centers, state.mine + (y - down.clientY));
-    // Textus's own icons stay above the line.
+    // Folio's own icons stay above the line.
     const line = state.others.findIndex((o) => o.id === RAIL_DIVIDER);
     return staysAbove && line >= 0 ? Math.min(to, line) : to;
   };

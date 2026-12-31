@@ -149,10 +149,10 @@ declare global {
     __pmView?: EditorView;
     __scrollWrites?: ScrollWrites;
     __devDwelling?: () => boolean;
-    __textusMemory?: () => Record<string, HolderSize>;
+    __folioMemory?: () => Record<string, HolderSize>;
     // The mobile apps set this in every build (platform/native-viewport.ts
     // declares it there too); listed here so e2e sees it.
-    __textusNative?: NativeViewport;
+    __folioNative?: NativeViewport;
     __devFrameMoving?: () => boolean;
     __devAtRest?: (scroller: Element) => Promise<void>;
     /** src/platform/utils/timing.ts, the app's product timings. */

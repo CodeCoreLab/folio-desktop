@@ -1,4 +1,4 @@
-//! Pictures from Textus AI: the image model chosen in Settings (none by
+//! Pictures from Folio AI: the image model chosen in Settings (none by
 //! default, as a picture costs money), the generate_image tool, and the pictures
 //! waiting in memory for the user's decision. Only Accept saves one.
 
@@ -50,7 +50,7 @@ pub async fn ai_generated_image(id: String) -> Result<GeneratedImageData, String
 /// the same service - leaving the others alone; ai_generated_image then
 /// waits for it as for any picture.
 pub fn ai_retry_generated_image(id: String) -> Result<(), String> {
-    // A new picture is paid for: not while Textus AI is off.
+    // A new picture is paid for: not while Folio AI is off.
     crate::ensure_on()?;
     retry(&id)
 }

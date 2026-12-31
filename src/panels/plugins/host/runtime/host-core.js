@@ -193,7 +193,7 @@ Webview.prototype.postMessage = function (message) {
 // A file of the plugin's, for the webview's HTML: the window puts the
 // file itself in its place when the HTML is set.
 Webview.prototype.asWebviewUri = function (path) {
-  return "textus-resource:" + String(path).replace(/^\.?\//, "");
+  return "folio-resource:" + String(path).replace(/^\.?\//, "");
 };
 Webview.prototype.setTitle = function (title) {
   return call("webview.setTitle", { webview: this.id, title: String(title) });
@@ -295,7 +295,7 @@ function storagePlace(scope) {
 }
 
 // What the plugin keeps for one document: one value in its global
-// store, `doc:<path>`, that Textus moves when the document is renamed
+// store, `doc:<path>`, that Folio moves when the document is renamed
 // (store/document-data.ts).
 function documentPlace(path) {
   var key = "doc:" + String(path);
@@ -387,7 +387,7 @@ function makeContext() {
 
 function editorCommand(run) {
   return function () {
-    return run.apply(null, [textus.editor].concat([].slice.call(arguments)));
+    return run.apply(null, [folio.editor].concat([].slice.call(arguments)));
   };
 }
 
@@ -449,7 +449,7 @@ async function fillTemplate(text, o) {
   }
   var values = Object.assign({}, o.values);
   if (o.title !== undefined && !("title" in values)) values.title = o.title;
-  var T = __textusText.dates;
+  var T = __folioText.dates;
   var body = o.format
     ? T.fillNote(text, day, {
         format: o.format,
@@ -466,7 +466,7 @@ async function fillTemplate(text, o) {
         timeFormat: o.timeFormat || formats.time || undefined,
         values: values,
       });
-  var done = __textusText.templater.fill(body, {
+  var done = __folioText.templater.fill(body, {
     title: o.title === undefined ? "" : String(o.title),
     folder: o.folder || "",
     now: day,

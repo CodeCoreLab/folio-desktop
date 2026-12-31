@@ -20,7 +20,7 @@ vi.mock("../../platform/ipc", () => ipc);
 const theme = (updated: string): GalleryTheme => ({
   id: "lumen",
   name: "Lumen",
-  author: "CatVinci-Studio",
+  author: "CodeCoreLab",
   description: "",
   license: "MIT",
   source: "",

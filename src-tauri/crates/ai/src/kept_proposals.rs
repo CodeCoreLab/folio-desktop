@@ -8,8 +8,8 @@ use std::path::{Component, Path, PathBuf};
 const PENDING_FOLDER: &str = "pending";
 
 /// Where `doc_path`'s undecided proposals are kept: `app_data`'s
-/// `pending/`, by a hash of the path. What an older Textus kept in the
-/// project's `.textus/pending/` moves there the first time. None for a path
+/// `pending/`, by a hash of the path. What an older Folio kept in the
+/// project's `.folio/pending/` moves there the first time. None for a path
 /// that isn't absolute.
 fn kept_file(doc_path: &str, workspace_root: Option<&str>, app_data: &Path) -> Option<PathBuf> {
     let doc = Path::new(doc_path);
@@ -35,7 +35,7 @@ pub fn pending_file_in(app_data: &Path, doc_path: &str) -> PathBuf {
     app_data.join(PENDING_FOLDER).join(format!("{name}.json"))
 }
 
-/// Where an older Textus kept them: the project's `.textus/pending/`,
+/// Where an older Folio kept them: the project's `.folio/pending/`,
 /// mirroring the document's place in the project.
 fn older_kept_file(doc: &Path, workspace_root: Option<&str>) -> Option<PathBuf> {
     let root = crate::workspace::project_root(doc.to_str(), workspace_root)
@@ -147,11 +147,11 @@ fn stored_in(data: &Path, file: &Path, suffix: &str) -> Option<serde_json::Value
     serde_json::from_slice(&std::fs::read(kept).ok()?).ok()
 }
 
-/// The frontend's store of the changes Textus AI kept as revisions for a
+/// The frontend's store of the changes Folio AI kept as revisions for a
 /// file it didn't have open (file-revisions.ts).
 const CHANGES: &str = "#ai-changes";
 
-/// `file` with the change Textus AI kept as a revision there and not yet
+/// `file` with the change Folio AI kept as a revision there and not yet
 /// placed in its editor: what a later change builds on.
 pub fn pending_text(file: &Path) -> Option<String> {
     let kept = stored(file, CHANGES)?;
@@ -175,7 +175,7 @@ pub fn has_undecided(file: &Path) -> bool {
 /// The most of a file's revised text said after read_file's own excerpt.
 const NOTE_MOST: usize = 40_000;
 
-/// What Textus AI left waiting in `file`, said to the model after the
+/// What Folio AI left waiting in `file`, said to the model after the
 /// file's text: its own revisions the user hasn't decided, and changes
 /// that met other edits. None where nothing waits.
 pub fn waiting_note(file: &Path) -> Option<String> {
@@ -296,10 +296,10 @@ mod tests {
     }
 
     #[test]
-    fn proposals_an_older_textus_kept_in_the_project_move_to_the_app_data() {
+    fn proposals_an_older_folio_kept_in_the_project_move_to_the_app_data() {
         let dir = tempfile::tempdir().unwrap();
         let root = dir.path().join("novel");
-        let old = root.join(".textus/pending/chapters/one.md.json");
+        let old = root.join(".folio/pending/chapters/one.md.json");
         std::fs::create_dir_all(old.parent().unwrap()).unwrap();
         std::fs::write(&old, "[]").unwrap();
         std::fs::create_dir_all(pictures_dir(&old)).unwrap();
@@ -333,7 +333,7 @@ mod tests {
     }
 
     #[test]
-    fn a_folder_without_textus_is_not_given_one() {
+    fn a_folder_without_folio_is_not_given_one() {
         let dir = tempfile::tempdir().unwrap();
         let doc = dir.path().join("notes").join("loose.md");
         std::fs::create_dir_all(doc.parent().unwrap()).unwrap();

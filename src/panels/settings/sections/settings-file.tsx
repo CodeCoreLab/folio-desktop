@@ -41,7 +41,7 @@ export function SettingsFileSection({ t }: { t: Strings }) {
     });
     if (choice === null) return;
     const withAi = choice === "ok";
-    const path = await fs.saveSettingsFileDialog("Textus Settings.json");
+    const path = await fs.saveSettingsFileDialog("Folio Settings.json");
     if (!path) return;
     try {
       const text = settingsFileText(

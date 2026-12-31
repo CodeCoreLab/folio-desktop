@@ -8,35 +8,35 @@ const manifest = (id: string, extra: object) =>
     id,
     name: id,
     version: "1.0.0",
-    publisher: "catvinci",
-    engines: { textus: ">=1.3.0" },
+    publisher: "codecorelab",
+    engines: { folio: ">=1.3.0" },
     platforms: ["desktop", "ios"],
     main: "host.js",
     ...extra,
   });
 
-// Keenable gives only tools and says it needs Textus AI; Heading Numbers
+// Keenable gives only tools and says it needs Folio AI; Heading Numbers
 // gives tools too but does without; a plugin may say so though it gives
 // more than tools, and the store goes by what it says.
-const keenable = manifest("catvinci.keenable", {
-  needsTextusAi: true,
+const keenable = manifest("codecorelab.keenable", {
+  needsFolioAi: true,
   contributes: { aiTools: [tool] },
 });
-const headingNumbers = manifest("catvinci.heading-numbers", {
+const headingNumbers = manifest("codecorelab.heading-numbers", {
   contributes: {
     aiTools: [tool],
     settings: [{ key: "on", type: "boolean", default: true, title: "On" }],
   },
 });
 const aiPanel = manifest("a.ai-panel", {
-  needsTextusAi: true,
+  needsFolioAi: true,
   contributes: {
     sidebarTabs: [{ id: "a.ai-panel.t", title: "T", type: "list" }],
   },
 });
 const toolsOnly = manifest("a.tools", { contributes: { aiTools: [tool] } });
 
-describe("plugins that need Textus AI", () => {
+describe("plugins that need Folio AI", () => {
   it("aren't offered where there is none, and are where there is", () => {
     expect(offeredHere(keenable, false)).toBe(false);
     expect(offeredHere(aiPanel, false)).toBe(false);

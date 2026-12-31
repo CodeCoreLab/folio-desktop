@@ -44,7 +44,7 @@ kinds!(
     }
 );
 kinds!(
-    /// A view drawn by Textus from the plugin's items, or a page of its own.
+    /// A view drawn by Folio from the plugin's items, or a page of its own.
     ViewType { List = "list", Webview = "webview" }
 );
 kinds!(
@@ -75,12 +75,12 @@ kinds!(
     HoverKind { Document = "document", Link = "link", Citation = "citation" }
 );
 kinds!(
-    /// What a document can hold that a plugin works with, so Textus suggests
+    /// What a document can hold that a plugin works with, so Folio suggests
     /// it for a document that does.
     SuggestKind { Wikilinks = "wikilinks" }
 );
 kinds!(
-    /// Where a floating view may be: on the desktop, in Textus's window, or
+    /// Where a floating view may be: on the desktop, in Folio's window, or
     /// either, as the user picks.
     FloatingPlace { Desktop = "desktop", Window = "window", Either = "either" }
 );
@@ -104,7 +104,7 @@ kinds!(
     PageZoom { Css = "css", Scale = "scale", Page = "page", Fixed = "fixed" }
 );
 kinds!(
-    /// A Textus setting a plugin needs on to do all it does.
+    /// A Folio setting a plugin needs on to do all it does.
     RequiredSetting { RunInBackground = "runInBackground" }
 );
 kinds!(

@@ -137,7 +137,7 @@ function useSidebarTabs(open: boolean, setOpen: SetOpen) {
 }
 
 /**
- * Layout state of the sidebar and the docked Agent panel. `aiOn` is Textus
+ * Layout state of the sidebar and the docked Agent panel. `aiOn` is Folio
  * AI's switch: off, the AI panel closes and its toggles do nothing. A new
  * tab in front pushes a phone's sidebar back.
  */

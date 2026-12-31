@@ -63,7 +63,7 @@ export const commands = {
 	floating_window_position: (view: string) => __TAURI_INVOKE<[number | null, number | null] | null>("floating_window_position", { view }),
 	/**
 	 *  The editor window a floating view belongs to, brought to the front: a
-	 *  view on the desktop opens Textus from its menu.
+	 *  view on the desktop opens Folio from its menu.
 	 */
 	show_floating_owner: (owner: string) => __TAURI_INVOKE<void>("show_floating_owner", { owner }),
 	/**

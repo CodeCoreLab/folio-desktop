@@ -13,7 +13,7 @@ import { PLUGIN_CATEGORIES } from "./plugin-categories";
 
 const ROOT = join(__dirname, "..", "..", "..", "..");
 const source = (...path: string[]) => readFileSync(join(ROOT, ...path), "utf8");
-const SCHEMA = JSON.parse(source("docs", "dev", "textus-plugin.schema.json"));
+const SCHEMA = JSON.parse(source("docs", "dev", "folio-plugin.schema.json"));
 const READER = join("src-tauri", "crates", "plugins", "src", "manifest");
 const READ_RS = source(READER, "read.rs");
 const CONTRIBUTES_RS =
@@ -30,8 +30,8 @@ function kind(name: string): string[] {
   return [...body.matchAll(/= "([^"]+)"/g)].map((m) => m[1]);
 }
 
-describe("textus-plugin.schema.json", () => {
-  it("names the permissions Textus has, each with its words", () => {
+describe("folio-plugin.schema.json", () => {
+  it("names the permissions Folio has, each with its words", () => {
     const plain: string[] = props.permissions.items.anyOf[0].enum;
     expect([...plain].sort()).toEqual([...PERMISSIONS.plain].sort());
     expect(Object.keys(PERMISSION_LABELS).sort()).toEqual(

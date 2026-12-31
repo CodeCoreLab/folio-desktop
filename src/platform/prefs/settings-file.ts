@@ -15,7 +15,7 @@ import type { UserThemeMeta } from "./settings-values";
  * computer's own only for the same server as it is set up here.
  */
 
-const FORMAT = "textus-settings";
+const FORMAT = "folio-settings";
 
 /** Never leave this computer: they name its folders and network, or what
  *  it has already been through. */
@@ -23,7 +23,7 @@ const DEVICE_SETTINGS = [
   "agentWorkspaceRoot",
   "onboardingShown",
   "languageChosen",
-  "textusAiResumeAt",
+  "folioAiResumeAt",
   "proxyType",
   "proxyHost",
   "proxyPort",
@@ -131,7 +131,7 @@ function themeCssOf(value: unknown): ThemeCss {
 }
 
 /** The settings a file holds, over `current` where it says nothing, and the
- *  theme CSS to save; null for a file that isn't Textus settings. */
+ *  theme CSS to save; null for a file that isn't Folio settings. */
 export function settingsFromFile(
   text: string,
   current: Settings,

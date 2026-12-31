@@ -120,7 +120,7 @@ function useQuickAsk(
 }
 
 /**
- * One tab's editor and Textus AI's chats: their proposals, what each chat
+ * One tab's editor and Folio AI's chats: their proposals, what each chat
  * is told of the document, the quoted selection, and the docked panel.
  */
 export function useEditorChat({

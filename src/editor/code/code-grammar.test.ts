@@ -7,7 +7,7 @@ import {
 } from "./code-grammar";
 import { unsafePattern } from "./pattern-safety";
 
-/** catvinci.cisco-ios's cisco.json, its rules' patterns verbatim. */
+/** codecorelab.cisco-ios's cisco.json, its rules' patterns verbatim. */
 const CISCO = [
   "^\\s*!.*",
   "\\b(?:description|remark)\\s.*",

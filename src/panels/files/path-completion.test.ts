@@ -40,7 +40,7 @@ describe("a target lists the folder's files by their path from the document", ()
     ]);
   });
 
-  it("each path escaped as Textus writes link paths, found as typed either way", () => {
+  it("each path escaped as Folio writes link paths, found as typed either way", () => {
     const [spaced] = targetItems(files, "/v", "/v/notes/Today.md", "image");
     expect(spaced.insert).toBe("(../assets/a%20b.png");
     expect(spaced.keywords).toBe("../assets/a%20b.png");

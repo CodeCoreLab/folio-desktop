@@ -4,7 +4,7 @@ import katexCss from "katex/dist/katex.min.css?raw";
  * KaTeX's stylesheet with its fonts inside it, as data: URLs: for a page
  * that can't load the app's own files (a plugin's frame) and for a saved
  * file that must show formulas offline. Only the woff2 faces; every engine
- * Textus runs on reads them. Made once, when first asked.
+ * Folio runs on reads them. Made once, when first asked.
  */
 const FONTS = import.meta.glob<string>(
   "/node_modules/katex/dist/fonts/*.woff2",

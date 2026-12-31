@@ -1,12 +1,12 @@
-# 参与 Textus
+# 参与 Folio
 
-谢谢你愿意帮忙。Textus 由 CatVinci Studio 的几个人维护，每一个外部的修复和想法都很重要。用中文或英文联系我们都可以（[English](CONTRIBUTING.md)）。
+谢谢你愿意帮忙。Folio 由 CodeCoreLab 的几个人维护，每一个外部的修复和想法都很重要。用中文或英文联系我们都可以（[English](CONTRIBUTING.md)）。
 
 ## 从哪里开始
 
-- **适合上手的 issue：** [good first issue](https://github.com/CatVinci-Studio/Textus/issues?q=is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee) 和 [help wanted](https://github.com/CatVinci-Studio/Textus/issues?q=is%3Aopen+label%3A%22help+wanted%22+no%3Aassignee)，先挑还没人认领的。在 issue 下评论 `/take` 认领（同时只能认领一个），机器人会把它分配给你。7 天内开一个草稿 PR；14 天没有动静会自动释放给别人。评论 `/untake` 可以主动放弃。
+- **适合上手的 issue：** [good first issue](https://github.com/CodeCoreLab/folio-desktop/issues?q=is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee) 和 [help wanted](https://github.com/CodeCoreLab/folio-desktop/issues?q=is%3Aopen+label%3A%22help+wanted%22+no%3Aassignee)，先挑还没人认领的。在 issue 下评论 `/take` 认领（同时只能认领一个），机器人会把它分配给你。7 天内开一个草稿 PR；14 天没有动静会自动释放给别人。评论 `/untake` 可以主动放弃。
 - **翻译：** 见 [docs/dev/translating.md](docs/dev/translating.md)。
-- **想加新功能？** 先想想能不能做成插件：大多数新功能，以及所有接入外部服务的功能，都应该放在 [textus-plugins](https://github.com/CatVinci-Studio/textus-plugins)，而不是改 App。[路线图](ROADMAP.zh.md) 里是接下来的计划。
+- **想加新功能？** 先想想能不能做成插件：大多数新功能，以及所有接入外部服务的功能，都应该放在 [folio-plugins](https://github.com/CatVinci-Studio/textus-plugins)，而不是改 App。[路线图](ROADMAP.zh.md) 里是接下来的计划。
 - **修 bug：** 直接提 PR。**给 App 加功能：** 先开 issue，商量好再动手。
 
 改错字、修死链这类小改动不用开 issue，也不用认领。
@@ -16,14 +16,14 @@
 需要 [Node.js](https://nodejs.org) 22 以上（见 `.nvmrc`）、用 rustup 安装的 [Rust](https://rustup.rs)（`src-tauri/rust-toolchain.toml` 会自动选版本），以及各平台的编译工具：macOS 装 Xcode Command Line Tools；Windows 装 "Desktop development with C++"；Debian/Ubuntu 运行 `sudo apt install libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf`。
 
 ```sh
-git clone https://github.com/CatVinci-Studio/Textus.git
-cd Textus
+git clone https://github.com/CodeCoreLab/folio-desktop.git
+cd Folio
 npm install
 npm run tauri dev   # 完整的 App，前端热更新
 npm run dev         # 只有前端，http://localhost:1420，后端是模拟的
 ```
 
-官方插件从旁边一个名为 `textus-plugins` 的 [textus-plugins](https://github.com/CatVinci-Studio/textus-plugins) 检出目录读取（或用 `TEXTUS_PLUGINS_DIR` 指定），在里面先运行一次 `npm ci`。所有开发文档见 [docs/README.md](docs/README.md)，目录结构见 [architecture.md](docs/dev/architecture.md)。
+官方插件从旁边一个名为 `folio-plugins` 的 [folio-plugins](https://github.com/CatVinci-Studio/textus-plugins) 检出目录读取（或用 `FOLIO_PLUGINS_DIR` 指定），在里面先运行一次 `npm ci`。所有开发文档见 [docs/README.md](docs/README.md)，目录结构见 [architecture.md](docs/dev/architecture.md)。
 
 ## 提交前
 

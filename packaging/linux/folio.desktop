@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Folio
+Comment=Integrated Writing Environment, designed for professional writing
+Exec=folio %F
+Icon=folio
+StartupWMClass=folio
+Terminal=false
+Categories=Utility;TextEditor;
+MimeType=text/markdown;text/x-markdown;

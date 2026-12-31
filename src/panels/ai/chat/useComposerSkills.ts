@@ -84,7 +84,7 @@ export function useComposerSkills({
   return {
     skills,
     available,
-    // An agent's commands are its own: none of Textus's recent ones.
+    // An agent's commands are its own: none of Folio's recent ones.
     recent: agent ? [] : recent,
     /** Read again after a skill was used, for the menu's Recent group. */
     refreshRecent: () => setRecent(recentSkills()),

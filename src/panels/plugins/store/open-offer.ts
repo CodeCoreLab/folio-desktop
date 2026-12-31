@@ -78,7 +78,7 @@ export async function offerPluginToOpen(
   const item = catalogEditorFor(path, catalog.items);
   if (!item) return "none";
   const record = pluginRecord(item.id);
-  // Installed but unable to switch on here (it needs a newer Textus): no
+  // Installed but unable to switch on here (it needs a newer Folio): no
   // offer that can't be kept.
   if (record && !canSwitch(record.status)) return "none";
   const installed = !!record;
@@ -131,7 +131,7 @@ export async function offerForContent(content: string, t: Strings) {
   if ((await showPluginCard(request)) === "install") await takeUp(request, t);
 }
 
-/** textus.offerPlugin, with the market catalog and the suggestion card. */
+/** folio.offerPlugin, with the market catalog and the suggestion card. */
 export const offerPlugin = pluginOffer({
   official: async (id) => {
     await loadCatalog().catch(() => {});

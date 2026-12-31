@@ -8,13 +8,13 @@ import { isDesktopApp } from "../../../platform/capabilities";
 import { runAppCommand } from "../../../ui/registry/commands";
 import { links } from "../../../platform/ipc";
 import appIcon from "../../../../src-tauri/icons/128x128@2x.png";
-import { useShareTextus } from "./about";
+import { useShareFolio } from "./about";
 
-/** About's head: Textus and its version, passing it on, and checking for
+/** About's head: Folio and its version, passing it on, and checking for
  *  updates. */
 export function AboutCard({ t, checkUpdates = false }: SettingsPageProps) {
   const [version, setVersion] = useState("");
-  const { copied, share } = useShareTextus(t);
+  const { copied, share } = useShareFolio(t);
   useEffect(() => {
     appVersion()
       .then(setVersion)
@@ -27,9 +27,9 @@ export function AboutCard({ t, checkUpdates = false }: SettingsPageProps) {
           the two don't fit side by side. */}
       <div className="settings-about-card-main">
         <div className="settings-about-card-text">
-          <div className="settings-about-card-name">Textus</div>
+          <div className="settings-about-card-name">Folio</div>
           <div className="settings-about-card-version">{version}</div>
-          {/* Passing Textus on, then starring it. */}
+          {/* Passing Folio on, then starring it. */}
           <div className="settings-about-card-links">
             <button
               type="button"
@@ -83,7 +83,7 @@ export function HelpLinks({
   );
 }
 
-/** Last: where Textus lives and who made it. */
+/** Last: where Folio lives and who made it. */
 export function AboutLinks({ t, openHelp }: SettingsPageProps) {
   return (
     <p className="settings-about-links">

@@ -14,7 +14,7 @@ type PathTools = {
   normalize(path: string): string;
 };
 
-type Textus = {
+type Folio = {
   path: PathTools;
   files: { onDidSave: (fn: () => void) => { dispose(): void } };
   views: {
@@ -46,7 +46,7 @@ type Textus = {
 // What the plugin's code sends the app, and how the app answers a call.
 let sent: [string, unknown][] = [];
 let answer: (method: string, params: unknown) => Promise<unknown>;
-let textus: Textus;
+let folio: Folio;
 // What the app may call in the plugin.
 let handlers: Record<
   string,
@@ -67,11 +67,11 @@ beforeAll(() => {
   window.dispatchEvent(
     new MessageEvent("message", {
       source: window.parent,
-      data: { textus: "init", env: {} },
+      data: { folio: "init", env: {} },
       ports: [new MessageChannel().port1],
     }),
   );
-  textus = scope.textus as Textus;
+  folio = scope.folio as Folio;
 });
 
 beforeEach(() => {
@@ -85,8 +85,8 @@ it("tells the plugin's log when a permission refuses an event or a provider", as
       throw new Error("acme.x was not granted files.read");
     return null;
   };
-  textus.files.onDidSave(() => {});
-  const hover = textus.editor.registerHover({ provideHover: () => null });
+  folio.files.onDidSave(() => {});
+  const hover = folio.editor.registerHover({ provideHover: () => null });
   await new Promise((r) => setTimeout(r, 0));
   expect(sent.filter(([m]) => m === "log")).toHaveLength(2);
   expect(sent[0][1]).toEqual({
@@ -100,7 +100,7 @@ it("tells the plugin's log when a permission refuses an event or a provider", as
     return null;
   };
   hover.dispose();
-  const block = textus.editor.registerBlockType("box", {
+  const block = folio.editor.registerBlockType("box", {
     label: "Box",
     insert: () => {},
   });
@@ -127,7 +127,7 @@ const completionAsk = {
 
 it("hands a completion provider the code block's language", async () => {
   let asked: object | null = null;
-  textus.editor.registerCompletion("acme.py", {
+  folio.editor.registerCompletion("acme.py", {
     provideCompletions: (context) => {
       asked = context;
       return [];
@@ -141,7 +141,7 @@ it("hands a completion provider the code block's language", async () => {
 
 it("hands a completion provider the call's own signal: called off, it stops", async () => {
   let given: AbortSignal | null = null;
-  textus.editor.registerCompletion("acme.py", {
+  folio.editor.registerCompletion("acme.py", {
     provideCompletions: ({ signal }: { signal?: AbortSignal }) => {
       given = signal ?? null;
       return new Promise((resolve) => setTimeout(() => resolve([]), 5));
@@ -162,8 +162,8 @@ it("hands hover, outline and marks providers the call's signal: called off, they
     given.push(context?.signal);
     return null;
   };
-  // cast: these three take providers this test's Textus type leaves out.
-  const editor = textus.editor as unknown as Record<
+  // cast: these three take providers this test's Folio type leaves out.
+  const editor = folio.editor as unknown as Record<
     string,
     (p: object) => { dispose(): void }
   >;
@@ -199,7 +199,7 @@ it("stops a fetch whose signal aborts, in the app too", async () => {
     );
   };
   const stop = new AbortController();
-  const fetched = textus.net.fetch("https://example.com/", {
+  const fetched = folio.net.fetch("https://example.com/", {
     signal: stop.signal,
   });
   stop.abort();
@@ -208,12 +208,12 @@ it("stops a fetch whose signal aborts, in the app too", async () => {
   expect(sent).toEqual([["net.cancel", { cancelId: asked.cancelId }]]);
   // Aborted before it starts: never sent.
   await expect(
-    textus.net.fetch("https://example.com/", { signal: stop.signal }),
+    folio.net.fetch("https://example.com/", { signal: stop.signal }),
   ).rejects.toMatchObject({ name: "AbortError" });
   // A question to the AI model stops the same way.
   sent = [];
   const answering = new AbortController();
-  const streamed = textus.ai.stream({ prompt: "hi" }, () => {}, {
+  const streamed = folio.ai.stream({ prompt: "hi" }, () => {}, {
     signal: answering.signal,
   });
   answering.abort();
@@ -222,7 +222,7 @@ it("stops a fetch whose signal aborts, in the app too", async () => {
 });
 
 it('works paths out in the frame, with "/" on every system', () => {
-  const p = textus.path;
+  const p = folio.path;
   expect(p.join("notes", "daily/", "../2026-11-16.md")).toBe(
     "notes/2026-11-16.md",
   );
@@ -234,7 +234,7 @@ it('works paths out in the frame, with "/" on every system', () => {
   expect(p.basename("notes/a.md")).toBe("a.md");
   expect(p.basename("notes/a.md", ".md")).toBe("a");
   expect(p.extname("notes/a.tar.gz")).toBe(".gz");
-  expect(p.extname("notes/.textus")).toBe("");
+  expect(p.extname("notes/.folio")).toBe("");
   expect(p.relative("notes/daily", "notes/ideas/a.md")).toBe("../ideas/a.md");
   expect(p.relative("notes", "notes")).toBe(".");
   // A provider's address keeps its "scheme://host/" as its root.
@@ -273,7 +273,7 @@ describe("a view asked before its plugin registered it", () => {
   it("is filled once the plugin registers it, not refused", async () => {
     const asked = ask("acme.late", Date.now() + 1000);
     const filled: unknown[] = [];
-    textus.views.registerWebview("acme.late", {
+    folio.views.registerWebview("acme.late", {
       resolve: (view) => filled.push(view),
     });
     await asked;

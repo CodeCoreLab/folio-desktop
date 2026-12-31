@@ -10,7 +10,7 @@ export interface FileMark {
   created?: boolean;
 }
 
-/** Where the marks come from: a feature that changes files (Textus AI)
+/** Where the marks come from: a feature that changes files (Folio AI)
  *  provides them; with none, no row is marked. */
 interface FileMarks {
   subscribe: (listener: () => void) => () => void;

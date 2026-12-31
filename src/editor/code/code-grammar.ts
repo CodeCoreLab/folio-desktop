@@ -71,7 +71,7 @@ function compileRule(rule: unknown, flags: string): GrammarRule | string {
   }
 }
 
-/** The grammar in a plugin's JSON file. A rule Textus can't use is left
+/** The grammar in a plugin's JSON file. A rule Folio can't use is left
  *  out and said in `problems`; the others still colour. */
 export function compileGrammar(json: unknown): {
   grammar: Grammar;

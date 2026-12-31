@@ -162,9 +162,9 @@ export const fs = {
   ...documentCommands,
   /** How the folder of a document (or a folder) is written, whichever app
    *  made it: links, pictures, line breaks, templates, daily notes. Read
-   *  only; a field no app sets is left to Textus's settings. */
+   *  only; a field no app sets is left to Folio's settings. */
   folderConventions: (path: string) => volumeOf(path).conventions(path),
-  /** A project's .textus/settings.json as a whole, comments allowed; {}
+  /** A project's .folio/settings.json as a whole, comments allowed; {}
    *  when there is none. */
   projectSettings: (root: string) => volumeOf(root).projectSettings(root),
   /** The plugins' folder convention readers in this window. */
@@ -310,7 +310,7 @@ export const keptForDocuments = {
 };
 
 /** What the writer keeps on a document, as JSON: their notes (in its
- *  project's .textus/ when it is in one, this window's folder counting),
+ *  project's .folio/ when it is in one, this window's folder counting),
  *  or the changes they track. */
 export const ownNotes = {
   read: (path: string, part: "notes" | "revisions") =>

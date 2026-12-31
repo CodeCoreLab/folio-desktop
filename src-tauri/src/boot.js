@@ -11,8 +11,8 @@
 //    second copies.
 //
 // Plain JavaScript with no imports: it is injected as a string.
-window.__textusBoot = function (boot, themeCss) {
-  delete window.__textusBoot;
+window.__folioBoot = function (boot, themeCss) {
+  delete window.__folioBoot;
   // Only the app's own pages get the settings: the script runs on every
   // page load in the window, wherever it has been sent.
   var at = window.location;
@@ -32,7 +32,7 @@ window.__textusBoot = function (boot, themeCss) {
   // (src/platform/native-viewport.ts).
   function systemSize() {
     var sizes = tables.uiSystemSizes || {};
-    var told = window.__textusNative;
+    var told = window.__folioNative;
     if (!told || !told.fontScale) return null;
     var android = /android/i.test(navigator.userAgent);
     var bounds = android ? sizes.android : sizes.ios;
@@ -192,7 +192,7 @@ window.__textusBoot = function (boot, themeCss) {
           },
         );
       }
-      addStyle("textus-custom-theme", css);
+      addStyle("folio-custom-theme", css);
       // The app's own colours (sidebar, background, accents) as the
       // frontend last derived them from this stylesheet in this appearance
       // - applyThemeChrome() in src/ui/tokens/palette.ts, which needs a
@@ -208,13 +208,13 @@ window.__textusBoot = function (boot, themeCss) {
         chrome.sourceLength === source.length &&
         typeof chrome.css === "string"
       )
-        addStyle("textus-imported-chrome", chrome.css);
+        addStyle("folio-imported-chrome", chrome.css);
     }
     if (settings.customCss && String(settings.customCss).trim()) {
-      addStyle("textus-user-css", String(settings.customCss));
+      addStyle("folio-user-css", String(settings.customCss));
       // promoteCustomProperties() in src/ui/theme/imported-theme.ts: the user's `--*`
       // beat the imported chrome's !important ones.
-      var userSheet = document.getElementById("textus-user-css").sheet;
+      var userSheet = document.getElementById("folio-user-css").sheet;
       if (userSheet) promote(userSheet.cssRules);
     }
   }

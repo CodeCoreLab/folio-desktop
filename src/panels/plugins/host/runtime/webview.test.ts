@@ -28,14 +28,14 @@ it("keeps what the plugin sent before the page listens, and logs its errors", as
   window.dispatchEvent(
     new MessageEvent("message", {
       source: window.parent,
-      data: { textus: "init" },
+      data: { folio: "init" },
       ports: [new MessageChannel().port1],
     }),
   );
   // A page that listens only for DOM messages keeps no more than a few.
   for (let i = 0; i < 200; i++) handlers.message({ message: i });
   handlers.message({ message: "early" });
-  const page = scope.textus as Page;
+  const page = scope.folio as Page;
   const got: unknown[] = [];
   page.onDidReceiveMessage((m) => got.push(m));
   handlers.message({ message: "later" });
@@ -148,13 +148,13 @@ it("applies a view at once: its theme rewritten only when changed, its zoom, and
   window.dispatchEvent(
     new MessageEvent("message", {
       source: window.parent,
-      data: { textus: "init", view },
+      data: { folio: "init", view },
       ports: [new MessageChannel().port1],
     }),
   );
   // What it sent before it was connected has gone.
   await new Promise((r) => setTimeout(r, 0));
-  const theme = document.getElementById("textus-theme")!;
+  const theme = document.getElementById("folio-theme")!;
   const rewrites: number[] = [];
   new MutationObserver(() => rewrites.push(1)).observe(theme, {
     childList: true,
@@ -162,7 +162,7 @@ it("applies a view at once: its theme rewritten only when changed, its zoom, and
   sent.length = 0;
   tall = 150;
   // A page lays itself out as it is told, before it is measured.
-  const page = scope.textus as {
+  const page = scope.folio as {
     view: { zoom: number; scale: number; ratio: number };
     onDidChangeView: (fn: (v: { zoom: number }) => void) => void;
     onWillClose: (fn: () => void) => void;
@@ -189,7 +189,7 @@ it("applies a view at once: its theme rewritten only when changed, its zoom, and
   expect(sent[1]).toEqual(["height", { height: 150, full: 150, seq: 3 }]);
   // The width its content needs, said once per change; null lets go.
   sent.length = 0;
-  const widths = scope.textus as {
+  const widths = scope.folio as {
     setContentWidth: (width: number | null) => void;
   };
   widths.setContentWidth(812.4);

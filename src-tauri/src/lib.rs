@@ -202,9 +202,9 @@ fn desktop_setup(
     #[cfg(target_os = "macos")]
     crate::commands::traffic_lights::watch(app.handle());
     // Plugins' jobs and notifications: before the links, one of which may be
-    // a notification's click that started Textus.
+    // a notification's click that started Folio.
     schedule::start(app.handle());
-    // textus:// links for plugins.
+    // folio:// links for plugins.
     plugin_links::listen(app.handle());
     // What the launch opens (launch_opens, decided before the main window).
     launch::queue_launch(app.handle(), opens);
@@ -239,7 +239,7 @@ pub fn run() {
     let builder = tauri::Builder::default();
     // Windows and Linux would start a new process per opened file. Must be the
     // first plugin: a second launch hands over its argv and exits. Release builds
-    // only, so a dev build can run beside an installed Textus.
+    // only, so a dev build can run beside an installed Folio.
     #[cfg(all(any(windows, target_os = "linux"), not(debug_assertions)))]
     let builder = builder.plugin(tauri_plugin_single_instance::init(|app, argv, cwd| {
         let paths = paths_from_argv(argv, std::path::Path::new(&cwd));
@@ -270,7 +270,7 @@ pub fn run() {
         .manage(PendingOpenPaths(Mutex::new(Vec::new())));
     // Document access outside the app's own folder.
     #[cfg(mobile)]
-    let builder = builder.plugin(tauri_plugin_textus_files::init());
+    let builder = builder.plugin(tauri_plugin_folio_files::init());
     #[cfg(desktop)]
     let builder = desktop_builder(builder);
     builder
@@ -353,7 +353,7 @@ pub fn run() {
                     crate::editor_windows::reopen_without_windows(app_handle);
                 }
                 // Finder "Open With" arrives as an Apple open-documents event (never argv);
-                // iOS delivers "Open in Textus" the same way.
+                // iOS delivers "Open in Folio" the same way.
                 #[cfg(any(target_os = "macos", target_os = "ios"))]
                 if let tauri::RunEvent::Opened { urls } = event {
                     open_urls(app_handle, urls);

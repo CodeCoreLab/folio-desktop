@@ -109,7 +109,7 @@ function imageTag(tag: string): string {
   return `![${alt}](${src}${title})${width ? `{width=${width}}` : ""}`;
 }
 
-/** A Markdown image with Textus's size or turn in its title, or
+/** A Markdown image with Folio's size or turn in its title, or
  *  Obsidian's size in its alt, as pandoc writes a width; any other as is. */
 function sizedImage(
   whole: string,
@@ -151,9 +151,9 @@ function rewriteText(text: string, options: PandocRewrite): string {
           ? "\\:"
           : whole;
       }
-      if (cite) return options.citations ? `\`${cite}\`{=textuscite}` : whole;
+      if (cite) return options.citations ? `\`${cite}\`{=foliocite}` : whole;
       if (mark) return `[${rewriteText(mark, options)}]{.mark}`;
-      if (sup) return `[${bracketsEscaped(sup)}]{.textus-sup}`;
+      if (sup) return `[${bracketsEscaped(sup)}]{.folio-sup}`;
       // As the editor reads it (editor-core-syntax): a subscript after a
       // letter or digit, then a strikethrough or the tildes as written,
       // which pandoc, reading `~x~` as a subscript, gets escaped.
@@ -163,7 +163,7 @@ function rewriteText(text: string, options: PandocRewrite): string {
         mode === "strikethrough"
           ? afterWord && !/\s/.test(tilde)
           : mode === "subscript" && afterWord && SUBSCRIPT_TEXT.test(tilde);
-      if (subscript) return `[${bracketsEscaped(tilde)}]{.textus-sub}`;
+      if (subscript) return `[${bracketsEscaped(tilde)}]{.folio-sub}`;
       return mode === "strikethrough" ? `~~${tilde}~~` : `\\~${tilde}\\~`;
     },
   );
@@ -181,7 +181,7 @@ function dollarMath(span: string, next: string): string {
   // close in Pandoc's form, so it reads as written.
   if (!formula) return "";
   if (/(?:^|[^\\])(?:\\\\)*\\$/.test(formula)) return literal(span);
-  const digit = /\d/.test(next) ? "` `{=textus}" : "";
+  const digit = /\d/.test(next) ? "` `{=folio}" : "";
   return `$${formula.replace(/(?<!\\)\$/g, "\\$")}$${digit}`;
 }
 

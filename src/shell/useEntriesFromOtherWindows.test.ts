@@ -20,7 +20,7 @@ vi.mock("../platform/storage/boot", () => ({
 it("follows a move made in another window, not one made here", () => {
   const follow = vi.fn();
   const trashed = vi.fn();
-  window.addEventListener("textus:entry-trashed", trashed);
+  window.addEventListener("folio:entry-trashed", trashed);
   renderHook(() => useEntriesFromOtherWindows(follow));
   heard.fire!({ from: "main", moved: ["/w/a.md", "/w/b.md"], trashed: null });
   expect(follow).not.toHaveBeenCalled();

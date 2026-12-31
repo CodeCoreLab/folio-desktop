@@ -5,7 +5,7 @@ import {
   canSetDefaultEditor,
   canTrashFiles,
   canUseWindows,
-  hasTextusAi,
+  hasFolioAi,
   isDesktopApp,
 } from "../../capabilities";
 import { UPDATE_CHANNELS } from "../../update-channel";
@@ -58,12 +58,12 @@ export const ADVANCED = [
   toggle("enableChatHistory", true, {
     ...privacy("chat-history"),
     title: "privacyChatHistoryToggle",
-    when: () => hasTextusAi,
+    when: () => hasFolioAi,
   }),
   row({
     ...privacy("chat-history"),
     custom: "clearChatHistory",
-    when: () => hasTextusAi,
+    when: () => hasFolioAi,
   }),
   row({ ...privacy("data"), custom: "clearDrafts" }),
   row({

@@ -52,10 +52,10 @@ const paragraphCounts = new BoundedCache<string, readonly [number, number]>({
   weigh: (text) => 64 + text.length * 2,
 });
 
-/** An image's turn or width kept in its title (`{textus-rotate=90}`,
+/** An image's turn or width kept in its title (`{folio-rotate=90}`,
  *  images/image-rotation.ts): layout, not words. */
 const IMAGE_TITLE_METADATA =
-  /\{(?:\s*(?:textus|levis)-(?:width|rotate)=[^\s}]*)+\s*\}/g;
+  /\{(?:\s*(?:folio|levis)-(?:width|rotate)=[^\s}]*)+\s*\}/g;
 
 /** A paragraph's words and characters. */
 function countParagraph(text: string): readonly [number, number] {

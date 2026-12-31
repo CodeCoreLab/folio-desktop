@@ -117,7 +117,7 @@ export function DocumentIslands({
   lang: Lang;
   t: Strings;
 }) {
-  // Files Textus AI changed: their tabs say so.
+  // Files Folio AI changed: their tabs say so.
   const changed = useChangedFiles();
   const marks = useAiFileMarks();
   // Zen shows the tab in use alone; the split waits until Zen ends.

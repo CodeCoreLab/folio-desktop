@@ -1,4 +1,4 @@
-package com.catvinci.textus
+package com.codecorelab.folio
 
 import android.content.res.Configuration
 import android.graphics.drawable.ColorDrawable
@@ -13,7 +13,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.ScriptHandler
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
-import com.catvinci.textus.files.PageChrome
+import com.codecorelab.folio.files.PageChrome
 import org.json.JSONObject
 
 /** The app's own page, where Tauri serves it: the only origin told the
@@ -74,10 +74,10 @@ class MainActivity : TauriActivity(), PageChrome {
   // colours there, and ends at the keyboard, which the web view doesn't
   // make room for itself. It reports no safe area, so the page is told the
   // bars' sizes, the keyboard's height, a hardware keyboard and the font
-  // scale (`window.__textusNative`, read by platform/native-viewport.ts)
-  // whenever one changes (`textus-native`). Nothing is put on the page's
+  // scale (`window.__folioNative`, read by platform/native-viewport.ts)
+  // whenever one changes (`folio-native`). Nothing is put on the page's
   // window for frames to call: what the page asks of the app goes through
-  // the textus-files plugin's commands (PageChrome).
+  // the folio-files plugin's commands (PageChrome).
   override fun onWebViewCreate(webView: WebView) {
     page = webView
     // The page sizes its text by the system's font size itself, as a step
@@ -142,12 +142,12 @@ class MainActivity : TauriActivity(), PageChrome {
    *  as it is now, then told. The page's resize may come before or after
    *  it; the page acts on both. */
   private fun share(webView: WebView) {
-    val state = "window.__textusNative = ${viewState()};"
+    val state = "window.__folioNative = ${viewState()};"
     if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
       startScript?.remove()
       startScript = WebViewCompat.addDocumentStartJavaScript(webView, state, APP_ORIGINS)
     }
-    val told = "window.dispatchEvent(new Event('textus-native'));"
+    val told = "window.dispatchEvent(new Event('folio-native'));"
     // Told only to the app's own page, as the start script is: never to
     // another document the view may hold.
     webView.post {

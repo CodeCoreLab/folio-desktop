@@ -51,7 +51,7 @@ describe("withDeclared", () => {
       name: "One",
       version: "1.0.0",
       publisher: "a",
-      engines: { textus: "^1.3.0" },
+      engines: { folio: "^1.3.0" },
       l10n: { en: { idle: "Idle" } },
       contributes: { statusItems: [{ id: "s", text: "%idle%" }] },
     }),

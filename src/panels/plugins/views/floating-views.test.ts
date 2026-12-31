@@ -13,8 +13,8 @@ import {
 } from "./floating-views";
 
 const pet = {
-  plugin: "catvinci.desk-pet",
-  view: "catvinci.desk-pet.pet",
+  plugin: "codecorelab.desk-pet",
+  view: "codecorelab.desk-pet.pet",
   title: "Desk pet",
   width: 160,
   height: 160,
@@ -49,7 +49,7 @@ describe("floating views", () => {
     expect(floatingSize(showFloating(pet, false))).toEqual([220, 220]);
     closeFloating(pet.view);
     localStorage.setItem(
-      "textus.floatingViews",
+      "folio.floatingViews",
       JSON.stringify({ [pet.view]: { place: "window", scale: 9, open: true } }),
     );
     expect(floatingSize(showFloating(pet, false))).toEqual([246, 246]);

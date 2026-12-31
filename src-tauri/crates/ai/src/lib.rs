@@ -39,20 +39,20 @@ pub mod web;
 pub mod web_asset;
 pub mod workspace;
 
-/// The settings.json field of the Enable Textus AI master switch. Missing
+/// The settings.json field of the Enable Folio AI master switch. Missing
 /// means on.
-pub const TEXTUS_AI_SETTING: &str = "textusAi";
+pub const FOLIO_AI_SETTING: &str = "folioAi";
 
-/// What a request to an AI service is refused with while Textus AI is off.
-pub const TEXTUS_AI_OFF: &str = "textus-ai-off";
+/// What a request to an AI service is refused with while Folio AI is off.
+pub const FOLIO_AI_OFF: &str = "folio-ai-off";
 
-/// Refuses a command that would send something to an AI service while Textus
+/// Refuses a command that would send something to an AI service while Folio
 /// AI is off. The frontend checks too; this is the backstop.
 pub fn ensure_on() -> Result<(), String> {
-    if ::files::settings::read_flag(TEXTUS_AI_SETTING) {
+    if ::files::settings::read_flag(FOLIO_AI_SETTING) {
         Ok(())
     } else {
-        Err(TEXTUS_AI_OFF.to_string())
+        Err(FOLIO_AI_OFF.to_string())
     }
 }
 
@@ -80,15 +80,15 @@ pub fn outside_tool_result(text: String, most: usize) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::TEXTUS_AI_SETTING;
+    use super::FOLIO_AI_SETTING;
     use serde_json::json;
 
     #[test]
-    fn textus_ai_is_off_only_when_switched_off() {
+    fn folio_ai_is_off_only_when_switched_off() {
         use ::files::settings::flag;
-        assert!(!flag(Some(json!(false)), TEXTUS_AI_SETTING));
-        assert!(flag(Some(json!(true)), TEXTUS_AI_SETTING));
+        assert!(!flag(Some(json!(false)), FOLIO_AI_SETTING));
+        assert!(flag(Some(json!(true)), FOLIO_AI_SETTING));
         // Saved by a build from before the switch: on.
-        assert!(flag(None, TEXTUS_AI_SETTING));
+        assert!(flag(None, FOLIO_AI_SETTING));
     }
 }

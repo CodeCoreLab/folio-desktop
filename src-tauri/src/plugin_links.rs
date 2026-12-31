@@ -1,7 +1,7 @@
-//! `textus://` links as the operating system hands them over: each goes to
+//! `folio://` links as the operating system hands them over: each goes to
 //! the plugins (`plugins::uri`).
 
-/// Listens for links from the operating system, and takes the one Textus
+/// Listens for links from the operating system, and takes the one Folio
 /// was started with.
 #[cfg(desktop)]
 pub fn listen(app: &tauri::AppHandle) {

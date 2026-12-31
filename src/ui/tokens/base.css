@@ -115,8 +115,8 @@
   --font-sans:
     var(--ui-chosen-font, var(--font-cjk-punct)), var(--font-cjk-punct),
     var(--font-apple-system), "SF Pro Text", var(--font-text-sans), sans-serif;
-  /* The name "Textus" where the app shows it as a mark: a serif, as
-     CatVinci's own type (macOS's New York via ui-serif first). */
+  /* The name "Folio" where the app shows it as a mark: a serif, as
+     CodeCoreLab's own type (macOS's New York via ui-serif first). */
   --font-brand:
     ui-serif, "Iowan Old Style", Georgia, "Times New Roman",
     var(--font-cjk-serif), serif;

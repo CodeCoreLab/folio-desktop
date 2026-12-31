@@ -7,9 +7,9 @@ afterEach(closeViews);
 
 const paper = [
   "Text.",
-  "![A green roof](textus-generated:ab12)",
+  "![A green roof](folio-generated:ab12)",
   "*Figure 1. A green roof*",
-  "![Lost](textus-generated:cd34)",
+  "![Lost](folio-generated:cd34)",
   "More.",
 ].join("\n\n");
 

@@ -49,7 +49,7 @@ export interface ReportCrash {
 }
 
 /**
- * What went wrong, in the user's words, with what Textus fills in shown
+ * What went wrong, in the user's words, with what Folio fills in shown
  * below it: sent to be filed as an issue, opened in GitHub's form, or
  * copied for a chat or an email. Nothing leaves without a button pressed.
  */

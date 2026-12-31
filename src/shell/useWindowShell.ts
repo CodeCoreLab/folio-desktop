@@ -5,20 +5,20 @@ import { useTutorialDocumentEvaluation } from "./onboarding/useTutorialDocumentE
 import { useUpdateChecks } from "./app-update";
 import { useZoom } from "./useZoom";
 import { useDraftAutosave } from "../editor/document/draft-autosave";
-import { useTextusAi, useTextusAiResume } from "../panels/ai/TextusAiSwitch";
+import { useFolioAi, useFolioAiResume } from "../panels/ai/FolioAiSwitch";
 import { useTabState } from "./tabs/useTabState";
 import { useSidePanels } from "./frame/useSidePanels";
 import type { PendingClose } from "./close-flow";
 import { useKeepTabs } from "../editor/document/reload-tabs";
 import type { Settings, useSettings } from "../platform/prefs/SettingsContext";
 
-/** Textus AI's switch (picked up again after a restart) and the side
+/** Folio AI's switch (picked up again after a restart) and the side
  *  panels, which show its tab while it is on. */
 function useAiAndPanels(activeTabId: string) {
-  const textusAi = useTextusAi();
-  useTextusAiResume();
-  const panels = useSidePanels(textusAi.on, activeTabId);
-  return { textusAi, panels };
+  const folioAi = useFolioAi();
+  useFolioAiResume();
+  const panels = useSidePanels(folioAi.on, activeTabId);
+  return { folioAi, panels };
 }
 
 /** Update checks on the chosen channel, and the window's zoom. */
@@ -55,7 +55,7 @@ function useDraftKeeping(
 }
 
 /**
- * A window's frame: tabs, the close prompt, Textus AI's switch, side panels,
+ * A window's frame: tabs, the close prompt, Folio AI's switch, side panels,
  * Settings, updates, zoom, the tour and draft recovery.
  */
 export function useWindowShell({
@@ -68,11 +68,11 @@ export function useWindowShell({
   const tabState = useTabState();
   // The one save/discard/cancel prompt.
   const [pendingClose, setPendingClose] = useState<PendingClose | null>(null);
-  const { textusAi, panels } = useAiAndPanels(tabState.activeTabId);
+  const { folioAi, panels } = useAiAndPanels(tabState.activeTabId);
   const settingsOpening = useSettingsOpening(tabState);
   useUpdatesAndZoom(settings, setSettings);
   const { tutorial, evaluateTutorialDocumentChange } = useTutorialTracking(
-    textusAi.on,
+    folioAi.on,
   );
   const { cancelDraftFlushes, draftsRestoredCount, setDraftsRestoredCount } =
     useDraftKeeping(tabState, settings.enableDraftRecovery);
@@ -80,7 +80,7 @@ export function useWindowShell({
     tabState,
     pendingClose,
     setPendingClose,
-    textusAi,
+    folioAi,
     panels,
     settingsOpening,
     tutorial,

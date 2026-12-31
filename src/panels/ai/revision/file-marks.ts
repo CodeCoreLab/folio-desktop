@@ -5,7 +5,7 @@ import {
 import { onChangedFiles, changedFilesNow } from "../chat/file-changes";
 import { aiFileMarksNow, onAiFileMarks } from "./file-revisions";
 
-/** Textus AI's marks on the folder's files, for their rows: what it
+/** Folio AI's marks on the folder's files, for their rows: what it
  *  changed, and what waits for the writer there. */
 export function provideAiFileMarks(): void {
   provideFileMarks({

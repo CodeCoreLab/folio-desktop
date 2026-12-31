@@ -50,7 +50,7 @@ interface CompleteList {
 export type CompletionAnswer = PanelItem[] | CompleteList | null;
 
 export interface CompletionSource {
-  /** "textus.slash", "<plugin>.<completion id>". */
+  /** "folio.slash", "<plugin>.<completion id>". */
   id: string;
   /** "core", or the plugin's id. */
   owner: string;

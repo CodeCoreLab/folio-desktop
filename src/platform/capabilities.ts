@@ -133,7 +133,7 @@ export const canPickFolder = (isDesktopApp && inApp) || isIOSApp;
  *  plugin, platform/scoped-folder.ts). */
 export const canOpenFolder = isDesktopApp || isMobileApp;
 
-/** Settings' "install the `textus` terminal command". */
+/** Settings' "install the `folio` terminal command". */
 export const canInstallCliCommand = isDesktopApp && inApp;
 
 /** Moving files to the Trash: iOS's is the Files app's Recently Deleted. */
@@ -152,10 +152,10 @@ export const hasDocumentsList = isIOSApp;
 /** A tap's light haptic (a tab picked up): both phones' plugins give one. */
 export const canHaptic = isMobileApp;
 
-/** Textus AI at all: not on iOS, which goes through App Review without it.
+/** Folio AI at all: not on iOS, which goes through App Review without it.
  *  Off, the master switch stays off (settings-normalise.ts) and the AI
  *  lessons, Settings page and chat history go with it. */
-export const hasTextusAi = !isIOSApp;
+export const hasFolioAi = !isIOSApp;
 
 /** Signing in to an AI provider (an account, a key, an endpoint of one's
  *  own): a sign-in comes back to a local port and a key is kept by the
@@ -174,5 +174,5 @@ export const canRunExternalAgents = inApp;
 
 /** The first launch's language welcome and guided tour: the playground opens
  *  straight on its sample, in the browser's language, inside a page that
- *  already says what Textus is. */
+ *  already says what Folio is. */
 export const hasFirstRunWelcome = inApp;

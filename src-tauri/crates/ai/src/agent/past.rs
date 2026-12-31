@@ -1,4 +1,4 @@
-//! search_conversations: the user's earlier conversations with Textus AI,
+//! search_conversations: the user's earlier conversations with Folio AI,
 //! searched for words when they refer to one.
 
 use crate::tools::{Access, Run, Tool, EVERY_MODE};

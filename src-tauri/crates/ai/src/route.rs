@@ -9,7 +9,7 @@ use aicompat::providers::{openai_api_key, openai_codex, AgentProvider, Endpoint}
 /// What a request to a provider with no key or sign-in says.
 pub fn not_configured() -> String {
     aicompat::error_kind::tagged(
-        "This provider isn't set up yet - configure it in Settings > Textus AI.",
+        "This provider isn't set up yet - configure it in Settings > Folio AI.",
         Some(aicompat::error_kind::ErrorKind::NotConfigured),
     )
 }

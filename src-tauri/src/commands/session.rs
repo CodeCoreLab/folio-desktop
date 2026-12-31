@@ -107,7 +107,7 @@ fn write_session(windows: &[WindowSession]) {
         return;
     };
     if let Err(e) = crate::json_file::save(&path, windows) {
-        eprintln!("textus: cannot keep the window session: {e}");
+        eprintln!("folio: cannot keep the window session: {e}");
     }
 }
 

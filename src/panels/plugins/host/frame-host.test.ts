@@ -31,7 +31,7 @@ describe("the link to a frame's page", () => {
     loads(frame);
     expect(post).toHaveBeenCalledTimes(1);
     const [message, , ports] = post.mock.calls[0];
-    expect(message).toEqual({ textus: "init", env: { a: 1 } });
+    expect(message).toEqual({ folio: "init", env: { a: 1 } });
     expect(ports).toHaveLength(1);
     expect(await link.ready).toBe(link.endpoint);
     link.close();

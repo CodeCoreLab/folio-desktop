@@ -1,10 +1,10 @@
 // The plugin API (host-runtime.ts joins the parts): its place in the app - the
 // environment, its words, commands, dialogs, layout and views.
 
-// Each namespace a plugin reaches, as textus.d.ts declares them.
-var textus = {};
+// Each namespace a plugin reaches, as folio.d.ts declares them.
+var folio = {};
 
-textus.env = {
+folio.env = {
   get language() {
     return env.language;
   },
@@ -31,7 +31,7 @@ textus.env = {
   onDidCopy: on("copy"),
 };
 
-textus.l10n = {
+folio.l10n = {
   t: function (key) {
     return localized(
       env.l10n || {},
@@ -42,7 +42,7 @@ textus.l10n = {
   },
 };
 
-textus.commands = {
+folio.commands = {
   register: function (id, run) {
     return registerCommand(String(id), run, false);
   },
@@ -63,7 +63,7 @@ textus.commands = {
   },
 };
 
-textus.ui = {
+folio.ui = {
   notice: function (message, options) {
     return call("ui.notice", {
       text: String(message),
@@ -181,7 +181,7 @@ textus.ui = {
   },
 };
 
-textus.layout = {
+folio.layout = {
   open: function (target, options) {
     var location =
       typeof target === "string" ? { path: target } : plain(target);
@@ -234,7 +234,7 @@ textus.layout = {
   onDidChangeActiveTab: on("activeTab"),
   onDidChangeLayout: on("layout"),
   // Which of the window's panels are open: the sidebar (and its tab),
-  // Textus AI's.
+  // Folio AI's.
   panels: function () {
     return call("layout.panels");
   },
@@ -297,7 +297,7 @@ function register(map, id, provider) {
     });
 }
 
-textus.views = {
+folio.views = {
   registerList: function (id, provider) {
     var key = String(id);
     lists.set(key, provider);

@@ -6,10 +6,10 @@ import { expect, it } from "vitest";
 const read = (path: string) =>
   readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
 
-/** What a plugin can call or declare: every method and event of textus.d.ts's
+/** What a plugin can call or declare: every method and event of folio.d.ts's
  *  interfaces, the Api's namespaces, and the manifest's contribution points. */
 function apiNames(): string[] {
-  const dts = read("docs/dev/textus.d.ts");
+  const dts = read("docs/dev/folio.d.ts");
   const names = new Set<string>();
   for (const m of dts.matchAll(/^ {6}(\w+)\??(?:<[^>]*>)?\(/gm))
     names.add(m[1]);
@@ -19,7 +19,7 @@ function apiNames(): string[] {
     .slice(at, dts.indexOf("}", at))
     .matchAll(/^ {6}(\w+)\??:/gm))
     names.add(m[1]);
-  const schema = JSON.parse(read("docs/dev/textus-plugin.schema.json")) as {
+  const schema = JSON.parse(read("docs/dev/folio-plugin.schema.json")) as {
     properties: { contributes: { properties: Record<string, unknown> } };
   };
   for (const key of Object.keys(schema.properties.contributes.properties))
@@ -27,7 +27,7 @@ function apiNames(): string[] {
   return [...names];
 }
 
-it("Create mode's plugin guide names everything textus.d.ts offers", () => {
+it("Create mode's plugin guide names everything folio.d.ts offers", () => {
   const guide = read("src-tauri/crates/ai/src/skills/plugin.md");
   const names = apiNames();
   expect(names.length).toBeGreaterThan(100);

@@ -19,7 +19,7 @@ export type PluginCheck =
   /** A command, tab or view the manifest declares that the code never
    *  registers: its menu item or tab does nothing. */
   | { kind: "unregistered"; id: string }
-  /** A menu item's `when` reads a key Textus doesn't set: it never shows. */
+  /** A menu item's `when` reads a key Folio doesn't set: it never shows. */
   | { kind: "when"; key: string };
 
 /** Timers are the frame's own and fine; anything else on these is the
@@ -67,22 +67,22 @@ export function checkPlugin(
   return checks;
 }
 
-/** `ed = textus.editor` (or `= textus`), declared or assigned, in any
+/** `ed = folio.editor` (or `= folio`), declared or assigned, in any
  *  declarator of a list: a name for a part of the API, not for what a call
  *  of it returns. */
 const VARIABLE =
-  /(?:^|[^\w$.])([\w$]+)\s*=\s*textus((?:\.[\w$]+)*)\s*(?=[;,)\n]|$)/gm;
-/** `{ files, editor: ed } = textus`, or from a part of it. */
+  /(?:^|[^\w$.])([\w$]+)\s*=\s*folio((?:\.[\w$]+)*)\s*(?=[;,)\n]|$)/gm;
+/** `{ files, editor: ed } = folio`, or from a part of it. */
 const DESTRUCTURED =
-  /\{([^{}]*)\}\s*=\s*textus((?:\.[\w$]+)*)\s*(?=[;,)\n]|$)/gm;
+  /\{([^{}]*)\}\s*=\s*folio((?:\.[\w$]+)*)\s*(?=[;,)\n]|$)/gm;
 
-/** `source` with each name it gives a part of `textus` written out in full
- *  (`ed.getText` as `textus.editor.getText`): PERMISSION_CALLS only knows
+/** `source` with each name it gives a part of `folio` written out in full
+ *  (`ed.getText` as `folio.editor.getText`): PERMISSION_CALLS only knows
  *  the written-out calls. A name keeps its meaning across the whole file. */
 function writtenOut(source: string): string {
   const names = new Map<string, string>();
   for (const [, name, path] of source.matchAll(VARIABLE))
-    names.set(name, `textus${path}`);
+    names.set(name, `folio${path}`);
   for (const [, list, path] of source.matchAll(DESTRUCTURED))
     for (const entry of list.split(",")) {
       const [key, name = key] = entry
@@ -90,7 +90,7 @@ function writtenOut(source: string): string {
         .split(":")
         .map((part) => part.trim());
       if (/^[\w$]+$/.test(key) && /^[\w$]+$/.test(name))
-        names.set(name, `textus${path}.${key}`);
+        names.set(name, `folio${path}.${key}`);
     }
   let text = source;
   for (const [name, full] of names)
@@ -110,7 +110,7 @@ function registered(source: string, pluginId: string, id: string): boolean {
   return ['"', "'", "`"].some((q) => source.includes(`${rest}${q}`));
 }
 
-/** The keys the manifest's menu `when` clauses read that Textus never sets. */
+/** The keys the manifest's menu `when` clauses read that Folio never sets. */
 function unknownWhenKeys(manifest: PluginManifest): string[] {
   const keys = new Set<string>();
   for (const items of Object.values(manifest.contributes.menus ?? {}))

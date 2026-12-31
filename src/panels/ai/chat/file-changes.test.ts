@@ -23,7 +23,7 @@ vi.mock("../revision/file-revisions", () => ({
   updateFileRevisions: async () => {},
 }));
 
-describe("files Textus AI wrote", () => {
+describe("files Folio AI wrote", () => {
   it("tell the window (and plugins) of the ones it made", async () => {
     const made: string[] = [];
     const heard = (e: Event) => made.push((e as CustomEvent<string>).detail);

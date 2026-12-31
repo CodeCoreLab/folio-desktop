@@ -1,4 +1,4 @@
-// The editor's interface: what code outside the editor - Textus's own
+// The editor's interface: what code outside the editor - Folio's own
 // assistant, what others add to it - does with a document. It has five
 // parts; whoever is not putting the editor together takes them from here.
 

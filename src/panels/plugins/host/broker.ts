@@ -82,7 +82,7 @@ export interface BrokerDeps {
     args: unknown[],
     caller?: string,
   ): Promise<unknown>;
-  /** textus.offerPlugin, from the plugin `caller`: whether it is on. */
+  /** folio.offerPlugin, from the plugin `caller`: whether it is on. */
   offerPlugin(
     caller: { id: string; name: string },
     request: unknown,
@@ -122,7 +122,7 @@ export class PluginHost {
     readonly info: PluginRuntimeInfo,
     private readonly deps: BrokerDeps,
   ) {
-    // What `textus.env` holds follows the window whether or not the plugin
+    // What `folio.env` holds follows the window whether or not the plugin
     // listens: it is told these as they change, from the start.
     for (const name of ENV_EVENTS)
       this.subscriptions.set(

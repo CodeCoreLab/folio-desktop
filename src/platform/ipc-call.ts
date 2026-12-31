@@ -1,6 +1,6 @@
 import { isDesktopApp } from "./capabilities";
 import { aiRequestsAllowed } from "./ai-gate";
-import { TEXTUS_AI_OFF as AI_OFF } from "./bindings/ai";
+import { FOLIO_AI_OFF as AI_OFF } from "./bindings/ai";
 import { IpcError, type BackendCommand } from "./backend";
 
 /**
@@ -10,7 +10,7 @@ import { IpcError, type BackendCommand } from "./backend";
  */
 
 /** A command that sends something to an AI service, refused here while
- *  Textus AI is off: the backstop for an entry point that missed the switch. */
+ *  Folio AI is off: the backstop for an entry point that missed the switch. */
 export function aiCommand<A extends unknown[], R>(
   run: ((...args: A) => Promise<R>) & Pick<BackendCommand, "command">,
   ...args: A

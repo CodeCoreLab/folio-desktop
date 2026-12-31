@@ -36,7 +36,7 @@ const t = standIn<Parameters<typeof askForRequirements>[1]>({
 describe("what a plugin requires, where", () => {
   beforeEach(() => showConfirm.mockClear());
 
-  it("asks to keep Textus running where there are windows to close", async () => {
+  it("asks to keep Folio running where there are windows to close", async () => {
     windows = true;
     expect(requirementsHere(manifest)).toEqual(manifest.requires);
     await askForRequirements("a.b", t);

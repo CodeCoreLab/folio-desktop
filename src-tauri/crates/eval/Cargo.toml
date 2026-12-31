@@ -3,7 +3,7 @@ name = "eval"
 version = "0.1.0"
 edition = "2021"
 publish = false
-description = "Textus AI checked against real services: every test here is ignored by default, spends money and needs a key"
+description = "Folio AI checked against real services: every test here is ignored by default, spends money and needs a key"
 
 # Only tests: the app never links this crate.
 [dev-dependencies]

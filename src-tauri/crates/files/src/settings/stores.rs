@@ -146,7 +146,7 @@ impl Stores {
         if !patch.is_empty() {
             self.ui_state.patch(&patch);
             if let Err(e) = self.ui_state.flush() {
-                eprintln!("textus: cannot write {}: {e}", self.ui_state.path.display());
+                eprintln!("folio: cannot write {}: {e}", self.ui_state.path.display());
                 return;
             }
         }
@@ -172,7 +172,7 @@ impl Stores {
     pub fn flush_all(&self) {
         for store in [&self.settings, &self.ui_state, &self.clipboard] {
             if let Err(e) = store.flush() {
-                eprintln!("textus: cannot write {}: {e}", store.path.display());
+                eprintln!("folio: cannot write {}: {e}", store.path.display());
             }
         }
         self.chat.flush();

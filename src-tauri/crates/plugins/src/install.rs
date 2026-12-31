@@ -1,4 +1,4 @@
-//! Installing a plugin from a folder or a `.textusplugin` zip, listing and
+//! Installing a plugin from a folder or a `.folioplugin` zip, listing and
 //! uninstalling. A manifest is checked in full
 //! (`manifest::check`) before a plugin is put in place or loaded; listing
 //! reads only its id and version, so Settings can still show what is wrong.
@@ -21,7 +21,7 @@ pub struct InstalledPlugin {
     pub id: String,
     /// Where its files are.
     pub dir: String,
-    /// `textus-plugin.json` as written.
+    /// `folio-plugin.json` as written.
     #[serde(skip)]
     pub text: String,
     /// The manifest read (manifest/read.rs); None when it can't be, with
@@ -30,9 +30,9 @@ pub struct InstalledPlugin {
     pub problem: Option<String>,
     /// Loaded from a folder in developer mode, not copied in.
     pub dev: bool,
-    /// The Textus its `engines.textus` asks for, when not this one; None
+    /// The Folio its `engines.folio` asks for, when not this one; None
     /// when it runs here (catalog/fitting.rs reads the range).
-    pub needs_textus: Option<String>,
+    pub needs_folio: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -70,10 +70,10 @@ pub fn installed(id: String, dir: &Path, text: String, dev: bool) -> InstalledPl
             Err(format!("id \"{}\" is not its folder's, \"{id}\".", m.id))
         }
     });
-    let needs_textus = read
+    let needs_folio = read
         .as_ref()
         .ok()
-        .and_then(|m| fitting::needs_textus(&m.engine, fitting::APP));
+        .and_then(|m| fitting::needs_folio(&m.engine, fitting::APP));
     let (manifest, problem) = match read {
         Ok(m) => (Some(m), None),
         Err(e) => (None, Some(e)),
@@ -85,7 +85,7 @@ pub fn installed(id: String, dir: &Path, text: String, dev: bool) -> InstalledPl
         manifest,
         problem,
         dev,
-        needs_textus,
+        needs_folio,
     }
 }
 
@@ -129,7 +129,7 @@ pub fn plugins_installed() -> Result<Vec<InstalledPlugin>, String> {
     Ok(out)
 }
 
-/// Copies a plugin folder or unpacks a `.textusplugin` into `plugins/<id>/`,
+/// Copies a plugin folder or unpacks a `.folioplugin` into `plugins/<id>/`,
 /// replacing an earlier version. Its switch and grants are left as they were.
 pub async fn plugin_install(path: String) -> Result<InstalledPlugin, String> {
     ::files::runtime::spawn_blocking(move || install_sync(Path::new(&path), Origin::File))
@@ -211,7 +211,7 @@ fn swap_in(new: &Path, target: &Path, aside: &Path) -> Result<(), String> {
     Ok(())
 }
 
-/// A plugin's files as text, by path in the plugin, as Textus AI writes them.
+/// A plugin's files as text, by path in the plugin, as Folio AI writes them.
 #[derive(Deserialize, Debug)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 pub struct PluginFile {
@@ -347,7 +347,7 @@ fn copy_dir(from: &Path, to: &Path, total: &mut u64) -> Result<(), String> {
 fn unzip(file: &Path, to: &Path) -> Result<(), String> {
     let reader = std::fs::File::open(file).map_err(|e| e.to_string())?;
     let mut archive = zip::ZipArchive::new(reader)
-        .map_err(|_| "Not a plugin package (.textusplugin).".to_string())?;
+        .map_err(|_| "Not a plugin package (.folioplugin).".to_string())?;
     let mut total = 0u64;
     for i in 0..archive.len() {
         let mut entry = archive.by_index(i).map_err(|e| e.to_string())?;

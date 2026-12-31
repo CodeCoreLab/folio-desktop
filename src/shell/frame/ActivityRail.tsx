@@ -51,7 +51,7 @@ export function ActivityRail({
   // Settings' gear, where it is among the tabs (not on a phone).
   const foot = tabs.find((tab) => tab.railFoot);
   const footOn = !!foot && sidebarOpen && shownId === foot.id;
-  // Textus's own and the plugins' the user pinned among them, in the tabs'
+  // Folio's own and the plugins' the user pinned among them, in the tabs'
   // order; the rest under the line, scrolling when they don't all fit.
   const pinned = settings.activityRailPinned;
   const above = (id: string) => isOwnTab(id) || pinned.includes(id);

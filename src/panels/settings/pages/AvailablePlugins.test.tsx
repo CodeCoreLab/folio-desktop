@@ -14,13 +14,13 @@ const item = (id: string, extra: object): CatalogItem => ({
   size: 1,
   screenshots: [],
   hasReadme: false,
-  needsTextus: null,
+  needsFolio: null,
   manifest: manifestAsRead({
     id,
     name: id,
     version: "1.0.0",
-    publisher: "catvinci",
-    engines: { textus: ">=1.3.0" },
+    publisher: "codecorelab",
+    engines: { folio: ">=1.3.0" },
     ...extra,
   }),
 });

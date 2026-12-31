@@ -27,7 +27,7 @@ pub(crate) use store::{
 };
 
 /// Researches and outlines a paper on `topic` in the document's project,
-/// kept in `.textus/papers/<id>/`; a paper begun before goes on from what
+/// kept in `.folio/papers/<id>/`; a paper begun before goes on from what
 /// it kept. Stopped like any request, by `ai_cancel` with `request_id`.
 #[tauri::command]
 #[cfg_attr(test, specta::specta)]

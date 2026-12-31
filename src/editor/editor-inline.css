@@ -283,7 +283,7 @@
   overflow: hidden;
 }
 
-/* A README's <picture> of a light and a dark logo: Textus's theme picks
+/* A README's <picture> of a light and a dark logo: Folio's theme picks
    (an explicit one, else the system's), not the browser's own scheme.
    Hidden with !important: image rules elsewhere set their display. */
 :root[data-theme="light"] img[data-scheme="dark"],

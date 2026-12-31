@@ -2,13 +2,13 @@ import { basename, extname } from "../../platform/utils/path";
 import { BUILT_IN_KEEP, type VerbatimRules } from "../markdown/verbatim-rules";
 import { pluginKinds } from "./document-kinds";
 
-/** A file Textus opens as a document, and what of its syntax the editor
+/** A file Folio opens as a document, and what of its syntax the editor
  *  keeps exactly as written (none for plain Markdown and text). */
 interface DocumentType {
   keep: VerbatimRules | null;
 }
 
-/** Textus's own, by extension; a plugin's `documentTypes` add others. */
+/** Folio's own, by extension; a plugin's `documentTypes` add others. */
 const CORE_DOCUMENT_TYPES: Readonly<Record<string, DocumentType>> = {
   md: { keep: null },
   markdown: { keep: null },
@@ -17,7 +17,7 @@ const CORE_DOCUMENT_TYPES: Readonly<Record<string, DocumentType>> = {
   text: { keep: null },
 };
 
-/** The document type of a file name or path, from Textus or a plugin
+/** The document type of a file name or path, from Folio or a plugin
  *  that is on; null for any other file. */
 export function documentTypeOf(name: string | null): DocumentType | null {
   const file = name ? basename(name) : "";

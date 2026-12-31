@@ -11,18 +11,18 @@ const ipc = {
   cachedCatalog: vi.fn(() =>
     Promise.resolve([
       {
-        id: "catvinci.html-view",
+        id: "codecorelab.html-view",
         version: "0.1.3",
         official: true,
         size: 1,
         screenshots: [],
         readme: {},
         manifest: manifestAsRead({
-          id: "catvinci.html-view",
+          id: "codecorelab.html-view",
           name: "HTML",
           version: "0.1.3",
-          publisher: "catvinci",
-          engines: { textus: `>=${APP_VERSION}` },
+          publisher: "codecorelab",
+          engines: { folio: `>=${APP_VERSION}` },
         }),
       },
     ]),

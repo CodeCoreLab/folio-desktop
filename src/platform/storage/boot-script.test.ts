@@ -16,9 +16,9 @@ function boot(
   uiState: Record<string, unknown> = {},
 ) {
   new Function(BOOT_JS)();
-  standIn<{ __textusBoot: (b: unknown, c: unknown) => void }>(
+  standIn<{ __folioBoot: (b: unknown, c: unknown) => void }>(
     window,
-  ).__textusBoot({ rev: 1, label: "main", uiState, settings }, themeCss);
+  ).__folioBoot({ rev: 1, label: "main", uiState, settings }, themeCss);
 }
 
 const text = (id: string) => document.getElementById(id)?.textContent ?? null;
@@ -49,16 +49,16 @@ describe("the boot script and an imported theme", () => {
       light: THEME_CSS,
       dark: "#write thead th { color: rgb(4, 5, 6); }",
     });
-    expect(text("textus-custom-theme")).toBe(
+    expect(text("folio-custom-theme")).toBe(
       "#write tr[data-is-header] th { color: rgb(4, 5, 6); }",
     );
     expect(document.documentElement.getAttribute("data-user-theme")).toBe("");
-    expect(document.head.lastElementChild?.id).toBe("textus-user-css");
+    expect(document.head.lastElementChild?.id).toBe("folio-user-css");
   });
 
   it("puts the chrome colours it remembers for this theme on the first frame", () => {
     boot(mine("light", false), { light: THEME_CSS, dark: null }, remembered());
-    expect(text("textus-imported-chrome")).toBe(CHROME);
+    expect(text("folio-imported-chrome")).toBe(CHROME);
   });
 
   it.each([
@@ -69,7 +69,7 @@ describe("the boot script and an imported theme", () => {
     "keeps chrome colours remembered for %s off the first frame",
     (_name, theme, uiState) => {
       boot(mine(theme, false), { light: THEME_CSS, dark: null }, uiState);
-      expect(text("textus-imported-chrome")).toBeNull();
+      expect(text("folio-imported-chrome")).toBeNull();
     },
   );
 });
@@ -82,9 +82,9 @@ describe("the boot script and the layout", () => {
   ])("puts layout %s on the first frame as %s", (layout, shown) => {
     document.documentElement.removeAttribute("data-layout");
     new Function(BOOT_JS)();
-    standIn<{ __textusBoot: (b: unknown, c: unknown) => void }>(
+    standIn<{ __folioBoot: (b: unknown, c: unknown) => void }>(
       window,
-    ).__textusBoot(
+    ).__folioBoot(
       { settings: { layout }, tables: { layouts: ["islands", "classic"] } },
       null,
     );
@@ -102,9 +102,9 @@ describe("the boot script and the sidebar's text", () => {
   ])("puts sidebarText %s on the first frame as %s", (sidebarText, shown) => {
     document.documentElement.removeAttribute("data-sidebar-text");
     new Function(BOOT_JS)();
-    standIn<{ __textusBoot: (b: unknown, c: unknown) => void }>(
+    standIn<{ __folioBoot: (b: unknown, c: unknown) => void }>(
       window,
-    ).__textusBoot({ settings: { sidebarText }, tables: {} }, null);
+    ).__folioBoot({ settings: { sidebarText }, tables: {} }, null);
     expect(document.documentElement.getAttribute("data-sidebar-text")).toBe(
       shown,
     );
@@ -120,9 +120,9 @@ describe("the boot script and the sidebar's name", () => {
   ])("puts sidebarTitleShown %s on the first frame: %s", (shown, set) => {
     document.documentElement.removeAttribute("data-sidebar-title");
     new Function(BOOT_JS)();
-    standIn<{ __textusBoot: (b: unknown, c: unknown) => void }>(
+    standIn<{ __folioBoot: (b: unknown, c: unknown) => void }>(
       window,
-    ).__textusBoot(
+    ).__folioBoot(
       { settings: { sidebarTitleShown: shown }, tables: {} },
       null,
     );
@@ -154,11 +154,11 @@ describe("the boot script and Interface Size", () => {
         const root = document.documentElement;
         root.removeAttribute("data-ui-size");
         root.style.removeProperty("--ui-text-scale");
-        (window as { __textusNative?: unknown }).__textusNative = {
+        (window as { __folioNative?: unknown }).__folioNative = {
           fontScale,
         };
         new Function(BOOT_JS)();
-        standIn<{ __textusBoot: (b: unknown) => void }>(window).__textusBoot({
+        standIn<{ __folioBoot: (b: unknown) => void }>(window).__folioBoot({
           rev: 1,
           label: "main",
           uiState: {},
@@ -175,6 +175,6 @@ describe("the boot script and Interface Size", () => {
           `${JSON.stringify(settings)} at ${fontScale}`,
         ).toBe(name === "medium" ? null : name);
       }
-    delete (window as { __textusNative?: unknown }).__textusNative;
+    delete (window as { __folioNative?: unknown }).__folioNative;
   });
 });

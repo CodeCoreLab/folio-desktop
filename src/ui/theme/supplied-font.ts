@@ -9,11 +9,11 @@ import type { FontFamily } from "../../platform/bindings/settings";
 import { systemIpc } from "../../platform/ipc";
 import { fileSrc } from "../../platform/file-src";
 
-export const SUPPLIED_FONT_STYLE_ID = "textus-supplied-font";
+export const SUPPLIED_FONT_STYLE_ID = "folio-supplied-font";
 
 let families: Promise<FontFamily[]> | null = null;
 /** Read once per session: the list is a few hundred names and rarely
- *  changes while Textus runs. Shape from Rust's commands/fonts.rs. */
+ *  changes while Folio runs. Shape from Rust's commands/fonts.rs. */
 export function fontFamilies(): Promise<FontFamily[]> {
   // Without the native side (the browser build) there is no list.
   families ??= systemIpc

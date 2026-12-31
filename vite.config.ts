@@ -21,7 +21,7 @@ export default defineConfig(async () => ({
     thirdPartyNotices(),
   ],
   css: { postcss: { plugins: [chromeScale(), docZoom(), colorMixFallback()] } },
-  // The oldest engines Textus runs in. Newer syntax is lowered; APIs and
+  // The oldest engines Folio runs in. Newer syntax is lowered; APIs and
   // CSS aren't.
   build: { target: ["chrome105", "safari16"] },
   // Mermaid's own KaTeX copy would add 260 KB; it uses only renderToString,
@@ -40,14 +40,14 @@ export default defineConfig(async () => ({
       "src-tauri/**",
       ".claude/**",
       ".cache/**",
-      "textus-plugins/**",
+      "folio-plugins/**",
     ],
   },
 
   // Keep Vite from obscuring Rust errors.
   clearScreen: false,
   // Scanned from the app's own pages only. A plugin checkout inside the
-  // project (CI's textus-plugins/) has pages that import textus-resource:
+  // project (CI's folio-plugins/) has pages that import folio-resource:
   // URLs; scanning them failed and pre-bundling was skipped, so the first
   // flow of a run met a mid-test reload.
   optimizeDeps: {

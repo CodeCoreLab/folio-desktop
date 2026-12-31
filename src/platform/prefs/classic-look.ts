@@ -1,7 +1,7 @@
 import { DEFAULT_SETTINGS } from "./settings-table";
 import type { Settings } from "./settings-types";
 
-/** What "Use the look of earlier versions" sets: how Textus looked before 1.4. */
+/** What "Use the look of earlier versions" sets: how Folio looked before 1.4. */
 type Look = NonNullable<Settings["lookBeforeClassic"]>;
 
 const LOOK_KEYS = [

@@ -4,7 +4,7 @@ import type {
   ContextMenuItem,
 } from "../../../ui/controls/ContextMenu";
 
-/** An item of a plugin page's menu (`textus.menu(items, at)`), as the page
+/** An item of a plugin page's menu (`folio.menu(items, at)`), as the page
  *  sends it: untrusted, so read field by field. */
 type PageItem =
   | "separator"

@@ -16,7 +16,7 @@ const README = `# Vim
 - **0.1.0-0.2.4** - The first versions.
 
 <!-- ai-tools -->
-## Tools for Textus AI
+## Tools for Folio AI
 
 - \`vim\`: Presses keys.
 `;

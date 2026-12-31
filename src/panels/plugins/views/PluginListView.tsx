@@ -77,8 +77,8 @@ function defaultSelect(plugin: string, item: PluginListItem) {
 }
 
 /**
- * A plugin's list, drawn by Textus in a sidebar tab or a tab of its own: the
- * plugin gives the items, Textus the look, keys, filter and folding.
+ * A plugin's list, drawn by Folio in a sidebar tab or a tab of its own: the
+ * plugin gives the items, Folio the look, keys, filter and folding.
  */
 export const PluginListPane = memo(function PluginListPane({
   plugin,

@@ -3,7 +3,7 @@
   "cases": [
     {
       "engines": {
-        "textus": ">=1.4.0"
+        "folio": ">=1.4.0"
       },
       "id": "acme.min",
       "name": "Min",
@@ -13,7 +13,7 @@
     {
       "background": "bg.js",
       "engines": {
-        "textus": ">=1.4.0"
+        "folio": ">=1.4.0"
       },
       "id": "acme.bg",
       "main": "main.js",
@@ -23,7 +23,7 @@
     },
     {
       "engines": {
-        "textus": ">=1.4.0"
+        "folio": ">=1.4.0"
       },
       "id": "acme.agent",
       "name": "Agent",
@@ -33,7 +33,7 @@
     },
     {
       "engines": {
-        "textus": ">=1.4.0"
+        "folio": ">=1.4.0"
       },
       "id": "acme.tray",
       "name": "Tray",
@@ -72,7 +72,7 @@
         ]
       },
       "engines": {
-        "textus": ">=1.4.0"
+        "folio": ">=1.4.0"
       },
       "id": "acme.files",
       "name": "Files",
@@ -116,7 +116,7 @@
       "id": "acme.min",
       "l10n": {},
       "name": "Min",
-      "needsTextusAi": false,
+      "needsFolioAi": false,
       "permissions": [],
       "platforms": ["desktop", "ios"],
       "publisher": "acme",
@@ -160,7 +160,7 @@
       "l10n": {},
       "main": ["main.js"],
       "name": "Bg",
-      "needsTextusAi": false,
+      "needsFolioAi": false,
       "permissions": [],
       "platforms": ["desktop"],
       "publisher": "acme",
@@ -202,7 +202,7 @@
       "id": "acme.agent",
       "l10n": {},
       "name": "Agent",
-      "needsTextusAi": false,
+      "needsFolioAi": false,
       "permissions": ["agents"],
       "platforms": ["desktop"],
       "publisher": "acme",
@@ -244,7 +244,7 @@
       "id": "acme.tray",
       "l10n": {},
       "name": "Tray",
-      "needsTextusAi": false,
+      "needsFolioAi": false,
       "permissions": [],
       "platforms": ["desktop"],
       "publisher": "acme",
@@ -310,7 +310,7 @@
       "id": "acme.files",
       "l10n": {},
       "name": "Files",
-      "needsTextusAi": false,
+      "needsFolioAi": false,
       "permissions": [],
       "platforms": ["desktop", "ios"],
       "publisher": "acme",

@@ -25,7 +25,7 @@ import { ImageFolderRow, ImageHostTokenRow } from "./images";
 import { InterfaceTextFold } from "./interface-text";
 import { ClassicLookRow, FileIconThemeRow } from "./look-rows";
 import { McpSection } from "./mcp";
-import { ModelsRows, TextusAiRow } from "./models";
+import { ModelsRows, FolioAiRow } from "./models";
 import { PandocArgsRows } from "./pandoc-args";
 import { ClearChatHistoryRow, ClearDraftsRow } from "./privacy";
 import { ProxySection } from "./proxy";
@@ -60,7 +60,7 @@ export const CUSTOM_ROWS: Record<string, ComponentType<CustomRowProps>> = {
     <ExportFileRow t={t} setting={setting as FileSetting} />
   ),
   pandocArgs: PandocArgsRows,
-  textusAi: TextusAiRow,
+  folioAi: FolioAiRow,
   models: ModelsRows,
   revisionDisplay: RevisionDisplayRow,
   searchService: SearchServiceRow,

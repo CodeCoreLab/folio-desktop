@@ -24,7 +24,7 @@ import { absoluteIn } from "../platform/utils/path";
 import { CLI_EDITOR_WAIT_MS } from "../platform/utils/timing";
 
 /**
- * The `textus` commands a window answers: the command palette, plugins,
+ * The `folio` commands a window answers: the command palette, plugins,
  * themes and export. Rust's listener (src-tauri/src/cli/app.rs) hands them
  * over; plugins' tools and skills it answers itself.
  */
@@ -99,7 +99,7 @@ const commands: Handler = async (request) => {
       })),
     );
   if (verb !== "run" || !id || rest.length > 0)
-    return fail("Usage: textus commands [list | run <id>]", 2);
+    return fail("Usage: folio commands [list | run <id>]", 2);
   const entry = entries.find((e) => entryId(e) === id);
   if (!entry) return fail(`No command '${id}' can run now.`);
   runEntry(entry);
@@ -124,12 +124,12 @@ const theme: Handler = async (request, window) => {
       })),
     );
   if (verb !== "set" || !wanted || rest.length > 0)
-    return fail("Usage: textus theme list | set <id>", 2);
+    return fail("Usage: folio theme list | set <id>", 2);
   const lower = wanted.toLowerCase();
   const found = themes.find(
     (th) => th.id === wanted || th.name.toLowerCase() === lower,
   );
-  if (!found) return fail(`No theme '${wanted}'. See 'textus theme list'.`);
+  if (!found) return fail(`No theme '${wanted}'. See 'folio theme list'.`);
   window().setSettings({ themeId: found.id });
   return ok("");
 };
@@ -154,7 +154,7 @@ const plugin: Handler = async (request) => {
     !["install", "enable", "disable"].includes(verb)
   )
     return fail(
-      "Usage: textus plugin list | install <id or path> | enable <id> | disable <id>",
+      "Usage: folio plugin list | install <id or path> | enable <id> | disable <id>",
       2,
     );
   if (verb === "install") {
@@ -182,7 +182,7 @@ const exportDocument: Handler = async (request, window) => {
   // The opening has put the document in front, or another document there.
   const tabId = tabInUse();
   const opened = windowTabs<DocTab>().find((tab) => tab.id === tabId);
-  const failed = fail(`${path} didn't open in Textus's editor.`);
+  const failed = fail(`${path} didn't open in Folio's editor.`);
   if (opened?.path !== path) return failed;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<false>((resolve) => {
@@ -212,7 +212,7 @@ export async function answerCliRequest(
   window: () => CliWindow,
 ): Promise<CliAnswer> {
   const handler = HANDLERS[request.command];
-  if (!handler) return fail(`'${request.command}' is not a textus command.`, 2);
+  if (!handler) return fail(`'${request.command}' is not a folio command.`, 2);
   try {
     return await handler(request, window);
   } catch (err) {

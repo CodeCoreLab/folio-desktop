@@ -13,7 +13,7 @@ interface PaperPicture {
 }
 
 const PICTURE =
-  /^\s*!\[([^\]\n]*)\]\(textus-generated:([0-9a-z]+)[^)\n]*\)\s*$/;
+  /^\s*!\[([^\]\n]*)\]\(folio-generated:([0-9a-z]+)[^)\n]*\)\s*$/;
 const CAPTION = /^\s*\*(.+)\*\s*$/;
 
 /** The pictures of the finished paper `markdown`, in reading order, each

@@ -22,14 +22,14 @@ describe("toPandocMarkdown", () => {
   });
 
   it("moves an image's width from its title to an attribute", () => {
-    expect(toPandocMarkdown('![图](assets/a.png "{textus-width=30%}")')).toBe(
+    expect(toPandocMarkdown('![图](assets/a.png "{folio-width=30%}")')).toBe(
       "![图](assets/a.png){width=30%}",
     );
-    expect(toPandocMarkdown('![x](a.png "A caption {textus-width=50%}")')).toBe(
+    expect(toPandocMarkdown('![x](a.png "A caption {folio-width=50%}")')).toBe(
       '![x](a.png "A caption"){width=50%}',
     );
     // A turn has no pandoc form: the caption reads without it.
-    expect(toPandocMarkdown('![x](a.png "Turned {textus-rotate=90}")')).toBe(
+    expect(toPandocMarkdown('![x](a.png "Turned {folio-rotate=90}")')).toBe(
       '![x](a.png "Turned")',
     );
     expect(
@@ -207,7 +207,7 @@ describe("toPandocMarkdown", () => {
 
   it("writes one tilde as the editor reads it: a subscript, else as written", () => {
     expect(toPandocMarkdown("H~2~O, x^2^, ~gone~ and ~~old~~")).toBe(
-      "H[2]{.textus-sub}O, x[2]{.textus-sup}, \\~gone\\~ and ~~old~~",
+      "H[2]{.folio-sub}O, x[2]{.folio-sup}, \\~gone\\~ and ~~old~~",
     );
     expect(toPandocMarkdown("5~10人，20~30人")).toBe("5\\~10人，20\\~30人");
     expect(toPandocMarkdown("H~2~O and ~a~", { singleTilde: "text" })).toBe(
@@ -217,17 +217,17 @@ describe("toPandocMarkdown", () => {
 
   it("writes powers written with carets as text, as the editor reads them", () => {
     expect(toPandocMarkdown("x^2+y^2, 2^10和3^5 and x^2^, H^+^")).toBe(
-      "x^2+y^2, 2^10和3^5 and x[2]{.textus-sup}, H[+]{.textus-sup}",
+      "x^2+y^2, 2^10和3^5 and x[2]{.folio-sup}, H[+]{.folio-sup}",
     );
     expect(toPandocMarkdown("Na^+^Cl^-^")).toBe(
-      "Na[+]{.textus-sup}Cl[-]{.textus-sup}",
+      "Na[+]{.folio-sup}Cl[-]{.folio-sup}",
     );
   });
 
   it("writes one tilde as a strikethrough where the editor reads it so", () => {
     const strike = { singleTilde: "strikethrough" } as const;
     expect(toPandocMarkdown("H~2~O, x^2^, ~gone~ and ~~old~~", strike)).toBe(
-      "H[2]{.textus-sub}O, x[2]{.textus-sup}, ~~gone~~ and ~~old~~",
+      "H[2]{.folio-sub}O, x[2]{.folio-sup}, ~~gone~~ and ~~old~~",
     );
     expect(
       toPandocMarkdown("a ~b~ but ~a b~ and 2^10 and [^1] and ^[note]", strike),
@@ -271,7 +271,7 @@ describe("toPandocMarkdown", () => {
     const md = "As [@doe99, p. 3] and [see @a; @b] say; mail [x a@b.c].";
     expect(toPandocMarkdown(md)).toBe(md);
     expect(toPandocMarkdown(md, { citations: true })).toBe(
-      "As `[@doe99, p. 3]`{=textuscite} and `[see @a; @b]`{=textuscite} say; mail [x a@b.c].",
+      "As `[@doe99, p. 3]`{=foliocite} and `[see @a; @b]`{=foliocite} say; mail [x a@b.c].",
     );
   });
 

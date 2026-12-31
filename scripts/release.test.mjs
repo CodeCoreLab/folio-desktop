@@ -94,10 +94,10 @@ describe("release dry run", () => {
     await release(c);
     expect(said.filter((line) => /notes|prettier/.test(line))).toEqual([]);
     expect(said).toContain(
-      '[dry-run] $ git commit --quiet -m "Textus 99.0.0-rc.1"',
+      '[dry-run] $ git commit --quiet -m "Folio 99.0.0-rc.1"',
     );
     expect(said).toContain(
-      '[dry-run] $ git tag -a v99.0.0-rc.1 "<merge>" -m "Textus 99.0.0-rc.1"',
+      '[dry-run] $ git tag -a v99.0.0-rc.1 "<merge>" -m "Folio 99.0.0-rc.1"',
     );
   });
 
@@ -167,7 +167,7 @@ describe("release from an open pull request", () => {
     const merge = lines.findIndex((line) =>
       line.startsWith("gh pr merge 7 --squash --match-head-commit head "),
     );
-    const tag = lines.indexOf("git tag -a v99.0.0 merge -m Textus 99.0.0");
+    const tag = lines.indexOf("git tag -a v99.0.0 merge -m Folio 99.0.0");
     expect(merge).toBeGreaterThan(0);
     expect(tag).toBeGreaterThan(merge);
     expect(lines).toContain("git push --quiet origin v99.0.0");

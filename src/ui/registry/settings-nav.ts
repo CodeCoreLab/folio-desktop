@@ -47,7 +47,7 @@ export function showSettingsList(): void {
 export const onSettingsPageShown = subscribers.subscribe;
 
 /** Asks the window to show Settings at `page`, at a search result's row. */
-export const OPEN_SETTINGS_PAGE_EVENT = "textus:open-settings-page";
+export const OPEN_SETTINGS_PAGE_EVENT = "folio:open-settings-page";
 
 export interface SettingsPageRequest {
   page: string;

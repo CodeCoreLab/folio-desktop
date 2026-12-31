@@ -43,7 +43,7 @@ type PageApi = {
     },
   ) => unknown;
 };
-const page = () => standIn<{ textus: PageApi }>(window).textus;
+const page = () => standIn<{ folio: PageApi }>(window).folio;
 const settle = () => new Promise((r) => setTimeout(r, 0));
 
 /** What the runtime's ResizeObservers watch, and a way to resize one. */
@@ -66,7 +66,7 @@ beforeAll(() => {
     }
     disconnect() {}
   };
-  standIn<{ textus: Partial<PageApi> }>(window).textus = {
+  standIn<{ folio: Partial<PageApi> }>(window).folio = {
     language: "en",
     t: (key: string) => `«${key}»`,
   };
@@ -186,7 +186,7 @@ describe("what every plugin page gets", () => {
     expect(document.activeElement?.textContent).toBe("A");
   });
 
-  it("formats dates as the host's textus.dates does", () => {
+  it("formats dates as the host's folio.dates does", () => {
     const { format } = page().dates;
     expect(format("2026-11-14")).toBe("2026-11-14");
     expect(format(new Date(2026, 10, 14), "MMMM", { language: "de" })).toBe(

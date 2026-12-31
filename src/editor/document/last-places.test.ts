@@ -29,7 +29,7 @@ import {
   useLastPlaces,
 } from "./last-places";
 
-const KEY = "textus-last-carets";
+const KEY = "folio-last-carets";
 const stored = () => JSON.parse(localStorage.getItem(KEY) ?? "null");
 
 beforeAll(installTestLocalStorage);

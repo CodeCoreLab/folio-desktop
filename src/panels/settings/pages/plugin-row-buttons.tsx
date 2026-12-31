@@ -2,11 +2,11 @@ import { DownloadIcon, RefreshIcon } from "../../../ui/controls/icons";
 import { Tooltip } from "../../../ui/controls/Tooltip";
 import { fill } from "../../../platform/i18n/fill";
 import type { Strings } from "../../../platform/i18n/strings";
-import { neededTextus, type CatalogItem } from "../../plugins/store/catalog";
+import { neededFolio, type CatalogItem } from "../../plugins/store/catalog";
 import { pluginName } from "../../plugins/store/plugin-records";
 
-/** Install, or - for a plugin this Textus is too old for - a button that
- *  can't be pressed and says which Textus it needs. */
+/** Install, or - for a plugin this Folio is too old for - a button that
+ *  can't be pressed and says which Folio it needs. */
 export function AvailableButton({
   t,
   item,
@@ -18,10 +18,10 @@ export function AvailableButton({
   installing: string | null;
   onInstall: () => void;
 }) {
-  const needs = neededTextus(item);
+  const needs = neededFolio(item);
   const name = pluginName({ id: item.id, manifest: item.manifest });
   if (needs) {
-    const why = fill(t.pluginNeedsTextus, { version: needs });
+    const why = fill(t.pluginNeedsFolio, { version: needs });
     return (
       <RowButton
         label={`${why} · ${name}`}

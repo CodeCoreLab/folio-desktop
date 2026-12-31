@@ -153,7 +153,7 @@
   height: 14px;
 }
 
-/* How many of Textus AI's revisions wait in it: a small count after its
+/* How many of Folio AI's revisions wait in it: a small count after its
    name, in the accent its name takes. */
 .tab-pill-waiting {
   flex: none;
@@ -309,7 +309,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* A marked tab (a file Textus AI changed): its name in the accent. */
+/* A marked tab (a file Folio AI changed): its name in the accent. */
 .tab-pill[data-marked] .tab-pill-title {
   color: var(--ui-accent-text);
 }

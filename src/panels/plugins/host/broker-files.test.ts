@@ -164,7 +164,7 @@ it("refuses a list as front matter, which would write 0: and 1: keys", async () 
   ).rejects.toThrow("frontmatter is an object.");
 });
 
-it("keeps a folder convention only as one of what Textus reads", async () => {
+it("keeps a folder convention only as one of what Folio reads", async () => {
   const scope = { id: "p", root: () => "/notes" } as PluginScope;
   const set = fileHandlers(scope)["files.setConvention"];
   await set({ key: "linkStyle", value: "wiki" });

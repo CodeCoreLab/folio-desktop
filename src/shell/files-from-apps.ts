@@ -10,7 +10,7 @@ import { freeName, sortDroppedPaths } from "./dropped-files";
  * Files dragged in from another app on an iPad: an HTML5 drop of their
  * contents, with no paths. Pictures go into the document where they land,
  * as on a computer; a document is copied into the app's own folder (On My
- * iPad › Textus), the way a file dragged into an iOS app is taken in, and
+ * iPad › Folio), the way a file dragged into an iOS app is taken in, and
  * opened from there.
  */
 export function watchFilesFromApps(

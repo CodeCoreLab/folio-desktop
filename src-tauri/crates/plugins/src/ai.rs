@@ -1,4 +1,4 @@
-//! `textus.ai.complete` and `textus.ai.stream`: a plugin asking the user's
+//! `folio.ai.complete` and `folio.ai.stream`: a plugin asking the user's
 //! writing model, with the `ai.model` permission, the user's yes on its
 //! first call, and a monthly allowance of tokens kept here, in
 //! `plugins/ai.json`, where the plugin can't reach it.
@@ -47,7 +47,7 @@ struct PluginUsage {
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]
 pub struct PluginAiStatus {
-    /// Textus AI is on.
+    /// Folio AI is on.
     pub on: bool,
     pub allowed: bool,
     pub used: u32,
@@ -125,7 +125,7 @@ fn refusal(entry: Option<&PluginUsage>) -> Option<&'static str> {
     }
 }
 
-/// Whether Textus AI is on, and the plugin's yes and tokens this month.
+/// Whether Folio AI is on, and the plugin's yes and tokens this month.
 pub fn plugin_ai_status(plugin: String) -> Result<PluginAiStatus, String> {
     require_id(&plugin)?;
     let on = ::ai::ensure_on().is_ok();

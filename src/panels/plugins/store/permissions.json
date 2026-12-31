@@ -30,7 +30,7 @@
       "network:*.wikipedia.org",
       "network:localhost:23119",
       "network:127.0.0.1",
-      "commands:catvinci.sync",
+      "commands:codecorelab.sync",
       "hidden:.vitepress/config.ts",
       "hidden:.obsidian/plugins/dataview/data.json",
       "hidden:.prettierrc"
@@ -44,7 +44,7 @@
       "network:host:",
       "commands:",
       "commands:Sync.x",
-      "commands:textus",
+      "commands:folio",
       "hidden:",
       "hidden:notes/a.md",
       "hidden:.git/config",
@@ -52,7 +52,7 @@
       "hidden:.vitepress/../.env",
       "hidden:.ssh/id_rsa",
       "hidden:.config/server.pem",
-      "hidden:.textus/plugins/other/x.json",
+      "hidden:.folio/plugins/other/x.json",
       "hidden:/.prettierrc"
     ]
   }

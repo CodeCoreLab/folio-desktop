@@ -1,4 +1,4 @@
-//! Tools plugins give Textus AI: each window reports its plugins' tools, a
+//! Tools plugins give Folio AI: each window reports its plugins' tools, a
 //! request offers the asking window's, and a call goes back there. Like MCP
 //! tools, calls run one at a time, in order.
 
@@ -77,7 +77,7 @@ pub fn plugin_ai_tool_result(call_id: String, text: Option<String>, error: Optio
     }
 }
 
-/// A plugin's name in a tool's name and in its `textus` command: the last
+/// A plugin's name in a tool's name and in its `folio` command: the last
 /// part of its id.
 pub fn short_name(plugin: &str) -> &str {
     plugin.rsplit('.').next().unwrap_or(plugin)
@@ -212,7 +212,7 @@ async fn run_call(window: &str, tool: &PluginAiTool, call: ToolCall) -> ToolOutp
 }
 
 /// Every tool offered now, with the window offering it: the same table the
-/// model's tools come from, for the `textus` command.
+/// model's tools come from, for the `folio` command.
 #[cfg(desktop)]
 pub fn offered_tools() -> Vec<(String, PluginAiTool)> {
     let hub = &*HUB;
@@ -273,7 +273,7 @@ mod tests {
     #[test]
     fn a_tool_is_named_for_its_plugin_in_a_name_a_model_takes() {
         assert_eq!(
-            model_name("catvinci.word-count", "count words"),
+            model_name("codecorelab.word-count", "count words"),
             "plugin_word-count_count_words"
         );
         assert!(model_name("a.b", &"x".repeat(100)).len() <= 64);

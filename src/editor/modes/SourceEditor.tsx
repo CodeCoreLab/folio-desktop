@@ -172,7 +172,7 @@ export function SourceEditor({
         "data-frame-column": "",
       }),
       // The plain-text keys only: no searchKeymap (Ctrl/Cmd+F is
-      // Textus's own find bar). Tab indents as in a text editor; Escape
+      // Folio's own find bar). Tab indents as in a text editor; Escape
       // then Tab still moves the focus on. Bold and italic write their
       // Markdown, as in the rendered view.
       sourceKeys,

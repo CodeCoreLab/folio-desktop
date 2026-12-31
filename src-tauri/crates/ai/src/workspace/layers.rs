@@ -8,12 +8,12 @@ pub fn global_agent_dir() -> Result<PathBuf, String> {
     ::files::own::config().map(|config| config.join(GLOBAL_DIR))
 }
 
-/// The global layer's folder in the app's config folder: `textus/`, laid out
-/// as a project's `.textus/` is (agent.md, skills/, memory/).
-pub const GLOBAL_DIR: &str = "textus";
+/// The global layer's folder in the app's config folder: `folio/`, laid out
+/// as a project's `.folio/` is (agent.md, skills/, memory/).
+pub const GLOBAL_DIR: &str = "folio";
 
 /// Resolves the project folder, the sandbox for the file tools: the folder
-/// opened or chosen, else the nearest enclosing folder with `.textus/`. A
+/// opened or chosen, else the nearest enclosing folder with `.folio/`. A
 /// lone document's own folder is not one: it may be Downloads or Desktop,
 /// so the agent works in the conversation's scratch folder instead.
 pub fn resolve_root(doc_path: Option<&str>, root_override: Option<&str>) -> Option<PathBuf> {
@@ -33,7 +33,7 @@ pub fn document_folder(doc_path: Option<&str>) -> Option<&Path> {
 }
 
 /// The nearest folder from `folder` upwards that is a project: one holding
-/// `.textus/`, or the folder above `.textus/` itself (for a file inside it).
+/// `.folio/`, or the folder above `.folio/` itself (for a file inside it).
 /// Stops before the home folder and a drive root, which are never a project.
 pub fn enclosing_project(folder: &Path) -> Option<PathBuf> {
     for dir in folder.ancestors() {
@@ -57,7 +57,7 @@ pub fn project_root(doc_path: Option<&str>, root_override: Option<&str>) -> Opti
 }
 
 /// Loads the merged agent workspace for a document: the built-in skills,
-/// then the global config folder, then the project folder's `.textus/`
+/// then the global config folder, then the project folder's `.folio/`
 /// layer on top.
 pub fn load(doc_path: Option<&str>, root_override: Option<&str>) -> AgentWorkspace {
     AgentWorkspace {

@@ -6,7 +6,7 @@ use std::path::{Component, Path, PathBuf};
 /// `path` resolved inside the open folder `root`: as [`inside`], and in no
 /// hidden folder or file of it - .git's hooks and config, an editor's or
 /// another app's settings, .env - which hold tokens, or which a write could
-/// turn into code that runs. The folder's own .textus is the user's writing
+/// turn into code that runs. The folder's own .folio is the user's writing
 /// (instructions, library, memory, skills), which a sync carries; nothing
 /// hidden inside it. Obsidian's shared settings are open too.
 pub fn in_folder(root: &Path, path: &Path) -> Result<PathBuf, String> {
@@ -43,7 +43,7 @@ static RULES: std::sync::LazyLock<HiddenRules> = std::sync::LazyLock::new(|| {
 
 /// Whether `rel` (from the folder's top, forward slashes) is shut to
 /// plugins: in something hidden, unless one of the folder's own hidden
-/// folders (.textus, the user's writing a sync carries) or a setting
+/// folders (.folio, the user's writing a sync carries) or a setting
 /// another app shares (Obsidian's, with no secrets and nothing that runs).
 /// The window's shutInFolder reads the same rules.
 pub fn shut_in_folder(rel: &str) -> bool {
@@ -56,12 +56,12 @@ pub fn shut_in_folder(rel: &str) -> bool {
 }
 
 /// `path` in the open folder for plugin `id`: as [`in_folder`], and not in
-/// another plugin's storage there (`.textus/plugins/<other>/`).
+/// another plugin's storage there (`.folio/plugins/<other>/`).
 pub fn plugin_path(root: &Path, path: &Path, id: &str) -> Result<PathBuf, String> {
     let resolved = in_folder(root, path)?;
     let base = std::fs::canonicalize(root).map_err(|e| e.to_string())?;
     let rel = resolved.strip_prefix(&base).unwrap_or(&resolved);
-    if let [".textus", "plugins", owner, ..] = rel
+    if let [".folio", "plugins", owner, ..] = rel
         .components()
         .map(|c| c.as_os_str().to_str().unwrap_or(""))
         .collect::<Vec<_>>()

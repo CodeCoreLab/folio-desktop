@@ -4,7 +4,7 @@ import type { TabState } from "./useTabState";
 import "./page-tabs.css";
 
 /**
- * Textus's own pages shown as tabs - Settings, a plugin's page: tabs like
+ * Folio's own pages shown as tabs - Settings, a plugin's page: tabs like
  * any other (dragged into any island, split off), one of each in a window,
  * opened again by going to it (the plugin page showing the plugin last
  * opened from the sidebar's list). What they show comes from the window
@@ -50,7 +50,7 @@ export function showPage(
   }
   const made: DocTab = {
     ...makeBlankTab(),
-    view: { plugin: "textus", view: page, kind: "page", state, title },
+    view: { plugin: "folio", view: page, kind: "page", state, title },
   };
   tabs.setTabs((prev) => [...prev, made]);
   tabs.setActiveTabId(made.id);

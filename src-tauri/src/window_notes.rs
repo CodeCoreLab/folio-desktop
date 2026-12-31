@@ -15,7 +15,7 @@ use std::sync::Arc;
 
 /// Calls `act` with the NSWindow each time any window posts `name`, for the
 /// life of the process, there and then. `act` may only touch AppKit and
-/// Textus's own state, never Tauri: see the module's note. Main thread.
+/// Folio's own state, never Tauri: see the module's note. Main thread.
 pub(crate) fn on_window_note(
     name: &objc2_foundation::NSNotificationName,
     act: impl Fn(*mut c_void) + 'static,
@@ -94,7 +94,7 @@ mod tests {
 
     #[test]
     fn a_note_that_asks_tauri_waits_for_a_later_turn() {
-        let inside = ran_inside_post("TextusTestWindowNoteLater", |name, ran| {
+        let inside = ran_inside_post("FolioTestWindowNoteLater", |name, ran| {
             on_window_note_later(name, move |_| ran.store(true, Ordering::SeqCst));
         });
         assert!(!inside, "ran while the note was being posted");
@@ -104,7 +104,7 @@ mod tests {
     fn a_note_heard_now_runs_inside_the_post() {
         // The other half: notes do reach observers inside the post here, so
         // the test above would catch an observer that didn't wait.
-        let inside = ran_inside_post("TextusTestWindowNoteNow", |name, ran| {
+        let inside = ran_inside_post("FolioTestWindowNoteNow", |name, ran| {
             on_window_note(name, move |_| ran.store(true, Ordering::SeqCst));
         });
         assert!(inside);

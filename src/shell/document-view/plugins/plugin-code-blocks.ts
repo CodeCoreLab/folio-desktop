@@ -206,7 +206,7 @@ function pluginCodeBlocks(docPath: { readonly current: string | null }) {
       holder.append(framePlaceholder(widget));
       let stopHold = () => {};
       el.append(holder);
-      // Folded as Textus folds drawn blocks: by the document and its place.
+      // Folded as Folio folds drawn blocks: by the document and its place.
       // In a column too narrow for it, it starts folded to its line.
       addBlockFold(
         el,

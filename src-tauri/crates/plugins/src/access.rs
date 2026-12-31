@@ -67,7 +67,7 @@ pub fn folder_path(
 }
 
 /// A folder a plugin reads: it holds `files.read` (the app's own AI tools
-/// ask as `textus`, which no plugin is), the folder is there, and it is
+/// ask as `folio`, which no plugin is), the folder is there, and it is
 /// not one of the app's own.
 pub fn checked_root(id: &str, root: &str) -> Result<(), String> {
     if id != super::app_tools::APP && !state::read().allows(id, "files.read") {

@@ -7,10 +7,10 @@ import { isMobileApp } from "../../../platform/capabilities";
 import { emitPluginEvent } from "../app-bridge";
 
 /**
- * Whether a Textus window is in front ("active"), open behind others
+ * Whether a Folio window is in front ("active"), open behind others
  * ("inactive") or none is ("background"), as Rust tells every window
  * (src-tauri/src/schedule/app_state.rs); on a phone, whether the app is on
- * screen or in the background. Plugins read it as textus.app.state.
+ * screen or in the background. Plugins read it as folio.app.state.
  */
 
 let current: AppState = "active";

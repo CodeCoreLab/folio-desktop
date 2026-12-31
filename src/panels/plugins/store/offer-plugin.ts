@@ -2,7 +2,7 @@ import type { Strings } from "../../../platform/i18n/strings";
 import { canSwitch, type PluginStatus } from "./lifecycle";
 import type { CardRequest, CardResult } from "./plugin-card";
 
-/** What textus.offerPlugin reaches: the store and the suggestion card in
+/** What folio.offerPlugin reaches: the store and the suggestion card in
  *  the app, stand-ins in tests. */
 export interface OfferDeps {
   /** Whether the market catalog has an official plugin with this id. */
@@ -23,7 +23,7 @@ export interface OfferCaller {
 }
 
 /**
- * textus.offerPlugin({ id }): a plugin suggests an official one on
+ * folio.offerPlugin({ id }): a plugin suggests an official one on
  * the suggestion card, and the user installs it or turns it on - or not.
  * Resolves whether it is on. The card shows one at a time, and once the
  * user says × (or Later three times) that plugin's offer of it isn't shown

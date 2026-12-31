@@ -48,16 +48,16 @@ pub fn image_mime(ext: &str) -> Option<&'static str> {
     }
 }
 
-/// A Markdown document's extensions: what Textus opens and plugins read as
+/// A Markdown document's extensions: what Folio opens and plugins read as
 /// one. The front end's list (utils/path.ts) is the same. MDX's own syntax
 /// is kept as written (editor/markdown/verbatim.ts).
 pub const MARKDOWN_EXTENSIONS: [&str; 3] = ["md", "markdown", "mdx"];
 
-/// What Textus treats as a document: Markdown and plain text, listed before
+/// What Folio treats as a document: Markdown and plain text, listed before
 /// other files in the sidebar and its searches (front end: file-search.ts).
 pub const TEXT_DOCUMENT_EXTENSIONS: [&str; 5] = ["md", "markdown", "mdx", "txt", "text"];
 
-/// Whether `path` is a document Textus opens as text (Markdown or plain).
+/// Whether `path` is a document Folio opens as text (Markdown or plain).
 pub fn is_text_document(path: &Path) -> bool {
     let ext = extension_of(path);
     TEXT_DOCUMENT_EXTENSIONS.contains(&ext.as_str()) || crate::document_types::is_added(&ext)

@@ -2,7 +2,7 @@ import { within } from "../deadlines";
 import { isDeadline } from "./rpc";
 import { showConfirm } from "../../../ui/controls/app-dialog";
 import { fill } from "../../../platform/i18n/fill";
-import { hasTextusAi } from "../../../platform/capabilities";
+import { hasFolioAi } from "../../../platform/capabilities";
 import { addInlineSource } from "../../../ui/registry/inline-sources";
 import { plugins as pluginsIpc } from "../../../platform/ipc";
 import { type PluginScope } from "./broker-scope";
@@ -50,7 +50,7 @@ export function stopPluginAi(plugin: string): void {
     }
 }
 
-/** `textus.ai.complete`, `textus.ai.stream` and `textus.ai.available`:
+/** `folio.ai.complete`, `folio.ai.stream` and `folio.ai.available`:
  *  the user's writing model, asked once per plugin and within its monthly
  *  tokens. */
 export function aiModelHandlers(p: PluginScope) {
@@ -75,7 +75,7 @@ export function aiModelHandlers(p: PluginScope) {
     messages: unknown,
     run: (instructions: string, prompt: string) => Promise<string>,
   ): Promise<string> => {
-    if (!hasTextusAi) throw new Error("Textus AI isn't available here.");
+    if (!hasFolioAi) throw new Error("Folio AI isn't available here.");
     const prompt = promptOf(messages);
     const instructions = system ?? "";
     let refusal: string;
@@ -127,7 +127,7 @@ export function aiModelHandlers(p: PluginScope) {
       inline.delete(key);
     }),
     "ai.available": async () =>
-      hasTextusAi && (await pluginsIpc.aiStatus(p.id)).on,
+      hasFolioAi && (await pluginsIpc.aiStatus(p.id)).on,
     "ai.complete": withParams(
       { system: "string?", messages: "unknown", cancelId: "string?" },
       ({ system, messages, cancelId }) =>

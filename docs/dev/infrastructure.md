@@ -1,6 +1,6 @@
 # Infrastructure
 
-Everything outside this repository that keeps Textus running: the other
+Everything outside this repository that keeps Folio running: the other
 repositories, the automation, the website and downloads, and the secrets the
 workflows use. If you're a maintainer taking something over, start here;
 who can do what is in [roles.md](roles.md). No
@@ -9,18 +9,18 @@ it.
 
 ## Repositories
 
-All under the [CatVinci-Studio](https://github.com/CatVinci-Studio) organization.
+All under the [CodeCoreLab](https://github.com/CodeCoreLab) organization.
 
 | Repository                                                                      | What it is                                                                                     |
 | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [Textus](https://github.com/CatVinci-Studio/Textus)                             | The app. `main` is the only branch; every version is a tag on it (Levis 0.9.8 is `v0.9.8`)     |
-| [textus-plugins](https://github.com/CatVinci-Studio/textus-plugins)             | The official plugins and the market's catalog; merging to `main` publishes them                |
-| [textus-plugin-sample](https://github.com/CatVinci-Studio/textus-plugin-sample) | A plugin to copy when starting one                                                             |
-| [textus-themes](https://github.com/CatVinci-Studio/textus-themes)               | The theme gallery: themes shared through issue #1, reviewed with `/approve`                    |
-| [homebrew-tap](https://github.com/CatVinci-Studio/homebrew-tap)                 | Retired: its `tap_migrations.json` moves old tap installs to Homebrew's official `textus` cask |
-| [arch-repo](https://github.com/CatVinci-Studio/arch-repo)                       | The signed `[catvinci]` pacman repository that serves `textus-bin`                             |
-| [textus-website](https://github.com/CatVinci-Studio/textus-website)             | textus.md                                                                                      |
-| [catvinci-homepage](https://github.com/CatVinci-Studio/catvinci-homepage)       | catvinci.com                                                                                   |
+| [Folio](https://github.com/CodeCoreLab/folio-desktop)                             | The app. `main` is the only branch; every version is a tag on it (Levis 0.9.8 is `v0.9.8`)     |
+| [folio-plugins](https://github.com/CatVinci-Studio/textus-plugins)             | The official plugins and the market's catalog; merging to `main` publishes them                |
+| [folio-plugin-sample](https://github.com/CodeCoreLab/folio-plugin-sample) | A plugin to copy when starting one                                                             |
+| [folio-themes](https://github.com/CatVinci-Studio/textus-themes)               | The theme gallery: themes shared through issue #1, reviewed with `/approve`                    |
+| [homebrew-tap](https://github.com/CodeCoreLab/homebrew-tap)                 | Retired: its `tap_migrations.json` moves old tap installs to Homebrew's official `folio` cask |
+| [arch-repo](https://github.com/CodeCoreLab/arch-repo)                       | The signed `[codecorelab]` pacman repository that serves `folio-bin`                             |
+| [folio-website](https://github.com/CodeCoreLab/folio-website)             | folio.md                                                                                      |
+| [codecorelab-homepage](https://github.com/CodeCoreLab/codecorelab-homepage)       | codecorelab.com                                                                                   |
 
 ## Automation
 
@@ -38,33 +38,33 @@ for npm and Rust updates and one a month for GitHub Actions.
 
 Elsewhere:
 
-- `textus-themes` runs **Publish themes** on every comment in the gallery
+- `folio-themes` runs **Publish themes** on every comment in the gallery
   issue, and **Test** on pushes.
 - `arch-repo` runs **Sync**, which signs the package and updates the
   repository database.
-- Homebrew's bot bumps the official `textus` cask
-  (`Casks/t/textus.rb` in `Homebrew/homebrew-cask`) after each stable
+- Homebrew's bot bumps the official `folio` cask
+  (`Casks/t/folio.rb` in `Homebrew/homebrew-cask`) after each stable
   release; nothing here pushes to it.
 - Windows package managers, submitted by community members and waiting
-  for review (#821): winget (`CatVinci.Textus`, one pull request to
+  for review (#821): winget (`CodeCoreLab.Folio`, one pull request to
   `microsoft/winget-pkgs` per release, for example with Komac) and Scoop's
-  Extras bucket (`extras/textus`, which its Excavator bot bumps from the
+  Extras bucket (`extras/folio`, which its Excavator bot bumps from the
   manifest's `autoupdate`). Both build on the release assets' names
-  (`Textus_<version>_{x64,arm64}-setup.exe`, `…-portable.zip`), so keep
+  (`Folio_<version>_{x64,arm64}-setup.exe`, `…-portable.zip`), so keep
   them. When each goes live, add its command to the README's install table
   and the download page.
 - Two webhooks on this repository post to the studio's Discord server: new
-  releases to `#textus-releases`; issues, pull requests and stars to
-  `#textus-github`.
+  releases to `#folio-releases`; issues, pull requests and stars to
+  `#folio-github`.
 
 ## Website and downloads
 
 Both sites are Cloudflare Pages projects that deploy on every push to their
 repository's `main`:
 
-- **textus.md** - project `textus-homepage`. Its Functions also
-  serve `/download/` from the R2 bucket `textus-downloads` (filled by
-  `release.yml`'s `mirror-downloads` job, and `textus-beta.json` by its
+- **folio.md** - project `folio-homepage`. Its Functions also
+  serve `/download/` from the R2 bucket `folio-downloads` (filled by
+  `release.yml`'s `mirror-downloads` job, and `folio-beta.json` by its
   `update-beta-manifest` job),
   and the short links `/discord`, `/qq`, `/wechat`
   and `/join`. The bucket's `manifest.json` names the newest stable
@@ -74,14 +74,14 @@ repository's `main`:
   (`scripts/mirror-keys.mjs`; the files are listed in
   [releasing.md](releasing.md#installers)). Keep existing keys as they are:
   the site reads them.
-- **catvinci.com** - project `catvinci-homepage`. A Worker handles the Join
-  us form, and another forwards mail for studio@catvinci.com.
+- **codecorelab.com** - project `codecorelab-homepage`. A Worker handles the Join
+  us form, and another forwards mail for studio@codecorelab.com.
 
 ### Playground
 
-**textus.md/playground/** is not part of the website's Pages
-project: it is the Cloudflare Worker `textus-playground`, static assets only,
-on the route `textus.md/playground*` (zone catvinci.com). Its
+**folio.md/playground/** is not part of the website's Pages
+project: it is the Cloudflare Worker `folio-playground`, static assets only,
+on the route `folio.md/playground*` (zone codecorelab.com). Its
 configuration is `wrangler.playground.jsonc`; `npm run build:playground`
 writes the page into `dist-playground/playground/`, and the Worker serves
 `dist-playground/` as the site root, so the files keep their `/playground/`
@@ -93,7 +93,7 @@ with a tag to redeploy one.
 
 The route isn't in the configuration: the deploy token can't change routes,
 and a deploy without one leaves it as it is. Change it in the dashboard,
-under **Workers & Pages › textus-playground › Settings › Domains & Routes**.
+under **Workers & Pages › folio-playground › Settings › Domains & Routes**.
 
 The workflow deploys with `CLOUDFLARE_PLAYGROUND_TOKEN`, an API token with
 **Workers › Editor** on the account and no zone rights: it can upload the
@@ -101,7 +101,7 @@ Worker's versions and assets, not touch routes or DNS. To roll it, create a
 new token with the same permission in **My Profile › API Tokens**, put it in
 the secret, run the workflow by hand, then delete the old token.
 
-DNS for catvinci.com is managed in Cloudflare, by the owner only. Moving a
+DNS for codecorelab.com is managed in Cloudflare, by the owner only. Moving a
 custom domain between projects has to be done in the dashboard: doing it
 through the API leaves the DNS record behind and takes the site down.
 

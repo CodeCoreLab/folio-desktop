@@ -4,7 +4,7 @@ import api from "./runtime/webview-api.js?raw";
 
 /**
  * A webview's runtime: what a plugin's panel, view or editor page is given
- * as `textus` (acquireTextusApi() returns the same), run before the
+ * as `folio` (acquireFolioApi() returns the same), run before the
  * plugin's HTML in the sandboxed frame (frames.ts). It talks to its own
  * plugin's host only, through the window - as a VS Code webview does.
  * Plain JavaScript in parts, joined here inside one function; the joined

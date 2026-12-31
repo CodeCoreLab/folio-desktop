@@ -53,15 +53,15 @@ function tone(value: unknown): "info" | "warning" | "error" {
 }
 
 /**
- * A plugin's commands and the dialogs it asks for, drawn as Textus draws its
+ * A plugin's commands and the dialogs it asks for, drawn as Folio draws its
  * own and titled with the plugin's name so the user knows who is asking. No
  * permission needed.
  */
 /** The plugin a command id belongs to ("pub.name.cmd" -> "pub.name");
- *  null for Textus's own. */
+ *  null for Folio's own. */
 function commandOwner(command: string): string | null {
   const owner = /^([a-z0-9-]+\.[a-z0-9-]+)\.[^.]/.exec(command)?.[1];
-  return owner && !owner.startsWith("textus.") ? owner : null;
+  return owner && !owner.startsWith("folio.") ? owner : null;
 }
 
 /** Each plugin's right-click menu providers, each with its remover. */
@@ -141,7 +141,7 @@ export function uiHandlers(p: PluginScope) {
       ({ command: id, args }) => {
         const list = Array.isArray(args) ? args : [];
         // Here rather than an app command, so the dialog can say who asks.
-        if (id === "textus.offerPlugin")
+        if (id === "folio.offerPlugin")
           return p.deps.offerPlugin({ id: p.id, name: p.name() }, list[0]);
         // Another plugin's command runs with that plugin's permissions: only
         // with leave to (`commands:<its id>`), and only one it lists.

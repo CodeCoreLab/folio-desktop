@@ -23,7 +23,7 @@ fn a_readme_is_in_the_language_asked_for_its_base_or_english() {
 fn a_plugin_s_readme_and_icon_come_only_from_the_catalog_s_address() {
     let ok = format!("{PACKAGE_PREFIX}catalog/readme-a.b.en.md");
     let text = format!(
-        r#"{{"schema": 1, "plugins": [{{"id": "a.b", "version": "0.1.1", "manifest": {{"id": "a.b", "name": "X", "version": "0.1.1", "publisher": "x", "engines": {{"textus": "*"}}}}, "url": "{PACKAGE_PREFIX}a.b-v0.1.1/a.b-0.1.1.zip", "sha256": "ab", "size": 1, "readme": {{"en": "{ok}", "zh": "https://example.com/x.md"}}, "icon": "https://example.com/i.svg", "installs": 12, "installs30": 3}}]}}"#
+        r#"{{"schema": 1, "plugins": [{{"id": "a.b", "version": "0.1.1", "manifest": {{"id": "a.b", "name": "X", "version": "0.1.1", "publisher": "x", "engines": {{"folio": "*"}}}}, "url": "{PACKAGE_PREFIX}a.b-v0.1.1/a.b-0.1.1.zip", "sha256": "ab", "size": 1, "readme": {{"en": "{ok}", "zh": "https://example.com/x.md"}}, "icon": "https://example.com/i.svg", "installs": 12, "installs30": 3}}]}}"#
     );
     let (plugins, _) = parse_all(&text).unwrap();
     assert_eq!(plugins[0].readme.keys().collect::<Vec<_>>(), ["en"]);
@@ -67,7 +67,7 @@ fn a_skill_installs_once_and_never_over_one_there() {
 fn a_newer_catalog_skill_updates_its_older_self_but_not_the_users_own() {
     let dir = tempfile::tempdir().unwrap();
     let at = |v: &str| {
-        format!("---\nname: tone\ndescription: Tone.\nmetadata:\n  textus-version: \"{v}\"\n---\n\nTone {v}.")
+        format!("---\nname: tone\ndescription: Tone.\nmetadata:\n  folio-version: \"{v}\"\n---\n\nTone {v}.")
     };
     let path = install_skill_in(dir.path(), "tone", &at("1.0.0")).unwrap();
     assert!(install_skill_in(dir.path(), "tone", &at("1.0.0")).is_err());
@@ -81,7 +81,7 @@ fn a_newer_catalog_skill_updates_its_older_self_but_not_the_users_own() {
     // One the user wrote, with no version, is never replaced.
     let own = "---\nname: mine\ndescription: Mine.\n---\n\nMine.";
     install_skill_in(dir.path(), "mine", own).unwrap();
-    let offered = "---\nname: mine\ndescription: Mine.\nmetadata:\n  textus-version: \"2.0.0\"\n---\n\nTheirs.";
+    let offered = "---\nname: mine\ndescription: Mine.\nmetadata:\n  folio-version: \"2.0.0\"\n---\n\nTheirs.";
     assert!(install_skill_in(dir.path(), "mine", offered).is_err());
     // An older one offered, or one that isn't semver, is no update either: a
     // build ahead of the catalog isn't counted as updating.
@@ -92,11 +92,11 @@ fn a_newer_catalog_skill_updates_its_older_self_but_not_the_users_own() {
 
 fn entry(bytes: &[u8]) -> CatalogEntry {
     CatalogEntry {
-        id: "catvinci.tasks".into(),
+        id: "codecorelab.tasks".into(),
         version: "1.0.0".into(),
         official: true,
         manifest: Value::Null,
-        url: format!("{PACKAGE_PREFIX}catvinci.tasks-v1.0.0/catvinci.tasks-1.0.0.zip"),
+        url: format!("{PACKAGE_PREFIX}codecorelab.tasks-v1.0.0/codecorelab.tasks-1.0.0.zip"),
         sha256: hex(&Sha256::digest(bytes)),
         size: bytes.len() as u64,
         ..Default::default()
@@ -106,12 +106,12 @@ fn entry(bytes: &[u8]) -> CatalogEntry {
 #[test]
 fn a_screenshot_from_anywhere_else_is_left_out() {
     let text = format!(
-        r#"{{"schema": 1, "plugins": [{{"id": "catvinci.tasks", "version": "1.0.0", "manifest": {{"id": "catvinci.tasks", "name": "X", "version": "1.0.0", "publisher": "x", "engines": {{"textus": "*"}}}}, "url": "{PACKAGE_PREFIX}t/t.zip", "sha256": "ab", "size": 1, "screenshots": ["{PACKAGE_PREFIX}catalog/shot-catvinci.tasks-1.png", "https://example.com/x.png"]}}]}}"#
+        r#"{{"schema": 1, "plugins": [{{"id": "codecorelab.tasks", "version": "1.0.0", "manifest": {{"id": "codecorelab.tasks", "name": "X", "version": "1.0.0", "publisher": "x", "engines": {{"folio": "*"}}}}, "url": "{PACKAGE_PREFIX}t/t.zip", "sha256": "ab", "size": 1, "screenshots": ["{PACKAGE_PREFIX}catalog/shot-codecorelab.tasks-1.png", "https://example.com/x.png"]}}]}}"#
     );
     let (plugins, _) = parse_all(&text).unwrap();
     assert_eq!(
         plugins[0].screenshots,
-        vec![format!("{MIRROR_PREFIX}catalog/shot-catvinci.tasks-1.png")]
+        vec![format!("{MIRROR_PREFIX}catalog/shot-codecorelab.tasks-1.png")]
     );
 }
 
@@ -135,7 +135,7 @@ fn the_published_catalog_and_its_packages_check_out() {
     ::files::runtime::block_on(async {
         let entries = parse(&fetch().await.expect("the catalog")).expect("readable");
         assert!(entries.len() >= 11, "{} plugins", entries.len());
-        let tasks = entries.iter().find(|e| e.id == "catvinci.tasks").unwrap();
+        let tasks = entries.iter().find(|e| e.id == "codecorelab.tasks").unwrap();
         assert!(tasks.official);
         let bytes = client()
             .unwrap()
@@ -153,7 +153,7 @@ fn the_published_catalog_and_its_packages_check_out() {
 /// A manifest that reads, for `id`'s catalog entry.
 fn manifest(id: &str) -> Value {
     serde_json::json!({ "id": id, "name": "X", "version": "1.0.0", "publisher": "x",
-        "engines": { "textus": "*" } })
+        "engines": { "folio": "*" } })
 }
 
 #[test]
@@ -161,41 +161,41 @@ fn the_catalog_keeps_only_packages_from_its_own_releases() {
     let text = serde_json::json!({
         "schema": 1,
         "plugins": [
-            {"id": "catvinci.tasks", "version": "1.0.0", "official": true, "manifest": manifest("catvinci.tasks"),
-             "url": format!("{PACKAGE_PREFIX}catvinci.tasks-v1.0.0/a.zip"), "sha256": "00", "size": 1},
+            {"id": "codecorelab.tasks", "version": "1.0.0", "official": true, "manifest": manifest("codecorelab.tasks"),
+             "url": format!("{PACKAGE_PREFIX}codecorelab.tasks-v1.0.0/a.zip"), "sha256": "00", "size": 1},
             {"id": "someone.else", "version": "1.0.0", "manifest": manifest("someone.else"),
              "url": "https://example.com/else.zip", "sha256": "00", "size": 1},
-            {"id": "../escape", "version": "1.0.0", "manifest": manifest("catvinci.x"),
+            {"id": "../escape", "version": "1.0.0", "manifest": manifest("codecorelab.x"),
              "url": format!("{PACKAGE_PREFIX}x/x.zip"), "sha256": "00", "size": 1}
         ]
     })
     .to_string();
     let entries = parse(&text).unwrap();
     assert_eq!(entries.len(), 1);
-    assert_eq!(entries[0].id, "catvinci.tasks");
-    // Read from Textus's own site, never from GitHub.
+    assert_eq!(entries[0].id, "codecorelab.tasks");
+    // Read from Folio's own site, never from GitHub.
     assert_eq!(
         entries[0].url,
-        format!("{MIRROR_PREFIX}catvinci.tasks-v1.0.0/a.zip")
+        format!("{MIRROR_PREFIX}codecorelab.tasks-v1.0.0/a.zip")
     );
     // One whose manifest can't be read is left out, as it can't be shown.
     let unreadable = text.replace(r#""name":"X""#, r#""name":"""#);
     assert!(parse(&unreadable).unwrap().is_empty());
     assert!(parse(r#"{"schema": 2, "plugins": []}"#)
         .unwrap_err()
-        .contains("newer Textus"));
+        .contains("newer Folio"));
 }
 
 /// A package through the install counter and on to GitHub, as an install
-/// fetches it. Needs the network and a counter: TEXTUS_EXT_STATS set to
+/// fetches it. Needs the network and a counter: FOLIO_EXT_STATS set to
 /// `wrangler dev`'s (services/ext-stats/README.md).
 #[test]
 #[ignore = "network: the published catalog and a local install counter"]
 fn a_package_comes_through_the_install_counter() {
-    let base = std::env::var("TEXTUS_EXT_STATS").expect("TEXTUS_EXT_STATS");
+    let base = std::env::var("FOLIO_EXT_STATS").expect("FOLIO_EXT_STATS");
     ::files::runtime::block_on(async {
         let entries = parse(&fetch().await.expect("the catalog")).expect("readable");
-        let tasks = entries.iter().find(|e| e.id == "catvinci.tasks").unwrap();
+        let tasks = entries.iter().find(|e| e.id == "codecorelab.tasks").unwrap();
         let package = ext_stats::Download {
             kind: ext_stats::Kind::Plugin,
             id: &tasks.id,

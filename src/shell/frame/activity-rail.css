@@ -166,7 +166,7 @@
   z-index: var(--z-dock);
 }
 
-/* Textus's own icons, then the ones plugins add, a short line between:
+/* Folio's own icons, then the ones plugins add, a short line between:
    each a column of its own, a drag kept inside it. */
 .activity-rail-group {
   display: flex;

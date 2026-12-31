@@ -6,7 +6,7 @@ import { drawnEditor, htmlPage, runExport } from "./exporters";
 import { pluginFormat } from "../../ui/registry/plugin-export-formats";
 
 /** File › Export in a plugin's format: the plugin turns the document into
- *  the file's contents, and Textus asks where and writes it. */
+ *  the file's contents, and Folio asks where and writes it. */
 export async function exportViaPlugin(
   tab: DocTab,
   key: string,

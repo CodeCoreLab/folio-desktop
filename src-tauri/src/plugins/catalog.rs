@@ -43,17 +43,17 @@ pub fn plugin_catalog_cached() -> Option<Vec<CatalogEntry>> {
 }
 
 /// Installs `id` from the catalog last fetched after checking its package,
-/// marked Official when the catalog says it is CatVinci's.
+/// marked Official when the catalog says it is CodeCoreLab's.
 #[tauri::command]
 #[cfg_attr(test, specta::specta)]
 pub async fn plugin_install_catalog(id: String) -> Result<install::InstalledPlugin, String> {
     ::plugins::catalog::plugin_install_catalog(id).await
 }
 
-/// The Textus a plugin's engine range asks for, when not this one: for a
+/// The Folio a plugin's engine range asks for, when not this one: for a
 /// plugin written in Create mode, before it is installed.
 #[tauri::command]
 #[cfg_attr(test, specta::specta)]
-pub fn plugin_needs_textus(range: String) -> Option<String> {
-    ::plugins::catalog::plugin_needs_textus(range)
+pub fn plugin_needs_folio(range: String) -> Option<String> {
+    ::plugins::catalog::plugin_needs_folio(range)
 }

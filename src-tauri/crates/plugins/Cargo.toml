@@ -2,7 +2,7 @@
 name = "plugins"
 version = "0.1.0"
 edition = "2021"
-description = "Textus's plugins without the app: installing them, what each may do, the files, network, git, SSH and AI they are given, and the catalog"
+description = "Folio's plugins without the app: installing them, what each may do, the files, network, git, SSH and AI they are given, and the catalog"
 
 [dependencies]
 ai = { path = "../ai" }

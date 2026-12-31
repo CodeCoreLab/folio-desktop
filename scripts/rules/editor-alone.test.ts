@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-// The editor knows nothing of Textus AI or of the plugin system: both come
+// The editor knows nothing of Folio AI or of the plugin system: both come
 // to it through what it lets others add (extension-points.ts, block-types/,
 // layers/) and draw on it through layers alone. Tests aside, a file under
 // src/editor/ imports nothing from a layer above, not even a type, and
@@ -22,7 +22,7 @@ const files = (dir: string, out: string[] = []): string[] => {
 const isTest = (path: string) =>
   /\.test\.tsx?$/.test(path) || /test-kit\.ts$/.test(path);
 
-/** What names Textus AI: the words, and its names in code. */
+/** What names Folio AI: the words, and its names in code. */
 const AI = /\bAI\b|\bAi[A-Z]|[a-z]Ai\b|"ai"|Quick Ask|panels\/ai\b/;
 /** What names the plugin system in code. "plugin" alone is ProseMirror's
  *  word, and a field of the kept session. */
@@ -46,7 +46,7 @@ describe("the editor on its own", () => {
     expect(found("src/editor", ABOVE)).toEqual([]);
   });
 
-  it("names Textus AI nowhere", () => {
+  it("names Folio AI nowhere", () => {
     expect(found("src/editor", AI)).toEqual([]);
   });
 

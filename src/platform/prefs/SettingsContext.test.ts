@@ -5,7 +5,7 @@ import { loadSettings } from "./SettingsContext";
 import { DEFAULT_SETTINGS } from "./settings-table";
 import { installTestLocalStorage } from "../../shell/dev/test-local-storage";
 
-const SETTINGS_KEY = "catvinci-settings";
+const SETTINGS_KEY = "codecorelab-settings";
 
 describe("newcomer guide eligibility", () => {
   beforeAll(installTestLocalStorage);
@@ -92,7 +92,7 @@ describe("settings from a build with features since taken out", () => {
         openAtLogin: true,
         quickNoteShortcutEnabled: true,
         quickNoteShortcut: "Control+Alt+N",
-        quickNoteFolder: "/home/me/Documents/Textus/速记",
+        quickNoteFolder: "/home/me/Documents/Folio/速记",
         quickNotePerDay: true,
         quickNoteContinueMinutes: 5,
       }),

@@ -49,7 +49,7 @@ describe("holdTransitionsOnThemeChange", () => {
 
   it("tells a theme's stylesheet rewritten without reading its text", async () => {
     const style = document.createElement("style");
-    style.id = "textus-user-css";
+    style.id = "folio-user-css";
     let reads = 0;
     Object.defineProperty(style, "textContent", {
       get: () => (reads++, "a"),

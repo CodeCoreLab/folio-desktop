@@ -44,7 +44,7 @@ function addedTokens(node: ProseNode, pos: number, language: string) {
 
 // A fence without a language, or in one neither refractor nor a plugin
 // knows (mermaid, a typo, an exotic one), stays plain: passed through,
-// refractor throws. Textus's own languages win over a plugin's.
+// refractor throws. Folio's own languages win over a plugin's.
 function tokens(node: ProseNode, pos: number): Decoration[] {
   const language = node.attrs.language as string | null;
   if (!language) return [];

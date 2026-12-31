@@ -5,7 +5,7 @@ import {
 } from "../../../../platform/storage/local";
 
 /**
- * Who answers in a conversation - an outside agent's key, "" for Textus
+ * Who answers in a conversation - an outside agent's key, "" for Folio
  * AI - kept by conversation in every window: each AI tab its own, the
  * setting only the one a new conversation starts with.
  */

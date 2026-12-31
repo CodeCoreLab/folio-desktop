@@ -10,7 +10,7 @@ use aicompat::agent::{ToolCall, ToolSpec};
 use serde_json::{json, Value};
 
 /// The owner a window tool's call names, where a plugin's names its id.
-pub const APP: &str = "textus";
+pub const APP: &str = "folio";
 
 /// The argument a folder tool's call carries the AI's folder in: the one
 /// its other tools work in, which the sidebar's may not be.
@@ -63,13 +63,13 @@ pub fn check_plugin_tool<'a>(window: &str) -> Tool<'a> {
     window_tool(
         window,
         "check_plugin",
-        "Checks a plugin you wrote before you give it to the user, as Textus will read it at install: the manifest, the `local.` id, the files `main` names, the permissions the code needs, commands and views declared but never registered, menu conditions Textus never sets. Pass every file of the plugin. Fix what it reports and check again until it reports nothing.",
+        "Checks a plugin you wrote before you give it to the user, as Folio will read it at install: the manifest, the `local.` id, the files `main` names, the permissions the code needs, commands and views declared but never registered, menu conditions Folio never sets. Pass every file of the plugin. Fix what it reports and check again until it reports nothing.",
         json!({
             "type": "object",
             "properties": {
                 "files": {
                     "type": "array",
-                    "description": "Every file of the plugin: textus-plugin.json, host.js and the rest.",
+                    "description": "Every file of the plugin: folio-plugin.json, host.js and the rest.",
                     "items": {
                         "type": "object",
                         "properties": { "path": { "type": "string" }, "text": { "type": "string" } },

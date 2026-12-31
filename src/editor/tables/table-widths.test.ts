@@ -238,7 +238,7 @@ it("leaves the text's hash alone, so the undo history kept for it still opens", 
 
 it("reads nothing but valid widths from the store", async () => {
   localStorage.setItem(
-    "textus-table-widths",
+    "folio-table-widths",
     JSON.stringify({ [PATH]: [{ widths: ["x"] }, null], "/b.md": 3 }),
   );
   expect(keptTableWidths(PATH)).toEqual([]);

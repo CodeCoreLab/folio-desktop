@@ -21,7 +21,7 @@ import { ChevronIcon } from "../../../ui/controls/icons";
 import { Fragment } from "react";
 
 // An AI tab is named for who answers in it: Claude Code, Codex, or (none
-// chosen) Textus AI.
+// chosen) Folio AI.
 namePageTabs("ai", (state) => {
   const id = (state as { conversation?: string } | null)?.conversation;
   const agent = (id && storedAgent(id)) ?? loadSettings().chatAgent;
@@ -41,7 +41,7 @@ function openWithAgent(agent: string, aiOpen: boolean, showAi: () => void) {
 
 /**
  * The outside agents plugins bring (Claude Code, Codex…), one button each
- * beside Textus AI's at the window bar's end: a press starts a new
+ * beside Folio AI's at the window bar's end: a press starts a new
  * conversation with that agent, beside the others; the conversation in
  * use keeps its own (its composer switches who answers in it).
  */
@@ -65,7 +65,7 @@ export function AgentButtons({
     () => agents.map((a) => ({ label: a.name, onSelect: () => start(a.key) })),
     { title: t.chatAgentsGroup, alignEnd: true },
   );
-  if (!agents.length || !settings.textusAi) return null;
+  if (!agents.length || !settings.folioAi) return null;
   const more = (
     <Tooltip key="more" text={t.chatAgentsGroup}>
       <button

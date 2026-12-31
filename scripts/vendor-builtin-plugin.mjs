@@ -4,7 +4,7 @@
 // built there: the plugin's own files without its market pictures, and the
 // shared files libs.json gives it.
 //
-//   node scripts/vendor-builtin-plugin.mjs ../textus-plugins catvinci.backlinks
+//   node scripts/vendor-builtin-plugin.mjs ../folio-plugins codecorelab.backlinks
 import {
   cpSync,
   existsSync,
@@ -23,7 +23,7 @@ if (!repo || !id) {
   process.exit(1);
 }
 const from = join(repo, "plugins", id);
-if (!existsSync(join(from, "textus-plugin.json"))) {
+if (!existsSync(join(from, "folio-plugin.json"))) {
   console.error(`No plugin ${id} in ${repo}.`);
   process.exit(1);
 }
@@ -43,6 +43,6 @@ for (const [target, lib] of Object.entries(libs)) {
   cpSync(join(repo, lib), file);
 }
 const { version } = JSON.parse(
-  readFileSync(join(to, "textus-plugin.json"), "utf8"),
+  readFileSync(join(to, "folio-plugin.json"), "utf8"),
 );
 console.log(`${id} ${version} in src-tauri/builtin-plugins/`);

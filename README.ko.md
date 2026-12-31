@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="src-tauri/icons/icon.png" alt="Textus" width="120" height="120" />
+  <img src="src-tauri/icons/icon.png" alt="Folio" width="120" height="120" />
 </p>
 
-<h1 align="center">Textus</h1>
+<h1 align="center">Folio</h1>
 
 <p align="center">
   <strong>차세대 통합 글쓰기 환경</strong><br>
@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://textus.md"><strong>웹사이트</strong></a> ·
-  <a href="https://github.com/CatVinci-Studio/Textus/releases/latest"><strong>다운로드</strong></a>
+  <a href="https://github.com/CodeCoreLab/folio-desktop/releases/latest"><strong>다운로드</strong></a>
 </p>
 
 <p align="center">
@@ -28,40 +28,40 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/CatVinci-Studio/Textus/releases/latest"><img alt="version" src="https://img.shields.io/github/v/release/CatVinci-Studio/Textus"></a>
+  <a href="https://github.com/CodeCoreLab/folio-desktop/releases/latest"><img alt="version" src="https://img.shields.io/github/v/release/CodeCoreLab/folio-desktop"></a>
   <a href="./LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-yellow"></a>
-  <a href="https://github.com/CatVinci-Studio/Textus/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CatVinci-Studio/Textus/ci.yml?branch=main&label=CI"></a>
+  <a href="https://github.com/CodeCoreLab/folio-desktop/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CodeCoreLab/folio-desktop/ci.yml?branch=main&label=CI"></a>
   <a href="https://textus.md/discord"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white"></a>
   <a href="https://github.com/jaywcjlove/awesome-mac"><img alt="Awesome Mac" src="https://img.shields.io/badge/Awesome-Mac-FC60A8?logo=awesomelists&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/307610?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-307610" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/307610/daily?language=TypeScript" alt="CatVinci-Studio%2FTextus | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/307610?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-307610" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/307610/daily?language=TypeScript" alt="CodeCoreLab%2FFolio | Trendshift" width="250" height="55"/></a>
 </p>
 
 <p align="center">
-  <img src="docs/images/readme/ko/hero.webp" alt="「메밀꽃 필 무렵」의 첫 대목과 그에 대한 독서 메모를 나란히 연 Textus. Textus AI가 메모의 수정안을 여백에 보여 주고, 소설 옆에 검토 댓글을 남겼습니다." width="860" /><br>
+  <img src="docs/images/readme/ko/hero.webp" alt="「메밀꽃 필 무렵」의 첫 대목과 그에 대한 독서 메모를 나란히 연 Folio. Folio AI가 메모의 수정안을 여백에 보여 주고, 소설 옆에 검토 댓글을 남겼습니다." width="860" /><br>
   <sub>이효석, 「메밀꽃 필 무렵」 (1936)</sub>
 </p>
 
-## Textus 시작하기
+## Folio 시작하기
 
 MIT 라이선스로 공개된 무료 오픈 소스입니다.
 
 | 플랫폼               | 다운로드                                                                                          | 다른 설치 방법                                                                 |
 | ----------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| macOS · Apple 실리콘 | [.dmg 다운로드](https://github.com/CatVinci-Studio/Textus/releases/latest)                         | Homebrew: `brew install --cask textus`                                   |
-| macOS · Intel     | [.dmg 다운로드](https://github.com/CatVinci-Studio/Textus/releases/latest)                         | Homebrew: `brew install --cask textus`                                   |
-| Windows · x64     | [.exe 다운로드](https://github.com/CatVinci-Studio/Textus/releases/latest)                         | —                                                                        |
-| Linux · x64       | [.AppImage 다운로드](https://github.com/CatVinci-Studio/Textus/releases/latest) · 또는 .deb · .rpm | Arch Linux: [`[catvinci]` 저장소](https://github.com/CatVinci-Studio/arch-repo) |
-| Android · arm64   | [.apk 다운로드](https://github.com/CatVinci-Studio/Textus/releases/latest) | — |
+| macOS · Apple 실리콘 | [.dmg 다운로드](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                         | Homebrew: `brew install --cask folio`                                   |
+| macOS · Intel     | [.dmg 다운로드](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                         | Homebrew: `brew install --cask folio`                                   |
+| Windows · x64     | [.exe 다운로드](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                         | —                                                                        |
+| Linux · x64       | [.AppImage 다운로드](https://github.com/CodeCoreLab/folio-desktop/releases/latest) · 또는 .deb · .rpm | Arch Linux: [`[codecorelab]` 저장소](https://github.com/CodeCoreLab/arch-repo) |
+| Android · arm64   | [.apk 다운로드](https://github.com/CodeCoreLab/folio-desktop/releases/latest) | — |
 | iPhone · iPad | [App Store](https://apps.apple.com/app/id6823757066) | — |
 
 베타: **설정 › 정보**에서 **업데이트 채널**을 **베타**로 바꾸세요.
 
-## 왜 Textus인가
+## 왜 Folio인가
 
-프로그래머에게는 IDE가 있습니다. 코드를 쓰고, 확인하고, 도구를 쓰는 일이 한곳에 모여 있습니다. 반면 글 쓰는 사람은 코드 편집기를 빌려 쓰거나 여러 앱을 오가기 일쑤입니다. Textus는 글쓰기의 전 과정을 한곳에 모읍니다.
+프로그래머에게는 IDE가 있습니다. 코드를 쓰고, 확인하고, 도구를 쓰는 일이 한곳에 모여 있습니다. 반면 글 쓰는 사람은 코드 편집기를 빌려 쓰거나 여러 앱을 오가기 일쑤입니다. Folio는 글쓰기의 전 과정을 한곳에 모읍니다.
 
 - **공통 언어로서의 Markdown.** AI 시대의 Markdown은 단순한 파일 형식이 아닙니다. 사람도, AI도, 다른 도구도 읽을 수 있어서 글이 그 사이를 자유롭게 오갑니다.
 - **코드가 아니라 글쓰기를 중심으로.** 초안, 검토, 퇴고가 주인공입니다. 코드 편집기에 덧붙인 기능이 아닙니다.
@@ -74,10 +74,10 @@ MIT 라이선스로 공개된 무료 오픈 소스입니다.
 보이는 그대로, 입력하는 대로 Markdown 서식이 잡힙니다. 표, 코드, 수식, 다이어그램을 모두 다루고, 초안과 노트와 자료를 나란히 펼쳐 둘 수 있습니다. PDF, Word, HTML 등으로 내보낼 수 있습니다.
 
 <p align="center">
-  <img src="docs/images/readme/ko/writing.webp" alt="여러 문서를 나란히 연 Textus. 표, 코드 블록, 수식, 다이어그램이 입력하는 대로 서식이 잡혀 있다" width="860" />
+  <img src="docs/images/readme/ko/writing.webp" alt="여러 문서를 나란히 연 Folio. 표, 코드 블록, 수식, 다이어그램이 입력하는 대로 서식이 잡혀 있다" width="860" />
 </p>
 
-## Textus AI
+## Folio AI
 
 온라인 모델과 로컬 모델 모두에서 작동하며, 글쓰기 자체에 함께합니다.
 
@@ -99,7 +99,7 @@ MIT 라이선스로 공개된 무료 오픈 소스입니다.
 | **빠른 미리보기** | **지식 베이스** |
 | <img src="docs/images/readme/ko/plugin-preview.webp" alt="링크 위에 멈추면 그 노트가 카드로 보인다" width="420" /> | <img src="docs/images/readme/ko/plugin-database.webp" alt="Notion 같은 페이지. 항목이 표로 나열되고, 각 항목은 속성을 가진 노트다" width="420" /> |
 
-더 많은 플러그인과 테마: [textus.md/extensions](https://textus.md/ko/extensions/).
+더 많은 플러그인과 테마: [folio.md/extensions](https://textus.md/ko/extensions/).
 
 ## 감사의 말
 
@@ -109,14 +109,14 @@ MIT 라이선스로 공개된 무료 오픈 소스입니다.
 
 ## 커뮤니티
 
-Discord, QQ, WeChat에서 함께하세요: [textus.md/community](https://textus.md/ko/community/). 버그 제보와 기능 제안은 [GitHub Issues](https://github.com/CatVinci-Studio/Textus/issues)에 남겨 주세요. 코드로 기여하려면 [CONTRIBUTING.md](CONTRIBUTING.md)부터 읽어 주세요.
+Discord, QQ, WeChat에서 함께하세요: [folio.md/community](https://textus.md/ko/community/). 버그 제보와 기능 제안은 [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues)에 남겨 주세요. 코드로 기여하려면 [CONTRIBUTING.md](CONTRIBUTING.md)부터 읽어 주세요.
 
 ## 자주 묻는 질문
 
 <details>
-<summary><strong>Textus는 무료인가요?</strong></summary>
+<summary><strong>Folio는 무료인가요?</strong></summary>
 
-네, 앞으로도 계속 무료입니다. MIT 라이선스의 오픈 소스이며, 계정도 구독도 필요 없습니다. Textus AI 사용료는 선택한 제공업체가 직접 청구하고, 로컬 모델은 비용이 들지 않습니다.
+네, 앞으로도 계속 무료입니다. MIT 라이선스의 오픈 소스이며, 계정도 구독도 필요 없습니다. Folio AI 사용료는 선택한 제공업체가 직접 청구하고, 로컬 모델은 비용이 들지 않습니다.
 
 </details>
 
@@ -137,14 +137,14 @@ macOS(Apple 실리콘·Intel), Windows, Linux, 그리고 Android와 iOS(공개 �
 <details>
 <summary><strong>AI 계정이 필요한가요?</strong></summary>
 
-아니요. 편집기의 모든 기능은 AI 없이도 쓸 수 있습니다. Textus AI를 쓰려면 제공업체를 직접 연결하세요. ChatGPT나 Claude 계정으로 로그인하거나, API 키를 입력하거나, Ollama로 로컬 모델을 실행하면 됩니다.
+아니요. 편집기의 모든 기능은 AI 없이도 쓸 수 있습니다. Folio AI를 쓰려면 제공업체를 직접 연결하세요. ChatGPT나 Claude 계정으로 로그인하거나, API 키를 입력하거나, Ollama로 로컬 모델을 실행하면 됩니다.
 
 </details>
 
 <details>
 <summary><strong>인터넷 없이도 쓸 수 있나요?</strong></summary>
 
-편집기는 완전히 오프라인으로 작동합니다. Textus AI는 제공업체와 연결되어야 하지만, 로컬 모델을 쓰면 인터넷이 필요 없습니다.
+편집기는 완전히 오프라인으로 작동합니다. Folio AI는 제공업체와 연결되어야 하지만, 로컬 모델을 쓰면 인터넷이 필요 없습니다.
 
 </details>
 
@@ -157,13 +157,13 @@ macOS(Apple 실리콘·Intel), Windows, Linux, 그리고 Android와 iOS(공개 �
 
 ## 스타 추이
 
-<a href="https://star-history.com/#CatVinci-Studio/Textus&Date">
+<a href="https://star-history.com/#CodeCoreLab/folio-desktop&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=CatVinci-Studio/Textus&type=Date&theme=dark">
-    <img alt="Star history" src="https://api.star-history.com/svg?repos=CatVinci-Studio/Textus&type=Date">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=CodeCoreLab/folio-desktop&type=Date&theme=dark">
+    <img alt="Star history" src="https://api.star-history.com/svg?repos=CodeCoreLab/folio-desktop&type=Date">
   </picture>
 </a>
 
 ## 라이선스
 
-[MIT](./LICENSE) © CatVinci Studio and the Textus contributors. 이름과 로고: [TRADEMARKS.md](./TRADEMARKS.md).
+[MIT](./LICENSE) © CodeCoreLab and the Folio contributors. 이름과 로고: [TRADEMARKS.md](./TRADEMARKS.md).

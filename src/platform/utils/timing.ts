@@ -29,7 +29,7 @@ export const OVERSCROLL_RELEASE_MS = 450;
 /** A pause between wheel events this long starts a new swipe. */
 export const OVERSCROLL_NEW_SWIPE_MS = 80;
 /** How long something dragged rests at a paged scroller's edge before it
- *  turns the page (a plugin's board, textus.drag). */
+ *  turns the page (a plugin's board, folio.drag). */
 export const DRAG_PAGE_FLIP_MS = 600;
 /** How long something dragged rests on a folded folder before it opens. */
 export const FOLDER_OPEN_UNDER_DRAG_MS = 500;
@@ -171,8 +171,8 @@ export const REVEAL_IDLE_MS = 1000;
 export const PICTURE_MISSING_MS = 5000;
 /** How long an agent has to stop once asked before its process is ended. */
 export const AGENT_STOP_GRACE_MS = 5000;
-/** How long "Pause for an hour" keeps Textus AI off. */
-export const TEXTUS_AI_PAUSE_MS = 60 * 60 * 1000;
+/** How long "Pause for an hour" keeps Folio AI off. */
+export const FOLIO_AI_PAUSE_MS = 60 * 60 * 1000;
 /** At most one suggestion a day. */
 export const LEARNING_COOLDOWN_MS = 24 * 60 * 60 * 1000;
 /** How long a send waits for fresh context before using the last pushed copy.

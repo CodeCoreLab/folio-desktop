@@ -1,5 +1,5 @@
 /** A list to choose one item from, or several ticked, filtered by what is
- *  typed: the command palette's and a plugin's textus.ui.pick. Requests
+ *  typed: the command palette's and a plugin's folio.ui.pick. Requests
  *  queue here; the list itself (quick-pick.tsx) loads with the first. */
 
 import { createRequestQueue } from "../../platform/utils/store";

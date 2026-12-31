@@ -43,7 +43,7 @@ export function CreateStudio({ t }: { t: Strings }) {
     setView("theme-ai");
     requestCreate(text, "theme");
   };
-  const head = view !== "chat" && settings.textusAi && (
+  const head = view !== "chat" && settings.folioAi && (
     <div className="create-studio-switch">
       <Segmented
         kind="tabs"

@@ -83,7 +83,7 @@ mod desktop {
         out
     }
 
-    /// Reads the jobs and starts the timer; jobs missed while Textus wasn't
+    /// Reads the jobs and starts the timer; jobs missed while Folio wasn't
     /// running come due on its first look.
     pub fn start(app: &tauri::AppHandle) {
         app.manage(Scheduler {
@@ -195,7 +195,7 @@ mod desktop {
         }
     }
 
-    /// `textus.schedule.set`: adds or replaces one of the plugin's jobs.
+    /// `folio.schedule.set`: adds or replaces one of the plugin's jobs.
     /// `root`, the folder open in the window, is kept only with files.read or project.data.
     #[tauri::command(async)]
     #[cfg_attr(test, specta::specta)]

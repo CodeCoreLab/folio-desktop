@@ -7,7 +7,7 @@ import {
   SettingsProvider,
   useSettings,
 } from "../../../platform/prefs/SettingsContext";
-import { useTextusAi } from "../../ai/TextusAiSwitch";
+import { useFolioAi } from "../../ai/FolioAiSwitch";
 import { TablePage } from "./TablePage";
 import { AiOffFence } from "./AiOffFence";
 import { pageProps } from "./types";
@@ -61,7 +61,7 @@ afterEach(cleanup);
 
 /** What the window bar's button is: the same hook, its own press. */
 function WindowBarButton() {
-  const ai = useTextusAi();
+  const ai = useFolioAi();
   return <button onClick={ai.toggle}>{ai.on ? "bar: on" : "bar: off"}</button>;
 }
 
@@ -72,14 +72,14 @@ function Page() {
   );
 }
 
-it("the master switch is Textus AI's setting, in step with the window bar button", () => {
+it("the master switch is Folio AI's setting, in step with the window bar button", () => {
   render(
     <SettingsProvider>
       <WindowBarButton />
       <Page />
     </SettingsProvider>,
   );
-  const sw = screen.getByRole("switch", { name: /Textus AI/ });
+  const sw = screen.getByRole("switch", { name: /Folio AI/ });
   expect((sw as HTMLInputElement).checked).toBe(true);
   fireEvent.click(sw);
   expect((sw as HTMLInputElement).checked).toBe(false);
@@ -90,13 +90,13 @@ it("the master switch is Textus AI's setting, in step with the window bar button
   expect(screen.getByText("bar: on")).toBeTruthy();
 });
 
-it("with Textus AI off the model rows still show, dimmed and disabled, the switch alone live", () => {
+it("with Folio AI off the model rows still show, dimmed and disabled, the switch alone live", () => {
   render(
     <SettingsProvider>
       <Page />
     </SettingsProvider>,
   );
-  const sw = screen.getByRole("switch", { name: /Textus AI/ });
+  const sw = screen.getByRole("switch", { name: /Folio AI/ });
   fireEvent.click(sw);
   const fence =
     document.querySelector<HTMLFieldSetElement>(".settings-ai-off")!;
@@ -107,20 +107,20 @@ it("with Textus AI off the model rows still show, dimmed and disabled, the switc
   expect((sw as HTMLInputElement).disabled).toBe(false);
 });
 
-it("AiOffFence draws nothing of its own while Textus AI is on, a line and a fieldset when off", () => {
+it("AiOffFence draws nothing of its own while Folio AI is on, a line and a fieldset when off", () => {
   const { rerender } = render(
     <AiOffFence off={false} t={en}>
       <p>rows</p>
     </AiOffFence>,
   );
   expect(document.querySelector("fieldset")).toBeNull();
-  expect(screen.queryByText(en.textusAiOffPage)).toBeNull();
+  expect(screen.queryByText(en.folioAiOffPage)).toBeNull();
   rerender(
     <AiOffFence off t={en}>
       <p>rows</p>
     </AiOffFence>,
   );
-  expect(screen.getByText(en.textusAiOffPage)).toBeTruthy();
+  expect(screen.getByText(en.folioAiOffPage)).toBeTruthy();
   expect(document.querySelector("fieldset")!.disabled).toBe(true);
 });
 
@@ -131,7 +131,7 @@ it("holds the three model rows, then the Providers group, below the switch; ther
     </SettingsProvider>,
   );
   const order = [
-    screen.getByRole("switch", { name: /Textus AI/ }),
+    screen.getByRole("switch", { name: /Folio AI/ }),
     screen.getByText(en.modelUseChat),
     screen.getByText(en.modelUseWriting),
     screen.getByText("Images row"),

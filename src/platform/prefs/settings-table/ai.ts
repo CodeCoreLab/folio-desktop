@@ -15,16 +15,16 @@ import { choice, custom, named, row, stored, toggle } from "./types";
 const chat = (group: string) => ({ page: "chat", group });
 const memory = (group: string) => ({ page: "memory", group });
 
-/** Textus AI: Models (the master switch, then the model each use takes and
+/** Folio AI: Models (the master switch, then the model each use takes and
  *  the providers), Chat & writing (from what is used most to what is set
  *  once), Memory & projects, Skills, External tools. */
 export const AI = [
-  // Its own switch: it must stay in reach while Textus AI is off.
-  custom("textusAi", BACKEND_DEFAULTS.textusAi, "textusAi", {
+  // Its own switch: it must stay in reach while Folio AI is off.
+  custom("folioAi", BACKEND_DEFAULTS.folioAi, "folioAi", {
     page: "models",
     group: "switch",
   }),
-  stored("textusAiResumeAt", null),
+  stored("folioAiResumeAt", null),
   // The model each use takes, then the providers to sign in to.
   custom("aiProvider", "openai", "models", { page: "models", group: "models" }),
   stored("writingProvider", ""),
@@ -39,7 +39,7 @@ export const AI = [
   stored("providerAddresses", {}),
 
   // What it switches: the chat's button in the window bar and its entries
-  // in the menus - not whether Textus AI is on.
+  // in the menus - not whether Folio AI is on.
   toggle("enableAskAi", true, { ...chat("chat"), title: "aiAskToggleLabel" }),
   choice("aiChangeMode", "revision", named("aiChangeMode", AI_CHANGE_MODES), {
     ...chat("chat"),
@@ -82,8 +82,8 @@ export const AI = [
     ...chat("writing"),
     title: "aiCompletionLabel",
   }),
-  // Textus AI's, or a plugin's source.
-  custom("completionSource", "textus", "completionSource", {
+  // Folio AI's, or a plugin's source.
+  custom("completionSource", "folio", "completionSource", {
     ...chat("writing"),
     when: (s) => s.enableCompletion,
   }),

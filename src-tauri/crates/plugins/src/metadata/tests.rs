@@ -192,7 +192,7 @@ fn front_matter_is_read_as_the_app_does() {
 }
 
 /// What the index costs on a slow drive, each disk call `ms` long:
-/// `TEXTUS_TIMINGS=1 cargo test --lib slow_drive_timings -- --ignored --nocapture`.
+/// `FOLIO_TIMINGS=1 cargo test --lib slow_drive_timings -- --ignored --nocapture`.
 #[test]
 #[ignore]
 #[cfg(debug_assertions)]

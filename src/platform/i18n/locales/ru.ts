@@ -6,18 +6,18 @@ export const complete = true;
 
 export default {
   agentPanelTitle: AI_NAME,
-  textusAiMenuHint: "Правый щелчок — приостановить или выключить",
-  textusAiClosePanel: "Закрыть панель",
-  textusAiPause: "Приостановить на час",
-  textusAiTurnOff: `Выключить ${AI_NAME}`,
-  textusAiPausedTooltip: `${AI_NAME} приостановлен до {time} · Нажмите, чтобы включить`,
-  textusAiOffTooltip: `${AI_NAME} выключен · Нажмите, чтобы включить`,
-  textusAiOff: `${AI_NAME} выключен`,
-  textusAiTurnOn: `Включить ${AI_NAME}`,
-  announceTextusAiOn: `${AI_NAME} включён.`,
-  announceTextusAiOff: `${AI_NAME} выключен.`,
-  shortcutToggleTextusAi: `Включить или выключить ${AI_NAME}`,
-  menuTextusAi: AI_NAME,
+  folioAiMenuHint: "Правый щелчок — приостановить или выключить",
+  folioAiClosePanel: "Закрыть панель",
+  folioAiPause: "Приостановить на час",
+  folioAiTurnOff: `Выключить ${AI_NAME}`,
+  folioAiPausedTooltip: `${AI_NAME} приостановлен до {time} · Нажмите, чтобы включить`,
+  folioAiOffTooltip: `${AI_NAME} выключен · Нажмите, чтобы включить`,
+  folioAiOff: `${AI_NAME} выключен`,
+  folioAiTurnOn: `Включить ${AI_NAME}`,
+  announceFolioAiOn: `${AI_NAME} включён.`,
+  announceFolioAiOff: `${AI_NAME} выключен.`,
+  shortcutToggleFolioAi: `Включить или выключить ${AI_NAME}`,
+  menuFolioAi: AI_NAME,
   agentPanelPopOut: "Открыть в отдельном окне",
   agentPanelResize: "Изменить ширину панели ИИ",
   sidebarResize: "Изменить ширину боковой панели",
@@ -85,7 +85,7 @@ export default {
   Термины       Пиши «интернет» со строчной буквы.
   Контекст      Я пишу научно-популярные лонгриды для широкой публики.
 
-Инструкции только для одной папки пишутся в её файле .textus/agent.md
+Инструкции только для одной папки пишутся в её файле .folio/agent.md
 (меню папки на панели ИИ › Изменить инструкции папки).
 Отправляются и те и другие; при расхождении приоритет у инструкций папки.
 
@@ -221,7 +221,7 @@ export default {
   reviewNoteAskPrefix: "По поводу заметки «{comment}»: ",
   agentTabProject: "Память",
   memoryBack: "Вернуться к чату",
-  memorySetup: "Научите Textus AI писать как вы",
+  memorySetup: "Научите Folio AI писать как вы",
   memoryStyle: "Стиль письма",
   memoryLibrary: "Картотека",
   memoryInstructions: "Инструкции",
@@ -343,8 +343,8 @@ export default {
   imagesPerRequestLabel: "Изображений за запрос",
   imagesPerRequestOption: "{n} за запрос",
   imagesPerRequestHelp:
-    "Сколько изображений Textus AI создаёт за один запрос самое большее. С ключом API каждое стоит денег, с подпиской расходует её лимит; скажите, сколько нужно, и он создаст столько, но не больше этого числа.",
-  changePictureWithAi: "Изменить это изображение с Textus AI…",
+    "Сколько изображений Folio AI создаёт за один запрос самое большее. С ключом API каждое стоит денег, с подпиской расходует её лимит; скажите, сколько нужно, и он создаст столько, но не больше этого числа.",
+  changePictureWithAi: "Изменить это изображение с Folio AI…",
   oldPictureTrashQuestion:
     "Новое изображение на месте. Переместить старое, «{name}», в корзину?",
   oldPictureKeep: "Оставить",
@@ -363,11 +363,11 @@ export default {
   zoomTogetherLabel: "Масштабировать все документы вместе",
   zoomTogetherHint:
     "Если включено, масштаб меняет размер всех документов сразу; если выключено, у каждой вкладки свой. Настройки, страницы плагинов и ИИ не масштабируются.",
-  aiChangeModeLabel: "Как Textus AI правит файлы",
+  aiChangeModeLabel: "Как Folio AI правит файлы",
   aiChangeModeRevision: "Правками на проверку",
   aiChangeModeDirect: "Сразу в файл",
   aiChangeModeHint:
-    "Правки: каждое изменение – в открытом документе или другом файле папки – ждёт в этом файле, пока вы его примете или отклоните, а файл, созданный Textus AI, ждёт, оставить ли его. Сразу в файл: изменения применяются сразу и остаются отмеченными, каждый ответ можно отменить. Исследование в любом случае пишет свою статью прямо в документ.",
+    "Правки: каждое изменение – в открытом документе или другом файле папки – ждёт в этом файле, пока вы его примете или отклоните, а файл, созданный Folio AI, ждёт, оставить ли его. Сразу в файл: изменения применяются сразу и остаются отмеченными, каждый ответ можно отменить. Исследование в любом случае пишет свою статью прямо в документ.",
   aiPendingCount: {
     one: "{n} на проверку",
     few: "{n} на проверку",
@@ -398,7 +398,7 @@ export default {
   skillWarnCreateMode:
     "В режиме «Создание» он может сам писать или менять навыки. Оставляйте его там, только если доверяете каждой строке.",
   skillWarnPromptInjection:
-    "Его инструкции похожи на попытку отменить инструкции Textus AI («игнорируй предыдущие инструкции»). Прочитайте его перед сохранением.",
+    "Его инструкции похожи на попытку отменить инструкции Folio AI («игнорируй предыдущие инструкции»). Прочитайте его перед сохранением.",
   skillWarnHiddenText:
     "В нём есть невидимые символы, которые могут скрывать инструкции. Прочитайте его перед сохранением.",
   chatShowCode: "Показать код",
@@ -409,7 +409,7 @@ export default {
   chatPluginCheckPermission:
     "Он использует {permission}, не запросив это разрешение.",
   chatPluginCheckWhen:
-    "Условие пункта меню читает {key}, которого в Textus нет: пункт никогда не появится.",
+    "Условие пункта меню читает {key}, которого в Folio нет: пункт никогда не появится.",
   chatPluginCheckUnregistered: "Он объявляет {id}, но нигде не регистрирует.",
   chatPluginRunError: "Остановился с ошибкой: {error}",
   chatPluginFix: "Исправить с ИИ",
@@ -675,7 +675,7 @@ export default {
       "{n} объекта находятся на диске без корзины. Удалить навсегда? Это нельзя отменить.",
   },
   errorPermission:
-    "У Textus нет доступа к этому файлу или папке. Проверьте права доступа или выберите другое место.",
+    "У Folio нет доступа к этому файлу или папке. Проверьте права доступа или выберите другое место.",
   errorNotFound:
     "Файла или папки больше нет. Возможно, их переместили, переименовали или удалили.",
   errorDiskFull: "Диск заполнен. Освободите место и попробуйте снова.",
@@ -686,17 +686,17 @@ export default {
     "Слишком долгое ожидание. Проверьте подключение и попробуйте снова.",
   errorNetwork:
     "Не удалось подключиться. Проверьте подключение к интернету или настройки прокси.",
-  errorFileTooBig: "Этот файл слишком большой, чтобы открыть его в Textus.",
+  errorFileTooBig: "Этот файл слишком большой, чтобы открыть его в Folio.",
   errorNotInEncoding:
     "Теперь в нём есть символы, которых нет в его кодировке GBK. Преобразуйте его в UTF-8, чтобы их сохранить.",
-  errorNotDocument: "Textus не может прочитать этот файл как документ.",
+  errorNotDocument: "Folio не может прочитать этот файл как документ.",
   errorBadName:
     "Такое имя нельзя использовать. Имя не может быть пустым или содержать / или \\.",
   errorMoveIntoItself: "Папку нельзя переместить внутрь неё самой.",
   errorCopyIntoItself: "Папку нельзя скопировать внутрь неё самой.",
   errorPluginTooBig: "Этот плагин слишком большой для установки.",
   errorCatalogNewer:
-    "Для магазина плагинов нужна более новая версия Textus. Обновите Textus.",
+    "Для магазина плагинов нужна более новая версия Folio. Обновите Folio.",
   errorImageTooBig: "Изображение пустое или больше 25 МБ.",
   errorNoFolder: "Сначала откройте папку.",
   errorFarPictures:
@@ -713,16 +713,16 @@ export default {
   errorTrashShownFolder:
     "Папку, которую показывает дерево, нельзя переместить в корзину.",
   errorNoTrash: "Здесь нет корзины, куда можно переместить файлы.",
-  errorOutsideDocuments: "Это вне папки Textus.",
+  errorOutsideDocuments: "Это вне папки Folio.",
   errorPluginBadPackage:
-    "Это не пакет плагина, который Textus может установить.",
+    "Это не пакет плагина, который Folio может установить.",
   errorPictureTooLarge: "Изображение слишком большое, даже уменьшенное.",
-  errorPictureUnreadable: "Textus не удалось прочитать изображение.",
+  errorPictureUnreadable: "Folio не удалось прочитать изображение.",
   errorPictureFormat:
-    "Textus пока не читает изображения HEIC и AVIF здесь. Сохраните его в JPEG или PNG и прикрепите.",
+    "Folio пока не читает изображения HEIC и AVIF здесь. Сохраните его в JPEG или PNG и прикрепите.",
   errorArchiveTooLarge: "Архив слишком большой, чтобы его распаковать.",
   errorSecretsFile:
-    "В этом файле хранятся ключи Textus, здесь он не открывается.",
+    "В этом файле хранятся ключи Folio, здесь он не открывается.",
   errorHttpsOnly: "Во вкладке открывается только страница https://.",
   errorSkillTooLong: "Навык слишком длинный, чтобы его сохранить.",
   errorNotSkill: "Это не файл навыка: нужны имя и инструкции.",
@@ -854,11 +854,11 @@ export default {
   navMarkdown: "Markdown",
   navAi: AI_NAME,
   navAbout: "О программе",
-  aboutMadeBy: "Сделано в CatVinci Studio",
+  aboutMadeBy: "Сделано в CodeCoreLab",
   aboutShare: "Поделиться",
   aboutStar: "Поставить звезду на GitHub",
   aboutShareText:
-    "Я пользуюсь Textus — бесплатной интегрированной средой для письма с открытым исходным кодом: профессиональный Markdown на любой платформе. Попробуйте! https://textus.md",
+    "Я пользуюсь Folio — бесплатной интегрированной средой для письма с открытым исходным кодом: профессиональный Markdown на любой платформе. Попробуйте! https://textus.md",
   aboutQq: "Группа QQ",
   aboutLicenses: "Лицензии открытого ПО",
   navShortcuts: "Сочетания клавиш",
@@ -877,7 +877,7 @@ export default {
   updateChannelBeta: "Бета",
   backToStableLabel: "Вернуться к стабильной версии",
   backToStableConfirm:
-    "Установить Textus {version}, стабильную версию? Она старше вашей беты ({beta}). Документы не затрагиваются; то, что есть только в бете (например, плагины), может не сохраниться.",
+    "Установить Folio {version}, стабильную версию? Она старше вашей беты ({beta}). Документы не затрагиваются; то, что есть только в бете (например, плагины), может не сохраниться.",
   backToStableInstall: "Установить {version}",
   backToStableNone: "Сейчас нет стабильной версии, к которой можно вернуться.",
   aiCompletionLabel: "Автодополнение",
@@ -933,7 +933,7 @@ export default {
   agentSkillsBuiltinTag: "Встроенный",
   agentSkillsOpen: "Открыть",
   agentSkillsReset: "Сбросить",
-  madeByTextusAi: `Сделано с ${AI_NAME}`,
+  madeByFolioAi: `Сделано с ${AI_NAME}`,
   skillDelete: "Удалить",
   skillDeleteAsk: "Удалить «{name}»? Его файлы попадут в Корзину.",
   skillDeleteAskMobile: "Удалить «{name}»?",
@@ -1081,7 +1081,7 @@ export default {
   revisionsNotKept:
     "Изменения, ждущие вашего решения, не удалось сохранить на диск. Примите или отклоните их до закрытия документа, иначе они пропадут.",
   settingsNotSaved:
-    "Сейчас не удаётся сохранить настройки и состояние окна: изменения действуют до закрытия Textus.",
+    "Сейчас не удаётся сохранить настройки и состояние окна: изменения действуют до закрытия Folio.",
   agentNeedsFolder:
     "Сначала откройте папку или сохраните документ: агент работает в папке.",
   agentStopped: "{agent} остановился.",
@@ -1102,7 +1102,7 @@ export default {
   pictureRedraw: "Перерисовать…",
   pictureRedrawTitle: "Перерисовать картинку",
   pictureRedrawPrompt:
-    "Что на картинке - измените описание, и Textus нарисует её заново:",
+    "Что на картинке - измените описание, и Folio нарисует её заново:",
   pictureRedrawOk: "Перерисовать",
   agentThinking: "Думает…",
   agentWritingEdit: "Пишу правку…",
@@ -1151,7 +1151,7 @@ export default {
   chatHistorySearch: "Поиск по чатам",
   chatHistorySearchNone: "Ни в одном чате нет этих слов.",
   chatHistoryByYou: "Вы",
-  chatHistoryByAi: "Textus AI",
+  chatHistoryByAi: "Folio AI",
   chatHistoryRestoreHint: "Снова открыть этот чат вместе с его документом",
   chatHistoryDelete: "Удалить чат",
   chatHistoryDeleteAsk: "Удалить «{title}»? Восстановить его не получится.",
@@ -1177,7 +1177,7 @@ export default {
   appErrorReload: "Перезагрузить",
   webViewTooOldTitle: "Нужно обновить Android System WebView",
   webViewTooOldBody:
-    "Textus рисует своё окно с помощью Android System WebView, а на этом телефоне у него версия {version}. Обновите Android System WebView (или Chrome) до версии {needed} или новее в Google Play или магазине приложений телефона и снова откройте Textus.",
+    "Folio рисует своё окно с помощью Android System WebView, а на этом телефоне у него версия {version}. Обновите Android System WebView (или Chrome) до версии {needed} или новее в Google Play или магазине приложений телефона и снова откройте Folio.",
   copyAsPlainText: "Копировать как обычный текст",
   copyAsPlainTextShort: "Обычный текст",
   copyAsHtmlShort: "HTML",
@@ -1298,10 +1298,10 @@ export default {
     "Файл .csl для списка литературы. Без него Pandoc использует Chicago «автор—дата».",
   pandocArgsLabel: "Аргументы Pandoc",
   pandocArgsHelp:
-    "Добавляются к команде Pandoc для этого формата по словам, без оболочки. Значение с пробелами возьмите в кавычки. --from, --to и --output задаёт Textus.",
+    "Добавляются к команде Pandoc для этого формата по словам, без оболочки. Значение с пробелами возьмите в кавычки. --from, --to и --output задаёт Folio.",
   pandocArgsAll: "Все форматы",
   pandocArgsFormat: "Формат",
-  pandocArgsOwned: "{arg} задаёт Textus; уберите его.",
+  pandocArgsOwned: "{arg} задаёт Folio; уберите его.",
   pandocErrorSettings:
     "Ваши параметры Pandoc — в Настройки › {page} › {group} и в её дополнительных аргументах.",
   pdfLightColorsLabel: "Экспортировать PDF в светлых цветах",
@@ -1463,7 +1463,7 @@ export default {
   reportKindQuestion: "Вопрос",
   reportAreaLabel: "Касается",
   reportAreaEditor: "Письмо и редактирование",
-  reportAreaAi: "Textus AI",
+  reportAreaAi: "Folio AI",
   reportAreaPlugins: "Плагины и темы",
   reportAreaPanes: "Вкладки, панели и окна",
   reportAreaExport: "Экспорт и печать",
@@ -1546,8 +1546,8 @@ export default {
   updateDownloading: "Загрузка обновления…",
   updateFailed: "Не удалось обновить:",
   updateViaPackageManager: `${APP_NAME} установлен через менеджер пакетов. Обновите его там.`,
-  updatePortable: `Это портативная версия ${APP_NAME}: скачайте новую версию с textus.md и распакуйте её поверх этой папки.`,
-  cliCommandLabel: "Установить Textus CLI",
+  updatePortable: `Это портативная версия ${APP_NAME}: скачайте новую версию с folio.md и распакуйте её поверх этой папки.`,
+  cliCommandLabel: "Установить Folio CLI",
   cliCommandInstalled: "Установлена",
   cliCommandNotInstalled: "Не установлена",
   cliCommandInstallButton: "Установить",
@@ -1642,9 +1642,9 @@ export default {
   settingsFileImportConfirm:
     "Заменить ваши настройки настройками из этого файла? Ключи API и токены MCP на этом компьютере сохранятся.",
   settingsFileImportReplace: "Заменить",
-  settingsFileNotSettings: "В этом файле нет настроек Textus.",
+  settingsFileNotSettings: "В этом файле нет настроек Folio.",
   settingsFileWithAi:
-    "Экспортировать и записи ИИ — все чаты и память? Тогда в файле будет то, что вы писали Textus AI.",
+    "Экспортировать и записи ИИ — все чаты и память? Тогда в файле будет то, что вы писали Folio AI.",
   settingsFileWithAiYes: "С записями ИИ",
   settingsFileSettingsOnly: "Только настройки",
   settingsFileImportAi:
@@ -1684,9 +1684,9 @@ export default {
   tutorialEditorList: "Список: `- молоко`",
   tutorialEditorNumbered: "Нумерованный: `1. сначала`",
   tutorialEditorTask: "Задача: `- [ ] перезвонить`",
-  tutorialAiTitle: "Textus AI",
-  tutorialAiBody: "Нажмите на искры справа вверху, чтобы открыть Textus AI.",
-  tutorialAiBodyPhone: "Коснитесь искр справа вверху, чтобы открыть Textus AI.",
+  tutorialAiTitle: "Folio AI",
+  tutorialAiBody: "Нажмите на искры справа вверху, чтобы открыть Folio AI.",
+  tutorialAiBodyPhone: "Коснитесь искр справа вверху, чтобы открыть Folio AI.",
   tutorialSignInTitle: "Войдите в ИИ",
   tutorialSignInBody:
     "Нажмите «Войти» и используйте аккаунт или API-ключ; после входа тур продолжится.",
@@ -1714,7 +1714,7 @@ export default {
   openFileFailed:
     "Не удаётся открыть {name}: это не текстовый документ, и ни один плагин не открывает такие файлы.",
   openFileMuted:
-    "Textus не может открыть {name} сам. Вы отключили предложение плагина, который его открывает. Чтобы вернуть его: {where}.",
+    "Folio не может открыть {name} сам. Вы отключили предложение плагина, который его открывает. Чтобы вернуть его: {where}.",
   openFileMutedWhere: "меню ⋯ панели плагинов",
   openFileGone:
     "Не удаётся открыть {name}: файла больше нет на месте. Возможно, его переместили, переименовали или удалили.",
@@ -1816,7 +1816,7 @@ export default {
   privacyKeepUnsavedToggle:
     "Сохранять несохранённые изменения при закрытии, не спрашивая",
   privacyKeepUnsavedHelp:
-    "Окно с несохранёнными изменениями закрывается без вопроса: при следующем запуске Textus документы откроются вместе с изменениями. Сами файлы остаются прежними, пока вы их не сохраните.",
+    "Окно с несохранёнными изменениями закрывается без вопроса: при следующем запуске Folio документы откроются вместе с изменениями. Сами файлы остаются прежними, пока вы их не сохраните.",
   privacyDraftRecoveryClearHint:
     "Очищает все снимки, которые сейчас хранятся на диске. Это действие нельзя отменить.",
   privacyClearButton: "Очистить",
@@ -1854,7 +1854,7 @@ export default {
   menuBringAllToFront: "Все окна — на передний план",
   backgroundToggle: "Продолжать работать в фоне",
   backgroundTrayUnavailable: `На этом рабочем столе нет системного лотка: не установлена libayatana-appindicator. ${APP_NAME} всё равно работает в фоне; снова откройте его из меню приложений.`,
-  trayOpenTextus: `Открыть ${APP_NAME}`,
+  trayOpenFolio: `Открыть ${APP_NAME}`,
   navExtensions: "Расширения",
   extensionsTabPlugins: "Плагины",
   extensionsTabThemes: "Темы",
@@ -1912,14 +1912,14 @@ export default {
   createMakePlugin: "Создать свой плагин",
   createMakeSkill: "Создать свой навык",
   createNew: "Новое",
-  createAiOff: "Включите Textus AI, чтобы создавать.",
+  createAiOff: "Включите Folio AI, чтобы создавать.",
   createExamples: "Примеры",
   createExamplePluginTodo:
     "Список дел на боковой панели, который хранит задачи даже без открытой папки",
   createExampleThemeAmber: "Тёплая янтарная тема: светлая днём и тёмная ночью",
   createExampleSkillWeekly:
     "Собери мои заметки в недельный отчёт: сделано, дальше, заблокировано",
-  extensionsIntroPlugins: "Новые панели, типы файлов и инструменты для Textus.",
+  extensionsIntroPlugins: "Новые панели, типы файлов и инструменты для Folio.",
   extensionsIntroThemes: "Как выглядят документы — поверх выбранной темы.",
   extensionsIntroMcp: `Серверы, которые дают ${AI_NAME} больше инструментов.`,
   extensionsThemesNone: "Тем пока не добавлено.",
@@ -1997,10 +1997,10 @@ export default {
   providerStateOauth: "Вход выполнен",
   providerStateKey: "Ключ сохранён",
   providerStateNone: "Не подключён",
-  textusAiOffPage:
-    "Textus AI выключен, поэтому эти настройки затемнены. Включите его вверху страницы «Модели».",
-  textusAiSwitchHelp:
-    "Включает или выключает все функции Textus AI: чат, помощь в письме, изображения. То же делают кнопка в панели окна, палитра команд и её сочетание клавиш.",
+  folioAiOffPage:
+    "Folio AI выключен, поэтому эти настройки затемнены. Включите его вверху страницы «Модели».",
+  folioAiSwitchHelp:
+    "Включает или выключает все функции Folio AI: чат, помощь в письме, изображения. То же делают кнопка в панели окна, палитра команд и её сочетание клавиш.",
   researchGroup: "Исследование",
   providersGroup: "Провайдеры",
   chooseFile: "Выбрать файл…",
@@ -2021,7 +2021,7 @@ export default {
   followChatProvider: "Как в чате",
   providerModelsGroup: "Модели",
   allFilesAccessAsk:
-    "Сейчас Android попросит разрешить Textus управлять всеми файлами. С этим разрешением Textus открывает папку напрямую: быстрее, и изменения из других приложений видны сразу. Без него папка тоже откроется, но чуть медленнее.",
+    "Сейчас Android попросит разрешить Folio управлять всеми файлами. С этим разрешением Folio открывает папку напрямую: быстрее, и изменения из других приложений видны сразу. Без него папка тоже откроется, но чуть медленнее.",
   allFilesAccessContinue: "Продолжить",
   allFilesAccessNotNow: "Не сейчас",
   providerKeysLocal: "Ключи хранятся только на этом устройстве.",
@@ -2042,7 +2042,7 @@ export default {
   pluginsCatalogKept:
     "Показан список с прошлого раза - новый получить не удалось: {reason}",
   pluginInstall: "Установить",
-  pluginNeedsTextus: "Нужен Textus {version}",
+  pluginNeedsFolio: "Нужен Folio {version}",
   pluginInstalling: "Установка…",
   pluginsSortLabel: "Сортировка",
   pluginsSortPopular: "Самые популярные",
@@ -2083,8 +2083,8 @@ export default {
   floatingClose: "Закрыть «{name}»",
   floatingToDesktop: "Вынести «{name}» на рабочий стол",
   floatingToWindow: "Вернуть «{name}» в окно",
-  floatingOpenApp: "Открыть Textus",
-  floatingOpenAi: "Textus AI",
+  floatingOpenApp: "Открыть Folio",
+  floatingOpenAi: "Folio AI",
   pluginBackToList: "Все плагины",
   pluginSettingsScope: "Применяется к",
   pluginSettingsScopeGlobal: "Все документы",
@@ -2112,13 +2112,13 @@ export default {
   pluginsAllHelp:
     "Если выключено, ни один плагин не работает и ничего из добавленного ими не показывается. Плагины и их настройки сохраняются.",
   pluginsInstallHelp:
-    "Пакет плагина (.textusplugin) копируется в Textus. Папка плагина загружается на месте — чтобы попробовать плагин, который вы пишете; перезагружается оттуда же.",
+    "Пакет плагина (.folioplugin) копируется в Folio. Папка плагина загружается на месте — чтобы попробовать плагин, который вы пишете; перезагружается оттуда же.",
   pluginsInstallFile: "Установить из файла…",
   pluginFormPrevMonth: "Предыдущий месяц",
   pluginFormNextMonth: "Следующий месяц",
   pluginsLoadFolder: "Загрузить папку плагина…",
   pluginsOpenScripts: "Открыть папку скриптов",
-  pluginPackageFilter: "Плагин Textus",
+  pluginPackageFilter: "Плагин Folio",
   pluginsInstalledGroup: "Установленные",
   pluginOpenInstall: "Установить и открыть",
   pluginOpenTurnOnButton: "Включить и открыть",
@@ -2126,7 +2126,7 @@ export default {
   conventionsCardLine:
     "Настройки {app} этой папки сохраняют изображения в {folder}",
   conventionsCardDetails:
-    "Текущая настройка: {current}. При применении она сохраняется в .textus/settings.json этой папки и остаётся с папкой.",
+    "Текущая настройка: {current}. При применении она сохраняется в .folio/settings.json этой папки и остаётся с папкой.",
   conventionsFolderRoot: "саму папку",
   conventionsFollow: "Применить",
   conventionsDecline: "Оставить текущую",
@@ -2143,7 +2143,7 @@ export default {
   pluginStatusBroken: "Не удаётся прочитать: {reason}",
   pluginStatusDesktopOnly:
     "Работает только на компьютере, не на iPhone и iPad.",
-  pluginStatusIncompatible: "Сделан для другой версии Textus ({range}).",
+  pluginStatusIncompatible: "Сделан для другой версии Folio ({range}).",
   pluginStatusFailed: "Выключен: {reason}",
   pluginStatusAllOff: "Плагины выключены.",
   pluginDevTag: "разработка",
@@ -2167,7 +2167,7 @@ export default {
     "Ваше имя как издателя — строчные буквы, цифры и дефисы. Хорошо подойдёт имя на GitHub. Оно заменит «local» в id плагина.",
   pluginExportChooseFolder: "Выбрать папку…",
   pluginExportDone:
-    "Экспортировано в {path}.\n\nСделайте эту папку репозиторием GitHub и отправьте тег вроде v0.1.0 — её рабочий процесс выпуска опубликует плагин. Как попасть в список Textus, написано в README внутри.",
+    "Экспортировано в {path}.\n\nСделайте эту папку репозиторием GitHub и отправьте тег вроде v0.1.0 — её рабочий процесс выпуска опубликует плагин. Как попасть в список Folio, написано в README внутри.",
   pluginUriNotTaken:
     "Ни один включённый плагин не открывает эту ссылку: {link}",
   uriCommandConfirm: "Ссылка просит выполнить «{command}». Выполнить?",
@@ -2196,10 +2196,10 @@ export default {
   pluginFolderUse: "Использовать",
   pluginFolderSkip: "Не использовать",
   pluginPermProjectData:
-    "Хранить свои данные в открытой папке, в .textus/plugins",
-  pluginPermAiTools: "Давать Textus AI свои инструменты",
+    "Хранить свои данные в открытой папке, в .folio/plugins",
+  pluginPermAiTools: "Давать Folio AI свои инструменты",
   pluginPermNotifications: "Показывать системные уведомления",
-  pluginPermAppearance: "Менять цвета Textus и ваших документов",
+  pluginPermAppearance: "Менять цвета Folio и ваших документов",
   pluginPermGitCommit: "Делать коммиты Git в открытой папке вашим Git",
   pluginPermGitSync:
     "Получать, отправлять и подтягивать изменения Git-репозитория открытой папки вашим Git",
@@ -2225,7 +2225,7 @@ export default {
   pluginPermBackground:
     "Запускать код по расписанию, даже когда все окна закрыты",
   pluginScheduleNotice:
-    "{name} запланировал задачу. Она выполняется, только пока Textus запущен: включите «{setting}», чтобы она выполнялась и при закрытых окнах.",
+    "{name} запланировал задачу. Она выполняется, только пока Folio запущен: включите «{setting}», чтобы она выполнялась и при закрытых окнах.",
   pluginPermNetwork: "Подключаться к {host}",
   pluginPermHidden: "Читать {path} в открытой папке",
   pluginPermCommands: "Выполнять команды {plugin}",
@@ -2259,19 +2259,19 @@ export default {
   gitTrustAllow: "Доверять этому репозиторию",
   gitTrustRefused: "Git здесь не используется: репозиторию не доверяют.",
   playgroundInApp: "Доступно в приложении",
-  playgroundDownload: "Скачать Textus",
+  playgroundDownload: "Скачать Folio",
   playgroundInAppNotice:
-    "Это работает в приложении Textus, а не в онлайн-демо.",
+    "Это работает в приложении Folio, а не в онлайн-демо.",
   playgroundResetSamples: "Сбросить примеры…",
   playgroundResetConfirm:
     "Вернуть файлы примеров в исходный вид? Ваши правки и добавленные файлы пропадут.",
   playgroundResetOk: "Сбросить",
   playgroundChatReply:
-    "ИИ здесь — это заранее написанные примеры, свободно общаться с ним нельзя. Откройте «{name}» и нажмите «Улучшить», «Вычитать», «Сократить», «Расширить», «Кратко изложить» или «Перевести», чтобы увидеть, как правки отмечаются в документе. Чтобы работать с настоящим ИИ, [скачайте Textus](https://textus.md).",
+    "ИИ здесь — это заранее написанные примеры, свободно общаться с ним нельзя. Откройте «{name}» и нажмите «Улучшить», «Вычитать», «Сократить», «Расширить», «Кратко изложить» или «Перевести», чтобы увидеть, как правки отмечаются в документе. Чтобы работать с настоящим ИИ, [скачайте Folio](https://textus.md).",
   playgroundSkillReply:
-    "Онлайн-демо не может выполнить /{name}. Это работает в приложении: [скачать Textus](https://textus.md).",
+    "Онлайн-демо не может выполнить /{name}. Это работает в приложении: [скачать Folio](https://textus.md).",
   playgroundExampleNote:
-    "Это заранее написанный пример ответа, а не настоящий ИИ. [Скачайте Textus](https://textus.md) и подключите свой ИИ, чтобы так же править любой текст.",
+    "Это заранее написанный пример ответа, а не настоящий ИИ. [Скачайте Folio](https://textus.md) и подключите свой ИИ, чтобы так же править любой текст.",
   playgroundExampleOnly:
-    "ИИ здесь — это заранее написанные примеры, и он знает только «{name}» в исходном виде. Попробуйте на этом документе или сбросьте примеры через меню. Чтобы работать со своим текстом, [скачайте Textus](https://textus.md).",
+    "ИИ здесь — это заранее написанные примеры, и он знает только «{name}» в исходном виде. Попробуйте на этом документе или сбросьте примеры через меню. Чтобы работать со своим текстом, [скачайте Folio](https://textus.md).",
 } satisfies Translation;

@@ -1,12 +1,12 @@
 import type { TextKey } from "../../platform/i18n/strings";
 import type { AgentMode } from "../../platform/prefs/SettingsContext";
-import { hasTextusAi } from "../../platform/capabilities";
+import { hasFolioAi } from "../../platform/capabilities";
 import type { Format } from "./tutorial-evaluation";
 
 /**
  * The first-run tour: the window part by part, each one lit while the rest
  * dims, a small card beside it. A step that asks for something moves on by
- * itself once it is done; the AI's steps run only with Textus AI on, and its
+ * itself once it is done; the AI's steps run only with Folio AI on, and its
  * last only with an AI signed in.
  */
 
@@ -59,7 +59,7 @@ export interface TutorialStep {
   /** The window left undimmed: what the step leads to opens elsewhere
    *  (signing in, in Settings). */
   open?: boolean;
-  /** A Textus AI step. */
+  /** A Folio AI step. */
   ai?: boolean;
   /** Only with an AI signed in. */
   live?: boolean;
@@ -151,8 +151,8 @@ const ALL_STEPS: TutorialStep[] = [
   },
 ];
 
-/** Without Textus AI (capabilities.ts) the tour has no AI steps. */
-export const TUTORIAL_STEPS = ALL_STEPS.filter((s) => hasTextusAi || !s.ai);
+/** Without Folio AI (capabilities.ts) the tour has no AI steps. */
+export const TUTORIAL_STEPS = ALL_STEPS.filter((s) => hasFolioAi || !s.ai);
 
 export function stepIndexOf(id: TutorialStepId): number {
   return TUTORIAL_STEPS.findIndex((step) => step.id === id);

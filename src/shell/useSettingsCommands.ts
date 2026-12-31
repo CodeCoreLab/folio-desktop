@@ -7,7 +7,7 @@ import { currentStrings } from "../platform/i18n/current";
 
 /**
  * The settings most often changed, as commands for the command palette:
- * the appearance, the editor theme, and Textus AI on or off.
+ * the appearance, the editor theme, and Folio AI on or off.
  */
 export function useSettingsCommands(
   settings: Settings,
@@ -22,7 +22,7 @@ export function useSettingsCommands(
       (await showQuickPick(items, "")) as T | null;
     const offs = [
       registerCommand({
-        id: "textus.appearance",
+        id: "folio.appearance",
         title: (t) => `${t.appearanceLabel}…`,
         run: () => {
           const t = currentStrings();
@@ -37,7 +37,7 @@ export function useSettingsCommands(
         },
       }),
       registerCommand({
-        id: "textus.editorTheme",
+        id: "folio.editorTheme",
         title: (t) => `${t.contentThemeLabel}…`,
         run: () => {
           const t = currentStrings();
@@ -49,9 +49,9 @@ export function useSettingsCommands(
         },
       }),
       registerCommand({
-        id: "textus.toggleTextusAi",
-        title: (t) => t.shortcutToggleTextusAi,
-        run: () => set({ textusAi: !latest.current.settings.textusAi }),
+        id: "folio.toggleFolioAi",
+        title: (t) => t.shortcutToggleFolioAi,
+        run: () => set({ folioAi: !latest.current.settings.folioAi }),
       }),
     ];
     return () => offs.forEach((off) => off());

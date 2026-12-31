@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import en from "../../platform/i18n/locales/en";
 
-// Textus AI is there and the device is a desktop: every page is listed.
+// Folio AI is there and the device is a desktop: every page is listed.
 vi.mock("../../platform/capabilities", async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  hasTextusAi: true,
+  hasFolioAi: true,
   isMobileApp: false,
   canExportPdf: true,
   canExportWithPandoc: true,
@@ -20,7 +20,7 @@ const {
 } = await import("./settings-pages");
 
 describe("settings pages", () => {
-  it("lists Models, Chat & writing, Memory & projects, Skills, External tools under Textus AI", () => {
+  it("lists Models, Chat & writing, Memory & projects, Skills, External tools under Folio AI", () => {
     const ai = settingsPages().filter((p) => p.group === "ai");
     expect(ai.map((p) => p.id)).toEqual([
       "models",

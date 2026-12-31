@@ -50,7 +50,7 @@ describe("scroll write counter", () => {
     ).toBe("holdRendered (zoom-hold.ts:40)");
     expect(
       writerOf(
-        "note@textus-runner://app/assets/bench.js:1:1\nresized@textus-runner://app/assets/bench.js:812:20",
+        "note@folio-runner://app/assets/bench.js:1:1\nresized@folio-runner://app/assets/bench.js:812:20",
         1,
       ),
     ).toBe("resized (bench.js:812)");

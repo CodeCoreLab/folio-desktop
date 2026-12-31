@@ -1,6 +1,6 @@
-//! What Textus AI makes for a project folder - its memories and research
-//! papers - kept in Textus's own config folder, not the user's:
-//! `<config>/textus/projects/<key>/`. The project's `.textus/` keeps only
+//! What Folio AI makes for a project folder - its memories and research
+//! papers - kept in Folio's own config folder, not the user's:
+//! `<config>/folio/projects/<key>/`. The project's `.folio/` keeps only
 //! what the user writes (agent.md, skills, style profile, library).
 
 use crate::workspace::project_dir;
@@ -28,8 +28,8 @@ pub fn dir(global: &Path, root: &Path) -> PathBuf {
     global.join(PROJECTS).join(key(root))
 }
 
-/// `sub` of the project's data folder. What an older Textus kept in
-/// `<root>/.textus/<sub>` moves there the first time; where it can't be
+/// `sub` of the project's data folder. What an older Folio kept in
+/// `<root>/.folio/<sub>` moves there the first time; where it can't be
 /// moved it is copied, and the original left as it was.
 pub fn adopt(global: &Path, root: &Path, sub: &str) -> PathBuf {
     let to = dir(global, root).join(sub);
@@ -40,7 +40,7 @@ pub fn adopt(global: &Path, root: &Path, sub: &str) -> PathBuf {
             .or_else(|_| ::files::atomic::copy_whole(&from, &to));
         if let Err(e) = moved {
             eprintln!(
-                "textus: could not move {} to {}: {e}",
+                "folio: could not move {} to {}: {e}",
                 from.display(),
                 to.display()
             );
@@ -62,11 +62,11 @@ mod tests {
     }
 
     #[test]
-    fn what_an_older_textus_kept_in_the_folder_moves_out() {
-        let tmp = std::env::temp_dir().join(format!("textus-pdata-{}", std::process::id()));
+    fn what_an_older_folio_kept_in_the_folder_moves_out() {
+        let tmp = std::env::temp_dir().join(format!("folio-pdata-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&tmp);
         let root = tmp.join("novel");
-        let global = tmp.join("config/textus");
+        let global = tmp.join("config/folio");
         std::fs::create_dir_all(project_dir(&root).join("memory/sub")).unwrap();
         std::fs::write(project_dir(&root).join("memory/sub/likes.md"), "tea").unwrap();
 

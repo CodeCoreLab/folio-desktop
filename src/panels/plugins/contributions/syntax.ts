@@ -48,7 +48,7 @@ export function syntaxPattern(source: string, flags = ""): RegExp | null {
 }
 
 /** Adds (or replaces) a syntax; false when its pattern or style isn't
- *  one Textus can use. */
+ *  one Folio can use. */
 export function addSyntax(
   key: string,
   syntax: { pattern: string; flags?: string; style: string; tone?: string },

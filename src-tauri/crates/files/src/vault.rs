@@ -399,7 +399,7 @@ fn new_note_path(
     join_within(&root, &base, &name)
 }
 
-/// The folder new notes go in, as the folder's conventions say (Textus's
+/// The folder new notes go in, as the folder's conventions say (Folio's
 /// own, else the app's detected - Obsidian's `newFileLocation`); None for
 /// "beside the current note".
 fn new_note_folder(root: &Path) -> Option<PathBuf> {

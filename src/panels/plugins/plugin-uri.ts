@@ -6,11 +6,11 @@ import { showConfirm, showMessage } from "../../ui/controls/app-dialog";
 import { askPlugin, loadPlugins } from "./manager";
 
 /**
- * `textus://` links opened from outside: `textus://<plugin id>/<path>?<query>`
- * goes to that plugin; `textus://command/<id>?<query>` runs a command once the
+ * `folio://` links opened from outside: `folio://<plugin id>/<path>?<query>`
+ * goes to that plugin; `folio://command/<id>?<query>` runs a command once the
  * user agrees, since a link is anyone's to write.
  */
-type TextusUri =
+type FolioUri =
   | {
       kind: "plugin";
       plugin: string;
@@ -28,15 +28,15 @@ type TextusUri =
 const ID = /^[a-z0-9-]+\.[a-z0-9-]+$/;
 const COMMAND_ID = /^[a-z0-9][a-z0-9.-]*$/i;
 
-/** The link as Textus reads it; null when it isn't one. */
-export function parseTextusUri(link: string): TextusUri | null {
+/** The link as Folio reads it; null when it isn't one. */
+export function parseFolioUri(link: string): FolioUri | null {
   let url: URL;
   try {
     url = new URL(link);
   } catch {
     return null;
   }
-  if (url.protocol !== "textus:") return null;
+  if (url.protocol !== "folio:") return null;
   const host = url.hostname.toLowerCase();
   const path = decodeURIComponent(url.pathname || "/") || "/";
   const query = Object.fromEntries(url.searchParams);
@@ -68,7 +68,7 @@ async function runLinkedCommand(
 
 /** Gives a link to the plugin it names, started first if it hasn't been;
  *  whether it took it. */
-function givePlugin(uri: Extract<TextusUri, { kind: "plugin" }>) {
+function givePlugin(uri: Extract<FolioUri, { kind: "plugin" }>) {
   return askPlugin(uri.plugin, "$uri", {
     path: uri.path,
     query: uri.query,
@@ -87,7 +87,7 @@ export async function takePluginUris(): Promise<void> {
   await loadPlugins();
   const links = await pluginsIpc.takeUris().catch(() => [] as string[]);
   for (const link of links) {
-    const uri = parseTextusUri(link);
+    const uri = parseFolioUri(link);
     const taken = !uri
       ? false
       : uri.kind === "command"

@@ -37,7 +37,7 @@ function outline(file) {
     // WeChat groups instead of Discord), so their images are not compared.
     .filter((target) => !target.startsWith("https://img.shields.io/"))
     .filter(
-      (target) => !/^https:\/\/textus\.md\/(discord|qq|wechat)$/.test(target),
+      (target) => !/^https:\/\/folio\.md\/(discord|qq|wechat)$/.test(target),
     )
     // Each README links to the other languages, and shows its own
     // language's screenshots.
@@ -55,7 +55,7 @@ function outline(file) {
         .replace(/^ROADMAP\.zh\.md$/, "ROADMAP.md")
         // The website in the reader's language.
         .replace(
-          /^https:\/\/textus\.md\/[a-z]{2}(-[a-z]+)?\//i,
+          /^https:\/\/folio\.md\/[a-z]{2}(-[a-z]+)?\//i,
           "https://textus.md/",
         ),
     );

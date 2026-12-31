@@ -16,7 +16,7 @@ const SHORTCUTS_BEFORE: Record<string, string> = {
   triggerCompletion: "mod+shift+space",
   triggerGrammarCheck: "mod+shift+g",
   toggleFloatingChat: "mod+shift+k",
-  toggleTextusAi: "",
+  toggleFolioAi: "",
   toggleSidebar: "mod+\\",
   toggleAgentPanel: "mod+shift+l",
   toggleSplitView: "mod+shift+e",

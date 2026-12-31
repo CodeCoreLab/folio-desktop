@@ -4,7 +4,7 @@ import { errorText } from "../../../platform/utils/error-text";
 import { type PluginManifest } from "../../plugins/store/manifest-types";
 
 /**
- * A plugin Textus AI wrote in a reply: each file in a fenced block whose info
+ * A plugin Folio AI wrote in a reply: each file in a fenced block whose info
  * string is the language and path (```js host.js). The manifest makes it one.
  */
 export interface ReplyPlugin {
@@ -14,7 +14,7 @@ export interface ReplyPlugin {
   files: PluginFile[];
 }
 
-const MANIFEST = "textus-plugin.json";
+const MANIFEST = "folio-plugin.json";
 
 /** Reads a manifest's text as an installed one is (Rust's reading). */
 type ReadManifest = (text: string) => Promise<unknown>;

@@ -33,6 +33,6 @@ export function installMobileViewport(): void {
 async function askNativeViewport(): Promise<void> {
   const state = await nativeFiles.viewState().catch(() => null);
   if (!state || nativeViewport()) return;
-  window.__textusNative = state;
+  window.__folioNative = state;
   window.dispatchEvent(new Event(NATIVE_VIEWPORT_EVENT));
 }

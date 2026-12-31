@@ -84,7 +84,7 @@ npm run release -- X.Y.Z --dry-run   # print what it would change, change nothin
 Before either, on `main`:
 
 - **Plugins.** If the official plugins changed, merge their pull request
-  first, then point CI at it: `node scripts/pin-plugins.mjs` (textus-plugins'
+  first, then point CI at it: `node scripts/pin-plugins.mjs` (folio-plugins'
   `main`; `--check` prints the pin). The e2e flows test the plugins at that
   commit.
 - **What CI doesn't block on.** Look at the latest `main` run's WebKit job
@@ -115,8 +115,8 @@ takes each step in turn, printing every command that changes something:
    fragments are left or the summary is unwritten, and while anything
    besides the version files and `docs/releases/` has changed. A test build
    needs no notes: its fragments wait for the release.
-3. **Pull request.** It commits `Textus X.Y.Z`, pushes the branch and opens
-   the pull request `Textus X.Y.Z`.
+3. **Pull request.** It commits `Folio X.Y.Z`, pushes the branch and opens
+   the pull request `Folio X.Y.Z`.
 4. **CI.** It waits for the pull request's CI run and stops unless the run
    passed. Fix a real failure on the branch; rerun a flaky job alone
    (`gh run rerun <run> --failed`); then `--resume`. A pull request runs `check` and the
@@ -141,7 +141,7 @@ CI didn't test, and the tag's run tests it.
 By hand, the same steps are: the bump and notes in a pull request to
 `main`, squash-merged once its CI passed, then on that merged commit
 `node scripts/check-versions.mjs --tag vX.Y.Z`,
-`git tag -a vX.Y.Z <commit> -m "Textus X.Y.Z"` and
+`git tag -a vX.Y.Z <commit> -m "Folio X.Y.Z"` and
 `git push origin vX.Y.Z`. Tag only after the merge has landed: a tag
 pushed before it points at the old commit, and the workflow's preflight
 stops it.
@@ -177,19 +177,19 @@ own: one run then shows the whole release, and what follows what is its
    writes the updater manifest onto the draft, publishes the GitHub release,
    points the beta channel's manifest at it, mirrors the
    installers to the website's download bucket, and sends the tested
-   `textus-bin` package to the `[catvinci]` pacman repository in
-   `CatVinci-Studio/arch-repo` (see `packaging/arch/README.md`).
+   `folio-bin` package to the `[codecorelab]` pacman repository in
+   `CodeCoreLab/arch-repo` (see `packaging/arch/README.md`).
 
    The Homebrew cask is not ours to update: it is the official
-   [`textus` cask](https://github.com/Homebrew/homebrew-cask/blob/main/Casks/t/textus.rb)
-   (`Casks/t/textus.rb` in `Homebrew/homebrew-cask`), and Homebrew's bot
+   [`folio` cask](https://github.com/Homebrew/homebrew-cask/blob/main/Casks/t/folio.rb)
+   (`Casks/t/folio.rb` in `Homebrew/homebrew-cask`), and Homebrew's bot
    bumps it after each stable release, usually within a few hours.
 
 2. Verify the release:
    - the GitHub release is public and has every file in
      [Installers](#installers), and a `.sig` beside each one with updater
      keys;
-   - `latest.json` is still Levis 0.9.8's and `textus-latest.json` has the new
+   - `latest.json` is still Levis 0.9.8's and `folio-latest.json` has the new
      version with the keys listed there (`jq '.platforms | keys'`):
      `darwin-aarch64`, `darwin-x86_64`, `linux-x86_64`, `linux-aarch64`,
      `windows-x86_64` and `windows-aarch64`, each also with its installer
@@ -197,12 +197,12 @@ own: one run then shows the whole release, and what follows what is its
    - <https://textus.md/download/manifest.json> names the new
      files under all eleven keys, `windows-arm64`, `linux-arm64`, `deb-arm64`,
      `rpm-arm64` and `android` included;
-   - <https://textus.md/download/textus-beta.json> has the new
+   - <https://textus.md/download/folio-beta.json> has the new
      version;
-   - the Arch repository has `textus-bin-X.Y.Z-1`;
-   - later that day, `brew info --cask textus` shows the new version. If
+   - the Arch repository has `folio-bin-X.Y.Z-1`;
+   - later that day, `brew info --cask folio` shows the new version. If
      Homebrew's bot hasn't bumped it after a day, open the bump pull
-     request by hand with `brew bump-cask-pr textus --version X.Y.Z`.
+     request by hand with `brew bump-cask-pr folio --version X.Y.Z`.
 
 A failed run can be rebuilt with
 `gh workflow run release.yml --ref vX.Y.Z -f tag=vX.Y.Z`: the workflows, the
@@ -218,41 +218,41 @@ and `android`.
 
 Each release carries these, named by tauri-bundler (`X.Y.Z` is the
 version). The files with updater keys have a `.sig` beside them, and the
-updater manifest (`textus-latest.json`) points those keys at them; the
+updater manifest (`folio-latest.json`) points those keys at them; the
 download mirror's `manifest.json` gives the website one file per mirror
 key. A pre-release has no `.rpm`, and so no `…-rpm` keys.
 
 | Platform          | File                                    | Built on           | Updater keys                  | Mirror key      |
 | ----------------- | --------------------------------------- | ------------------ | ----------------------------- | --------------- |
-| macOS, Apple      | `Textus_X.Y.Z_aarch64.dmg`              | `macos-26`         | -                             | `mac`           |
-| macOS, Apple      | `Textus_X.Y.Z_aarch64.app.tar.gz`       | `macos-26`         | `darwin-aarch64`, `…-app`     | -               |
-| macOS, Intel      | `Textus_X.Y.Z_x64.dmg`                  | `macos-26` (cross) | -                             | `mac-intel`     |
-| macOS, Intel      | `Textus_X.Y.Z_x64.app.tar.gz`           | `macos-26` (cross) | `darwin-x86_64`, `…-app`      | -               |
-| Windows x64       | `Textus_X.Y.Z_x64-setup.exe`            | `windows-latest`   | `windows-x86_64`, `…-nsis`    | `windows`       |
-| Windows ARM64     | `Textus_X.Y.Z_arm64-setup.exe`          | `windows-11-arm`   | `windows-aarch64`, `…-nsis`   | `windows-arm64` |
-| Windows x64       | `Textus_X.Y.Z_x64-portable.zip`         | `windows-2025`     | -                             | -               |
-| Windows ARM64     | `Textus_X.Y.Z_arm64-portable.zip`       | `windows-11-arm`   | -                             | -               |
-| Linux x64         | `Textus_X.Y.Z_amd64.AppImage`           | `ubuntu-22.04`     | `linux-x86_64`, `…-appimage`  | `linux`         |
-| Linux x64         | `Textus_X.Y.Z_amd64.deb`                | `ubuntu-22.04`     | `linux-x86_64-deb`            | `deb`           |
-| Linux x64         | `Textus-X.Y.Z-1.x86_64.rpm`             | `ubuntu-22.04`     | `linux-x86_64-rpm`            | `rpm`           |
-| Linux ARM64       | `Textus_X.Y.Z_aarch64.AppImage`         | `ubuntu-22.04-arm` | `linux-aarch64`, `…-appimage` | `linux-arm64`   |
-| Linux ARM64       | `Textus_X.Y.Z_arm64.deb`                | `ubuntu-22.04-arm` | `linux-aarch64-deb`           | `deb-arm64`     |
-| Linux ARM64       | `Textus-X.Y.Z-1.aarch64.rpm`            | `ubuntu-22.04-arm` | `linux-aarch64-rpm`           | `rpm-arm64`     |
-| Arch Linux x86_64 | `Textus_X.Y.Z_linux_x86_64.tar.gz`      | `ubuntu-22.04`     | -                             | -               |
-| Arch Linux x86_64 | `textus-bin-X.Y.Z-1-x86_64.pkg.tar.zst` | Arch container     | -                             | -               |
-| Android ARM64     | `Textus_X.Y.Z_android_arm64.apk`        | `ubuntu-24.04`     | -                             | `android`       |
+| macOS, Apple      | `Folio_X.Y.Z_aarch64.dmg`              | `macos-26`         | -                             | `mac`           |
+| macOS, Apple      | `Folio_X.Y.Z_aarch64.app.tar.gz`       | `macos-26`         | `darwin-aarch64`, `…-app`     | -               |
+| macOS, Intel      | `Folio_X.Y.Z_x64.dmg`                  | `macos-26` (cross) | -                             | `mac-intel`     |
+| macOS, Intel      | `Folio_X.Y.Z_x64.app.tar.gz`           | `macos-26` (cross) | `darwin-x86_64`, `…-app`      | -               |
+| Windows x64       | `Folio_X.Y.Z_x64-setup.exe`            | `windows-latest`   | `windows-x86_64`, `…-nsis`    | `windows`       |
+| Windows ARM64     | `Folio_X.Y.Z_arm64-setup.exe`          | `windows-11-arm`   | `windows-aarch64`, `…-nsis`   | `windows-arm64` |
+| Windows x64       | `Folio_X.Y.Z_x64-portable.zip`         | `windows-2025`     | -                             | -               |
+| Windows ARM64     | `Folio_X.Y.Z_arm64-portable.zip`       | `windows-11-arm`   | -                             | -               |
+| Linux x64         | `Folio_X.Y.Z_amd64.AppImage`           | `ubuntu-22.04`     | `linux-x86_64`, `…-appimage`  | `linux`         |
+| Linux x64         | `Folio_X.Y.Z_amd64.deb`                | `ubuntu-22.04`     | `linux-x86_64-deb`            | `deb`           |
+| Linux x64         | `Folio-X.Y.Z-1.x86_64.rpm`             | `ubuntu-22.04`     | `linux-x86_64-rpm`            | `rpm`           |
+| Linux ARM64       | `Folio_X.Y.Z_aarch64.AppImage`         | `ubuntu-22.04-arm` | `linux-aarch64`, `…-appimage` | `linux-arm64`   |
+| Linux ARM64       | `Folio_X.Y.Z_arm64.deb`                | `ubuntu-22.04-arm` | `linux-aarch64-deb`           | `deb-arm64`     |
+| Linux ARM64       | `Folio-X.Y.Z-1.aarch64.rpm`            | `ubuntu-22.04-arm` | `linux-aarch64-rpm`           | `rpm-arm64`     |
+| Arch Linux x86_64 | `Folio_X.Y.Z_linux_x86_64.tar.gz`      | `ubuntu-22.04`     | -                             | -               |
+| Arch Linux x86_64 | `folio-bin-X.Y.Z-1-x86_64.pkg.tar.zst` | Arch container     | -                             | -               |
+| Android ARM64     | `Folio_X.Y.Z_android_arm64.apk`        | `ubuntu-24.04`     | -                             | `android`       |
 
 Each AppImage has its `.AppImage.zsync` beside it, and holds the update
-information that names it (`gh-releases-zsync|CatVinci-Studio|Textus|latest|Textus_*_amd64.AppImage.zsync`,
+information that names it (`gh-releases-zsync|CodeCoreLab|Folio|latest|Folio_*_amd64.AppImage.zsync`,
 `_aarch64` on ARM64, `latest-all` in a pre-release): AppImageUpdate and
-AppImage managers read them, Textus's own updater doesn't. linuxdeploy's
+AppImage managers read them, Folio's own updater doesn't. linuxdeploy's
 AppImage plugin embeds the one and writes the other as Tauri makes the
 AppImage, before Tauri signs it; `release.yml` sets the environment it
 reads and uploads the `.zsync`. Renaming the AppImage breaks both.
 
 ARM64 Windows and Linux ship from 1.1.0 on, built on GitHub's native arm64
 runners. The Arch package stays x86_64: it is built and tested in the
-x86_64-only `archlinux` container, and `[catvinci]` has no aarch64
+x86_64-only `archlinux` container, and `[codecorelab]` has no aarch64
 repository. `scripts/updater-manifest.mjs` (`platformKeys`) and
 `scripts/mirror-keys.mjs` map the file names to the keys; their tests
 list every name above.
@@ -268,8 +268,8 @@ required for stable tags. Linux (x64 and ARM64) gets the `.deb` and AppImage but
 
 A pre-release reaches only the users who chose **Settings › Advanced ›
 About › Update channel › Beta**. It skips the download mirror and
-the `[catvinci]` pacman repository, and the stable channel never sees it: that channel reads
-`releases/latest/download/textus-latest.json`, and `releases/latest`
+the `[codecorelab]` pacman repository, and the stable channel never sees it: that channel reads
+`releases/latest/download/folio-latest.json`, and `releases/latest`
 excludes pre-releases. To check a pre-release before tagging the
 stable release, switch a test install to Beta and use **Check for Updates**.
 
@@ -277,17 +277,17 @@ stable release, switch a test install to Beta and use **Check for Updates**.
 
 The app has two (`src-tauri/src/commands/update.rs`):
 
-- **Stable** reads the newest stable GitHub release's `textus-latest.json`,
+- **Stable** reads the newest stable GitHub release's `folio-latest.json`,
   the endpoint in `tauri.conf.json`.
-- **Beta** reads `textus-beta.json` from the website's download bucket
-  (<https://textus.md/download/textus-beta.json>), and falls back
+- **Beta** reads `folio-beta.json` from the website's download bucket
+  (<https://textus.md/download/folio-beta.json>), and falls back
   to the stable endpoint when that fails. GitHub has no fixed URL for the
   newest pre-release, so the beta manifest lives on our own bucket.
 
 After every published tag, pre-releases included, the
 `update-beta-manifest` job (in `release.yml`,
 `scripts/update-beta-manifest.sh`) copies that release's
-`textus-latest.json` to `textus-beta.json` in the `textus-downloads` R2
+`folio-latest.json` to `folio-beta.json` in the `folio-downloads` R2
 bucket - unless the bucket already holds a newer version, so rebuilding an
 old tag never moves beta backwards. Beta therefore always offers the newest
 of the latest pre-release and the latest stable release: on
@@ -304,18 +304,18 @@ the stable channel.
 
 ## Updater manifest
 
-Textus's manifest is `textus-latest.json`, never `latest.json`. Levis 0.9.x
+Folio's manifest is `folio-latest.json`, never `latest.json`. Levis 0.9.x
 installs read `latest.json` from this repository (the old
-`CatVinci-Studio/Levis` URL redirects here) and trust the same signing key, so
-a `latest.json` on a Textus release would install Textus over Levis.
+`CodeCoreLab/Levis` URL redirects here) and trust the same signing key, so
+a `latest.json` on a Folio release would install Folio over Levis.
 tauri-action runs with `uploadUpdaterJson: false` (`includeUpdaterJson`
 before tauri-action 1.0); before publishing, the publish job writes
-`textus-latest.json` from the draft's `.sig` files
+`folio-latest.json` from the draft's `.sig` files
 (`scripts/updater-manifest.mjs build`) and refuses to publish a draft that
 has a `latest.json` at all (`… guard`).
 
 Releases up to 1.1.0 carried a copy of Levis 0.9.8's own `latest.json`, so
-Levis installs updated to that last Levis, which told its user about Textus.
+Levis installs updated to that last Levis, which told its user about Folio.
 Levis support ended after 1.1.0: later releases carry no copy, and once one
 of them is "Latest" a Levis install finds no manifest and stays as it is. The
 name stays forbidden for the reason above. A rebuild of a 1.1.0-or-older tag
@@ -323,7 +323,7 @@ stops at the guard until that copy is deleted from its release.
 
 `npm run check` runs `… check`, which
 fails if the updater endpoint, the beta channel's endpoint or the workflow
-drifts back. The beta manifest is `textus-beta.json` and lives only on the
+drifts back. The beta manifest is `folio-beta.json` and lives only on the
 download bucket, never on a GitHub release.
 
 ## Secrets

@@ -98,7 +98,7 @@ it("offers a plugin's inline completion until the plugin stops", async () => {
   const handlers = aiModelHandlers({ ...scope, request } as PluginScope);
   handlers["ai.registerInlineCompletion"]({ id: "rhyme", label: "Rhymes" });
   const source = chosenSource("a.translate#rhyme");
-  if (!source || source === "textus") throw new Error("not offered");
+  if (!source || source === "folio") throw new Error("not offered");
   expect(source.label).toBe("Rhymes");
   await expect(
     source.provide({ before: "June", after: "", path: null }),
@@ -108,9 +108,9 @@ it("offers a plugin's inline completion until the plugin stops", async () => {
     { id: "rhyme", before: "June", after: "", path: null },
     { deadline: expect.any(Number) },
   );
-  expect(chosenSource("textus")).toBe("textus");
+  expect(chosenSource("folio")).toBe("folio");
   stopPluginAi("a.translate");
-  // Gone: nothing is offered, not Textus AI in its place.
+  // Gone: nothing is offered, not Folio AI in its place.
   expect(chosenSource("a.translate#rhyme")).toBeNull();
 });
 

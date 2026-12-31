@@ -13,7 +13,7 @@ import { AiButtonsGroup } from "./ai-button-switch";
 import { canInstallFromMarket } from "../../../platform/capabilities";
 
 /**
- * Settings › Textus AI › Skills: the AI panel's buttons, each mode's
+ * Settings › Folio AI › Skills: the AI panel's buttons, each mode's
  * built-in skills, then one's own (import at that group's end), then the
  * catalog's to install.
  */

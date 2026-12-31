@@ -17,7 +17,7 @@ pub struct PluginManifest {
     pub name: String,
     pub version: String,
     pub publisher: String,
-    /// Who made it, as a name to show ("CatVinci Studio"); the publisher id
+    /// Who made it, as a name to show ("CodeCoreLab"); the publisher id
     /// where there is none.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub author: Option<String>,
@@ -28,7 +28,7 @@ pub struct PluginManifest {
     pub license: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub repository: Option<String>,
-    /// The Textus versions it works with: "^1.2.0", ">=1.2.0".
+    /// The Folio versions it works with: "^1.2.0", ">=1.2.0".
     pub engine: String,
     /// Where it runs. Unset, everywhere, unless it works in the background
     /// (background code, or requiring runInBackground): the desktop's only.
@@ -45,10 +45,10 @@ pub struct PluginManifest {
     /// As the manifest names them: "files.read", "network:api.zotero.org".
     pub permissions: Vec<String>,
     pub requires: Vec<Requirement>,
-    /// Does nothing without Textus AI (its tools only): where there is none
+    /// Does nothing without Folio AI (its tools only): where there is none
     /// (iOS), the store doesn't list it.
-    pub needs_textus_ai: bool,
-    /// Where the store lists it; none (or one this Textus doesn't know):
+    pub needs_folio_ai: bool,
+    /// Where the store lists it; none (or one this Folio doesn't know):
     /// under Other.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub category: Option<String>,
@@ -57,7 +57,7 @@ pub struct PluginManifest {
     pub l10n: BTreeMap<String, BTreeMap<String, String>>,
 }
 
-/// A Textus setting a plugin needs on to do all it does.
+/// A Folio setting a plugin needs on to do all it does.
 #[derive(Serialize, Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 pub struct Requirement {
@@ -96,7 +96,7 @@ pub struct Contributes {
     pub agents: Vec<AgentContribution>,
     /// Suggested, once, for a document with these.
     pub suggest_for: Vec<SuggestKind>,
-    /// The `/` menu lists Textus's own blocks while this plugin is on.
+    /// The `/` menu lists Folio's own blocks while this plugin is on.
     pub block_menu: bool,
     pub snippets: Vec<SnippetContribution>,
     pub walkthroughs: Vec<WalkthroughContribution>,
@@ -107,16 +107,16 @@ pub struct Contributes {
 pub struct CommandContribution {
     pub command: String,
     pub title: String,
-    /// Runs one of Textus's commands with these arguments, at once and with
+    /// Runs one of Folio's commands with these arguments, at once and with
     /// no code of the plugin's: what a / item or a key must do before the
     /// next key comes.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub runs: Option<TextusRun>,
+    pub runs: Option<FolioRun>,
 }
 
 #[derive(Serialize, Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
-pub struct TextusRun {
+pub struct FolioRun {
     pub command: String,
     pub args: Vec<Value>,
 }
@@ -142,7 +142,7 @@ pub struct MenuContribution {
     pub icon: Option<String>,
 }
 
-/// A view is drawn by Textus from the plugin's items ("list"), or is a page
+/// A view is drawn by Folio from the plugin's items ("list"), or is a page
 /// of the plugin's own ("webview").
 #[derive(Serialize, Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
@@ -298,7 +298,7 @@ pub struct SettingsPage {
     pub title: String,
 }
 
-/// A tool the plugin gives Textus AI: what the model is told and its
+/// A tool the plugin gives Folio AI: what the model is told and its
 /// arguments as a JSON schema.
 #[derive(Serialize, Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
@@ -358,7 +358,7 @@ pub struct StatusItemContribution {
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 pub struct CodeBlockContribution {
     pub language: String,
-    /// What the block is called where Textus names it ("Task query").
+    /// What the block is called where Folio names it ("Task query").
     #[serde(skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
     /// "none": the block sits on the page without a figure's box.
@@ -390,7 +390,7 @@ pub struct FloatingViewContribution {
     pub place: FloatingPlace,
 }
 
-/// An AI agent on the user's computer that Textus AI's panel can talk to.
+/// An AI agent on the user's computer that Folio AI's panel can talk to.
 /// `{pluginDir}` in `args` and `env` is the plugin's own folder.
 #[derive(Serialize, Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
@@ -410,7 +410,7 @@ pub struct AgentContribution {
     /// Its mode that asks before each change, where its names don't say.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ask_mode: Option<String>,
-    /// The sign-in method Textus may run for it; "" for none. Unset: one it
+    /// The sign-in method Folio may run for it; "" for none. Unset: one it
     /// runs itself.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sign_in: Option<String>,

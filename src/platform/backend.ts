@@ -74,7 +74,7 @@ export const backend = {
   window: group(windowCommands),
   /** What is kept between runs: settings, conversations, themes. */
   settings: group(settingsCommands),
-  /** Textus AI, and the accounts and keys it runs on. */
+  /** Folio AI, and the accounts and keys it runs on. */
   ai: group({
     ...aiCommands,
     ...aiAgentCommands,

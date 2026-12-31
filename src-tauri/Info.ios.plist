@@ -2,9 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
   Merged into the generated iOS Info.plist (gen/apple) by the Tauri CLI.
-  - The app's Documents folder shows in the Files app as "On My iPhone > Textus",
+  - The app's Documents folder shows in the Files app as "On My iPhone > Folio",
     and documents there are opened in place rather than copied.
-  - Textus is offered for Markdown and plain text in "Open in…" / "Share".
+  - Folio is offered for Markdown and plain text in "Open in…" / "Share".
   See docs/archive/2026-10-ios-plan.zh.md, "文件访问方案".
 -->
 <plist version="1.0">
@@ -36,7 +36,7 @@
   <!-- Why the system's Local Network prompt appears: a server the user set up
        on the home network, such as a NAS a sync plugin reaches. -->
   <key>NSLocalNetworkUsageDescription</key>
-  <string>Textus connects to servers you set up on your local network, such as a NAS you sync your notes with.</string>
+  <string>Folio connects to servers you set up on your local network, such as a NAS you sync your notes with.</string>
   <key>UIFileSharingEnabled</key>
   <true/>
   <key>LSSupportsOpeningDocumentsInPlace</key>

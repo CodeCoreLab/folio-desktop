@@ -1,4 +1,4 @@
-# Markdown-Anleitung für Textus
+# Markdown-Anleitung für Folio
 
 Diese Anleitung ist selbst ein Dokument, das du ändern kannst: fünf Minuten für das, was du am häufigsten brauchst, danach der Rest, sortiert nach dem, was du tun willst. Schließ sie am Ende einfach, ohne zu speichern.
 
@@ -7,7 +7,7 @@ Diese Anleitung ist selbst ein Dokument, das du ändern kannst: fünf Minuten f�
 
 ## In fünf Minuten loslegen
 
-Markdown kennzeichnet Formatierung mit ein paar Zeichen, und Textus setzt sie schon beim Tippen um. Tippe am Zeilenanfang:
+Markdown kennzeichnet Formatierung mit ein paar Zeichen, und Folio setzt sie schon beim Tippen um. Tippe am Zeilenanfang:
 
 - `# ` und ein paar Wörter: eine Überschrift; `## `: eine kleinere.
 - `- `: eine Liste; `1. `: eine nummerierte Liste; `- [ ] `: eine Aufgabe.
@@ -23,17 +23,17 @@ Keine Lust, dir die Zeichen zu merken? Nimm die **Formatleiste** über dem Dokum
 
 ### Schreibweisen und Modi
 
-Neben dem WYSIWYG-Editor und dem Quellcodemodus (`Cmd+/`) bietet Textus drei Arten zu schreiben (unter Windows und Linux `Ctrl` statt `Cmd`; die aktuellen Belegungen stehen unter Einstellungen › Tastenkürzel):
+Neben dem WYSIWYG-Editor und dem Quellcodemodus (`Cmd+/`) bietet Folio drei Arten zu schreiben (unter Windows und Linux `Ctrl` statt `Cmd`; die aktuellen Belegungen stehen unter Einstellungen › Tastenkürzel):
 
 - **Quelltext und Vorschau** (`Cmd+Shift+E`): links der Markdown-Quelltext, rechts die gerenderte Vorschau, beide scrollen gemeinsam.
 - **Schreibmaschinenmodus**: Die Zeile, in der du tippst, bleibt in der Mitte des Fensters – im Editor, im Quellcodemodus und in Quelltext und Vorschau.
 - **Zen-Modus** (`Cmd+Shift+J`): blendet alles außer dem Dokument aus, in dem du bist, und dimmt jeden Absatz außer dem, an dem du gerade schreibst. Das × oben rechts oder noch einmal das Tastenkürzel beendet ihn.
 
-Alle findest du im Menü **Ansicht** (die ersten beiden unter **Ansicht › Bearbeitungsansicht**), in den Tastenkürzeln und in der Befehlspalette; in den Einstellungen stehen sie nicht, denn sie gelten für das Fenster, nicht als Vorliebe. Jeder ist eine Einstellung für ganz Textus: Schaltest du ihn in einem Fenster um, wechselt jeder Tab in jedem Fenster mit, die Dokumente, die du als Nächstes öffnest, erscheinen darin, und Textus öffnet sich beim nächsten Mal wieder darin.
+Alle findest du im Menü **Ansicht** (die ersten beiden unter **Ansicht › Bearbeitungsansicht**), in den Tastenkürzeln und in der Befehlspalette; in den Einstellungen stehen sie nicht, denn sie gelten für das Fenster, nicht als Vorliebe. Jeder ist eine Einstellung für ganz Folio: Schaltest du ihn in einem Fenster um, wechselt jeder Tab in jedem Fenster mit, die Dokumente, die du als Nächstes öffnest, erscheinen darin, und Folio öffnet sich beim nächsten Mal wieder darin.
 
-**Ansicht › Bearbeitungsansicht › Lesemodus** (auch im Rechtsklickmenü eines Tabs) schützt ein Dokument vor Änderungen – durch Tippen, Einfügen, Ablegen, Rückgängig, Textus AI oder Plugins. Ein Vorhängeschloss neben dem Titel zeigt es an; ein Klick darauf erlaubt wieder Änderungen.
+**Ansicht › Bearbeitungsansicht › Lesemodus** (auch im Rechtsklickmenü eines Tabs) schützt ein Dokument vor Änderungen – durch Tippen, Einfügen, Ablegen, Rückgängig, Folio AI oder Plugins. Ein Vorhängeschloss neben dem Titel zeigt es an; ein Klick darauf erlaubt wieder Änderungen.
 
-**Ansicht › Befehlspalette…** (`Cmd+Shift+P`) findet alles, was die Menüs können, und jeden Befehl, den ein Plugin hinzufügt, wenn du ein paar Buchstaben seines Namens tippst. Sie wechselt außerdem das Erscheinungsbild (hell, dunkel oder wie das System) und das Editor-Design und schaltet Textus AI ein oder aus. **Bearbeiten › Suchen…** (`Cmd+F`) sucht im Dokument, **Bearbeiten › Ersetzen…** (`Cmd+Option+F`) öffnet es mit der Ersetzen-Zeile, und `Cmd+G` springt zum nächsten Treffer.
+**Ansicht › Befehlspalette…** (`Cmd+Shift+P`) findet alles, was die Menüs können, und jeden Befehl, den ein Plugin hinzufügt, wenn du ein paar Buchstaben seines Namens tippst. Sie wechselt außerdem das Erscheinungsbild (hell, dunkel oder wie das System) und das Editor-Design und schaltet Folio AI ein oder aus. **Bearbeiten › Suchen…** (`Cmd+F`) sucht im Dokument, **Bearbeiten › Ersetzen…** (`Cmd+Option+F`) öffnet es mit der Ersetzen-Zeile, und `Cmd+G` springt zum nächsten Treffer.
 
 Der Bereich **Gliederung** der Seitenleiste listet die Überschriften des Dokuments auf; ein Klick auf eine führt dorthin. Ein Rechtsklick auf die Gliederung bietet **Alle aufklappen** und **Alle zuklappen**, oder klappe mit `Option`-Klick (`Alt`-Klick) auf den Pfeil einer Überschrift alle auf einmal auf oder zu.
 
@@ -78,7 +78,7 @@ def fib(n: int) -> int:
 
 ```rust
 fn main() {
-    let greeting = "Hallo, Textus!";
+    let greeting = "Hallo, Folio!";
     println!("{greeting}");
 }
 ```
@@ -122,9 +122,9 @@ Ein Sequenzdiagramm:
 ```mermaid
 sequenceDiagram
     participant Du
-    participant Textus
-    Du->>Textus: Markdown tippen
-    Textus-->>Du: Sofort dargestellt
+    participant Folio
+    Du->>Folio: Markdown tippen
+    Folio-->>Du: Sofort dargestellt
 ```
 
 **Diagramm-Engine** (Einstellungen › Bearbeiten › Dokument › Erweitert) legt fest, was diese Blöcke zeichnet: Mermaid, die Voreinstellung, oder Pele, das schneller ist, Diagramme aber auf seine eigene Art anordnet und einige Funktionen weglässt; ein Diagramm, das Pele nicht zeichnen kann, zeichnet Mermaid.
@@ -135,9 +135,9 @@ Die Farben folgen dem Erscheinungsbild – im hellen eine ruhige graue Palette, 
 
 ### Bilder
 
-Füge ein Bild direkt aus der Zwischenablage ein – Textus speichert es und fügt den Verweis ein. Wohin, legst du unter **Einstellungen › Bearbeiten › Bilder** fest. **Auf diesem Computer** ist es ein **Unterordner** im Ordner des Dokuments, standardmäßig `assets/`, dessen Namen du ändern kannst; die andere Wahl ist **Derselbe Ordner wie das Dokument**. Die Einstellungen zeigen den Link, den ein eingefügtes Bild bekommt. Mit **Zu einem Bildhoster hochladen** geht es stattdessen an PicGo / PicList, SM.MS, Imgur oder deinen eigenen Endpunkt (**Eigener Server**).
+Füge ein Bild direkt aus der Zwischenablage ein – Folio speichert es und fügt den Verweis ein. Wohin, legst du unter **Einstellungen › Bearbeiten › Bilder** fest. **Auf diesem Computer** ist es ein **Unterordner** im Ordner des Dokuments, standardmäßig `assets/`, dessen Namen du ändern kannst; die andere Wahl ist **Derselbe Ordner wie das Dokument**. Die Einstellungen zeigen den Link, den ein eingefügtes Bild bekommt. Mit **Zu einem Bildhoster hochladen** geht es stattdessen an PicGo / PicList, SM.MS, Imgur oder deinen eigenen Endpunkt (**Eigener Server**).
 
-Ein eigener Endpunkt empfängt `multipart/form-data` mit einem Feld `file` und kann die öffentliche URL entweder als reinen Text oder in einem einstellbaren JSON-Feld zurückgeben. Hochgeladene Dateien können automatisch umbenannt werden oder ihren Originalnamen behalten, oder Textus fragt dich vor jedem Upload nach einem Namen. Wenn du den Speicherort wechselst, bleiben vorhandene Bildverweise unverändert.
+Ein eigener Endpunkt empfängt `multipart/form-data` mit einem Feld `file` und kann die öffentliche URL entweder als reinen Text oder in einem einstellbaren JSON-Feld zurückgeben. Hochgeladene Dateien können automatisch umbenannt werden oder ihren Originalnamen behalten, oder Folio fragt dich vor jedem Upload nach einem Namen. Wenn du den Speicherort wechselst, bleiben vorhandene Bildverweise unverändert.
 
 Oder schreib den Verweis von Hand:
 
@@ -145,7 +145,7 @@ Oder schreib den Verweis von Hand:
 ![Alternativtext](assets/screenshot.png)
 ```
 
-Obsidian-Einbettungen wie `![[image.png]]` oder `![[attachments/image.png|300]]` zeigen ebenfalls das Bild: Textus sucht die Datei im Obsidian-Vault des Dokuments und speichert die Einbettung genau so, wie sie geschrieben ist.
+Obsidian-Einbettungen wie `![[image.png]]` oder `![[attachments/image.png|300]]` zeigen ebenfalls das Bild: Folio sucht die Datei im Obsidian-Vault des Dokuments und speichert die Einbettung genau so, wie sie geschrieben ist.
 
 Um ein Bild genau anzusehen, doppelklicke darauf oder drücke **Bild vergrößern** oben rechts darin (Diagramme haben dieselbe Schaltfläche): Scrollen oder Aufziehen zoomt, Ziehen verschiebt, ein Doppelklick passt es wieder ein, und `Esc` schließt es. Zieh den Griff am rechten Rand eines Bildes, um seine Größe zu ändern. **Bilder in eigener Zeile** (Einstellungen › Bearbeiten › Bilder) setzt Bilder, die allein in einer Zeile stehen, in die Mitte oder an den linken Rand – im Editor und in HTML- und PDF-Exporten.
 
@@ -163,7 +163,7 @@ Der Baum ist auch eine kleine Dateiverwaltung. Der Name des übergeordneten Ordn
 
 Zieh Dateien aus dem Finder oder dem Datei-Explorer auf das Fenster, um sie zu öffnen: Dokumente öffnen sich in Tabs, Bilder kommen dort ins Dokument, wo du sie loslässt, und ein Ordner öffnet sich in der Seitenleiste. **Datei › Pfad kopieren** kopiert den vollständigen Pfad des vorderen Dokuments.
 
-Im Terminal öffnet `textus notes.md` eine Datei in Textus; **Einstellungen › Allgemein** installiert den Befehl `textus`, falls er noch fehlt. Er kann mehr, ohne ein Fenster zu öffnen: `textus search <Wörter>` findet sie in den Dateien eines Ordners, `textus read` gibt eine PDF- oder Word-Datei als Markdown aus, und `textus help` listet alle Befehle auf, auch die der Plugins.
+Im Terminal öffnet `folio notes.md` eine Datei in Folio; **Einstellungen › Allgemein** installiert den Befehl `folio`, falls er noch fehlt. Er kann mehr, ohne ein Fenster zu öffnen: `folio search <Wörter>` findet sie in den Dateien eines Ordners, `folio read` gibt eine PDF- oder Word-Datei als Markdown aus, und `folio help` listet alle Befehle auf, auch die der Plugins.
 
 **Datei › Öffnen…** öffnet auch ein Word-Dokument (`.docx`), ebenso das Ablegen auf dem Fenster: Es wird ein neues, noch nicht gespeichertes Markdown-Dokument gleichen Namens mit seinen Überschriften, Listen, Tabellen, Links, Fußnoten und Bildern. Die Bilder kommen beim Speichern dorthin, wo **Einstellungen › Bearbeiten › Bilder** eingefügte Bilder ablegt, und **Speichern** schlägt eine `.md`-Datei neben der Word-Datei vor. Manche Formatierung kann anders aussehen; die Word-Datei selbst wird nie verändert. Nur auf dem Desktop.
 
@@ -173,7 +173,7 @@ Im Terminal öffnet `textus notes.md` eine Datei in Textus; **Einstellungen › 
 
 ### Im Hintergrund weiterlaufen
 
-Schalte **Einstellungen › Allgemein › System › Im Hintergrund weiterlaufen** ein, dann läuft Textus nach dem Schließen des letzten Fensters weiter, mit seinem Symbol im Infobereich (Windows), im System-Tray (Linux) oder in der Menüleiste (Mac). **Textus öffnen** im Menü des Symbols bringt deine Dokumente zurück; **Textus beenden** dort beendet Textus wirklich. GNOME zeigt das Tray-Symbol nur mit der AppIndicator-Erweiterung.
+Schalte **Einstellungen › Allgemein › System › Im Hintergrund weiterlaufen** ein, dann läuft Folio nach dem Schließen des letzten Fensters weiter, mit seinem Symbol im Infobereich (Windows), im System-Tray (Linux) oder in der Menüleiste (Mac). **Folio öffnen** im Menü des Symbols bringt deine Dokumente zurück; **Folio beenden** dort beendet Folio wirklich. GNOME zeigt das Tray-Symbol nur mit der AppIndicator-Erweiterung.
 
 ## Das Fenster
 
@@ -184,7 +184,7 @@ Von links nach rechts:
 - **Die Aktivitätsleiste**: die Spalte mit Symbolen. **Dateien** (der Dateibaum), **Gliederung** (die Überschriften des Dokuments), **Suchen** (im ganzen Ordner), **Plugins**, dann die Bereiche, die Plugins hinzufügen. **Einstellungen** (das Zahnrad) steht ganz unten. Ein Klick auf ein Symbol öffnet seinen Bereich in der Seitenleiste; ein zweiter Klick schließt die Seitenleiste. Zieh Symbole, um sie umzuordnen; ein Rechtsklick blendet sie ein oder aus.
 - **Die Seitenleiste**: immer ein Bereich auf einmal. `Cmd+\` oder die Seitenleisten-Schaltfläche oben blendet sie ein und aus; zieh ihren Rand, um sie breiter zu machen.
 - **Inseln**: die Dokumente. Jede Insel ist eine Reihe Tabs mit der Seite darunter; die Tabs sitzen in der Leiste am oberen Fensterrand. Teilst du das Fenster, stehen mehrere Inseln nebeneinander (siehe **Inseln und Tabs** unten). Die **Formatleiste** oben über jedem Dokument hat die Schaltflächen des Menüs Format; **Ansicht › Formatleiste** blendet sie aus.
-- **Textus AI**: Die Funken rechts in der oberen Leiste (`Cmd+Shift+L`) öffnen ihre Unterhaltungen als Tabs, in einer eigenen Insel rechts. Die **Anleitung zu KI-Funktionen** im Menü Hilfe erklärt sie.
+- **Folio AI**: Die Funken rechts in der oberen Leiste (`Cmd+Shift+L`) öffnen ihre Unterhaltungen als Tabs, in einer eigenen Insel rechts. Die **Anleitung zu KI-Funktionen** im Menü Hilfe erklärt sie.
 - **Einstellungen** (`Cmd+,` oder das Zahnrad): die Liste der Seiten in der Seitenleiste, die Seite selbst in einem Tab.
 
 Unter Windows und Linux steckt das Menü hinter der Schaltfläche ☰ oben links, oder es steht mit **Menüleiste anzeigen** in Einstellungen › Darstellung › Oberfläche › Fenster quer über dem Fenster. Die Wortzahl steht unten rechts in jedem Dokument.
@@ -198,23 +198,23 @@ Jede Gruppe von Tabs mit der Seite darunter ist eine **Insel**. Eine Insel zeigt
 - **Ansicht › Rechts teilen** (`Cmd+Option+S`) und **Ansicht › Unten teilen** teilen die Insel, in der du bist; **Ansicht › Teilung schließen** führt zurück zu einer.
 - Zieh die Linie zwischen zwei Inseln, um ihre Größe zu ändern.
 - **Halte `Cmd`** (`Ctrl`) einen Moment gedrückt, wenn zwei oder mehr Inseln offen sind: Jede zeigt eine Nummer, und `Cmd+1` … `Cmd+6` springt zu dieser Insel.
-- Schließt du den letzten Tab einer Insel, verschwindet die Insel. Die ganze Anordnung kommt zurück, wenn du Textus wieder öffnest.
+- Schließt du den letzten Tab einer Insel, verschwindet die Insel. Die ganze Anordnung kommt zurück, wenn du Folio wieder öffnest.
 
-`Cmd+N` (oder `Cmd+T`) öffnet einen neuen Tab, `Cmd+Shift+N` ein neues Fenster, und **Datei › Geschlossenen Tab wieder öffnen** (`Cmd+Shift+T`) holt die Dokumente zurück, die du geschlossen hast, das zuletzt geschlossene zuerst. Das **+** am Ende einer Reihe öffnet einen neuen Tab in dieser Insel. Ein Mittelklick schließt einen Tab; das Rechtsklickmenü eines Tabs hat **Andere schließen**, **Tabs links schließen**, **Tabs rechts schließen** und **Gespeicherte schließen** (Tabs mit ungespeicherten Änderungen bleiben offen), **Pfad kopieren** und **In „Dateien“ zeigen**. Wenn Textus wieder öffnet, kommt jedes Fenster mit seinen eigenen Tabs zurück.
+`Cmd+N` (oder `Cmd+T`) öffnet einen neuen Tab, `Cmd+Shift+N` ein neues Fenster, und **Datei › Geschlossenen Tab wieder öffnen** (`Cmd+Shift+T`) holt die Dokumente zurück, die du geschlossen hast, das zuletzt geschlossene zuerst. Das **+** am Ende einer Reihe öffnet einen neuen Tab in dieser Insel. Ein Mittelklick schließt einen Tab; das Rechtsklickmenü eines Tabs hat **Andere schließen**, **Tabs links schließen**, **Tabs rechts schließen** und **Gespeicherte schließen** (Tabs mit ungespeicherten Änderungen bleiben offen), **Pfad kopieren** und **In „Dateien“ zeigen**. Wenn Folio wieder öffnet, kommt jedes Fenster mit seinen eigenen Tabs zurück.
 
 ## Plugins, Themes und Skills
 
-Der Bereich **Plugins** (das Puzzleteil in der Aktivitätsleiste) listet unter **Verfügbar** Plugins zum Hinzufügen auf: Vim- und Emacs-Tasten, einen PDF-Reader, Diagramme, einen Wissensgraphen, Schreibwerkzeuge und mehr. Themes findest du auf der Seite **Einstellungen › Themes**, Skills unter **Einstellungen › Textus AI › Skills**. Jedes hat eine Schaltfläche – **Installieren**, dann **Aktualisieren**, **Ausschalten** oder **Einschalten** – und **Deinstallieren** im Menü daneben. Die Seite eines Plugins zeigt, wie es benutzt wird, und seine Befehle erscheinen im Menü **Plugins** und in der Befehlspalette.
+Der Bereich **Plugins** (das Puzzleteil in der Aktivitätsleiste) listet unter **Verfügbar** Plugins zum Hinzufügen auf: Vim- und Emacs-Tasten, einen PDF-Reader, Diagramme, einen Wissensgraphen, Schreibwerkzeuge und mehr. Themes findest du auf der Seite **Einstellungen › Themes**, Skills unter **Einstellungen › Folio AI › Skills**. Jedes hat eine Schaltfläche – **Installieren**, dann **Aktualisieren**, **Ausschalten** oder **Einschalten** – und **Deinstallieren** im Menü daneben. Die Seite eines Plugins zeigt, wie es benutzt wird, und seine Befehle erscheinen im Menü **Plugins** und in der Befehlspalette.
 
 ## Hilfe bekommen
 
-**Hilfe › Problem melden…** (auch unter **Einstellungen › Über**, bei Hilfe) öffnet ein kurzes Formular. Gib an, welche Art von Meldung es ist, welchen Teil von Textus sie betrifft und bei einem Fehler, wie schlimm er ist, und beschreibe dann, was schiefgegangen ist; Textus fügt seine Version, dein System, deine Plugins, deine Einstellungen ohne alles Private und die letzten Fehler hinzu – alles wird dir gezeigt, bevor etwas gesendet wird. **Senden** legt sie für dich als Issue auf GitHub an, ganz ohne GitHub-Konto, und nennt dir die Nummer; **Auf GitHub senden** öffnet stattdessen das Formular von GitHub; **Kopieren** legt sie in die Zwischenablage, für einen Chat oder eine E-Mail. Was du schreibst, wird ein öffentliches Issue; eine E-Mail-Adresse oder WeChat-ID, die du hinterlässt, falls wir nachfragen dürfen, geht nur an das Team.
+**Hilfe › Problem melden…** (auch unter **Einstellungen › Über**, bei Hilfe) öffnet ein kurzes Formular. Gib an, welche Art von Meldung es ist, welchen Teil von Folio sie betrifft und bei einem Fehler, wie schlimm er ist, und beschreibe dann, was schiefgegangen ist; Folio fügt seine Version, dein System, deine Plugins, deine Einstellungen ohne alles Private und die letzten Fehler hinzu – alles wird dir gezeigt, bevor etwas gesendet wird. **Senden** legt sie für dich als Issue auf GitHub an, ganz ohne GitHub-Konto, und nennt dir die Nummer; **Auf GitHub senden** öffnet stattdessen das Formular von GitHub; **Kopieren** legt sie in die Zwischenablage, für einen Chat oder eine E-Mail. Was du schreibst, wird ein öffentliches Issue; eine E-Mail-Adresse oder WeChat-ID, die du hinterlässt, falls wir nachfragen dürfen, geht nur an das Team.
 
-Unter **Einstellungen › Über › Hilfe** kannst du außerdem die Einführung noch einmal ansehen, die Anleitungen öffnen und **Über Textus** aufrufen, mit der Version und **Nach Updates suchen** (auf dem Mac auch **Textus › Nach Updates suchen…**). **Hilfe › Zur Community** öffnet die Community-Seite.
+Unter **Einstellungen › Über › Hilfe** kannst du außerdem die Einführung noch einmal ansehen, die Anleitungen öffnen und **Über Folio** aufrufen, mit der Version und **Nach Updates suchen** (auf dem Mac auch **Folio › Nach Updates suchen…**). **Hilfe › Zur Community** öffnet die Community-Seite.
 
 ## Nachschlagen: alles, was du schreiben kannst
 
-Hier ist jedes Stück Markdown, das Textus versteht; vergleiche es mit dem Quelltext (`Cmd+/`).
+Hier ist jedes Stück Markdown, das Folio versteht; vergleiche es mit dem Quelltext (`Cmd+/`).
 
 ### Überschriften und Zitate
 
@@ -242,7 +242,7 @@ Tief- und Hochstellung wie in Typora und Pandoc: H~2~O (`H~2~O`), x^2^ (`x^2^`);
 
 Tippst du `(`, `[`, `{`, ein Anführungszeichen oder eine Klammer aus einer chinesischen oder japanischen Eingabemethode wie `（`, `【` oder `「`, kommt das schließende Gegenstück hinter den Cursor: Das getippte Schlusszeichen springt darüber, Rücktaste direkt nach dem öffnenden löscht beide, und markierter Text wird eingeschlossen. **(), [] und „“ schließen** unter **Einstellungen › Bearbeiten › Dokument › Eingabe** schaltet das ab.
 
-Links sehen so aus: [das Textus-Repository](https://github.com/CatVinci-Studio/Textus). Mit Strg/⌘+Klick folgst du einem Link: Ein Weblink öffnet sich im Browser, ein Link auf eine andere Markdown-Datei öffnet sie in einem Tab, und ein Link auf `#a-heading` scrollt dorthin. Ein einfacher Klick setzt den Cursor in den Link und zeigt sein Markdown, `[text](url)`, zum Bearbeiten an Ort und Stelle; verlässt der Cursor ihn, ist er wieder ein Link. Auch HTML im Text wird dargestellt, etwa Tasten wie <kbd>Cmd</kbd> + <kbd>S</kbd>. Ebenso aufklappbare `<details>`-Blöcke, HTML-Tabellen, einige Inline-Stile (Farbe, Hintergrund, Größe, Stärke, Ausrichtung, Unter- und Durchstreichung) und eingebettetes `<svg>`, das als Bild erscheint. Skripte und anderes HTML bleiben als Quelltext stehen. Ein Link auf eine Überschrift in einer anderen Datei, etwa `[see](notes.md#a-heading)`, öffnet diese Datei an der Überschrift. Obsidian-Wikilinks (`[[Note]]`, `[[Note|text]]` und `[[Note#Heading]]`) öffnen sich genauso, aus dem Ordner des Dokuments oder von überall in seinem Vault; sie und `#tags` am Zeilenanfang werden genau so gespeichert, wie sie geschrieben sind.
+Links sehen so aus: [das Folio-Repository](https://github.com/CodeCoreLab/folio-desktop). Mit Strg/⌘+Klick folgst du einem Link: Ein Weblink öffnet sich im Browser, ein Link auf eine andere Markdown-Datei öffnet sie in einem Tab, und ein Link auf `#a-heading` scrollt dorthin. Ein einfacher Klick setzt den Cursor in den Link und zeigt sein Markdown, `[text](url)`, zum Bearbeiten an Ort und Stelle; verlässt der Cursor ihn, ist er wieder ein Link. Auch HTML im Text wird dargestellt, etwa Tasten wie <kbd>Cmd</kbd> + <kbd>S</kbd>. Ebenso aufklappbare `<details>`-Blöcke, HTML-Tabellen, einige Inline-Stile (Farbe, Hintergrund, Größe, Stärke, Ausrichtung, Unter- und Durchstreichung) und eingebettetes `<svg>`, das als Bild erscheint. Skripte und anderes HTML bleiben als Quelltext stehen. Ein Link auf eine Überschrift in einer anderen Datei, etwa `[see](notes.md#a-heading)`, öffnet diese Datei an der Überschrift. Obsidian-Wikilinks (`[[Note]]`, `[[Note|text]]` und `[[Note#Heading]]`) öffnen sich genauso, aus dem Ordner des Dokuments oder von überall in seinem Vault; sie und `#tags` am Zeilenanfang werden genau so gespeichert, wie sie geschrieben sind.
 
 **Farbfelder vor Farbcodes** (Einstellungen › Bearbeiten › Dokument › Anzeige) setzt ein kleines Quadrat in der Farbe vor einen Farbcode. **Nur in Code** zeigt es in Inline-Code, der eine Farbe ist, etwa `#0af` oder `rgb(0 128 255)`, und vor den Farbwerten in Codeblöcken; **Überall** auch vor im Text mit sechs oder acht Stellen geschriebenen Farbcodes, etwa #ff8800, und Farbfunktionen, etwa hsl(210 100% 50%). Kurzformen im Text, Tags wie #cafe, Nummern wie #234 und Links bleiben, wie sie sind.
 

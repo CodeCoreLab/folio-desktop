@@ -24,7 +24,7 @@ export function back(): boolean {
   return closeLayer() || [...closers].reverse().some((close) => close());
 }
 
-/** Tauri's back-button event, on Android: with nothing left open, Textus
+/** Tauri's back-button event, on Android: with nothing left open, Folio
  *  goes to the background. */
 export function installBack(): void {
   if (!hasSystemBack) return;

@@ -1,6 +1,6 @@
 # Third-party notices
 
-Code and artwork copied into Textus's own source from other projects. Every package Textus is built from is listed, with its license, in the notices each build writes (Settings › About › Open-source licenses; `vite.third-party-notices.ts`).
+Code and artwork copied into Folio's own source from other projects. Every package Folio is built from is listed, with its license, in the notices each build writes (Settings › About › Open-source licenses; `vite.third-party-notices.ts`).
 
 ## Lucide icons
 

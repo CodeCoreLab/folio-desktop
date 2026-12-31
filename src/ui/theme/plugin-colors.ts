@@ -25,7 +25,7 @@ import { setAppearanceColorsKey, type Scheme } from "./plugin-appearance-state";
 
 /**
  * Plugins' colours, layered over whichever theme is on (plugin API
- * `textus.appearance`). Each layer gives light and dark values apart; per
+ * `folio.appearance`). Each layer gives light and dark values apart; per
  * variable the plugin last by id wins. What is applied keeps text readable
  * (4.5:1, pulled toward ink or white when it isn't) and, when the
  * interface's colours change, the interface's derived colours with them,

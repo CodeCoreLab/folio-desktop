@@ -2,7 +2,7 @@
 name = "export"
 version = "0.1.0"
 edition = "2021"
-description = "Textus's export without the app: finding and running pandoc, what each format is given, and page numbers on a finished PDF"
+description = "Folio's export without the app: finding and running pandoc, what each format is given, and page numbers on a finished PDF"
 
 [dependencies]
 files = { path = "../files" }

@@ -68,7 +68,7 @@ it("leaves every block of a language plain once one takes too long", async () =>
   expect(fenceLanguage("cisco")).not.toBeNull();
 });
 
-it("reads no grammar for a document without the language, and leaves Textus's own languages to refractor", async () => {
+it("reads no grammar for a document without the language, and leaves Folio's own languages to refractor", async () => {
   const load = addCisco();
   undo.push(
     addCodeLanguage({ id: "python", aliases: [], load: async () => GRAMMAR }),

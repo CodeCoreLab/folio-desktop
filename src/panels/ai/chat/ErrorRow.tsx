@@ -24,7 +24,7 @@ export function ErrorRow({
         <div className="agent-error-explanation">{explanation}</div>
       )}
       <div className={explanation ? "agent-error-detail" : undefined}>
-        {/* Not a service's: Textus's own or the system's, in the UI's
+        {/* Not a service's: Folio's own or the system's, in the UI's
             language where it is known. */}
         {explanation ? message : explainError(message, currentStrings())}
       </div>

@@ -6,7 +6,7 @@ import type { Transaction } from "@milkdown/kit/prose/state";
  * completion, whose words would push the page down under the heading the
  * reader just went to - waits for the writer's own next move.
  */
-const META = "textus-caret-placed";
+const META = "folio-caret-placed";
 
 export function markCaretPlaced<T extends Transaction>(tr: T): T {
   tr.setMeta(META, true);

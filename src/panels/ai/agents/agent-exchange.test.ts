@@ -25,7 +25,7 @@ const ipc = vi.hoisted(() => ({
   prompts: [] as string[][],
   /** Sign-in methods it lists; until one is run, session/new asks for it. */
   authMethods: null as null | { id: string }[],
-  /** The sign-ins Textus ran. */
+  /** The sign-ins Folio ran. */
   authenticated: [] as string[],
 }));
 vi.mock("../../../platform/ipc-plugins", () => ({
@@ -203,7 +203,7 @@ describe("stopping an agent", () => {
     for (const [id, path] of [
       [90, "/etc/hosts"],
       [91, "/w/../etc/hosts"],
-      [92, "/w/.textus/agent.md"],
+      [92, "/w/.folio/agent.md"],
     ] as const)
       ipc.out!({
         type: "lines",
@@ -377,7 +377,7 @@ describe("an agent with no mode that asks first (OpenCode)", () => {
       ],
     });
 
-  it("asks the user, and with Allow all chosen Textus answers for them", async () => {
+  it("asks the user, and with Allow all chosen Folio answers for them", async () => {
     ipc.offered = [
       {
         id: "mode",
@@ -405,7 +405,7 @@ describe("an agent with no mode that asks first (OpenCode)", () => {
     request(901);
     await vi.waitFor(() => expect(permission).toHaveBeenCalled());
 
-    ipc.chosen = { "p/o": { "textus-approval": "allow" } };
+    ipc.chosen = { "p/o": { "folio-approval": "allow" } };
     ipc.answers.length = 0;
     request(902);
     await vi.waitFor(() =>

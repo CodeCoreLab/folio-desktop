@@ -74,7 +74,7 @@ The pieces:
 | `\|` in a table cell                                        | `editor/tables/cell-pipes.ts`                                                                                                                      |
 | How the folder is written, whichever app made it            | `conventions` (Rust `src-tauri/src/conventions/`, `fs.folderConventions`; plugins `files.conventions`)                                             |
 
-## Textus AI
+## Folio AI
 
 How a request runs is [ai-agent.md](../design/ai-agent.md); how a proposed
 edit becomes decided sentences is [ai-proposals.md](../design/ai-proposals.md).
@@ -82,7 +82,7 @@ To build on it:
 
 | Need                                       | Use                                                                                                                                                             |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Asking Textus AI from anywhere in the app  | `askAi(text, mode)` (`panels/ai/chat/ask-ai.ts`)                                                                                                                |
+| Asking Folio AI from anywhere in the app  | `askAi(text, mode)` (`panels/ai/chat/ask-ai.ts`)                                                                                                                |
 | A conversation on a surface                | `panels/ai/chat/ChatBody.tsx` (messages and composer, shared by the panel, Quick Ask and the chat window)                                                       |
 | A conversation's state                     | `ConversationModel` (`panels/ai/chat/conversation/`): the window's by `conversationFor`, read with `useConversation`; a surface's own with `useOwnConversation` |
 | The document the AI works on               | `attachedDocument` (`panels/ai/chat/conversation/document-port.ts`), attached by the editor in front                                                            |
@@ -92,4 +92,4 @@ To build on it:
 | Streaming text in                          | `ui/motion/stream-reveal.ts`                                                                                                                                    |
 | Sources as footnotes                       | `panels/ai/citations.ts`                                                                                                                                        |
 | A provider and its models                  | `panels/ai/provider-catalog.ts`, Rust `crates/aicompat` (no Tauri inside)                                                                                       |
-| From a plugin                              | `textus.ai.registerTool` (a tool the AI may call), `ai.state()` / `ai.onDidChangeState`                                                                         |
+| From a plugin                              | `folio.ai.registerTool` (a tool the AI may call), `ai.state()` / `ai.onDidChangeState`                                                                         |

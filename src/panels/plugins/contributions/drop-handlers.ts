@@ -86,7 +86,7 @@ export function dropClaimed(name: string, kind: string): boolean {
 }
 
 /** The first Markdown a plugin has for `file`, in plugin id order; null:
- *  Textus writes it as it would. */
+ *  Folio writes it as it would. */
 export function provideDrop(file: DroppedFileInfo): Promise<string | null> {
   return firstAnswer(takers(file.name, file.kind), ({ provide }, options) =>
     provide(file, options),

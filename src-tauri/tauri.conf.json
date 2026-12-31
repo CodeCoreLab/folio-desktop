@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Textus",
-  "version": "1.5.3",
-  "identifier": "com.catvinci.textus",
+  "productName": "Folio",
+  "version": "1.6.0",
+  "identifier": "com.codecorelab.folio",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -15,7 +15,7 @@
       {
         "label": "main",
         "create": false,
-        "title": "Textus",
+        "title": "Folio",
         "width": 1200,
         "height": 800,
         "minWidth": 480,
@@ -33,15 +33,15 @@
           "'wasm-unsafe-eval'",
           "data:",
           "blob:",
-          "textus-plugin:",
-          "http://textus-plugin.localhost"
+          "folio-plugin:",
+          "http://folio-plugin.localhost"
         ],
         "style-src": [
           "'self'",
           "'unsafe-inline'",
           "data:",
-          "textus-plugin:",
-          "http://textus-plugin.localhost"
+          "folio-plugin:",
+          "http://folio-plugin.localhost"
         ],
         "img-src": [
           "'self'",
@@ -49,8 +49,8 @@
           "blob:",
           "asset:",
           "http://asset.localhost",
-          "textus-plugin:",
-          "http://textus-plugin.localhost",
+          "folio-plugin:",
+          "http://folio-plugin.localhost",
           "https:",
           "http:"
         ],
@@ -59,8 +59,8 @@
           "data:",
           "asset:",
           "http://asset.localhost",
-          "textus-plugin:",
-          "http://textus-plugin.localhost"
+          "folio-plugin:",
+          "http://folio-plugin.localhost"
         ],
         "media-src": [
           "'self'",
@@ -68,8 +68,8 @@
           "blob:",
           "asset:",
           "http://asset.localhost",
-          "textus-plugin:",
-          "http://textus-plugin.localhost"
+          "folio-plugin:",
+          "http://folio-plugin.localhost"
         ],
         "connect-src": [
           "'self'",
@@ -79,15 +79,15 @@
           "blob:",
           "asset:",
           "http://asset.localhost",
-          "textus-plugin:",
-          "http://textus-plugin.localhost"
+          "folio-plugin:",
+          "http://folio-plugin.localhost"
         ],
         "worker-src": [
           "'self'",
           "data:",
           "blob:",
-          "textus-plugin:",
-          "http://textus-plugin.localhost"
+          "folio-plugin:",
+          "http://folio-plugin.localhost"
         ],
         "frame-src": ["'self'", "https:"],
         "object-src": ["'none'"],
@@ -121,8 +121,8 @@
   "bundle": {
     "active": true,
     "targets": "all",
-    "copyright": "© 2026 CatVinci Studio",
-    "homepage": "https://github.com/CatVinci-Studio/Textus",
+    "copyright": "© 2026 CodeCoreLab",
+    "homepage": "https://github.com/CodeCoreLab/folio-desktop",
     "license": "MIT",
     "longDescription": "An Integrated Writing Environment, designed for professional writing.",
     "fileAssociations": [
@@ -149,7 +149,7 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "createUpdaterArtifacts": true,
+    "createUpdaterArtifacts": false,
     "macOS": {
       "minimumSystemVersion": "11.0",
       "files": {
@@ -164,12 +164,12 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDZGQjI1MzU1RkRGODBDNkIKUldSckRQajlWVk95Yjc1VDNTZktOOUlSYy85aDlLLzZnNUJQdG1VamwzTDRvby81eWZKOG1GTmsK",
       "endpoints": [
-        "https://github.com/CatVinci-Studio/Textus/releases/latest/download/textus-latest.json"
+        "https://github.com/CodeCoreLab/folio-desktop/releases/latest/download/folio-latest.json"
       ]
     },
     "deep-link": {
       "desktop": {
-        "schemes": ["textus"]
+        "schemes": ["folio"]
       }
     }
   }

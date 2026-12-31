@@ -112,15 +112,15 @@ describe("the kept tabs in sessionStorage", () => {
     const keys = set.mock.calls.map(([key]) => key);
     set.mockRestore();
     expect(keys).toEqual([
-      "textus-reload-tabs:text:t1",
-      "textus-reload-tabs",
-      "textus-tab-order",
+      "folio-reload-tabs:text:t1",
+      "folio-reload-tabs",
+      "folio-tab-order",
     ]);
     const back = (await readKeptTabs())!.tabs;
     expect(back.map((t) => t.text?.content)).toEqual([`${big}a2`, `${big}b`]);
     // A tab closed takes its text with it.
     writeKeptTabs(keptTabs([tab({ id: "t1", content: "c" })], "t1", true));
-    expect(sessionStorage.getItem("textus-reload-tabs:text:t2")).toBeNull();
+    expect(sessionStorage.getItem("folio-reload-tabs:text:t2")).toBeNull();
   });
 
   it("are none in a new window", async () => {
@@ -133,7 +133,7 @@ describe("the kept tabs in sessionStorage", () => {
       const kept = keptTabs([tab({ content: "edited" })], "a", true);
       writeKeptTabs(kept);
       expect(process.keep).toHaveBeenCalledWith(JSON.stringify(kept));
-      expect(sessionStorage.getItem("textus-reload-tabs")).toBeNull();
+      expect(sessionStorage.getItem("folio-reload-tabs")).toBeNull();
       expect(await readKeptTabs()).toEqual(kept);
     } finally {
       android.on = false;

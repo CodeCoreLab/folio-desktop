@@ -12,7 +12,7 @@ import {
 export const MAC_PAGE = pageGeometry(DEFAULT_PDF_LAYOUT, "mac");
 export const WINDOWS_PAGE = pageGeometry(DEFAULT_PDF_LAYOUT, "windows");
 
-const SPACER_CLASS = "textus-page-spacer";
+const SPACER_CLASS = "folio-page-spacer";
 
 // Containers cut between their children when taller than a page.
 function isSplittable(el: Element): boolean {
@@ -64,7 +64,7 @@ export function splitBefore(el: Element, node: Node, offset?: number): Element {
       el.querySelectorAll(":scope > li").length;
     rest.setAttribute("start", String(start));
     // The editor's list counter, which the numbers are drawn from.
-    rest.style.setProperty("--textus-ol-start", String(start - 1));
+    rest.style.setProperty("--folio-ol-start", String(start - 1));
   } else if (el.tagName === "P") {
     // The rest of a paragraph, not a new one.
     rest.style.textIndent = "0";

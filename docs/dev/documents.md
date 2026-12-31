@@ -142,7 +142,7 @@ as recovered tabs, unless the file on disk already holds the same text.
 with unsaved tabs without asking, keeping them as drafts for the next
 launch.
 
-## Changes made outside Textus
+## Changes made outside Folio
 
 The backend's disk hub (`src-tauri/crates/files/src/disk/hub.rs`) owns what the app
 follows on disk: each window says, in one call holding the whole set, which
@@ -180,7 +180,7 @@ and links to a moved note are rewritten (`panels/files/move-links.ts`).
   settings and UI-state writes reach Rust before the window goes
   ([storage.md](storage.md#how-the-files-are-written)). Quitting asks every
   window in turn ([lifecycle.md](lifecycle.md#quitting)).
-- Changes still to decide (Textus AI's proposals, the writer's tracked
+- Changes still to decide (Folio AI's proposals, the writer's tracked
   changes) are kept with the document when it closes, and come back when
   it opens again (`editor/document/undecided.ts`).
 
@@ -218,7 +218,7 @@ state is taken once as it goes, from the editor itself (`liveRef` in
 `shell/document-view/useDocumentReporting.ts`), and read back for a
 document opened afresh. Tracked changes, notes and proposals left in a tab
 are carried the same way (`editor/document/tracked-file.ts`,
-`panels/ai/revision/kept-proposals.ts`). An editor Textus AI is still working in
+`panels/ai/revision/kept-proposals.ts`). An editor Folio AI is still working in
 stays mounted out of sight until it is done (`shell/document-view/useHeldWhileBusy.ts`).
 Plugin views, source views and web pages out of sight are let go after a
 while that follows the machine's memory, a few of a kind at most kept

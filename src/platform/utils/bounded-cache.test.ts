@@ -7,7 +7,7 @@ import { Scope } from "./scope";
 
 const table = () => {
   installMemoryTable();
-  return window.__textusMemory!();
+  return window.__folioMemory!();
 };
 
 describe("BoundedCache", () => {

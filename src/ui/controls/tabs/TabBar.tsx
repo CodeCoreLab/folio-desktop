@@ -46,7 +46,7 @@ interface TabBarProps {
     readOnly?: string;
     /** A pinned tab's pin. */
     pinned?: string;
-    /** A tab's count of Textus AI's revisions waiting in it. */
+    /** A tab's count of Folio AI's revisions waiting in it. */
     waiting?: (n: number) => string;
   };
   /** A tab's padlock clicked: its reading mode off. */

@@ -91,13 +91,13 @@ const manifest = JSON.stringify({
   version: "0.1.0",
   publisher: "local",
   description: "Toggles.",
-  engines: { textus: ">=1.3.0" },
+  engines: { folio: ">=1.3.0" },
   main: "host.js",
   permissions: [],
 });
 
 const reply = [
-  "```json textus-plugin.json",
+  "```json folio-plugin.json",
   manifest,
   "```",
   "```js host.js",
@@ -151,7 +151,7 @@ it("shows the code Install would run, folded until asked", async () => {
   fireEvent(details, new Event("toggle"));
   const paths = [...container.querySelectorAll(".agent-reply-file-path")];
   expect(paths.map((p) => p.textContent)).toEqual([
-    "textus-plugin.json",
+    "folio-plugin.json",
     "host.js",
   ]);
   expect(container.textContent).toContain("exports.activate");

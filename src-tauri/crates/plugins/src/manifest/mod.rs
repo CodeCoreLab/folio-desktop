@@ -1,4 +1,4 @@
-//! `textus-plugin.json`: read and checked here, whole, before a plugin is
+//! `folio-plugin.json`: read and checked here, whole, before a plugin is
 //! installed, loaded or shown. The window gets what `read` returns
 //! (`types.rs`, generated into its bindings) and checks none of it again, so
 //! every rule is in one place. The rules between fields and the lists are
@@ -129,7 +129,7 @@ pub fn is_version(value: &str) -> bool {
         })
 }
 
-/// The permissions `manifest` names that Textus has; none when it can't be read.
+/// The permissions `manifest` names that Folio has; none when it can't be read.
 pub fn declared_permissions(manifest: &str) -> Vec<String> {
     serde_json::from_str::<Value>(manifest)
         .ok()
@@ -142,7 +142,7 @@ pub fn declared_permissions(manifest: &str) -> Vec<String> {
         .collect()
 }
 
-/// A manifest Textus AI wrote, read as an installed one would be: what the
+/// A manifest Folio AI wrote, read as an installed one would be: what the
 /// window shows of it before it is installed.
 pub fn plugin_manifest_read(text: String) -> Result<PluginManifest, String> {
     read(&text)

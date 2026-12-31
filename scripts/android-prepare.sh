@@ -11,14 +11,14 @@
 #   the web view adapts, and a new page would drop the window's tabs.
 # - The window's colour before the page draws, the launch splash's too: the
 #   frame's, light and dark, not Material's default purple-white.
-# - Release signing, when TEXTUS_ANDROID_KEYSTORE names a properties file
+# - Release signing, when FOLIO_ANDROID_KEYSTORE names a properties file
 #   (keystore, alias, storePassword, keyPassword); the keystore path in it
 #   is relative to that file.
 set -eu
 cd "$(dirname "$0")/../src-tauri"
 app=gen/android/app
 cp -R icons/android/. "$app/src/main/res/"
-cp android/MainActivity.kt "$app/src/main/java/com/catvinci/textus/MainActivity.kt"
+cp android/MainActivity.kt "$app/src/main/java/com/codecorelab/folio/MainActivity.kt"
 manifest="$app/src/main/AndroidManifest.xml"
 grep -q 'fontScale' "$manifest" ||
   perl -pi -e 's/android:configChanges="([^"]*)"/android:configChanges="$1|fontScale|density|navigation"/' "$manifest"
@@ -33,19 +33,19 @@ for night in "" "-night"; do
     perl -pi -e "s|(<item name=\"android:windowBackground\">[^<]*</item>)|\$1<item name=\"android:windowSplashScreenBackground\" tools:targetApi=\"31\">$colour</item>|" "$theme"
 done
 gradle="$app/build.gradle.kts"
-if [ -n "${TEXTUS_ANDROID_KEYSTORE:-}" ] && ! grep -q 'signingConfigs' "$gradle"; then
+if [ -n "${FOLIO_ANDROID_KEYSTORE:-}" ] && ! grep -q 'signingConfigs' "$gradle"; then
   cat >> "$gradle" <<GRADLE
 
-val textusKeystore = Properties().apply {
-    file("$TEXTUS_ANDROID_KEYSTORE").inputStream().use { load(it) }
+val folioKeystore = Properties().apply {
+    file("$FOLIO_ANDROID_KEYSTORE").inputStream().use { load(it) }
 }
 android {
     signingConfigs {
         create("release") {
-            storeFile = file("$TEXTUS_ANDROID_KEYSTORE").parentFile.resolve(textusKeystore.getProperty("keystore"))
-            storePassword = textusKeystore.getProperty("storePassword")
-            keyAlias = textusKeystore.getProperty("alias")
-            keyPassword = textusKeystore.getProperty("keyPassword")
+            storeFile = file("$FOLIO_ANDROID_KEYSTORE").parentFile.resolve(folioKeystore.getProperty("keystore"))
+            storePassword = folioKeystore.getProperty("storePassword")
+            keyAlias = folioKeystore.getProperty("alias")
+            keyPassword = folioKeystore.getProperty("keyPassword")
         }
     }
     buildTypes {

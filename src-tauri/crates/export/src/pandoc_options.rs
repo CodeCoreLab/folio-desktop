@@ -115,16 +115,16 @@ pub fn owned_arg(args: &[String]) -> Option<&str> {
     None
 }
 
-/// Turns `[x]{.textus-sub}`, `[x]{.textus-sup}` and `` `[@key]`{=textuscite} ``,
+/// Turns `[x]{.folio-sub}`, `[x]{.folio-sup}` and `` `[@key]`{=foliocite} ``,
 /// which the export writes for the editor's `~x~`, `^x^` and citations, into
 /// Pandoc's own: the reader has no sub/superscript or citations to match it.
 #[cfg(desktop)]
 pub const LUA_FILTER: &str = r#"function Span(s)
-  if s.classes:includes("textus-sub") then return pandoc.Subscript(s.content) end
-  if s.classes:includes("textus-sup") then return pandoc.Superscript(s.content) end
+  if s.classes:includes("folio-sub") then return pandoc.Subscript(s.content) end
+  if s.classes:includes("folio-sup") then return pandoc.Superscript(s.content) end
 end
 function RawInline(r)
-  if r.format == "textuscite" then
+  if r.format == "foliocite" then
     local blocks = pandoc.read(r.text, "markdown+citations").blocks
     if blocks[1] then return blocks[1].content end
   end
@@ -135,7 +135,7 @@ end
 /// The filter's file for one export, gone when dropped: a random, owner-only
 /// name, as Pandoc runs what it holds.
 pub fn lua_filter() -> std::io::Result<files::atomic::TempFile> {
-    files::atomic::TempFile::create("textus-pandoc-", ".lua", LUA_FILTER)
+    files::atomic::TempFile::create("folio-pandoc-", ".lua", LUA_FILTER)
 }
 
 #[cfg(desktop)]
@@ -259,7 +259,7 @@ mod tests {
             .stdin
             .take()
             .unwrap()
-            .write_all(b"H[2]{.textus-sub}O x[2]{.textus-sup} `[@doe, p. 3]`{=textuscite}")
+            .write_all(b"H[2]{.folio-sub}O x[2]{.folio-sup} `[@doe, p. 3]`{=foliocite}")
             .unwrap();
         let out = String::from_utf8(child.wait_with_output().unwrap().stdout).unwrap();
         assert!(out.contains("Subscript [ Str \"2\" ]"), "{out}");

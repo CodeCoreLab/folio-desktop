@@ -35,7 +35,7 @@ let made = 0;
 /** The conversations with a request in flight, in this window. */
 const running = new Set<ConversationModel>();
 
-/** Stops every request as Stop would, keeping what has streamed: Textus AI
+/** Stops every request as Stop would, keeping what has streamed: Folio AI
  *  was turned off. */
 export function stopConversations(): void {
   for (const model of running) model.stop();
@@ -53,7 +53,7 @@ interface ConversationOptions {
 }
 
 /**
- * One multi-turn conversation with Textus AI, held outside React so it
+ * One multi-turn conversation with Folio AI, held outside React so it
  * outlives whatever draws it: its turns, the reply streaming in, and the
  * request behind it. `reset` starts over, `restore` resumes a saved one.
  */
@@ -95,7 +95,7 @@ export class ConversationModel {
   private deltaFrame: number | null = null;
   /** Turns as History holds them: shown, not saved again. */
   private filed: AgentTurn[] | null = null;
-  /** A short title Textus AI gave it after its first exchange. */
+  /** A short title Folio AI gave it after its first exchange. */
   private named: string | null = null;
   /** Where it was last sent, reset or restored: where it is saved. */
   private place: ConversationPlace | null = null;
@@ -151,7 +151,7 @@ export class ConversationModel {
     this.patch({ streaming: value });
   }
 
-  /** A screen reader hears that Textus AI started and finished, or why it
+  /** A screen reader hears that Folio AI started and finished, or why it
    *  stopped; the reply itself is read in the conversation. */
   setBusy(busy: boolean) {
     if (busy === this.state.busy) return;

@@ -8,20 +8,20 @@ import { standIn } from "../../../platform/utils/stand-in";
 
 afterEach(cleanup);
 const t = resolveStrings("en");
-/** The backend says which Textus a plugin needs (null: this one). */
-const item = (needsTextus: string | null) =>
+/** The backend says which Folio a plugin needs (null: this one). */
+const item = (needsFolio: string | null) =>
   standIn<CatalogItem>({
     id: "a.future",
     version: "1.0.0",
     official: true,
     manifest: { id: "a.future", name: "Future" },
-    needsTextus,
+    needsFolio,
     size: 1,
     screenshots: [],
     hasReadme: false,
   });
 
-it("says which Textus a plugin needs instead of showing no button", () => {
+it("says which Folio a plugin needs instead of showing no button", () => {
   const onInstall = vi.fn();
   render(
     <AvailableButton

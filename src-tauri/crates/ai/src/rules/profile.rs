@@ -220,7 +220,7 @@ impl Profile {
     }
 }
 
-/// What `.textus/style.md` says about conventions.
+/// What `.folio/style.md` says about conventions.
 #[derive(Serialize, Clone, Debug, Default, PartialEq)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 #[serde(rename_all = "camelCase")]

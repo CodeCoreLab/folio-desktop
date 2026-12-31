@@ -260,7 +260,7 @@ pub(crate) fn paths_from_argv(
 ) -> Vec<String> {
     args.into_iter()
         .skip(1)
-        .filter(|a| !a.starts_with('-') && !crate::plugins::uri::is_textus_uri(a))
+        .filter(|a| !a.starts_with('-') && !crate::plugins::uri::is_folio_uri(a))
         .map(|a| cwd.join(&a).to_string_lossy().into_owned())
         .collect()
 }
@@ -368,10 +368,10 @@ pub(crate) fn take_pending_window(
 }
 
 /// Files the system asked to open: Finder's "Open With" on macOS (never
-/// argv) and "Open in Textus" on iOS.
+/// argv) and "Open in Folio" on iOS.
 #[cfg(any(target_os = "macos", target_os = "ios"))]
 pub(crate) fn open_urls(app: &tauri::AppHandle, urls: Vec<tauri::Url>) {
-    // iOS hands over a security-scoped URL, kept as a URL so the textus-files
+    // iOS hands over a security-scoped URL, kept as a URL so the folio-files
     // plugin can open its scope.
     #[cfg(target_os = "ios")]
     let paths: Vec<String> = urls
@@ -403,7 +403,7 @@ mod folder_tests {
 
     #[test]
     fn a_folder_handed_over_opens_as_a_folder_not_a_document() {
-        let dir = std::env::temp_dir().join("textus-split-folders");
+        let dir = std::env::temp_dir().join("folio-split-folders");
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("a.md");
         std::fs::write(&file, "x").unwrap();

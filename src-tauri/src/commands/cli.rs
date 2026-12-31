@@ -1,11 +1,11 @@
-//! Installs the `textus` terminal command: a script that runs the app's own
+//! Installs the `folio` terminal command: a script that runs the app's own
 //! binary marked as started from a terminal (`crate::cli::SCRIPT_ENV`), which
 //! answers commands itself and hands paths to the app window at once.
-//! - macOS: `/usr/local/bin/textus` runs the binary inside the .app, or
-//!   `open -a Textus` once that is gone.
-//! - Windows: `bin\textus.cmd` beside the app, that folder on the user's PATH.
-//! - Linux: the .deb/.rpm ship the binary itself as `/usr/bin/textus`;
-//!   otherwise (the AppImage) `~/.local/bin/textus`.
+//! - macOS: `/usr/local/bin/folio` runs the binary inside the .app, or
+//!   `open -a Folio` once that is gone.
+//! - Windows: `bin\folio.cmd` beside the app, that folder on the user's PATH.
+//! - Linux: the .deb/.rpm ship the binary itself as `/usr/bin/folio`;
+//!   otherwise (the AppImage) `~/.local/bin/folio`.
 //!
 //! Startup installs it quietly where no password is needed; Settings ›
 //! General retries. On Windows startup only writes the script: the user's
@@ -18,7 +18,7 @@ mod imp {
     use super::CliStatus;
     use crate::app_identity::APP_NAME;
 
-    const CLI_BIN_PATH: &str = "/usr/local/bin/textus";
+    const CLI_BIN_PATH: &str = "/usr/local/bin/folio";
 
     /// This binary when it runs from an .app; a dev build has none.
     fn bundled_exe() -> Option<String> {
@@ -61,7 +61,7 @@ mod imp {
         }
         // Root-owned /usr/local/bin: stage the script in a fresh owner-only temp
         // file and have an admin shell copy it, so AppleScript only quotes paths.
-        let tmp = crate::atomic::TempFile::create("textus-cli-install-", "", script_content())
+        let tmp = crate::atomic::TempFile::create("folio-cli-install-", "", script_content())
             .map_err(|e| e.to_string())?;
         let shell_cmd = format!(
             "mkdir -p /usr/local/bin && cp '{}' '{CLI_BIN_PATH}' && chmod 755 '{CLI_BIN_PATH}'",
@@ -70,7 +70,7 @@ mod imp {
         let escaped = shell_cmd.replace('\\', "\\\\").replace('"', "\\\"");
         let apple_script = format!(
             "do shell script \"{escaped}\" with administrator privileges with prompt \
-             \"{APP_NAME} wants to install the 'textus' command in /usr/local/bin.\""
+             \"{APP_NAME} wants to install the 'folio' command in /usr/local/bin.\""
         );
         let result = std::process::Command::new("osascript")
             .arg("-e")
@@ -91,7 +91,7 @@ mod imp {
     }
 }
 
-/// `/usr/local/bin/textus`: the binary at `exe`, falling back to
+/// `/usr/local/bin/folio`: the binary at `exe`, falling back to
 /// `open -a` (the whole script before commands, and still a dev build's).
 #[cfg(any(target_os = "macos", test))]
 fn mac_script(exe: Option<&str>, app_name: &str) -> String {
@@ -104,7 +104,7 @@ fn mac_script(exe: Option<&str>, app_name: &str) -> String {
     format!("#!/bin/sh\nif [ -x '{quoted}' ]; then\n  {env}=1 exec '{quoted}' \"$@\"\nfi\n{open}")
 }
 
-/// `textus.cmd`: waits for the binary, which prints and returns its exit
+/// `folio.cmd`: waits for the binary, which prints and returns its exit
 /// code, or hands paths to the window and returns at once. `%~dp0..` keeps
 /// it working when the install folder moves.
 #[cfg(any(windows, test))]
@@ -193,7 +193,7 @@ mod imp {
             Ok(Some((path, _))) => super::path_has(&path, p),
             _ => false,
         };
-        CliStatus::of(std::fs::read_to_string(bin.join("textus.cmd")).ok(), |s| {
+        CliStatus::of(std::fs::read_to_string(bin.join("folio.cmd")).ok(), |s| {
             s == super::windows_script(&name) && on_path(&bin.to_string_lossy())
         })
     }
@@ -202,8 +202,8 @@ mod imp {
     /// own; it is changed only when they ask (Settings › General).
     pub fn try_silent_install() {
         if let Ok((name, bin)) = paths() {
-            if bin.join("textus.cmd").exists() {
-                let _ = std::fs::write(bin.join("textus.cmd"), super::windows_script(&name));
+            if bin.join("folio.cmd").exists() {
+                let _ = std::fs::write(bin.join("folio.cmd"), super::windows_script(&name));
             }
         }
     }
@@ -211,7 +211,7 @@ mod imp {
     pub fn install() -> Result<(), String> {
         let (name, bin) = paths()?;
         std::fs::create_dir_all(&bin).map_err(|e| e.to_string())?;
-        std::fs::write(bin.join("textus.cmd"), super::windows_script(&name))
+        std::fs::write(bin.join("folio.cmd"), super::windows_script(&name))
             .map_err(|e| e.to_string())?;
         let dir = bin.to_string_lossy().into_owned();
         // Not read whole: left as it is.
@@ -225,7 +225,7 @@ mod imp {
             .ok_or("PATH left unchanged.")?;
         // What it was, beside the script, before anything is written.
         if let Some((path, _)) = &old {
-            std::fs::write(bin.join("PATH-before-textus.txt"), path).map_err(|e| e.to_string())?;
+            std::fs::write(bin.join("PATH-before-folio.txt"), path).map_err(|e| e.to_string())?;
         }
         let key = CURRENT_USER.create(ENV_KEY).map_err(|e| e.to_string())?;
         let ty = old
@@ -270,7 +270,7 @@ mod imp {
     }
 }
 
-/// `sh` script for `~/.local/bin/textus`: the AppImage, which detaches the
+/// `sh` script for `~/.local/bin/folio`: the AppImage, which detaches the
 /// window from the terminal itself.
 #[cfg(any(target_os = "linux", test))]
 fn linux_script(app: &str) -> String {
@@ -284,7 +284,7 @@ mod imp {
     use super::CliStatus;
     use std::path::PathBuf;
 
-    const PACKAGED: &str = "/usr/bin/textus";
+    const PACKAGED: &str = "/usr/bin/folio";
 
     /// The AppImage, or the binary itself.
     fn app() -> Option<String> {
@@ -294,7 +294,7 @@ mod imp {
     }
 
     fn script_path() -> Option<PathBuf> {
-        Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/bin/textus"))
+        Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/bin/folio"))
     }
 
     fn packaged() -> bool {
@@ -349,13 +349,13 @@ mod imp {
     pub fn try_silent_install() {}
 
     pub fn install() -> Result<(), String> {
-        Err("The 'textus' command isn't available here.".into())
+        Err("The 'folio' command isn't available here.".into())
     }
 }
 
 pub use imp::try_silent_install;
 
-/// What Settings shows: `Outdated` is a script an older Textus wrote,
+/// What Settings shows: `Outdated` is a script an older Folio wrote,
 /// which only opens the app.
 #[derive(Serialize, Clone, Copy, PartialEq, Eq, Debug)]
 #[cfg_attr(test, derive(specta::Type))]
@@ -399,16 +399,16 @@ mod tests {
 
     #[test]
     fn windows_path_is_added_once() {
-        let dir = r"C:\Users\a\AppData\Local\Textus\bin";
-        assert!(path_has(r"C:\x;c:\users\a\appdata\local\textus\BIN\;", dir));
-        assert!(!path_has(r"C:\x;C:\Users\a\AppData\Local\Textus", dir));
+        let dir = r"C:\Users\a\AppData\Local\Folio\bin";
+        assert!(path_has(r"C:\x;c:\users\a\appdata\local\folio\BIN\;", dir));
+        assert!(!path_has(r"C:\x;C:\Users\a\AppData\Local\Folio", dir));
         assert_eq!(path_with("", dir), dir);
         assert_eq!(path_with(r"C:\x;", dir), format!(r"C:\x;{dir}"));
     }
 
     #[test]
     fn windows_path_keeps_every_entry_or_is_not_written() {
-        let dir = r"C:\Users\a\AppData\Local\Textus\bin";
+        let dir = r"C:\Users\a\AppData\Local\Folio\bin";
         let old = r"C:\Python;%USERPROFILE%\go\bin;";
         let next = next_path(Some(old), dir).unwrap();
         assert!(next.starts_with(r"C:\Python;%USERPROFILE%\go\bin"));
@@ -423,31 +423,31 @@ mod tests {
     #[test]
     fn scripts_run_the_binary_marked_as_from_a_terminal() {
         assert_eq!(
-            windows_script("Textus.exe"),
-            "@echo off\r\nsetlocal\r\nset \"TEXTUS_CLI=1\"\r\n\"%~dp0..\\Textus.exe\" %*\r\n"
+            windows_script("Folio.exe"),
+            "@echo off\r\nsetlocal\r\nset \"FOLIO_CLI=1\"\r\n\"%~dp0..\\Folio.exe\" %*\r\n"
         );
         assert_eq!(
-            linux_script("/home/a/it's/Textus.AppImage"),
-            "#!/bin/sh\nTEXTUS_CLI=1 exec '/home/a/it'\\''s/Textus.AppImage' \"$@\"\n"
+            linux_script("/home/a/it's/Folio.AppImage"),
+            "#!/bin/sh\nFOLIO_CLI=1 exec '/home/a/it'\\''s/Folio.AppImage' \"$@\"\n"
         );
         assert_eq!(
             mac_script(
-                Some("/Applications/Textus.app/Contents/MacOS/textus"),
-                "Textus"
+                Some("/Applications/Folio.app/Contents/MacOS/folio"),
+                "Folio"
             ),
-            "#!/bin/sh\nif [ -x '/Applications/Textus.app/Contents/MacOS/textus' ]; then\n  \
-             TEXTUS_CLI=1 exec '/Applications/Textus.app/Contents/MacOS/textus' \"$@\"\nfi\n\
-             exec open -a \"Textus\" \"$@\"\n"
+            "#!/bin/sh\nif [ -x '/Applications/Folio.app/Contents/MacOS/folio' ]; then\n  \
+             FOLIO_CLI=1 exec '/Applications/Folio.app/Contents/MacOS/folio' \"$@\"\nfi\n\
+             exec open -a \"Folio\" \"$@\"\n"
         );
     }
 
     #[test]
-    fn a_script_an_older_textus_wrote_needs_updating() {
-        let exe = "/Applications/Textus.app/Contents/MacOS/textus";
-        let current = |s: &str| s == mac_script(Some(exe), "Textus");
-        let older = "#!/bin/bash\nexec open -a \"Textus\" \"$@\"\n".to_string();
+    fn a_script_an_older_folio_wrote_needs_updating() {
+        let exe = "/Applications/Folio.app/Contents/MacOS/folio";
+        let current = |s: &str| s == mac_script(Some(exe), "Folio");
+        let older = "#!/bin/bash\nexec open -a \"Folio\" \"$@\"\n".to_string();
         assert_eq!(CliStatus::of(Some(older), current), CliStatus::Outdated);
-        let now = mac_script(Some(exe), "Textus");
+        let now = mac_script(Some(exe), "Folio");
         assert_eq!(CliStatus::of(Some(now), current), CliStatus::Installed);
         assert_eq!(CliStatus::of(None, current), CliStatus::Missing);
     }
@@ -455,8 +455,8 @@ mod tests {
     #[test]
     fn a_dev_build_keeps_the_script_that_opens_the_installed_app() {
         assert_eq!(
-            mac_script(None, "Textus"),
-            "#!/bin/bash\nexec open -a \"Textus\" \"$@\"\n"
+            mac_script(None, "Folio"),
+            "#!/bin/bash\nexec open -a \"Folio\" \"$@\"\n"
         );
     }
 }

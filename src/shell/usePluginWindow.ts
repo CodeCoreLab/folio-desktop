@@ -120,7 +120,7 @@ function usePluginRefs(now: {
   };
 }
 
-/** A folder in development reloaded, textus:// links, plugins' AI tools
+/** A folder in development reloaded, folio:// links, plugins' AI tools
  *  (started once the window is up: plugins/window-tasks.ts), and the
  *  completions plugins suggest as you type, called off once the panel no
  *  longer needs them. */
@@ -200,7 +200,7 @@ function usePluginEvents({
 }
 
 /** Plugins' menu items, and their schedules after startup: background
- *  runs, notifications' clicks, whether Textus is in front. One ended
+ *  runs, notifications' clicks, whether Folio is in front. One ended
  *  before its module came connects nothing: it would outlast the
  *  connection that replaced it. */
 function usePluginSchedules(
@@ -401,12 +401,12 @@ export function usePluginWindow({
   // Close Tab with { save: true } closes only once it is saved.
   useEffect(() => {
     const save = registerCommand({
-      id: "textus.save",
+      id: "folio.save",
       title: (t) => t.menuSave,
       run: () => void saveRef.current(),
     });
     const close = registerCommand({
-      id: "textus.closeTab",
+      id: "folio.closeTab",
       title: (t) => t.menuCloseTab,
       run: (options) => {
         const first = (options as { save?: boolean } | undefined)?.save
@@ -419,7 +419,7 @@ export function usePluginWindow({
     });
     // The Format menu's blocks, for plugins that insert them (a / menu).
     const insertBlock = registerCommand({
-      id: "textus.insertBlock",
+      id: "folio.insertBlock",
       title: (t) => t.menuFormat,
       palette: false,
       run: (kind) => {
@@ -428,7 +428,7 @@ export function usePluginWindow({
     });
     // A folder inside the open one shown in the sidebar (an import's).
     const showFolder = registerCommand({
-      id: "textus.showFolder",
+      id: "folio.showFolder",
       title: (t) => t.menuOpenFolder,
       palette: false,
       run: (path) => {

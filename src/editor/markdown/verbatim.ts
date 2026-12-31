@@ -7,7 +7,7 @@ import { BUILT_IN_KEEP, type VerbatimRules } from "./verbatim-rules";
 // Syntax a document type keeps (verbatim-rules) read as raw source (the
 // `html` node, saved verbatim), shown as source and never drawn.
 
-/** The rules the document at `path` is read by: its type's, Textus's or
+/** The rules the document at `path` is read by: its type's, Folio's or
  *  a plugin's that is on. */
 export function keepFor(path: string | null): VerbatimRules | null {
   if (!path) return null;

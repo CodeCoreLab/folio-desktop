@@ -67,7 +67,7 @@ export type NativeMenuId =
   | "format-bar-left"
   | "format-bar-right"
   | "format-bar-hidden"
-  | "toggle-textus-ai"
+  | "toggle-folio-ai"
   | "toggle-split-view"
   | "toggle-read-only"
   | "toggle-appearance"
@@ -293,7 +293,7 @@ export function buildMobileMenu(
       action: { native: "save-file" },
       disabled: checks.noDocument,
     },
-    // The sidebar and Textus AI are the bar's buttons, not rows here.
+    // The sidebar and Folio AI are the bar's buttons, not rows here.
     "separator",
     ...pluginsMenu(t, plugins),
     { label: t.menuSettings, action: { native: "settings" } },

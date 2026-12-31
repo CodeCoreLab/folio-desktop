@@ -1,7 +1,7 @@
 /**
- * Textus's own approval switch, for an agent with no mode that asks first
+ * Folio's own approval switch, for an agent with no mode that asks first
  * (OpenCode, DeepSeek Harness): it asks through permission requests, and
- * with "Allow all" chosen Textus answers them itself. An agent with such a
+ * with "Allow all" chosen Folio answers them itself. An agent with such a
  * mode (Claude Code, Codex, Gemini CLI) is switched by its own.
  */
 
@@ -11,7 +11,7 @@ import type { PermissionOption, PermissionOutcome } from "./acp-client";
 import { askingValue, type AgentOption } from "./agent-mode";
 import { offerOf } from "./agent-offers";
 
-export const APPROVAL = "textus-approval";
+export const APPROVAL = "folio-approval";
 
 /** Whether `options` already hold a way to ask first: a mode that does, or
  *  an allow-all switch of the agent's own. */

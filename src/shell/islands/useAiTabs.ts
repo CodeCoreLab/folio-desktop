@@ -243,7 +243,7 @@ export function useAiTabs({
     const made = missing.slice(spare.length).map((id): DocTab => ({
       ...makeBlankTab(),
       view: {
-        plugin: "textus",
+        plugin: "folio",
         view: "ai",
         kind: "page",
         state: { conversation: id },

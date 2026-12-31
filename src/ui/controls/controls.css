@@ -223,7 +223,7 @@ input[type="checkbox"].tx-switch:focus-visible {
   outline-offset: 2px;
 }
 
-/* A value picked from a few: a capsule that opens Textus's menu
+/* A value picked from a few: a capsule that opens Folio's menu
    (api.menu), its chevron at its end. */
 .tx-select {
   display: inline-flex;

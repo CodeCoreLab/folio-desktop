@@ -161,7 +161,7 @@ fn place(window: *mut std::ffi::c_void) {
 /// or goes, AppKit draws the lights in its own spot and makes new title bars
 /// for the animation: they are hidden from its start, again on each resize
 /// meanwhile, and shown once placed at its end, so they don't jump. A window
-/// of Textus's that becomes key without a bar height yet gets the one its
+/// of Folio's that becomes key without a bar height yet gets the one its
 /// settings give, so a new window's lights don't wait for its page. Main
 /// thread, once.
 #[cfg(target_os = "macos")]
@@ -240,7 +240,7 @@ pub(crate) fn watch(app: &tauri::AppHandle) {
     });
 }
 
-/// The NSWindows of Textus's own webview windows.
+/// The NSWindows of Folio's own webview windows.
 #[cfg(target_os = "macos")]
 fn ours(app: &tauri::AppHandle) -> Vec<*mut std::ffi::c_void> {
     use tauri::Manager;
@@ -312,7 +312,7 @@ fn fail_safe(app: &tauri::AppHandle, window: *mut std::ffi::c_void) {
     });
 }
 
-/// Shows or hides `window`'s three lights, for one of Textus's windows (one
+/// Shows or hides `window`'s three lights, for one of Folio's windows (one
 /// with a bar height): the title bar's container they sit in, as Electron
 /// does. AppKit makes new buttons while full screen comes and goes, so hiding
 /// the buttons themselves misses the ones it shows. Main thread.

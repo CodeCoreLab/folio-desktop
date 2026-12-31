@@ -14,18 +14,18 @@ const manifest = (id: string, extra: object = {}) =>
     name: id,
     version: "1.0.0",
     publisher: "a",
-    engines: { textus: "^1.3.0" },
+    engines: { folio: "^1.3.0" },
     ...extra,
   });
 
-describe("a plugin's category and whether it needs Textus AI", () => {
+describe("a plugin's category and whether it needs Folio AI", () => {
   it("are read from its manifest", () => {
-    const m = manifest("a.b", { category: "diagrams", needsTextusAi: true });
+    const m = manifest("a.b", { category: "diagrams", needsFolioAi: true });
     expect(m.category).toBe("diagrams");
-    expect(m.needsTextusAi).toBe(true);
+    expect(m.needsFolioAi).toBe(true);
     const plain = manifest("a.c");
     expect(plain.category).toBeUndefined();
-    expect(plain.needsTextusAi).toBe(false);
+    expect(plain.needsFolioAi).toBe(false);
   });
 });
 
@@ -37,7 +37,7 @@ describe("the store's categories", () => {
       manifest("a.chart", { category: "diagrams" }),
       manifest("a.tags", { category: "notes" }),
       manifest("a.plot", { category: "diagrams" }),
-      // One this Textus doesn't know, read as none (Rust's reading).
+      // One this Folio doesn't know, read as none (Rust's reading).
       manifest("a.new"),
     ].map((m) => ({ id: m.id, manifest: m }));
     expect(

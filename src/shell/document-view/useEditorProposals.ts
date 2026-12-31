@@ -135,7 +135,7 @@ function usePreviewUpkeep(
   pendingEdits: PendingEdits,
   workspaceRoot: string | null,
 ) {
-  // Written straight in: each proposal Textus AI sends now taken once the
+  // Written straight in: each proposal Folio AI sends now taken once the
   // backend has taken it whole, the text before the first kept for the
   // marks. Restored or placed ones (from before the switch), and drafts a
   // Stop cut off, stay for the writer to decide.
@@ -296,7 +296,7 @@ export function useEditorProposals(options: Options) {
     options,
     { workspaceRoot, port, citations, armSupersede, markSent, addRequested },
   );
-  // A plugin's edits are proposals too, shown as Textus AI's are.
+  // A plugin's edits are proposals too, shown as Folio AI's are.
   useEditorPluginDocument({ run, isActive, filePath, addPreviews, textOf });
 
   return {

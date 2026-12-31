@@ -2,7 +2,7 @@ import { type PluginScope } from "./broker-scope";
 import { withParams } from "./api-params";
 
 /**
- * Where a document's past versions are kept besides Textus's own - Git, a
+ * Where a document's past versions are kept besides Folio's own - Git, a
  * sync service - offered by the plugins that know them, for another plugin
  * (Version History) to list and read. Every call reads files: files.read.
  */

@@ -13,7 +13,7 @@ import { type Params, type PluginScope } from "./broker-scope";
 import { withParams } from "./api-params";
 
 /**
- * A plugin's jobs and notifications, and whether Textus is in front: kept
+ * A plugin's jobs and notifications, and whether Folio is in front: kept
  * and checked again in Rust. The plugin's folder goes to Rust with
  * files.read (a job's or a notification's files) or project.data (what a
  * job's run keeps for the folder).

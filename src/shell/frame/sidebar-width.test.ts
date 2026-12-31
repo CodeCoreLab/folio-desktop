@@ -16,7 +16,7 @@ import {
 } from "./sidebar-width";
 
 // No boot snapshot here: ui-state keeps the width in localStorage.
-const KEY = "textus-sidebar-px";
+const KEY = "folio-sidebar-px";
 
 beforeAll(installTestLocalStorage);
 // Widths here are at Medium, the interface's scale of 1.
@@ -60,7 +60,7 @@ describe("the remembered sidebar width", () => {
   });
 
   it("takes a width kept before 1.4.1 to Medium's pixels", () => {
-    localStorage.setItem("textus-sidebar-width", "240");
+    localStorage.setItem("folio-sidebar-width", "240");
     expect(storedSidebarWidth()).toBe(264);
     localStorage.setItem(KEY, "300");
     expect(storedSidebarWidth()).toBe(300);

@@ -80,7 +80,7 @@ describe("GitHub's $`math`$", () => {
 
   it("exports a formula Pandoc's $...$ can't close as Pandoc still reads it", () => {
     // Before a digit, an empty raw span lets the closing dollar close.
-    expect(toPandocMarkdown("$`x`$5")).toBe("$x$` `{=textus}5");
+    expect(toPandocMarkdown("$`x`$5")).toBe("$x$` `{=folio}5");
     // A blank formula draws nothing; a lone backslash at the end would
     // escape the closer, so that one reads as written.
     expect(toPandocMarkdown("a $` `$ b")).toBe("a  b");

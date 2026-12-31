@@ -1,6 +1,6 @@
 import { headingsOf } from "../../platform/utils/markdown-headings";
 // Settings › Export › Numbered headings, numbered as the Heading Numbers
-// plugin numbers them (catvinci.heading-numbers, `startOf`): from the
+// plugin numbers them (codecorelab.heading-numbers, `startOf`): from the
 // highest level, or the next one down when that level holds one heading,
 // the title, which stays unnumbered. Pandoc numbers from level 1, so the
 // numbered levels move up to start there. The headings are the editor's

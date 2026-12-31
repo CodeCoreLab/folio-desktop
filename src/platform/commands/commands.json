@@ -381,8 +381,8 @@
         },
         {
           "id": "toggle-agent-panel",
-          "label": "menuTextusAi",
-          "en": "Textus AI",
+          "label": "menuFolioAi",
+          "en": "Folio AI",
           "setting": "toggleAgentPanel",
           "check": true,
           "defaultKeys": "mod+shift+l"
@@ -792,9 +792,9 @@
       "defaultKeys": "mod+shift+k"
     },
     {
-      "id": "toggle-textus-ai",
-      "label": "shortcutToggleTextusAi",
-      "setting": "toggleTextusAi"
+      "id": "toggle-folio-ai",
+      "label": "shortcutToggleFolioAi",
+      "setting": "toggleFolioAi"
     },
     {
       "id": "next-region",

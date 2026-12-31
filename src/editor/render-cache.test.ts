@@ -43,7 +43,7 @@ describe("the renderers' one cache", () => {
 
   it("is one line in the memory table", () => {
     installMemoryTable();
-    const table = window.__textusMemory!();
+    const table = window.__folioMemory!();
     const names = Object.keys(table).filter((name) =>
       /^(math|html|embeds|diagrams|renderers)/.test(name),
     );

@@ -99,7 +99,7 @@ export function CatalogRow({
 
 /**
  * Who made it, in one order everywhere: what it is for (`lead`), Official,
- * made by Textus AI, the maker, its version, how often it was installed,
+ * made by Folio AI, the maker, its version, how often it was installed,
  * then anything else.
  */
 export function Byline({
@@ -134,7 +134,7 @@ export function Byline({
       )}
       {madeHere && (
         <span className="tx-badge" data-tone="strong">
-          {t.madeByTextusAi}
+          {t.madeByFolioAi}
         </span>
       )}
       {author && <span>{fill(t.pluginBy, { author })}</span>}

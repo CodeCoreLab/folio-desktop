@@ -1,6 +1,6 @@
 import { storedLook } from "./classic-look";
 import { normaliseMcpServers } from "./mcp";
-import { hasTextusAi, isMobileApp } from "../capabilities";
+import { hasFolioAi, isMobileApp } from "../capabilities";
 import { detectLang, isLang, type Lang } from "../i18n/strings";
 import { isRecord, type Raw } from "./settings-sync";
 import { storedImageFolder } from "./image-folder";
@@ -90,7 +90,7 @@ export function guessLanguage(): Lang {
  *  a new installation, which starts in the OS's language. */
 export function normaliseSettings(parsed: Raw | null): Settings {
   const settings = withDefaultShapes(readSettings(parsed));
-  return hasTextusAi ? settings : { ...settings, textusAi: false };
+  return hasFolioAi ? settings : { ...settings, folioAi: false };
 }
 
 /** The settings whose choices come in more than one kind (a size in px, or
@@ -234,9 +234,9 @@ function readSettings(parsed: Raw | null): Settings {
           : parsed.layout === "classic" &&
             parsed.activityRail === false &&
             parsed.titleRowShown === true,
-      textusAiResumeAt:
-        typeof parsed.textusAiResumeAt === "number"
-          ? parsed.textusAiResumeAt
+      folioAiResumeAt:
+        typeof parsed.folioAiResumeAt === "number"
+          ? parsed.folioAiResumeAt
           : null,
       writingConventions:
         typeof parsed.writingConventions === "string" &&

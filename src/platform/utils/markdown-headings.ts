@@ -4,7 +4,7 @@ import { THEMATIC_BREAK } from "./markdown-lines";
 // The Outline lists these headings and a row's jump goes to the editor's
 // n-th top-level heading node, so this must read blocks as the editor's
 // parser does (CommonMark, GFM tables and footnotes, remark-math's `$$`
-// with Textus's loose form), or every row after a stray one lands on the
+// with Folio's loose form), or every row after a stray one lands on the
 // next heading (#851). One pass over the lines: it runs on each edit.
 
 /** A top-level heading as the editor reads it: its level, its text, the

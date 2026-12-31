@@ -256,7 +256,7 @@ export const mdSpanSchema = $nodeSchema("md_span", () => ({
   },
   parseDOM: [
     {
-      // Not tag-specific: toDOM picks the tag by delim/rung, and Textus's own
+      // Not tag-specific: toDOM picks the tag by delim/rung, and Folio's own
       // re-pasted content must match whichever it rendered as.
       tag: '[data-type="md_span"]',
       getAttrs: (dom) => ({
@@ -282,7 +282,7 @@ export const mdSpanSchema = $nodeSchema("md_span", () => ({
       },
     },
     // Standard tags, for formatting pasted from anywhere else. Lower priority,
-    // so Textus's own data-type content resolves through its own attrs.
+    // so Folio's own data-type content resolves through its own attrs.
     fromTag("strong", { delim: "*", rung: 2 }),
     fromTag("b", { delim: "*", rung: 2 }),
     fromTag("em", { delim: "*", rung: 1 }),

@@ -15,7 +15,7 @@ import { $prose } from "@milkdown/kit/utils";
  */
 export type ChangeSource = "user" | "disk" | "history" | (string & {});
 
-const META = "textus-change-source";
+const META = "folio-change-source";
 
 /** Which of several changes since the last report is told: the user's
  *  first, so one timing the user's writing never misses it. */

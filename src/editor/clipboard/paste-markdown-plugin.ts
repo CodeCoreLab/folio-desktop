@@ -57,9 +57,9 @@ const RICH_HTML_SELECTOR = [
 function htmlIsStyledPlainText(html: string): boolean {
   const template = document.createElement("template");
   template.innerHTML = html;
-  // Textus's own node types mark their wrappers with data-type: that's node
+  // Folio's own node types mark their wrappers with data-type: that's node
   // data, and re-parsing their plain text would drop math formulas.
-  // An item's text copied in Textus keeps its list (a to-do's box) in the
+  // An item's text copied in Folio keeps its list (a to-do's box) in the
   // slice's context alone.
   if (
     template.content.querySelector('[data-type], [data-pm-slice*="list_item"]')
@@ -109,7 +109,7 @@ const keepsItsShape = (node: ProseNode | null) =>
   !!node && WHOLE_BLOCKS.has(node.type.name);
 
 /** Opened, a quote or code block was poured into the line: a quote starting
- *  with a list lost its quote, and code became text. Copies from Textus
+ *  with a list lost its quote, and code became text. Copies from Folio
  *  keep it only on an empty line, as a piece of code pasted into text is
  *  text. A table cell holds one paragraph, so there it stays poured. */
 export function keepPastedBlock(
@@ -151,7 +151,7 @@ function mergesAway(doc: ProseNode, $pos: ResolvedPos): boolean {
   return !table && lines === 1;
 }
 
-/** The HTML being pasted came from outside Textus: set as ProseMirror reads
+/** The HTML being pasted came from outside Folio: set as ProseMirror reads
  *  it, just before transformPasted. */
 let fromOutside = false;
 
@@ -159,13 +159,13 @@ export const pasteMarkdownSourcePlugin = $prose(
   (ctx) =>
     new Plugin({
       props: {
-        // Pasted HTML, Textus's own copies and drags: ProseMirror's slice, which
+        // Pasted HTML, Folio's own copies and drags: ProseMirror's slice, which
         // the clipboard plugin pastes as it is.
         transformPasted: (slice, view) => {
           const pasted = joinLinesForTableCell(
             keepPastedSpans(
               keepPastedBlock(
-                // From outside Textus (its own copies carry data-pm-slice,
+                // From outside Folio (its own copies carry data-pm-slice,
                 // where a "$" is text on purpose), not dragged.
                 fromOutside && !view.dragging
                   ? pastedMath(slice, view.state.schema)

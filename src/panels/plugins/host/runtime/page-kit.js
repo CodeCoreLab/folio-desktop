@@ -1,13 +1,13 @@
-/* global __textusText, PAGE_RULES */
-// What every plugin page gets from Textus without writing it (API 1.7):
+/* global __folioText, PAGE_RULES */
+// What every plugin page gets from Folio without writing it (API 1.7):
 // strings by data-t, the app's tooltips, arrow keys in a switch or a list,
-// a bar that gives way as it narrows, and `textus.dates`. Plain
+// a bar that gives way as it narrows, and `folio.dates`. Plain
 // JavaScript, run after webview.js; page-tools.js adds the tools a page
 // calls. The look is the window's CSS.
 (function () {
   "use strict";
-  var api = window.textus;
-  var dates = __textusText.dates;
+  var api = window.folio;
+  var dates = __folioText.dates;
   // The app's own (page-rules.ts), put before this script.
   var TOOLTIP_MS = PAGE_RULES.TOOLTIP_MS;
 
@@ -260,7 +260,7 @@
     });
   });
 
-  // As textus.dates in the plugin's host code: a Date, ms or "YYYY-MM-DD";
+  // As folio.dates in the plugin's host code: a Date, ms or "YYYY-MM-DD";
   // the language as { language } or, as the engine takes it, a string.
   function asDate(value) {
     var at =

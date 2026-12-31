@@ -1,20 +1,20 @@
-# Contributing to Textus
+# Contributing to Folio
 
-Thanks for wanting to help. Textus is made by a few people at CatVinci
+Thanks for wanting to help. Folio is made by a few people at CodeCoreLab
 Studio, and every fix or idea from outside makes a real difference. Write
 to us in English or Chinese ([中文版](CONTRIBUTING.zh-CN.md)).
 
 ## Where to start
 
-- **Issues ready for you:** [good first issue](https://github.com/CatVinci-Studio/Textus/issues?q=is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee)
-  and [help wanted](https://github.com/CatVinci-Studio/Textus/issues?q=is%3Aopen+label%3A%22help+wanted%22+no%3Aassignee),
+- **Issues ready for you:** [good first issue](https://github.com/CodeCoreLab/folio-desktop/issues?q=is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee)
+  and [help wanted](https://github.com/CodeCoreLab/folio-desktop/issues?q=is%3Aopen+label%3A%22help+wanted%22+no%3Aassignee),
   unclaimed ones first. Comment `/take` to claim one (one at a time); the
   bot assigns it to you. Open a draft pull request within 7 days; after 14
   quiet days it is released for someone else. `/untake` lets it go.
 - **Translations:** [docs/dev/translating.md](docs/dev/translating.md).
 - **A new feature?** Check whether it can be a plugin first: most new
   features, and anything that talks to an outside service, belong in
-  [textus-plugins](https://github.com/CatVinci-Studio/textus-plugins), not
+  [folio-plugins](https://github.com/CatVinci-Studio/textus-plugins), not
   in the app. The [roadmap](ROADMAP.md) shows what is planned next.
 - **A bug fix:** send the pull request straight away. **A feature for the
   app:** open an issue first, so we can agree on it before you build it.
@@ -30,17 +30,17 @@ development with C++" workload on Windows; on Debian/Ubuntu
 `sudo apt install libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf`.
 
 ```sh
-git clone https://github.com/CatVinci-Studio/Textus.git
-cd Textus
+git clone https://github.com/CodeCoreLab/folio-desktop.git
+cd Folio
 npm install
 npm run tauri dev   # the full app, frontend hot-reloaded
 npm run dev         # the frontend alone at http://localhost:1420, backend stubbed
 ```
 
 The official plugins are served from a
-[textus-plugins](https://github.com/CatVinci-Studio/textus-plugins)
-checkout named `textus-plugins` beside this repository (or at
-`TEXTUS_PLUGINS_DIR`); run `npm ci` in it once. [docs/README.md](docs/README.md)
+[folio-plugins](https://github.com/CatVinci-Studio/textus-plugins)
+checkout named `folio-plugins` beside this repository (or at
+`FOLIO_PLUGINS_DIR`); run `npm ci` in it once. [docs/README.md](docs/README.md)
 lists every developer document, and
 [architecture.md](docs/dev/architecture.md) maps the folders.
 

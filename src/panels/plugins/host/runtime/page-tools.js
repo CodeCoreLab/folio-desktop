@@ -1,12 +1,12 @@
-/* global __textusText */
-// The tools a plugin page calls on `textus` (API 1.7): a popover under a
+/* global __folioText */
+// The tools a plugin page calls on `folio` (API 1.7): a popover under a
 // button, a month and a date picker, a resize handle; a list dragged into a
 // new order is page-drag.js's. Plain JavaScript, run after page-kit.js; the
 // look is the window's CSS.
 (function () {
   "use strict";
-  var api = window.textus;
-  var dates = __textusText.dates;
+  var api = window.folio;
+  var dates = __folioText.dates;
 
   // ---- A popover: `content` in the window's floating surface under
   // `anchor` (above it with no room below), kept on screen; a press

@@ -9,13 +9,13 @@ function plugin(manifest: Record<string, unknown>, host: string) {
     version: "0.1.0",
     publisher: "local",
     description: "A demo.",
-    engines: { textus: ">=1.3.0" },
+    engines: { folio: ">=1.3.0" },
     main: "host.js",
     permissions: [],
     ...manifest,
   });
   return checkPlugin(parsed, [
-    { path: "textus-plugin.json", text: "{}" },
+    { path: "folio-plugin.json", text: "{}" },
     { path: "host.js", text: host },
   ]);
 }
@@ -32,9 +32,9 @@ describe("checkPlugin", () => {
         },
         `exports.activate = (ctx) => {
           // document.body is the frame's, so this plugin never touches it.
-          ctx.subscriptions.push(textus.commands.register("local.demo.count", async () => {
-            const text = await textus.editor.getText();
-            window.setTimeout(() => textus.ui.message(String(text.length)), 0);
+          ctx.subscriptions.push(folio.commands.register("local.demo.count", async () => {
+            const text = await folio.editor.getText();
+            window.setTimeout(() => folio.ui.message(String(text.length)), 0);
             await ctx.storage.global.set("last", text.length);
           }));
         };`,
@@ -55,7 +55,7 @@ describe("checkPlugin", () => {
     expect(
       plugin(
         { permissions: ["files.write"] },
-        `textus.editor.insertText("x"); textus.files.writeText("a.md", "");`,
+        `folio.editor.insertText("x"); folio.files.writeText("a.md", "");`,
       ),
     ).toEqual([{ kind: "permission", permission: "editor.write" }]);
   });
@@ -64,23 +64,23 @@ describe("checkPlugin", () => {
     expect(
       plugin(
         { permissions: ["files.write"] },
-        `textus.files.writeText("a.md", ""); textus.editor.registerCompletion({});`,
+        `folio.files.writeText("a.md", ""); folio.editor.registerCompletion({});`,
       ),
     ).toEqual([{ kind: "permission", permission: "editor.read" }]);
   });
 
   it("flags a call through a variable that holds a namespace", () => {
-    expect(plugin({}, `const ed = textus.editor;\ned.getText();`)).toEqual([
+    expect(plugin({}, `const ed = folio.editor;\ned.getText();`)).toEqual([
       { kind: "permission", permission: "editor.read" },
     ]);
-    expect(plugin({}, `let n = 0, ed = textus.editor;\ned.getText();`)).toEqual(
+    expect(plugin({}, `let n = 0, ed = folio.editor;\ned.getText();`)).toEqual(
       [{ kind: "permission", permission: "editor.read" }],
     );
   });
 
   it("flags a call through a destructured namespace", () => {
     expect(
-      plugin({}, `const { files } = textus;\nfiles.writeText(path, text);`),
+      plugin({}, `const { files } = folio;\nfiles.writeText(path, text);`),
     ).toEqual([
       { kind: "permission", permission: "files.read" },
       { kind: "permission", permission: "files.write" },
@@ -88,16 +88,16 @@ describe("checkPlugin", () => {
   });
 
   it("flags a call through a destructured namespace given a new name", () => {
-    expect(plugin({}, `const { editor: ed } = textus;\ned.getText();`)).toEqual(
+    expect(plugin({}, `const { editor: ed } = folio;\ned.getText();`)).toEqual(
       [{ kind: "permission", permission: "editor.read" }],
     );
   });
 
-  it("reads a name the plugin did not take from textus as its own", () => {
+  it("reads a name the plugin did not take from folio as its own", () => {
     expect(plugin({}, `const files = [];\nfiles.find((f) => f);`)).toEqual([]);
   });
 
-  it("flags a menu condition that reads a key Textus never sets", () => {
+  it("flags a menu condition that reads a key Folio never sets", () => {
     expect(
       plugin(
         {
@@ -116,7 +116,7 @@ describe("checkPlugin", () => {
             },
           },
         },
-        `textus.commands.register("local.demo.add", f);`,
+        `folio.commands.register("local.demo.add", f);`,
       ),
     ).toEqual([{ kind: "when", key: "resourceExtname" }]);
   });
@@ -135,8 +135,8 @@ describe("checkPlugin", () => {
             ],
           },
         },
-        `textus.commands.register("local.demo.add", f);
-         textus.commands.register(ctx.plugin.id + ".joined", g);`,
+        `folio.commands.register("local.demo.add", f);
+         folio.commands.register(ctx.plugin.id + ".joined", g);`,
       ),
     ).toEqual([{ kind: "unregistered", id: "local.demo.panel" }]);
   });

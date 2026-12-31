@@ -1,7 +1,7 @@
 # Roles and access
 
-Who can do what in the [CatVinci-Studio](https://github.com/CatVinci-Studio)
-organization's Textus repositories, and how each kind of person takes part.
+Who can do what in the [CodeCoreLab](https://github.com/CodeCoreLab)
+organization's Folio repositories, and how each kind of person takes part.
 GitHub's settings are the source of truth; this page says what they are set
 to and why. If they disagree, the settings win and this page is out of date.
 
@@ -10,7 +10,7 @@ to and why. If they disagree, the settings win and this page is out of date.
 | Role            | Who                                                                  | GitHub role                                                             |
 | --------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | **Owner**       | The organization's owners: @ChengAoShen (studio founder) and @jzzzzh | Organization owner; Admin on every repository                           |
-| **Maintainer**  | The `textus-maintainers` team                                        | Maintain on Textus, textus-plugins, textus-themes, textus-plugin-sample |
+| **Maintainer**  | The `folio-maintainers` team                                        | Maintain on Folio, folio-plugins, folio-themes, folio-plugin-sample |
 | **Member**      | Everyone else in the organization                                    | Read on every repository (the organization's default)                   |
 | **Contributor** | Anyone on GitHub                                                     | None: works from a fork                                                 |
 
@@ -40,16 +40,16 @@ repositories.
 - Merges a pull request into `main` once CI passes and **someone else**
   with write access has read it, with every review thread resolved. A
   change to a code-owned path waits for an owner.
-- In textus-plugins, merges to `main` without a review; merging publishes the
+- In folio-plugins, merges to `main` without a review; merging publishes the
   plugins (see that repository's README), so ask an owner first for anything
   users will notice.
-- In textus-themes, answers theme submissions with `/approve <id>` and
+- In folio-themes, answers theme submissions with `/approve <id>` and
   `/remove <id>` on the gallery issue (any login with write access counts).
 - Can't push release tags, change settings or see secrets.
 
 ### Member
 
-- Reads every repository, including the private ones (textus-website).
+- Reads every repository, including the private ones (folio-website).
 - Takes part like a contributor: forks, opens issues and pull requests, and
   reviews. A member's approval is welcome but doesn't count towards the
   required review; a maintainer's or owner's does.
@@ -61,20 +61,20 @@ repositories.
 - A fork's pull request that changes `.github/` or the test setup fails the
   `ci-config` check on purpose; a maintainer takes it from there.
 - Themes are shared as a comment on the gallery issue
-  ([textus-themes](https://github.com/CatVinci-Studio/textus-themes)); plugins
+  ([folio-themes](https://github.com/CatVinci-Studio/textus-themes)); plugins
   from another repository are listed through a pull request to
-  textus-plugins' `community/`
+  folio-plugins' `community/`
   ([LISTING.md](https://github.com/CatVinci-Studio/textus-plugins/blob/main/LISTING.md)).
 
 ## Branch rules
 
 | Repository     | Branch              | Rules                                                                                         |
 | -------------- | ------------------- | --------------------------------------------------------------------------------------------- |
-| Textus         | `main`              | Pull request only; `check`, `e2e`, `native`, `ci-config` must pass; no force push or deletion |
-| Textus         | tags `v*`, `ios-v*` | Only owners create, move or delete them                                                       |
-| textus-plugins | `main`              | Pull request only, no review required; no force push or deletion                              |
-| textus-themes  | `main`              | No force push or deletion; the gallery's bot commits submissions directly                     |
-| textus-website | `main`              | Private; owners push, members read                                                            |
+| Folio         | `main`              | Pull request only; `check`, `e2e`, `native`, `ci-config` must pass; no force push or deletion |
+| Folio         | tags `v*`, `ios-v*` | Only owners create, move or delete them                                                       |
+| folio-plugins | `main`              | Pull request only, no review required; no force push or deletion                              |
+| folio-themes  | `main`              | No force push or deletion; the gallery's bot commits submissions directly                     |
+| folio-website | `main`              | Private; owners push, members read                                                            |
 
 Every repository merges by squash only, and merged branches are deleted
 automatically. How branches, pull requests, commit messages and releases
@@ -83,6 +83,6 @@ work is in [releasing.md](releasing.md#pull-requests-and-commits).
 ## Changing someone's role
 
 An owner changes it in **Organization › People** (owner or member) or
-**Organization › Teams › textus-maintainers** (maintainer), then updates this
+**Organization › Teams › folio-maintainers** (maintainer), then updates this
 page in the same week. Adding an owner also means adding them to
 `.github/CODEOWNERS` and deciding which outside accounts they need.

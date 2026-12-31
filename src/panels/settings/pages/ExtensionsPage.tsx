@@ -11,7 +11,7 @@ import {
 } from "./extensions-tab";
 
 /**
- * Settings › Extensions, a phone's: the plugins, and Create, where Textus AI
+ * Settings › Extensions, a phone's: the plugins, and Create, where Folio AI
  * makes a theme, a plugin or a skill. Themes and skills are pages of their own.
  */
 export function ExtensionsPage(props: SettingsPageProps) {

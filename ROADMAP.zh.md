@@ -1,8 +1,8 @@
 # 路线图
 
-[English](ROADMAP.md) · Textus 接下来要做的事。已经发布的内容见[更新说明](docs/releases/)。
+[English](ROADMAP.md) · Folio 接下来要做的事。已经发布的内容见[更新说明](docs/releases/)。
 
-Textus 目前只有很少几个人在做，非常欢迎大家一起参与：提交 PR 可以小到改一个错别字，也可以大到做一个完整的功能；很多大家想要的功能更适合做成插件，任何人都可以写。
+Folio 目前只有很少几个人在做，非常欢迎大家一起参与：提交 PR 可以小到改一个错别字，也可以大到做一个完整的功能；很多大家想要的功能更适合做成插件，任何人都可以写。
 
 ## 1.4.7
 
@@ -13,6 +13,6 @@ Textus 目前只有很少几个人在做，非常欢迎大家一起参与：提�
 
 这些现在就开着，等人来做：
 
-- **大家想要的插件**：[MkDocs / Zensical 支持](https://github.com/CatVinci-Studio/Textus/issues/220)、[Cisco IOS 代码高亮](https://github.com/CatVinci-Studio/Textus/issues/639)、[按 Foam 工作区的设置来](https://github.com/CatVinci-Studio/Textus/issues/724)。
+- **大家想要的插件**：[MkDocs / Zensical 支持](https://github.com/CodeCoreLab/folio-desktop/issues/220)、[Cisco IOS 代码高亮](https://github.com/CodeCoreLab/folio-desktop/issues/639)、[按 Foam 工作区的设置来](https://github.com/CodeCoreLab/folio-desktop/issues/724)。
 
-或者挑一个别的还没人认领的 [good first issue](https://github.com/CatVinci-Studio/Textus/issues?q=is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee)、[help wanted](https://github.com/CatVinci-Studio/Textus/issues?q=is%3Aopen+label%3A%22help+wanted%22+no%3Aassignee) 或[插件点子](https://github.com/CatVinci-Studio/textus-plugins/issues?q=is%3Aopen+label%3A%22plugin+idea%22)，并阅读 [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md)。插件在 [textus-plugins](https://github.com/CatVinci-Studio/textus-plugins) 里开发。自己的愿望可以写在[许愿池](https://github.com/CatVinci-Studio/Textus/issues/196)；给 issue 点 👍 能让它往前排。
+或者挑一个别的还没人认领的 [good first issue](https://github.com/CodeCoreLab/folio-desktop/issues?q=is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee)、[help wanted](https://github.com/CodeCoreLab/folio-desktop/issues?q=is%3Aopen+label%3A%22help+wanted%22+no%3Aassignee) 或[插件点子](https://github.com/CatVinci-Studio/textus-plugins/issues?q=is%3Aopen+label%3A%22plugin+idea%22)，并阅读 [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md)。插件在 [folio-plugins](https://github.com/CatVinci-Studio/textus-plugins) 里开发。自己的愿望可以写在[许愿池](https://github.com/CodeCoreLab/folio-desktop/issues/196)；给 issue 点 👍 能让它往前排。

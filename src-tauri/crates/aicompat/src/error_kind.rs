@@ -1,7 +1,7 @@
 //! What kind of failure an AI request's error is, decided once where the
 //! failure is known - the HTTP status and the provider's error code, a
-//! request that never got an answer, Textus's own "not set up" - and carried
-//! at the end of the error's text as ` [ai:<kind>]`, the way Textus's own
+//! request that never got an answer, Folio's own "not set up" - and carried
+//! at the end of the error's text as ` [ai:<kind>]`, the way Folio's own
 //! errors carry their code (src-tauri/src/errors.rs). Readers ([`of`] here,
 //! `aiErrorKind` in src/panels/ai/error-messages.ts) read the mark, never the words.
 //!

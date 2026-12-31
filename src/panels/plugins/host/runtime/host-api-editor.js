@@ -1,7 +1,7 @@
 // The plugin API: the document being edited, dates and templates, and the
 // open folder's files.
 
-textus.editor = {
+folio.editor = {
   getPath: function () {
     return call("editor.getPath");
   },
@@ -170,16 +170,16 @@ textus.editor = {
 };
 
 // Dates and templates: computed here, no permission, nothing sent.
-textus.dates = {
+folio.dates = {
   format: function (date, form, options) {
-    return __textusText.dates.format(
+    return __folioText.dates.format(
       asDate(date),
       form || "YYYY-MM-DD",
       languageOf(options),
     );
   },
   parse: function (text, form, options) {
-    return __textusText.dates.parse(
+    return __folioText.dates.parse(
       String(text),
       form || "YYYY-MM-DD",
       languageOf(options),
@@ -187,13 +187,13 @@ textus.dates = {
   },
 };
 
-textus.templates = {
+folio.templates = {
   fill: function (text, options) {
     return fillTemplate(String(text), options || {});
   },
 };
 
-textus.files = {
+folio.files = {
   root: function () {
     return call("files.root");
   },
@@ -266,7 +266,7 @@ textus.files = {
     return call("files.read", { path: String(path) });
   },
   readText: function (path) {
-    return textus.files.read(path).then(decode);
+    return folio.files.read(path).then(decode);
   },
   write: function (path, data) {
     return call("files.write", { path: String(path), data: bytesOf(data) });

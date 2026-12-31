@@ -17,7 +17,7 @@ pub const IMAGE_ACTIONS: [&str; 5] = [
 /// The src a picture being made has in a proposal's Markdown, until saved.
 /// Keep in step with the frontend's `generatedImageSrc`.
 pub fn placeholder_src(id: &str) -> String {
-    format!("textus-generated:{id}")
+    format!("folio-generated:{id}")
 }
 
 /// What a picture may stand next to besides the document: the text of
@@ -263,7 +263,7 @@ pub fn local_picture(
     if src.is_empty() || src.contains("://") || src.starts_with("data:") {
         return None;
     }
-    // Textus writes a space in a link as %20.
+    // Folio writes a space in a link as %20.
     let src = percent_encoding::percent_decode_str(src)
         .decode_utf8()
         .ok()?;

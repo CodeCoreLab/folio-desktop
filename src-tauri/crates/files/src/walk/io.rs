@@ -1,7 +1,7 @@
 //! The disk calls a folder listing makes, in one place so tests can count
 //! them: on a network drive each is a round trip, and the count is the cost.
 //! A debug build can make each one slow, as a network drive is
-//! (TEXTUS_DEV_DISK_LATENCY_MS): what it costs measured on any disk.
+//! (FOLIO_DEV_DISK_LATENCY_MS): what it costs measured on any disk.
 
 use std::path::Path;
 
@@ -20,7 +20,7 @@ pub fn round_trip() {
     use std::sync::atomic::Ordering;
     let mut ms = LATENCY_MS.load(Ordering::Relaxed);
     if ms == u64::MAX {
-        ms = std::env::var("TEXTUS_DEV_DISK_LATENCY_MS")
+        ms = std::env::var("FOLIO_DEV_DISK_LATENCY_MS")
             .ok()
             .and_then(|v| v.parse().ok())
             .unwrap_or(0);

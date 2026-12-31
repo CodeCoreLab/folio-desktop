@@ -10,7 +10,7 @@ import {
 } from "../workspace/metadata-cache";
 
 /** Who the app's tools ask the folder's index as: no plugin is named so. */
-export const APP_TOOLS_OWNER = "textus";
+export const APP_TOOLS_OWNER = "folio";
 const MOST_TASKS = 100;
 
 type Args = Record<string, unknown>;
@@ -104,7 +104,7 @@ async function checkPlugin(args: Args) {
   return checkWrittenPlugin(
     args.files,
     version,
-    pluginsIpc.needsTextus,
+    pluginsIpc.needsFolio,
     pluginsIpc.readManifest,
   );
 }

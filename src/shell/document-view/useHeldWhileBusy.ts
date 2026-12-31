@@ -13,7 +13,7 @@ interface Busy {
 }
 
 /** Whether a tab's editor stays loaded out of sight: Quick Ask lives in it,
- *  or Textus AI is still writing into it. Revisions waiting to be decided
+ *  or Folio AI is still writing into it. Revisions waiting to be decided
  *  don't hold it - they are kept with the file and come back on open -
  *  except in a document with no file. */
 export function heldWhileBusy({

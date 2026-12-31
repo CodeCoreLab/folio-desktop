@@ -34,7 +34,7 @@ Example: `autosave` (**Settings › Files › General › Save automatically**).
 5. **Rust**, only if the backend needs it: `read_setting(app, "field")` in
    `src-tauri/src/settings/app.rs` returns the stored JSON value. Settings
    that belong to a folder rather than the user (a plugin's values, the
-   folder's conventions) go in its `.textus/settings.json` instead
+   folder's conventions) go in its `.folio/settings.json` instead
    (`src/platform/storage/project-settings.ts`).
 6. **A test** where the setting changes behaviour, in the layer that
    catches it ([testing.md](testing.md)); `openApp(page, { settings: { … } })`
@@ -187,7 +187,7 @@ widgetMark(at, draw, spec)])`, and `marks.map(tr.mapping, tr.doc)` on a
 
 No `Decoration`, no `decorations` prop outside `src/editor/`:
 `scripts/rules/editor-alone.test.ts` fails on one. Nothing under
-`src/editor/` may name Textus AI or the plugin system either: what it needs
+`src/editor/` may name Folio AI or the plugin system either: what it needs
 from them comes in through `extension-points.ts`, `block-types/` or a layer.
 
 ## Add a backend command
@@ -287,10 +287,10 @@ their tests compare them with the strings.
 ## Add a plugin API call
 
 Example: `layout.panels()` and `onDidChangePanels` (commit 36709ec9), or
-`textus.dates` (pure, in the runtime). The plugin author's view is
+`folio.dates` (pure, in the runtime). The plugin author's view is
 [plugins/](plugins/README.md).
 
-1. **The runtime**: add the call to the `textus` object in its part of
+1. **The runtime**: add the call to the `folio` object in its part of
    `src/plugins/host/runtime/host-api-*.js`, as `call("namespace.method", …)`
    for anything the app answers, or as code in the frame for a pure helper
    (`runtime/text.js`). An event is `on("eventName")`.
@@ -306,17 +306,17 @@ Example: `layout.panels()` and `onDidChangePanels` (commit 36709ec9), or
    `PluginEventMap` in `src/panels/plugins/app-bridge.ts` (sent with
    `emitPluginEvent`), and its permission, or `null`, into
    `PLUGIN_EVENT_NEEDS` in `src/panels/plugins/host/broker.ts`.
-4. **The types**: declare it in `docs/dev/textus.d.ts`, with a doc comment
-   ending in its "From X.Y.Z" version. `textus-types.test.ts` fails while
+4. **The types**: declare it in `docs/dev/folio.d.ts`, with a doc comment
+   ending in its "From X.Y.Z" version. `folio-types.test.ts` fails while
    the runtime and the declarations differ.
 5. **The reference**: run `node scripts/plugin-reference.mjs`, which writes
    `docs/dev/plugins/reference.md` and the AI skill's copy from
-   `textus.d.ts`; `plugin-reference.test.ts` fails while they are stale.
+   `folio.d.ts`; `plugin-reference.test.ts` fails while they are stale.
 6. **Create mode's guide**: name the call in
    `src-tauri/crates/ai/src/skills/plugin.md`; `scripts/rules/plugin-guide.test.ts`
    fails on a call it doesn't name.
 7. **The version**: a release that adds calls raises `API_VERSION` in
-   `src/panels/plugins/host/runtime/host-core.js`, the version in `textus.d.ts`'s header, and the table in
+   `src/panels/plugins/host/runtime/host-core.js`, the version in `folio.d.ts`'s header, and the table in
    `docs/dev/plugins/versions.md` (`plugin-docs-facts.test.ts` holds them
    together).
 8. **The browser**: if the call reaches a new backend command, the dev
@@ -356,7 +356,7 @@ Example: `layout.panels()` and `onDidChangePanels` (commit 36709ec9), or
 ## Where platform-specific code goes
 
 - **What a platform can do** is a flag in `src/platform/capabilities.ts`
-  (`canUseWindows`, `hasAppMenu`, `canExportPdf`, `hasTextusAi`, …);
+  (`canUseWindows`, `hasAppMenu`, `canExportPdf`, `hasFolioAi`, …);
   callers read the flag, never the OS. A new flag gets a comment saying
   why the platform differs.
 - **Asking `isIOSApp` directly** is allowed only in the files listed in

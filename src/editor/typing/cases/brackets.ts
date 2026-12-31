@@ -140,8 +140,8 @@ export const BRACKET_CASES: TypingCase[] = [
     rule: "bracket: closer typed before the one put in",
     why: "a typed [text](url) is still a link",
     from: "",
-    keys: "[Textus](https://textus.md) and on",
-    to: "[Textus](https://textus.md) and on",
+    keys: "[Folio](https://textus.md) and on",
+    to: "[Folio](https://textus.md) and on",
   },
   {
     rule: "bracket: closer typed before the one put in",

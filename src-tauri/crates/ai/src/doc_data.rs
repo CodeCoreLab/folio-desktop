@@ -1,6 +1,6 @@
-//! What Textus keeps for a document beside the app's data - the writer's
+//! What Folio keeps for a document beside the app's data - the writer's
 //! notes and tracked changes, the AI's undecided proposals, the undo
-//! history - follows it when it, or its folder, moves in Textus.
+//! history - follows it when it, or its folder, moves in Folio.
 
 use crate::own_notes::{adopt_old_notes, kept_file_in, part_file_in, OwnPart};
 use ::files::undo_files;

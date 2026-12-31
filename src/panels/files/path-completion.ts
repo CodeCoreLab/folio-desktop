@@ -47,7 +47,7 @@ function closingFor(after: string): Closing {
 }
 
 /** The files `kind` lists, as targets from the document `doc` in the
- *  folder `root`: each path percent-escaped as Textus writes link paths, so
+ *  folder `root`: each path percent-escaped as Folio writes link paths, so
  *  a typed `![](…)` still reads as a picture. */
 export function targetItems(
   files: readonly IndexedFile[],
@@ -105,7 +105,7 @@ export function registerPathCompletion(
 ): () => void {
   const removers = (Object.keys(PATTERNS) as TargetKind[]).map((kind) =>
     addCompletionSource({
-      id: `textus.paths.${kind}`,
+      id: `folio.paths.${kind}`,
       owner: "core",
       where: "text",
       inSource: true,

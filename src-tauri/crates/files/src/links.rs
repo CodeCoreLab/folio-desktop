@@ -67,11 +67,11 @@ pub fn open_community(language: Option<&str>) -> Result<(), String> {
     crate::host::open_url(&community_url(language))
 }
 
-/// Settings › About Textus links, by name so the frontend can only pick one.
+/// Settings › About Folio links, by name so the frontend can only pick one.
 /// Discord and QQ go through the website's redirects, so invites can change.
 fn about_url(page: &str) -> Option<&'static str> {
     match page {
-        "github" => Some("https://github.com/CatVinci-Studio/Textus"),
+        "github" => Some("https://github.com/CodeCoreLab/folio-desktop"),
         "discord" => Some("https://textus.md/discord"),
         "qq" => Some("https://textus.md/qq"),
         // Settings › Browse themes, when the gallery can't be reached.

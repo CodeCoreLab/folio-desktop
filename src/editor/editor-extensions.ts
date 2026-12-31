@@ -52,7 +52,7 @@ export function configureEditorRoot(
         "aria-multiline": "true",
         "aria-label": label(),
         // The browser's idle spellcheck underlines code and names with no
-        // suggestions to offer (the menu is Textus's); source mode is off too.
+        // suggestions to offer (the menu is Folio's); source mode is off too.
         spellcheck: "false",
       }),
     }),
@@ -62,7 +62,7 @@ export function configureEditorRoot(
   // sets the value before the first increment.
   ctx.set(orderedListAttr.key, (node) => {
     const order = (node.attrs.order as number) ?? 1;
-    return order === 1 ? {} : { style: `--textus-ol-start: ${order - 1}` };
+    return order === 1 ? {} : { style: `--folio-ol-start: ${order - 1}` };
   });
 }
 

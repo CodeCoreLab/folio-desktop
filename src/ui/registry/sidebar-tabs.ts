@@ -1,7 +1,7 @@
 import type { ComponentType, ReactNode } from "react";
 import type { Strings } from "../../platform/i18n/strings";
 
-/** A tab added to the sidebar beside Textus's own (a plugin's): its id
+/** A tab added to the sidebar beside Folio's own (a plugin's): its id
  *  (what ui-state remembers), its button's name and icon, and its panel. */
 interface AddedSidebarTab {
   id: string;
@@ -12,7 +12,7 @@ interface AddedSidebarTab {
 }
 
 const added: AddedSidebarTab[] = [];
-/** The ids Textus's own tabs hold: told by the window (app/frame). */
+/** The ids Folio's own tabs hold: told by the window (app/frame). */
 let own: (id: string) => boolean = () => false;
 
 /** The window says which ids its own tabs hold, so none is added twice. */

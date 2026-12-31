@@ -70,7 +70,7 @@ export default {
 - **The app's and the AI's names come from `names.ts`**, never written out:
   `` `Willkommen bei ${APP_NAME}` ``, `` `Einstellungen > ${AI_NAME}` `` -
   use a template literal wherever `en.ts` does, so a rename happens in
-  one place. (The terminal command `textus` and the `.textus`
+  one place. (The terminal command `folio` and the `.folio`
   folder are file names, not the product's name: keep them as they are.)
 - **Count strings are plural forms**, an object with one entry per plural
   category of your language, each saying `{n}`:
@@ -155,7 +155,7 @@ the things to do, one line each. Keep them that short in your language.
   `grammarApply`, `agentTabMemory`.
 - Lesson titles follow the website's names for the features
   (`site/i18n/<code>.mjs` in the
-  [website repository](https://github.com/CatVinci-Studio/textus-website/tree/main/site/i18n),
+  [website repository](https://github.com/CodeCoreLab/folio-website/tree/main/site/i18n),
   its `writing` and `ai` sections).
 
 `src/shell/onboarding/tutorial-copy.test.ts` checks these: one sentence per body,

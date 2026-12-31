@@ -5,7 +5,7 @@
       {
         "label": "main",
         "create": false,
-        "title": "Textus",
+        "title": "Folio",
         "width": 800,
         "height": 600,
         "minWidth": 480,
@@ -19,7 +19,7 @@
     "fileAssociations": [
       {
         "ext": ["md", "markdown"],
-        "name": "Textus.Markdown",
+        "name": "Folio.Markdown",
         "description": "Markdown document",
         "role": "Editor",
         "mimeType": "text/markdown"

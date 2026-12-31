@@ -5,7 +5,7 @@ import {
 import { type PluginScope } from "./broker-scope";
 import { withParams } from "./api-params";
 
-/** `textus.files.registerConventionReader`: another app's folder
+/** `folio.files.registerConventionReader`: another app's folder
  *  conventions, read by the plugin from the marker file the core finds. */
 export function conventionReaderHandlers(p: PluginScope) {
   return {

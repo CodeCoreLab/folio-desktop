@@ -1,4 +1,4 @@
-// Plugin and skill versions as semver orders them. Whether a Textus meets
+// Plugin and skill versions as semver orders them. Whether a Folio meets
 // a plugin's engine range is the backend's to say (catalog/fitting.rs).
 
 function versionParts(version: string): [number, number, number, string] {

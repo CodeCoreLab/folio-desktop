@@ -28,7 +28,7 @@ it("dollars that are money stay text", async () => {
   expect(t.view.dom.querySelector('[data-type="math_inline"]')).toBeNull();
 });
 
-it("Textus's own copy keeps a dollar it holds as text", async () => {
+it("Folio's own copy keeps a dollar it holds as text", async () => {
   const t = await open();
   t.paste("a $b$ c", '<p data-pm-slice="1 1 []"><strong>a</strong> $b$ c</p>');
   expect(t.view.dom.querySelector('[data-type="math_inline"]')).toBeNull();

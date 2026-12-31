@@ -11,8 +11,8 @@ import { windowInfo } from "../store/plugin-records";
 import { currentStrings } from "../../../platform/i18n/current";
 
 /**
- * The `/` menu - the core's `textus.slash` source of the / panel, offered
- * when a word starts with "/". It lists Textus's own blocks while a plugin
+ * The `/` menu - the core's `folio.slash` source of the / panel, offered
+ * when a word starts with "/". It lists Folio's own blocks while a plugin
  * asks for them (`contributes.blockMenu`), then what plugins add: their
  * `editor/slash` commands and the block types they register. Taking one
  * removes what was typed and runs it.
@@ -34,14 +34,14 @@ interface SlashItem {
 interface BlockType {
   id: string;
   label: string;
-  /** "textus" for the app's own, else the plugin's id. */
+  /** "folio" for the app's own, else the plugin's id. */
   source: string;
 }
 
 /** Each plugin's items, by the plugin's id (its manifest's) or by
  *  `<plugin id>#<block type id>` (one it registered). */
 const items = new Map<string, { plugin: string; list: SlashItem[] }>();
-/** The plugins on that asked for Textus's blocks. */
+/** The plugins on that asked for Folio's blocks. */
 const blockMenuPlugins = new Set<string>();
 
 /** A plugin's `/` items, until the returned function takes them away. */
@@ -57,7 +57,7 @@ export function addSlashItems(
   };
 }
 
-/** Textus's own blocks in the `/` menu while `plugin` is on. */
+/** Folio's own blocks in the `/` menu while `plugin` is on. */
 export function askBlockMenu(plugin: string): () => void {
   blockMenuPlugins.add(plugin);
   return () => blockMenuPlugins.delete(plugin);
@@ -82,7 +82,7 @@ export function blockTypeList(): BlockType[] {
   const own = menuKinds().map((kind) => ({
     id: kind.id,
     label: kind.label(t),
-    source: "textus",
+    source: "folio",
   }));
   const added = [...items.entries()].flatMap(([key, { plugin, list }]) =>
     list
@@ -111,7 +111,7 @@ export function slashPanelItems(): PanelItem[] {
 }
 
 addCompletionSource({
-  id: "textus.slash",
+  id: "folio.slash",
   owner: "core",
   where: "text",
   // "/" at a word's start, then what is typed after it.

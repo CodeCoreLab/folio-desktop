@@ -5,7 +5,7 @@
       {
         "label": "main",
         "create": false,
-        "title": "Textus",
+        "title": "Folio",
         "width": 800,
         "height": 600,
         "minWidth": 480,
@@ -17,10 +17,10 @@
   "bundle": {
     "linux": {
       "deb": {
-        "desktopTemplate": "../packaging/linux/textus.desktop"
+        "desktopTemplate": "../packaging/linux/folio.desktop"
       },
       "rpm": {
-        "desktopTemplate": "../packaging/linux/textus.desktop",
+        "desktopTemplate": "../packaging/linux/folio.desktop",
         "recommends": [
           "libayatana-appindicator-gtk3",
           "libayatana-appindicator3-1"

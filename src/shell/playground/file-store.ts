@@ -11,7 +11,7 @@ export interface FileStore {
   clear(): Promise<void>;
 }
 
-const DB_NAME = "textus-playground";
+const DB_NAME = "folio-playground";
 const FILES = "files";
 
 function done<T>(request: IDBRequest<T>): Promise<T> {

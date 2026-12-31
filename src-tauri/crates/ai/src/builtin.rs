@@ -1,6 +1,6 @@
 //! The skills and writing-standards reference packs bundled with the app,
 //! compiled in with `include_str!`. The user's own skill of the same name
-//! overrides a built-in; a skill's `textus-packs` sections come with its body.
+//! overrides a built-in; a skill's `folio-packs` sections come with its body.
 
 use crate::workspace::{parse_skill_file, AgentSkill, Invocation, SkillSource};
 use std::sync::OnceLock;
@@ -48,7 +48,7 @@ pub const PACK_FILES: &[(&str, &str)] = bundled!("skills/packs/";
 #[cfg(test)]
 pub const ATTRIBUTION: &str = include_str!("skills/ATTRIBUTION.md");
 
-/// The `/` menu's groups, in menu order (`textus-category`).
+/// The `/` menu's groups, in menu order (`folio-category`).
 pub const CATEGORY_ORDER: &[&str] = &["write", "revise", "check", "format", "create"];
 
 /// The built-in skills, parsed once.
@@ -78,10 +78,10 @@ pub fn raw(name: &str) -> Option<&'static str> {
         .map(|(_, text)| *text)
 }
 
-/// A built-in skill's file with `textus-based-on` added under `metadata:`,
+/// A built-in skill's file with `folio-based-on` added under `metadata:`,
 /// for the copy Customize… writes.
 pub fn with_based_on(raw: &str, based_on: &str) -> String {
-    let line = format!("  textus-based-on: \"{based_on}\"");
+    let line = format!("  folio-based-on: \"{based_on}\"");
     let mut out = Vec::new();
     let mut added = false;
     for l in raw.lines() {

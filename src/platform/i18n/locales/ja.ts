@@ -6,18 +6,18 @@ export const complete = true;
 
 export default {
   agentPanelTitle: AI_NAME,
-  textusAiMenuHint: "右クリックで一時停止またはオフ",
-  textusAiClosePanel: "パネルを閉じる",
-  textusAiPause: "1 時間停止",
-  textusAiTurnOff: `${AI_NAME} をオフにする`,
-  textusAiPausedTooltip: `${AI_NAME} は {time} まで停止中 · クリックでオン`,
-  textusAiOffTooltip: `${AI_NAME} はオフ · クリックでオン`,
-  textusAiOff: `${AI_NAME} はオフです`,
-  textusAiTurnOn: `${AI_NAME} をオンにする`,
-  announceTextusAiOn: `${AI_NAME} をオンにしました。`,
-  announceTextusAiOff: `${AI_NAME} をオフにしました。`,
-  shortcutToggleTextusAi: `${AI_NAME} のオン/オフ`,
-  menuTextusAi: AI_NAME,
+  folioAiMenuHint: "右クリックで一時停止またはオフ",
+  folioAiClosePanel: "パネルを閉じる",
+  folioAiPause: "1 時間停止",
+  folioAiTurnOff: `${AI_NAME} をオフにする`,
+  folioAiPausedTooltip: `${AI_NAME} は {time} まで停止中 · クリックでオン`,
+  folioAiOffTooltip: `${AI_NAME} はオフ · クリックでオン`,
+  folioAiOff: `${AI_NAME} はオフです`,
+  folioAiTurnOn: `${AI_NAME} をオンにする`,
+  announceFolioAiOn: `${AI_NAME} をオンにしました。`,
+  announceFolioAiOff: `${AI_NAME} をオフにしました。`,
+  shortcutToggleFolioAi: `${AI_NAME} のオン/オフ`,
+  menuFolioAi: AI_NAME,
   agentPanelPopOut: "別ウィンドウで開く",
   agentPanelResize: "AIパネルの幅を調整",
   sidebarResize: "サイドバーの幅を調整",
@@ -82,7 +82,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   用語    「ユーザー」と書き、「ユーザ」とは書かない。
   背景    一般読者向けの科学記事を書いている。
 
-特定のフォルダーだけの指示は、そのフォルダーの .textus/agent.md
+特定のフォルダーだけの指示は、そのフォルダーの .folio/agent.md
 に書きます。AIパネルのフォルダーメニューにある
 「このフォルダーの執筆の指示を編集」で開けます。両方が送られ、
 食い違う点はフォルダーの指示が優先されます。
@@ -194,7 +194,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   reviewNoteAskPrefix: "このコメント「{comment}」について：",
   agentTabProject: "記憶",
   memoryBack: "チャットに戻る",
-  memorySetup: "Textus AI にあなたの書き方を教える",
+  memorySetup: "Folio AI にあなたの書き方を教える",
   memoryStyle: "文体",
   memoryLibrary: "ライブラリ",
   memoryInstructions: "執筆の指示",
@@ -315,8 +315,8 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   imagesPerRequestLabel: "1 回のリクエストの画像数",
   imagesPerRequestOption: "1 回に最大 {n} 枚",
   imagesPerRequestHelp:
-    "Textus AI が 1 回のリクエストで作る画像の上限です。API キーでは 1 枚ごとに費用がかかり、プランでは画像生成枠を使います。枚数を指定すればその数だけ、この上限まで作ります。",
-  changePictureWithAi: "Textus AI でこの画像を変更…",
+    "Folio AI が 1 回のリクエストで作る画像の上限です。API キーでは 1 枚ごとに費用がかかり、プランでは画像生成枠を使います。枚数を指定すればその数だけ、この上限まで作ります。",
+  changePictureWithAi: "Folio AI でこの画像を変更…",
   oldPictureTrashQuestion:
     "新しい画像を入れました。古い画像「{name}」をゴミ箱に入れますか？",
   oldPictureKeep: "残す",
@@ -335,11 +335,11 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   zoomTogetherLabel: "すべての文書をまとめて拡大縮小",
   zoomTogetherHint:
     "オンにすると、拡大縮小がすべての文書の大きさを一度に変えます。オフではタブごとに保たれます。設定、プラグインのページ、AI は拡大縮小されません。",
-  aiChangeModeLabel: "Textus AI のファイルの修正方法",
+  aiChangeModeLabel: "Folio AI のファイルの修正方法",
   aiChangeModeRevision: "確認する修正として",
   aiChangeModeDirect: "直接書き込む",
   aiChangeModeHint:
-    "修正：開いている文書でもフォルダー内の別のファイルでも、変更はそのファイルで承認か却下を待ち、Textus AI が作ったファイルは残すかどうかを待ちます。直接書き込む：変更はすぐ反映され、印が残り、返信ごとに元に戻せます。 リサーチはどちらの場合も論文を文書に直接書き込みます。",
+    "修正：開いている文書でもフォルダー内の別のファイルでも、変更はそのファイルで承認か却下を待ち、Folio AI が作ったファイルは残すかどうかを待ちます。直接書き込む：変更はすぐ反映され、印が残り、返信ごとに元に戻せます。 リサーチはどちらの場合も論文を文書に直接書き込みます。",
   aiPendingCount: { other: "確認待ち {n} 件" },
   aiCreatedPending: "新規、残しますか？",
   aiFileConflict: "その後変更されたため、修正は入れていません",
@@ -363,7 +363,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   chatPluginCheckPermission:
     "「{permission}」を使っていますが、その権限を求めていません。",
   chatPluginCheckWhen:
-    "メニュー項目の条件が {key} を使っていますが、Textus にはありません。この項目は表示されません。",
+    "メニュー項目の条件が {key} を使っていますが、Folio にはありません。この項目は表示されません。",
   chatPluginCheckUnregistered:
     "{id} を宣言していますが、コードで登録していません。",
   chatPluginRunError: "実行中にエラー：{error}",
@@ -378,7 +378,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   skillWarnCreateMode:
     "作成モードでは、スキルを自分で書いたり変えたりできます。すべての行を信頼できる場合だけ残してください。",
   skillWarnPromptInjection:
-    "指示が Textus AI 自身の指示を上書きしようとしているように見えます（「以前の指示を無視」など）。保存する前に読んでください。",
+    "指示が Folio AI 自身の指示を上書きしようとしているように見えます（「以前の指示を無視」など）。保存する前に読んでください。",
   skillWarnHiddenText:
     "見えない文字が含まれており、指示が隠れている可能性があります。保存する前に読んでください。",
   chatShowCode: "コードを見る",
@@ -624,7 +624,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
       "この {n} 項目があるドライブにはゴミ箱がありません。完全に削除しますか？元に戻せません。",
   },
   errorPermission:
-    "Textus にはこのファイルまたはフォルダーへのアクセス権がありません。権限を確認するか、別の場所を選んでください。",
+    "Folio にはこのファイルまたはフォルダーへのアクセス権がありません。権限を確認するか、別の場所を選んでください。",
   errorNotFound:
     "ファイルまたはフォルダーが見つかりません。移動、名前の変更、または削除された可能性があります。",
   errorDiskFull:
@@ -636,17 +636,17 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
     "時間がかかりすぎました。接続を確認して、もう一度お試しください。",
   errorNetwork:
     "接続できませんでした。インターネット接続またはプロキシ設定を確認してください。",
-  errorFileTooBig: "このファイルは大きすぎて Textus で開けません。",
+  errorFileTooBig: "このファイルは大きすぎて Folio で開けません。",
   errorNotInEncoding:
     "文字コード GBK で保存できない文字が含まれています。保存するには UTF-8 に変換してください。",
-  errorNotDocument: "Textus はこのファイルを文書として読み込めません。",
+  errorNotDocument: "Folio はこのファイルを文書として読み込めません。",
   errorBadName:
     "この名前は使えません。名前は空にできず、/ や \\ も含められません。",
   errorMoveIntoItself: "フォルダーをそれ自身の中には移動できません。",
   errorCopyIntoItself: "フォルダーをそれ自身の中にはコピーできません。",
   errorPluginTooBig: "このプラグインは大きすぎてインストールできません。",
   errorCatalogNewer:
-    "プラグインストアには新しい Textus が必要です。Textus をアップデートしてください。",
+    "プラグインストアには新しい Folio が必要です。Folio をアップデートしてください。",
   errorImageTooBig: "画像が空か、25 MB を超えています。",
   errorNoFolder: "先にフォルダーを開いてください。",
   errorFarPictures:
@@ -662,16 +662,16 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   errorNotFolder: "フォルダーではありません。",
   errorTrashShownFolder: "ツリーに表示中のフォルダーはゴミ箱に移せません。",
   errorNoTrash: "ここにはファイルを移せるゴミ箱がありません。",
-  errorOutsideDocuments: "Textus フォルダーの外です。",
+  errorOutsideDocuments: "Folio フォルダーの外です。",
   errorPluginBadPackage:
-    "Textus でインストールできるプラグインパッケージではありません。",
+    "Folio でインストールできるプラグインパッケージではありません。",
   errorPictureTooLarge: "画像が大きすぎて、縮小しても送れません。",
-  errorPictureUnreadable: "Textus はこの画像を読み込めませんでした。",
+  errorPictureUnreadable: "Folio はこの画像を読み込めませんでした。",
   errorPictureFormat:
     "ここではまだ HEIC や AVIF の画像を読み込めません。JPEG か PNG で保存して添付してください。",
   errorArchiveTooLarge: "アーカイブが大きすぎて展開できません。",
   errorSecretsFile:
-    "このファイルには Textus の鍵が保存されているため、ここでは開きません。",
+    "このファイルには Folio の鍵が保存されているため、ここでは開きません。",
   errorHttpsOnly: "タブで開けるのは https:// のページだけです。",
   errorSkillTooLong: "スキルが長すぎて保存できません。",
   errorNotSkill: "スキルファイルではありません。名前と指示が必要です。",
@@ -762,11 +762,11 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   navMarkdown: "Markdown",
   navAi: AI_NAME,
   navAbout: "情報",
-  aboutMadeBy: "CatVinci Studio 制作",
+  aboutMadeBy: "CodeCoreLab 制作",
   aboutShare: "シェアする",
   aboutStar: "GitHubでスター",
   aboutShareText:
-    "Textus を使っています。無料でオープンソースの統合ライティング環境で、すべてのプラットフォームで本格的な Markdown 執筆ができます。ぜひ試してみてください！https://textus.md",
+    "Folio を使っています。無料でオープンソースの統合ライティング環境で、すべてのプラットフォームで本格的な Markdown 執筆ができます。ぜひ試してみてください！https://textus.md",
   aboutQq: "QQ グループ",
   aboutLicenses: "オープンソースライセンス",
   navShortcuts: "ショートカット",
@@ -785,7 +785,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   updateChannelBeta: "ベータ版",
   backToStableLabel: "安定版に戻す",
   backToStableConfirm:
-    "安定版の Textus {version} をインストールしますか？今のベータ版（{beta}）より古いバージョンです。文書はそのままです。ベータ版にしかないもの（プラグインなど）は引き継がれないことがあります。",
+    "安定版の Folio {version} をインストールしますか？今のベータ版（{beta}）より古いバージョンです。文書はそのままです。ベータ版にしかないもの（プラグインなど）は引き継がれないことがあります。",
   backToStableInstall: "{version} をインストール",
   backToStableNone: "今は戻れる安定版がありません。",
   aiCompletionLabel: "AI補完",
@@ -841,7 +841,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   agentSkillsBuiltinTag: "組み込み",
   agentSkillsOpen: "開く",
   agentSkillsReset: "初期設定に戻す",
-  madeByTextusAi: `${AI_NAME} で作成`,
+  madeByFolioAi: `${AI_NAME} で作成`,
   skillDelete: "削除",
   skillDeleteAsk: "「{name}」を削除しますか？ファイルはゴミ箱に移動します。",
   skillDeleteAskMobile: "「{name}」を削除しますか？",
@@ -987,7 +987,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   revisionsNotKept:
     "判断待ちの変更をディスクに保存できませんでした。文書を閉じる前に承認か却下をしてください。閉じると失われます。",
   settingsNotSaved:
-    "設定とウィンドウの状態を今は保存できません。変更は Textus を閉じるまでの間だけ有効です。",
+    "設定とウィンドウの状態を今は保存できません。変更は Folio を閉じるまでの間だけ有効です。",
   agentNeedsFolder:
     "先にフォルダーを開くか、書類を保存してください。エージェントはフォルダーの中で作業します。",
   agentStopped: "{agent} が停止しました。",
@@ -1007,7 +1007,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   chatAgentShowLess: "折りたたむ",
   pictureRedraw: "描き直す…",
   pictureRedrawTitle: "画像を描き直す",
-  pictureRedrawPrompt: "画像の説明 - 書き換えると Textus が描き直します：",
+  pictureRedrawPrompt: "画像の説明 - 書き換えると Folio が描き直します：",
   pictureRedrawOk: "描き直す",
   agentThinking: "考え中…",
   agentWritingEdit: "修正を書いています…",
@@ -1031,7 +1031,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   chatHistorySearch: "チャットを検索",
   chatHistorySearchNone: "この言葉を含むチャットはありません。",
   chatHistoryByYou: "あなた",
-  chatHistoryByAi: "Textus AI",
+  chatHistoryByAi: "Folio AI",
   chatHistoryRestoreHint: "このチャットを元の文書と一緒に開き直す",
   chatHistoryDelete: "チャットを削除",
   chatHistoryDeleteAsk: "「{title}」を削除しますか？元に戻せません。",
@@ -1052,7 +1052,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   appErrorReload: "再読み込み",
   webViewTooOldTitle: "Android System WebView の更新が必要です",
   webViewTooOldBody:
-    "Textus は Android System WebView で画面を表示します。この端末のバージョンは {version} です。Google Play または端末のアプリストアで Android System WebView（または Chrome）をバージョン {needed} 以降に更新してから、Textus をもう一度開いてください。",
+    "Folio は Android System WebView で画面を表示します。この端末のバージョンは {version} です。Google Play または端末のアプリストアで Android System WebView（または Chrome）をバージョン {needed} 以降に更新してから、Folio をもう一度開いてください。",
   copyAsPlainText: "プレーンテキストとしてコピー",
   copyAsPlainTextShort: "プレーンテキスト",
   copyAsHtmlShort: "HTML",
@@ -1171,10 +1171,10 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
     "参考文献の .csl ファイル。選ばない場合、Pandoc はシカゴ（著者・年）形式を使います。",
   pandocArgsLabel: "Pandoc の引数",
   pandocArgsHelp:
-    "この形式の Pandoc コマンドに語ごとに加えます。シェルは通しません。空白を含む値は引用符で囲んでください。--from、--to、--output は Textus が設定します。",
+    "この形式の Pandoc コマンドに語ごとに加えます。シェルは通しません。空白を含む値は引用符で囲んでください。--from、--to、--output は Folio が設定します。",
   pandocArgsAll: "すべての形式",
   pandocArgsFormat: "形式",
-  pandocArgsOwned: "{arg} は Textus が設定します。外してください。",
+  pandocArgsOwned: "{arg} は Folio が設定します。外してください。",
   pandocErrorSettings:
     "Pandoc の設定は 設定 › {page} › {group} と、その詳細設定の引数にあります。",
   pdfLightColorsLabel: "PDF を明るい配色で書き出す",
@@ -1332,7 +1332,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   reportKindQuestion: "質問",
   reportAreaLabel: "関係する部分",
   reportAreaEditor: "執筆と編集",
-  reportAreaAi: "Textus AI",
+  reportAreaAi: "Folio AI",
   reportAreaPlugins: "プラグインとテーマ",
   reportAreaPanes: "タブ・分割・ウインドウ",
   reportAreaExport: "書き出しと印刷",
@@ -1411,8 +1411,8 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   updateDownloading: "アップデートをダウンロード中…",
   updateFailed: "アップデートに失敗しました：",
   updateViaPackageManager: `${APP_NAME} はパッケージマネージャーでインストールされています。そちらで更新してください。`,
-  updatePortable: `これはポータブル版の ${APP_NAME} です。textus.md から新しいバージョンをダウンロードし、このフォルダーに上書きで展開してください。`,
-  cliCommandLabel: "Textus CLI をインストール",
+  updatePortable: `これはポータブル版の ${APP_NAME} です。folio.md から新しいバージョンをダウンロードし、このフォルダーに上書きで展開してください。`,
+  cliCommandLabel: "Folio CLI をインストール",
   cliCommandInstalled: "インストール済み",
   cliCommandNotInstalled: "未インストール",
   cliCommandInstallButton: "インストール",
@@ -1505,9 +1505,9 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   settingsFileImportConfirm:
     "このファイルの設定で今の設定を置き換えますか？このコンピュータの API キーと MCP トークンはそのままです。",
   settingsFileImportReplace: "置き換える",
-  settingsFileNotSettings: "このファイルは Textus の設定ではありません。",
+  settingsFileNotSettings: "このファイルは Folio の設定ではありません。",
   settingsFileWithAi:
-    "AI の記録（すべてのチャットとメモリー）も書き出しますか？ファイルに Textus AI とのチャットの内容が含まれます。",
+    "AI の記録（すべてのチャットとメモリー）も書き出しますか？ファイルに Folio AI とのチャットの内容が含まれます。",
   settingsFileWithAiYes: "AI の記録を含める",
   settingsFileSettingsOnly: "設定のみ",
   settingsFileImportAi:
@@ -1545,10 +1545,10 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   tutorialEditorList: "リスト：`- 牛乳`",
   tutorialEditorNumbered: "番号付き：`1. 最初`",
   tutorialEditorTask: "やること：`- [ ] 折り返し電話`",
-  tutorialAiTitle: "Textus AI",
-  tutorialAiBody: "右上のきらめきボタンをクリックして Textus AI を開きます。",
+  tutorialAiTitle: "Folio AI",
+  tutorialAiBody: "右上のきらめきボタンをクリックして Folio AI を開きます。",
   tutorialAiBodyPhone:
-    "右上のきらめきボタンをタップして Textus AI を開きます。",
+    "右上のきらめきボタンをタップして Folio AI を開きます。",
   tutorialSignInTitle: "AI にログイン",
   tutorialSignInBody:
     "「ログイン」をクリックし、アカウントか API キーで入ります；ログインすると案内が続きます。",
@@ -1574,7 +1574,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   openFileFailed:
     "{name} を開けません。テキスト文書ではなく、この種類のファイルを開けるプラグインもありません。",
   openFileMuted:
-    "Textus だけでは {name} を開けません。開けるプラグインの提案をオフにしています。再表示するには：{where}。",
+    "Folio だけでは {name} を開けません。開けるプラグインの提案をオフにしています。再表示するには：{where}。",
   openFileMutedWhere: "プラグインパネルの ⋯ メニュー",
   openFileGone:
     "{name} を開けません。ファイルが見つかりません。移動、名前の変更、または削除された可能性があります。",
@@ -1676,7 +1676,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   privacyDraftRecoveryToggle: "クラッシュ後に未保存の内容を復元する",
   privacyKeepUnsavedToggle: "閉じるときに未保存の変更を残す（確認しない）",
   privacyKeepUnsavedHelp:
-    "未保存の変更があるウィンドウを閉じても保存を確認しません。次に Textus を起動すると、その書類が変更ごと開きます。ファイル自体は保存するまでそのままです。",
+    "未保存の変更があるウィンドウを閉じても保存を確認しません。次に Folio を起動すると、その書類が変更ごと開きます。ファイル自体は保存するまでそのままです。",
   privacyDraftRecoveryClearHint:
     "ディスク上のスナップショットをすべて消去します。元に戻せません。",
   privacyClearButton: "消去",
@@ -1714,7 +1714,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   menuBringAllToFront: "すべてを手前に移動",
   backgroundToggle: "バックグラウンドで実行し続ける",
   backgroundTrayUnavailable: `このデスクトップではトレイを使えません（libayatana-appindicator がインストールされていません）。${APP_NAME} はバックグラウンドで実行を続けます。ランチャーからもう一度開いてください。`,
-  trayOpenTextus: `${APP_NAME} を開く`,
+  trayOpenFolio: `${APP_NAME} を開く`,
   navExtensions: "拡張機能",
   extensionsTabPlugins: "プラグイン",
   extensionsTabThemes: "テーマ",
@@ -1772,7 +1772,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   createMakePlugin: "プラグインを作る",
   createMakeSkill: "スキルを作る",
   createNew: "新規",
-  createAiOff: "作成するには Textus AI をオンにしてください。",
+  createAiOff: "作成するには Folio AI をオンにしてください。",
   createExamples: "例",
   createExamplePluginTodo:
     "フォルダーを開いていなくてもタスクを保存できる、サイドバーの ToDo リスト",
@@ -1780,7 +1780,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   createExampleSkillWeekly:
     "メモを週報にまとめる：完了・次にやること・止まっていること",
   extensionsIntroPlugins:
-    "Textus に新しいパネル、ファイル形式、ツールを加えます。",
+    "Folio に新しいパネル、ファイル形式、ツールを加えます。",
   extensionsIntroThemes: "選んだテーマの上に重ねる、文書の見た目です。",
   extensionsIntroMcp: `${AI_NAME} にツールを増やすサーバーです。`,
   extensionsThemesNone: "追加したテーマはまだありません。",
@@ -1847,10 +1847,10 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   providerStateOauth: "ログイン済み",
   providerStateKey: "キー保存済み",
   providerStateNone: "未接続",
-  textusAiOffPage:
-    "Textus AI がオフのため、これらの設定は淡色表示です。「モデル設定」ページの上部でオンにできます。",
-  textusAiSwitchHelp:
-    "Textus AI のすべての機能（チャット、執筆支援、画像）をオン・オフします。ウィンドウバーのボタン、コマンドパレット、そのショートカットも同じ働きです。",
+  folioAiOffPage:
+    "Folio AI がオフのため、これらの設定は淡色表示です。「モデル設定」ページの上部でオンにできます。",
+  folioAiSwitchHelp:
+    "Folio AI のすべての機能（チャット、執筆支援、画像）をオン・オフします。ウィンドウバーのボタン、コマンドパレット、そのショートカットも同じ働きです。",
   researchGroup: "リサーチ",
   providersGroup: "プロバイダー",
   chooseFile: "ファイルを選択…",
@@ -1871,7 +1871,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   followChatProvider: "チャットと同じ",
   providerModelsGroup: "モデル",
   allFilesAccessAsk:
-    "次に Android が「すべてのファイルの管理」の許可を求めます。許可すると Textus はこのフォルダーを直接開くので速く、ほかのアプリでの変更もすぐ反映されます。許可しなくてもフォルダーは開けますが、少し遅くなります。",
+    "次に Android が「すべてのファイルの管理」の許可を求めます。許可すると Folio はこのフォルダーを直接開くので速く、ほかのアプリでの変更もすぐ反映されます。許可しなくてもフォルダーは開けますが、少し遅くなります。",
   allFilesAccessContinue: "続ける",
   allFilesAccessNotNow: "今はしない",
   providerKeysLocal: "キーはこのデバイスにだけ保存されます。",
@@ -1892,7 +1892,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   pluginsCatalogKept:
     "前回の一覧を表示しています。新しい一覧を取得できませんでした：{reason}",
   pluginInstall: "インストール",
-  pluginNeedsTextus: "Textus {version} が必要",
+  pluginNeedsFolio: "Folio {version} が必要",
   pluginInstalling: "インストール中…",
   pluginsSortLabel: "並べ替え",
   pluginsSortPopular: "インストール数",
@@ -1928,8 +1928,8 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   floatingClose: "「{name}」を閉じる",
   floatingToDesktop: "「{name}」をデスクトップに出す",
   floatingToWindow: "「{name}」をウインドウに戻す",
-  floatingOpenApp: "Textus を開く",
-  floatingOpenAi: "Textus AI",
+  floatingOpenApp: "Folio を開く",
+  floatingOpenAi: "Folio AI",
   pluginBackToList: "すべてのプラグイン",
   pluginSettingsScope: "適用先",
   pluginSettingsScopeGlobal: "すべての文書",
@@ -1957,13 +1957,13 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   pluginsAllHelp:
     "オフにすると、プラグインは動作せず、追加した項目も表示されません。プラグインとその設定はそのまま残ります。",
   pluginsInstallHelp:
-    "プラグインパッケージ（.textusplugin）は Textus にコピーされます。プラグインフォルダーはその場所から読み込まれ、作成中のプラグインを試せます。再読み込みもその場所から行います。",
+    "プラグインパッケージ（.folioplugin）は Folio にコピーされます。プラグインフォルダーはその場所から読み込まれ、作成中のプラグインを試せます。再読み込みもその場所から行います。",
   pluginsInstallFile: "ファイルからインストール…",
   pluginFormPrevMonth: "前の月",
   pluginFormNextMonth: "次の月",
   pluginsLoadFolder: "プラグインフォルダーを読み込む…",
   pluginsOpenScripts: "スクリプトフォルダーを開く",
-  pluginPackageFilter: "Textus プラグイン",
+  pluginPackageFilter: "Folio プラグイン",
   pluginsInstalledGroup: "インストール済み",
   pluginOpenInstall: "インストールして開く",
   pluginOpenTurnOnButton: "オンにして開く",
@@ -1971,7 +1971,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   conventionsCardLine:
     "このフォルダーの {app} 設定では、画像を {folder} に保存します",
   conventionsCardDetails:
-    "現在の設定：{current}。採用すると、このフォルダーの .textus/settings.json に保存され、フォルダーと共に保持されます。",
+    "現在の設定：{current}。採用すると、このフォルダーの .folio/settings.json に保存され、フォルダーと共に保持されます。",
   conventionsFolderRoot: "フォルダーの最上位",
   conventionsFollow: "採用",
   conventionsDecline: "現在の設定を維持",
@@ -1987,7 +1987,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
     "追加したスキルはまだありません。下の「{section}」から選ぶか、自分で作れます。",
   pluginStatusBroken: "読み込めません：{reason}",
   pluginStatusDesktopOnly: "パソコン専用です。iPhone と iPad では使えません。",
-  pluginStatusIncompatible: "別のバージョンの Textus 用です（{range}）。",
+  pluginStatusIncompatible: "別のバージョンの Folio 用です（{range}）。",
   pluginStatusFailed: "オフになりました：{reason}",
   pluginStatusAllOff: "プラグインはオフです。",
   pluginDevTag: "開発中",
@@ -2011,7 +2011,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
     "公開者名を入力してください（小文字・数字・ハイフン）。GitHub のユーザー名がおすすめです。プラグイン ID の「local」がこの名前に置き換わります。",
   pluginExportChooseFolder: "フォルダーを選ぶ…",
   pluginExportDone:
-    "{path} に書き出しました。\n\nこのフォルダーを GitHub リポジトリにして v0.1.0 のようなタグをプッシュすると、同梱のリリース用ワークフローがプラグインを公開します。Textus に掲載する方法はフォルダー内の README をご覧ください。",
+    "{path} に書き出しました。\n\nこのフォルダーを GitHub リポジトリにして v0.1.0 のようなタグをプッシュすると、同梱のリリース用ワークフローがプラグインを公開します。Folio に掲載する方法はフォルダー内の README をご覧ください。",
   pluginUriNotTaken: "このリンクを開けるオンのプラグインがありません：{link}",
   uriCommandConfirm:
     "リンクが「{command}」の実行を求めています。実行しますか？",
@@ -2039,10 +2039,10 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   pluginFolderUse: "使う",
   pluginFolderSkip: "使わない",
   pluginPermProjectData:
-    "開いているフォルダー（.textus/plugins）に自分のデータを保存する",
-  pluginPermAiTools: "Textus AI に独自のツールを提供する",
+    "開いているフォルダー（.folio/plugins）に自分のデータを保存する",
+  pluginPermAiTools: "Folio AI に独自のツールを提供する",
   pluginPermNotifications: "システム通知を表示する",
-  pluginPermAppearance: "Textus と文書の色を変更する",
+  pluginPermAppearance: "Folio と文書の色を変更する",
   pluginPermGitCommit: "自分の Git で、開いているフォルダーにコミットする",
   pluginPermGitSync:
     "開いているフォルダーの Git リポジトリを、あなたの Git でフェッチ・プッシュ・プルする",
@@ -2067,7 +2067,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   pluginPermBackground:
     "スケジュールに従ってコードを実行する（すべてのウインドウを閉じていても）",
   pluginScheduleNotice:
-    "{name} が予定を設定しました。Textus の実行中にだけ動きます。「{setting}」をオンにすると、すべてのウインドウを閉じていても動きます。",
+    "{name} が予定を設定しました。Folio の実行中にだけ動きます。「{setting}」をオンにすると、すべてのウインドウを閉じていても動きます。",
   pluginPermNetwork: "{host} に接続する",
   pluginPermHidden: "開いているフォルダーの {path} を読む",
   pluginPermCommands: "{plugin} のコマンドを実行",
@@ -2101,19 +2101,19 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   gitTrustRefused:
     "ここでは Git を使いません：このリポジトリは信頼されていません。",
   playgroundInApp: "アプリで利用できます",
-  playgroundDownload: "Textus をダウンロード",
+  playgroundDownload: "Folio をダウンロード",
   playgroundInAppNotice:
-    "この機能はオンラインデモでは使えません。Textus アプリで利用できます。",
+    "この機能はオンラインデモでは使えません。Folio アプリで利用できます。",
   playgroundResetSamples: "サンプルをリセット…",
   playgroundResetConfirm:
     "サンプルファイルを元に戻しますか？変更と追加したファイルは失われます。",
   playgroundResetOk: "リセット",
   playgroundChatReply:
-    "ここの AI はあらかじめ書かれたサンプルで、自由に会話することはできません。「{name}」を開き、推敲・校正・簡潔に・膨らませる・要約・翻訳を押すと、変更が文書にどう示されるかを確認できます。本物の AI を使うには [Textus をダウンロード](https://textus.md)してください。",
+    "ここの AI はあらかじめ書かれたサンプルで、自由に会話することはできません。「{name}」を開き、推敲・校正・簡潔に・膨らませる・要約・翻訳を押すと、変更が文書にどう示されるかを確認できます。本物の AI を使うには [Folio をダウンロード](https://textus.md)してください。",
   playgroundSkillReply:
-    "オンラインデモでは /{name} を実行できません。アプリで利用できます：[Textus をダウンロード](https://textus.md)。",
+    "オンラインデモでは /{name} を実行できません。アプリで利用できます：[Folio をダウンロード](https://textus.md)。",
   playgroundExampleNote:
-    "これはあらかじめ書かれたサンプルの回答で、本物の AI ではありません。[Textus をダウンロード](https://textus.md)してご自分の AI をつなぐと、どんな文章でも同じように直せます。",
+    "これはあらかじめ書かれたサンプルの回答で、本物の AI ではありません。[Folio をダウンロード](https://textus.md)してご自分の AI をつなぐと、どんな文章でも同じように直せます。",
   playgroundExampleOnly:
-    "ここの AI はあらかじめ書かれたサンプルで、「{name}」の元の文章にしか答えられません。その文書でお試しいただくか、メニューからサンプルをリセットしてください。ご自分の文章で使うには [Textus をダウンロード](https://textus.md)してください。",
+    "ここの AI はあらかじめ書かれたサンプルで、「{name}」の元の文章にしか答えられません。その文書でお試しいただくか、メニューからサンプルをリセットしてください。ご自分の文章で使うには [Folio をダウンロード](https://textus.md)してください。",
 } satisfies Translation;

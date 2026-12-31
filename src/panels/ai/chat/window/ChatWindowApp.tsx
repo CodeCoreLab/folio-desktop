@@ -18,7 +18,7 @@ import "../../../../ui/tokens/base.css";
 import "../../../../ui/controls/app-dialog.css";
 import "../AgentTurnView.css";
 import "../inline-chat.css";
-import { TextusAiOffNote } from "../../TextusAiSwitch";
+import { FolioAiOffNote } from "../../FolioAiSwitch";
 import "./chat-window.css";
 import { IslandSheet } from "../../../../ui/layout/Island";
 import { START_MODE } from "../last-mode";
@@ -72,13 +72,13 @@ export function ChatWindowApp({ tabs }: { tabs?: ChatTabs }) {
   const dialogs = <AppDialogHost okLabel={t.dialogOk} />;
 
   // Turned off - here or in any window - the conversation waits behind the
-  // note, and comes back as it was once Textus AI is on again.
-  if (!settings.textusAi)
+  // note, and comes back as it was once Folio AI is on again.
+  if (!settings.folioAi)
     return (
       <div className="chat-window">
         {header}
         <IslandSheet ui className="chat-window-ai-off">
-          <TextusAiOffNote />
+          <FolioAiOffNote />
         </IslandSheet>
         {dialogs}
       </div>

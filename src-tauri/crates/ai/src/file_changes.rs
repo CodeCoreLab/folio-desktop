@@ -208,7 +208,7 @@ impl FileEdits {
         for part in relative.components() {
             match part {
                 Component::Normal(name) if is_hidden(&name.to_string_lossy()) => {
-                    return Err("Files and folders whose names start with \".\" (.git, .textus) aren't changed.".to_string())
+                    return Err("Files and folders whose names start with \".\" (.git, .folio) aren't changed.".to_string())
                 }
                 Component::Normal(name) => inside.push(name),
                 Component::CurDir => {}
@@ -237,7 +237,7 @@ impl FileEdits {
                 .any(|c| matches!(c, Component::Normal(n) if is_hidden(&n.to_string_lossy())))
         }) {
             return Err(
-                "Files and folders whose names start with \".\" (.git, .textus) aren't changed."
+                "Files and folders whose names start with \".\" (.git, .folio) aren't changed."
                     .to_string(),
             );
         }

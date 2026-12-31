@@ -31,15 +31,15 @@ fn skill_without_frontmatter_uses_file_stem() {
 }
 
 #[test]
-fn a_lone_document_has_no_project_folder_but_textus_files_find_theirs() {
+fn a_lone_document_has_no_project_folder_but_folio_files_find_theirs() {
     assert_eq!(resolve_root(Some("/tmp/novel/chapter-1.md"), None), None);
     assert_eq!(resolve_root(None, None), None);
     assert_eq!(
-        resolve_root(Some("/tmp/novel/.textus/library/Lin.md"), None),
+        resolve_root(Some("/tmp/novel/.folio/library/Lin.md"), None),
         Some(PathBuf::from("/tmp/novel"))
     );
     assert_eq!(
-        resolve_root(Some("/tmp/novel/.textus/style.md"), None),
+        resolve_root(Some("/tmp/novel/.folio/style.md"), None),
         Some(PathBuf::from("/tmp/novel"))
     );
 }
@@ -63,7 +63,7 @@ fn a_stale_root_falls_back_to_the_enclosing_project() {
     // A moved or unmounted folder is skipped, as if none were chosen.
     assert_eq!(
         resolve_root(
-            Some("/tmp/novel/.textus/style.md"),
+            Some("/tmp/novel/.folio/style.md"),
             Some("/definitely/not/a/real/folder")
         ),
         Some(PathBuf::from("/tmp/novel"))
@@ -137,7 +137,7 @@ fn block_scalar_descriptions_are_read_whole() {
 fn a_name_nested_under_metadata_does_not_rename_the_skill() {
     let skill = parse_skill_file(
             "polish",
-            "---\nname: polish\nmetadata:\n  name: other\n  textus-category: \"revise\"\n  textus-packs: \"contract standards#words\"\n  textus-aliases-zh: \"润色， 打磨, 润色\"\n  textus-invocation: user-only\ndescription: Polish\n---\nbody",
+            "---\nname: polish\nmetadata:\n  name: other\n  folio-category: \"revise\"\n  folio-packs: \"contract standards#words\"\n  folio-aliases-zh: \"润色， 打磨, 润色\"\n  folio-invocation: user-only\ndescription: Polish\n---\nbody",
         );
     assert_eq!(skill.name, "polish");
     assert_eq!(skill.description, "Polish");
@@ -175,7 +175,7 @@ fn comments_crlf_and_bom_are_handled() {
 
 fn scratch(tag: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!(
-        "textus-skills-{tag}-{}-{}",
+        "folio-skills-{tag}-{}-{}",
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
@@ -192,18 +192,18 @@ fn write(path: &Path, text: &str) {
 }
 
 #[test]
-fn the_project_is_the_nearest_folder_above_with_a_textus_folder() {
+fn the_project_is_the_nearest_folder_above_with_a_folio_folder() {
     let root = scratch("walk-up");
     let novel = root.join("novel");
-    write(&novel.join(".textus/agent.md"), "Novel rules.");
+    write(&novel.join(".folio/agent.md"), "Novel rules.");
     write(&novel.join("part-1/scenes/one.md"), "# One");
     let doc = novel.join("part-1/scenes/one.md");
     assert_eq!(resolve_root(doc.to_str(), None), Some(novel.clone()));
     let ws = load_layers(None, doc.to_str(), None);
     assert_eq!(ws.root_source, RootSource::EnclosingProject);
     assert_eq!(ws.project_instructions.as_deref(), Some("Novel rules."));
-    // A nearer .textus/ wins.
-    write(&novel.join("part-1/.textus/agent.md"), "Part rules.");
+    // A nearer .folio/ wins.
+    write(&novel.join("part-1/.folio/agent.md"), "Part rules.");
     assert_eq!(resolve_root(doc.to_str(), None), Some(novel.join("part-1")));
     // With none anywhere above, no project folder: a lone document's own
     // folder (Downloads, Desktop) isn't opened to the agent.
@@ -221,7 +221,7 @@ fn the_walk_up_never_takes_a_folder_too_broad() {
     write(&root.join("a/b/c.md"), "x");
     assert_eq!(enclosing_project(&root.join("a/b")), None);
     assert_eq!(enclosing_project(Path::new("/")), None);
-    // Even with a .textus/ in it, the home folder is no project.
+    // Even with a .folio/ in it, the home folder is no project.
     if let Some(home) = std::env::var_os("HOME") {
         assert_eq!(enclosing_project(Path::new(&home)), None);
     }
@@ -229,10 +229,10 @@ fn the_walk_up_never_takes_a_folder_too_broad() {
 }
 
 #[test]
-fn only_textus_metadata_keys_are_read() {
+fn only_folio_metadata_keys_are_read() {
     let skill = parse_skill_file(
         "x",
-        "---\nname: x\nmetadata:\n  other-version: \"1\"\n  textus-version: \"2\"\n  other-based-on: \"tighten@1\"\n  other-aliases-en: \"old\"\n  textus-aliases-en: \"new\"\n---\nbody",
+        "---\nname: x\nmetadata:\n  other-version: \"1\"\n  folio-version: \"2\"\n  other-based-on: \"tighten@1\"\n  other-aliases-en: \"old\"\n  folio-aliases-en: \"new\"\n---\nbody",
     );
     assert_eq!(skill.version.as_deref(), Some("2"));
     assert_eq!(skill.based_on, None);
@@ -254,7 +254,7 @@ fn layers_override_built_ins_by_name() {
         "---\nname: theme\ndescription: Global summary\n---\nGlobal.",
     );
     write(
-        &project.join(".textus/skills/theme.md"),
+        &project.join(".folio/skills/theme.md"),
         "---\nname: theme\ndescription: House style\n---\nAt most 6 words.",
     );
     write(&project.join("chapter.md"), "# One");
@@ -284,7 +284,7 @@ fn customize_copies_and_reset_deletes_only_copies() {
     let path = customize_in(&skills, "proofread").unwrap();
     assert_eq!(path, skills.join("proofread.md"));
     let copy = std::fs::read_to_string(&path).unwrap();
-    assert!(copy.contains("textus-based-on: \"proofread@1\""));
+    assert!(copy.contains("folio-based-on: \"proofread@1\""));
     // The copy now shadows the built-in, marked as such.
     let ws = load_layers(Some(&root), None, None);
     let proofread = ws.skills.iter().find(|s| s.name == "proofread").unwrap();
@@ -348,7 +348,7 @@ fn a_skill_says_its_modes_and_its_names() {
     use crate::agent::AgentMode;
     let skill = parse_skill_file(
         "x",
-        "---\nname: x\nmetadata:\n  textus-modes: \"review, write nope\"\n  textus-label-zh: \"周报\"\n  textus-hint-zh: \"写周报\"\n  textus-label-ja: \"週報\"\n---\nbody",
+        "---\nname: x\nmetadata:\n  folio-modes: \"review, write nope\"\n  folio-label-zh: \"周报\"\n  folio-hint-zh: \"写周报\"\n  folio-label-ja: \"週報\"\n---\nbody",
     );
     assert_eq!(skill.modes, [AgentMode::Review, AgentMode::Write]);
     assert_eq!(skill.labels["zh"].label, "周报");
@@ -363,7 +363,7 @@ fn a_skill_written_in_a_reply_is_saved_with_its_modes_and_updated_in_place() {
     use crate::agent::AgentMode;
     let root = scratch("written");
     let skills = root.join("skills");
-    let v1 = "---\nname: weekly-report\ndescription: d\nmetadata:\n  textus-version: \"1.0.0\"\n  textus-modes: \"write\"\n---\nTurn the notes into a report.\n";
+    let v1 = "---\nname: weekly-report\ndescription: d\nmetadata:\n  folio-version: \"1.0.0\"\n  folio-modes: \"write\"\n---\nTurn the notes into a report.\n";
     let path = save_written_in(&skills, v1, &[AgentMode::Write, AgentMode::Review], false).unwrap();
     assert_eq!(path, skills.join("weekly-report.md"));
     let (_, saved) = read_skill_files(&skills).pop().unwrap();
@@ -461,7 +461,7 @@ fn setting_a_skills_modes_rewrites_its_file() {
     let skills = root.join("skills");
     write(
         &skills.join("weekly.md"),
-        "---\nname: weekly\ndescription: d\nmetadata:\n  textus-version: \"1.0.0\"\n---\nBody.\n",
+        "---\nname: weekly\ndescription: d\nmetadata:\n  folio-version: \"1.0.0\"\n---\nBody.\n",
     );
     write(&skills.join("bare.md"), "---\nname: bare\n---\nBody.\n");
     set_modes_in(&skills, "weekly", &[AgentMode::Review, AgentMode::Write]).unwrap();
@@ -481,7 +481,7 @@ fn setting_a_skills_modes_rewrites_its_file() {
     // Again: the line is replaced, not added.
     set_modes_in(&skills, "weekly", &[AgentMode::Write]).unwrap();
     let text = std::fs::read_to_string(read("weekly").0).unwrap();
-    assert_eq!(text.matches("textus-modes").count(), 1);
+    assert_eq!(text.matches("folio-modes").count(), 1);
     assert!(text.ends_with("Body.\n"));
     assert!(set_modes_in(&skills, "weekly", &[]).is_err());
     assert!(set_modes_in(&skills, "nope", &[AgentMode::Write]).is_err());
@@ -492,7 +492,7 @@ fn setting_a_skills_modes_rewrites_its_file() {
     set_off_in(&skills, "weekly", false).unwrap();
     assert!(!read("weekly").1.off);
     let text = std::fs::read_to_string(read("weekly").0).unwrap();
-    assert_eq!(text.matches("textus-off").count(), 1);
+    assert_eq!(text.matches("folio-off").count(), 1);
     assert!(set_off_in(&skills, "nope", true).is_err());
     std::fs::remove_dir_all(&root).ok();
 }
@@ -570,16 +570,16 @@ fn a_skills_switch_keeps_its_name_its_keys_and_one_front_matter() {
     assert_eq!(bom.matches("---").count(), 2, "{bom}");
     assert_eq!(parse_skill_file("x", &bom).name, "tidy");
     // Four-space keys: the new one beside them, the others kept.
-    let four = "---\nname: four\nmetadata:\n    textus-category: \"write\"\n---\nBody.\n";
+    let four = "---\nname: four\nmetadata:\n    folio-category: \"write\"\n---\nBody.\n";
     let changed = with_metadata(four, "off", "true");
-    assert!(changed.contains("    textus-off: \"true\""), "{changed}");
+    assert!(changed.contains("    folio-off: \"true\""), "{changed}");
     assert!(
-        changed.contains("    textus-category: \"write\""),
+        changed.contains("    folio-category: \"write\""),
         "{changed}"
     );
     let again = with_metadata(&changed, "off", "false");
     assert!(
-        again.contains("    textus-off: \"false\"") && !again.contains("\"true\""),
+        again.contains("    folio-off: \"false\"") && !again.contains("\"true\""),
         "{again}"
     );
 }

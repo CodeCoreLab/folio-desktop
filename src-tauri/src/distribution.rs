@@ -1,14 +1,14 @@
 //! Which channel installed this build, set at compile time by
-//! TEXTUS_DISTRIBUTION (`direct` default, `homebrew`, `aur`, `portable`).
+//! FOLIO_DISTRIBUTION (`direct` default, `homebrew`, `aur`, `portable`).
 //! Outside `direct` the app only reports new versions: a package manager owns
 //! the files, or (portable, Windows) they live where the user unzipped them.
 
-const DISTRIBUTION: &str = match option_env!("TEXTUS_DISTRIBUTION") {
+const DISTRIBUTION: &str = match option_env!("FOLIO_DISTRIBUTION") {
     Some(value) => value,
     None => "direct",
 };
 
-// A typo such as TEXTUS_DISTRIBUTION=arch would otherwise ship a package
+// A typo such as FOLIO_DISTRIBUTION=arch would otherwise ship a package
 // build that still updates itself. Fail the build instead.
 const _: () = {
     let ok = matches!(
@@ -17,7 +17,7 @@ const _: () = {
     );
     assert!(
         ok,
-        "TEXTUS_DISTRIBUTION must be one of: direct, homebrew, aur, portable"
+        "FOLIO_DISTRIBUTION must be one of: direct, homebrew, aur, portable"
     );
 };
 
@@ -27,7 +27,7 @@ pub fn app_distribution() -> &'static str {
     DISTRIBUTION
 }
 
-/// The portable build's own folder beside its program, `TextusData`: its
+/// The portable build's own folder beside its program, `FolioData`: its
 /// settings, data and caches, and the webview's, travel with it. None for
 /// every other build.
 pub fn portable_root() -> Option<std::path::PathBuf> {
@@ -35,7 +35,7 @@ pub fn portable_root() -> Option<std::path::PathBuf> {
         return None;
     }
     let exe = std::env::current_exe().ok()?;
-    Some(exe.parent()?.join("TextusData"))
+    Some(exe.parent()?.join("FolioData"))
 }
 
 #[cfg(test)]

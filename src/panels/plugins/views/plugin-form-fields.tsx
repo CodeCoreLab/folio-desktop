@@ -4,8 +4,8 @@ import { announce } from "../../../ui/controls/announce";
 import { currentStrings } from "../../../platform/i18n/current";
 
 /**
- * The form's date and colour fields (textus.ui.pickDate, pickColor, and
- * `date` / `color` in textus.ui.form), drawn with the shared controls a
+ * The form's date and colour fields (folio.ui.pickDate, pickColor, and
+ * `date` / `color` in folio.ui.form), drawn with the shared controls a
  * plugin page has too (src/ui/controls/controls.css).
  */
 

@@ -41,7 +41,7 @@ export interface ChatHistoryEntry extends ChatSummary {
 }
 
 /** Where the browser fallback (no Rust) keeps the list. */
-const CHAT_HISTORY_KEY = "textus-chat-history";
+const CHAT_HISTORY_KEY = "folio-chat-history";
 const MAX_ENTRIES = MAX_CONVERSATIONS;
 const MAX_TITLE_CHARS = 60;
 
@@ -162,7 +162,7 @@ export function saveConversation(entry: ChatHistoryEntry) {
   history.upsert(entry);
 }
 
-/** A document Textus saved under a new path (Save As, a rename) takes its
+/** A document Folio saved under a new path (Save As, a rename) takes its
  *  conversations along, so they reopen with it. */
 export function moveConversations(from: string, to: string) {
   if (from === to || !readBoot()) return;
@@ -173,7 +173,7 @@ export function moveConversations(from: string, to: string) {
   );
 }
 
-/** The name History keeps for conversation `id`: a title Textus AI gave
+/** The name History keeps for conversation `id`: a title Folio AI gave
  *  it, or its first line. */
 export function storedTitle(id: string): string | undefined {
   return history.get().find((entry) => entry.id === id)?.title;

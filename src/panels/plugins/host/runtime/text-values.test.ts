@@ -2,7 +2,7 @@ import { TEXT_RUNTIME } from "../text-runtime";
 import { describe, expect, it } from "vitest";
 
 /** The text runtime, as the host frame runs it. */
-const text = new Function(`${TEXT_RUNTIME}; return __textusText;`)() as {
+const text = new Function(`${TEXT_RUNTIME}; return __folioText;`)() as {
   dates: {
     fill: (text: string, options: Record<string, unknown>) => string;
   };

@@ -5,7 +5,7 @@ import { escapeRegExp } from "../../platform/utils/regexp";
  * Which permission each plugin API call needs: one table, which the broker
  * checks as each call arrives (`guarded`) and the install check looks for
  * in a plugin's code (`PERMISSION_CALLS`). `methods` are what host.js sends
- * the broker, each written `textus.<method>` in a plugin; `calls` are the
+ * the broker, each written `folio.<method>` in a plugin; `calls` are the
  * other ways a plugin reaches the same thing, or what it also needs. A call that needs a
  * permission only sometimes - a project place, a job that notifies - checks
  * it in its handler.
@@ -218,7 +218,7 @@ export const PERMISSION_TABLE = API_PERMISSIONS.map(
 /** Every method the table names, for the test that holds it to the broker. */
 export const PERMISSION_METHODS: readonly string[] = [...BY_METHOD.keys()];
 
-/** What a plugin's code writes for each permission's calls: `textus.<call>`,
+/** What a plugin's code writes for each permission's calls: `folio.<call>`,
  *  or `.<call>` on a context (`ctx.storage.project`). */
 export const PERMISSION_CALLS: readonly [RegExp, Permission][] =
   API_PERMISSIONS.map(({ permission, methods, calls = [] }) => {

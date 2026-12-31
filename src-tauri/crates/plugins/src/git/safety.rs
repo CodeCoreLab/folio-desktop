@@ -8,7 +8,7 @@
 
 use std::path::{Path, PathBuf};
 
-/// Settings switched off on every call: none of what Textus asks of Git
+/// Settings switched off on every call: none of what Folio asks of Git
 /// needs them.
 pub const QUIET: &[&str] = &[
     "-c",
@@ -19,7 +19,7 @@ pub const QUIET: &[&str] = &[
     "diff.external=",
     "-c",
     "core.pager=cat",
-    // `ext::` remotes run a command; none of what Textus fetches needs one.
+    // `ext::` remotes run a command; none of what Folio fetches needs one.
     "-c",
     "protocol.ext.allow=never",
 ];

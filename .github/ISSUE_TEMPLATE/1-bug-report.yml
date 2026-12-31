@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to report this. Please search [existing issues](https://github.com/CatVinci-Studio/Textus/issues?q=is%3Aissue) first; if yours is there, a 👍 helps more than a new issue.
+        Thanks for taking the time to report this. Please search [existing issues](https://github.com/CodeCoreLab/folio-desktop/issues?q=is%3Aissue) first; if yours is there, a 👍 helps more than a new issue.
 
         Not sure it's a bug? **Help › Markdown Guide** and **Help › AI Features Guide** in the app cover most features, and [Discord](https://textus.md/discord) is the place for "how do I…" questions.
 
@@ -68,7 +68,7 @@ body:
     id: app-version
     attributes:
       label: App version
-      description: Shown in Settings › General › About Textus.
+      description: Shown in Settings › General › About Folio.
       placeholder: "1.1.0"
     validations:
       required: true

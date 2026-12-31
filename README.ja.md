@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="src-tauri/icons/icon.png" alt="Textus" width="120" height="120" />
+  <img src="src-tauri/icons/icon.png" alt="Folio" width="120" height="120" />
 </p>
 
-<h1 align="center">Textus</h1>
+<h1 align="center">Folio</h1>
 
 <p align="center">
   <strong>次世代の統合執筆環境</strong><br>
@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://textus.md"><strong>公式サイト</strong></a> ·
-  <a href="https://github.com/CatVinci-Studio/Textus/releases/latest"><strong>ダウンロード</strong></a>
+  <a href="https://github.com/CodeCoreLab/folio-desktop/releases/latest"><strong>ダウンロード</strong></a>
 </p>
 
 <p align="center">
@@ -28,40 +28,40 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/CatVinci-Studio/Textus/releases/latest"><img alt="version" src="https://img.shields.io/github/v/release/CatVinci-Studio/Textus"></a>
+  <a href="https://github.com/CodeCoreLab/folio-desktop/releases/latest"><img alt="version" src="https://img.shields.io/github/v/release/CodeCoreLab/folio-desktop"></a>
   <a href="./LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-yellow"></a>
-  <a href="https://github.com/CatVinci-Studio/Textus/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CatVinci-Studio/Textus/ci.yml?branch=main&label=CI"></a>
+  <a href="https://github.com/CodeCoreLab/folio-desktop/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CodeCoreLab/folio-desktop/ci.yml?branch=main&label=CI"></a>
   <a href="https://textus.md/discord"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white"></a>
   <a href="https://github.com/jaywcjlove/awesome-mac"><img alt="Awesome Mac" src="https://img.shields.io/badge/Awesome-Mac-FC60A8?logo=awesomelists&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/307610?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-307610" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/307610/daily?language=TypeScript" alt="CatVinci-Studio%2FTextus | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/307610?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-307610" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/307610/daily?language=TypeScript" alt="CodeCoreLab%2FFolio | Trendshift" width="250" height="55"/></a>
 </p>
 
 <p align="center">
-  <img src="docs/images/readme/ja/hero.webp" alt="『吾輩は猫である』の冒頭と読書メモを並べて開いたTextus。Textus AIがメモの修正案を余白に示し、小説の横にレビューのコメントを付けている。" width="860" /><br>
+  <img src="docs/images/readme/ja/hero.webp" alt="『吾輩は猫である』の冒頭と読書メモを並べて開いたFolio。Folio AIがメモの修正案を余白に示し、小説の横にレビューのコメントを付けている。" width="860" /><br>
   <sub>夏目漱石『吾輩は猫である』（1905年）</sub>
 </p>
 
-## Textusを入手
+## Folioを入手
 
 無料のオープンソース。MITライセンスで公開しています。
 
 | プラットフォーム          | ダウンロード                                                                                            | その他のインストール方法                                                             |
 | ----------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| macOS · Appleシリコン | [.dmgをダウンロード](https://github.com/CatVinci-Studio/Textus/releases/latest)                         | Homebrew：`brew install --cask textus`                                    |
-| macOS · Intel     | [.dmgをダウンロード](https://github.com/CatVinci-Studio/Textus/releases/latest)                         | Homebrew：`brew install --cask textus`                                    |
-| Windows · x64     | [.exeをダウンロード](https://github.com/CatVinci-Studio/Textus/releases/latest)                         | —                                                                        |
-| Linux · x64       | [.AppImageをダウンロード](https://github.com/CatVinci-Studio/Textus/releases/latest) · .deb · .rpm もあり | Arch Linux：[`[catvinci]` リポジトリ](https://github.com/CatVinci-Studio/arch-repo) |
-| Android · arm64   | [.apkをダウンロード](https://github.com/CatVinci-Studio/Textus/releases/latest) | — |
+| macOS · Appleシリコン | [.dmgをダウンロード](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                         | Homebrew：`brew install --cask folio`                                    |
+| macOS · Intel     | [.dmgをダウンロード](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                         | Homebrew：`brew install --cask folio`                                    |
+| Windows · x64     | [.exeをダウンロード](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                         | —                                                                        |
+| Linux · x64       | [.AppImageをダウンロード](https://github.com/CodeCoreLab/folio-desktop/releases/latest) · .deb · .rpm もあり | Arch Linux：[`[codecorelab]` リポジトリ](https://github.com/CodeCoreLab/arch-repo) |
+| Android · arm64   | [.apkをダウンロード](https://github.com/CodeCoreLab/folio-desktop/releases/latest) | — |
 | iPhone · iPad | [App Store](https://apps.apple.com/app/id6823757066) | — |
 
 ベータ版：**設定 › について** で **アップデートチャンネル** を **ベータ版** にします。
 
-## なぜTextusか
+## なぜFolioか
 
-プログラマーにはIDEがあります。コードを書き、確かめ、道具を使うことが一か所にまとまっています。一方で書き手は、コードエディタを借りたり、いくつものアプリを行き来したりしがちです。Textusは、書く作業の全体を一か所にまとめます。
+プログラマーにはIDEがあります。コードを書き、確かめ、道具を使うことが一か所にまとまっています。一方で書き手は、コードエディタを借りたり、いくつものアプリを行き来したりしがちです。Folioは、書く作業の全体を一か所にまとめます。
 
 - **共通の言葉としてのMarkdown。** AIの時代、Markdownはただのファイル形式ではありません。人もAIもほかのツールも読めるので、文章がそのあいだを自由に行き来できます。
 - **コードではなく、執筆のために。** 下書き、見直し、推敲が主役です。コードエディタに後から足した機能ではありません。
@@ -74,10 +74,10 @@
 見たまま、書ける。入力するそばからMarkdownで整い、表、コード、数式、ダイアグラムも扱えます。下書き、ノート、資料を横に並べて開けます。PDF、Word、HTMLなどに書き出せます。
 
 <p align="center">
-  <img src="docs/images/readme/ja/writing.webp" alt="いくつもの文書を並べて開いたTextus。表、コードブロック、数式、ダイアグラムが入力したそばから整っている" width="860" />
+  <img src="docs/images/readme/ja/writing.webp" alt="いくつもの文書を並べて開いたFolio。表、コードブロック、数式、ダイアグラムが入力したそばから整っている" width="860" />
 </p>
 
-## Textus AI
+## Folio AI
 
 オンラインのモデルにもローカルのモデルにも対応し、執筆そのものに加わります。
 
@@ -99,7 +99,7 @@
 | **クイックプレビュー** | **ナレッジベース** |
 | <img src="docs/images/readme/ja/plugin-preview.webp" alt="リンクにポインタを置くと、リンク先のノートがカードで表示される" width="420" /> | <img src="docs/images/readme/ja/plugin-database.webp" alt="Notionのようなページ。項目が表に並び、一つ一つがプロパティを持つノートになっている" width="420" /> |
 
-ほかのプラグインとテーマ：[textus.md/extensions](https://textus.md/ja/extensions/)。
+ほかのプラグインとテーマ：[folio.md/extensions](https://textus.md/ja/extensions/)。
 
 ## 謝辞
 
@@ -109,14 +109,14 @@
 
 ## コミュニティ
 
-Discord、QQ、WeChatで参加できます：[textus.md/community](https://textus.md/ja/community/)。不具合の報告や要望は [GitHub Issues](https://github.com/CatVinci-Studio/Textus/issues) へどうぞ。コードで貢献するなら、まず [CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
+Discord、QQ、WeChatで参加できます：[folio.md/community](https://textus.md/ja/community/)。不具合の報告や要望は [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues) へどうぞ。コードで貢献するなら、まず [CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
 
 ## よくある質問
 
 <details>
-<summary><strong>Textusは無料ですか？</strong></summary>
+<summary><strong>Folioは無料ですか？</strong></summary>
 
-はい、これからもずっと無料です。MITライセンスのオープンソースで、アカウントもサブスクリプションも要りません。Textus AIの利用料は、選んだプロバイダーから直接請求されます。ローカルモデルなら費用はかかりません。
+はい、これからもずっと無料です。MITライセンスのオープンソースで、アカウントもサブスクリプションも要りません。Folio AIの利用料は、選んだプロバイダーから直接請求されます。ローカルモデルなら費用はかかりません。
 
 </details>
 
@@ -137,14 +137,14 @@ macOS（AppleシリコンとIntel）、Windows、Linux、そしてAndroidとiOS�
 <details>
 <summary><strong>AIのアカウントは必要ですか？</strong></summary>
 
-いいえ。エディタの機能は、AIなしですべて使えます。Textus AIを使うときは、ご自身のプロバイダーを接続します。ChatGPTやClaudeでのサインイン、APIキーの入力、Ollamaによるローカルモデルのどれでも使えます。
+いいえ。エディタの機能は、AIなしですべて使えます。Folio AIを使うときは、ご自身のプロバイダーを接続します。ChatGPTやClaudeでのサインイン、APIキーの入力、Ollamaによるローカルモデルのどれでも使えます。
 
 </details>
 
 <details>
 <summary><strong>オフラインでも使えますか？</strong></summary>
 
-エディタはすべての機能が使えます。Textus AIにはプロバイダーへの接続が必要ですが、ローカルモデルならオフラインでも動きます。
+エディタはすべての機能が使えます。Folio AIにはプロバイダーへの接続が必要ですが、ローカルモデルならオフラインでも動きます。
 
 </details>
 
@@ -157,13 +157,13 @@ macOS（AppleシリコンとIntel）、Windows、Linux、そしてAndroidとiOS�
 
 ## スターの推移
 
-<a href="https://star-history.com/#CatVinci-Studio/Textus&Date">
+<a href="https://star-history.com/#CodeCoreLab/folio-desktop&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=CatVinci-Studio/Textus&type=Date&theme=dark">
-    <img alt="Star history" src="https://api.star-history.com/svg?repos=CatVinci-Studio/Textus&type=Date">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=CodeCoreLab/folio-desktop&type=Date&theme=dark">
+    <img alt="Star history" src="https://api.star-history.com/svg?repos=CodeCoreLab/folio-desktop&type=Date">
   </picture>
 </a>
 
 ## ライセンス
 
-[MIT](./LICENSE) © CatVinci Studio and the Textus contributors. 名前とロゴについて：[TRADEMARKS.md](./TRADEMARKS.md).
+[MIT](./LICENSE) © CodeCoreLab and the Folio contributors. 名前とロゴについて：[TRADEMARKS.md](./TRADEMARKS.md).

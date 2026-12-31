@@ -122,7 +122,7 @@ afterEach(() => {
 describe("file-backed settings", () => {
   it("reads the boot snapshot, not localStorage", () => {
     localStorage.setItem(
-      "catvinci-settings",
+      "codecorelab-settings",
       JSON.stringify({ theme: "light" }),
     );
     boot({ theme: "dark", language: "ja", languageChosen: true });
@@ -142,7 +142,7 @@ describe("file-backed settings", () => {
     act(() => lastSet({ theme: "dark", contentWidth: "auto" }));
     // contentWidth is already "auto" (the default) - nothing to send for it.
     expect(storage.settingsPatch).toHaveBeenCalledWith({ theme: "dark" });
-    expect(localStorage.getItem("catvinci-settings")).toBeNull();
+    expect(localStorage.getItem("codecorelab-settings")).toBeNull();
     expect(loadSettings().theme).toBe("dark");
   });
 
@@ -576,8 +576,8 @@ describe("interface text size", () => {
   });
 
   it("takes the system's text size's step where there is one, until a size is picked", () => {
-    const told = window as { __textusNative?: unknown };
-    told.__textusNative = { fontScale: 2 };
+    const told = window as { __folioNative?: unknown };
+    told.__folioNative = { fontScale: 2 };
     try {
       boot({ languageChosen: true });
       render(
@@ -591,7 +591,7 @@ describe("interface text size", () => {
       act(() => lastSet({ uiSizeFollowsSystem: false, uiTextScale: 0.85 }));
       expect(root.dataset.uiSize).toBe("small");
     } finally {
-      delete told.__textusNative;
+      delete told.__folioNative;
     }
   });
 

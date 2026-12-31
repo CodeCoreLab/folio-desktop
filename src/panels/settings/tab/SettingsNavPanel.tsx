@@ -47,7 +47,7 @@ function pageTrailOf(id: string, t: Strings): string {
 
 /**
  * Settings' pages in the sidebar (the rail's gear): each page with its
- * icon, Appearance's, Editing's and Textus AI's folded under their groups
+ * icon, Appearance's, Editing's and Folio AI's folded under their groups
  * until opened, the one the Settings tab shows marked; over
  * them, Settings' one search - its results stand in for the list, and a
  * result goes to its page and row in the tab.

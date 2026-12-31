@@ -2,7 +2,7 @@ import { createContext, useContext } from "react";
 import { useSettingsIfAny } from "../../../../platform/prefs/SettingsContext";
 
 interface WhoAnswers {
-  /** An outside agent's key, "" for Textus AI. */
+  /** An outside agent's key, "" for Folio AI. */
   agent: string;
   setAgent: (agent: string) => void;
 }

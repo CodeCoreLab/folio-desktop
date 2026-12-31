@@ -17,7 +17,7 @@ export type DocumentPlace = Omit<FilePlace, "path">;
  *  someone added, a web page, or one of the app's own pages. The field
  *  names are the kept session's. */
 export interface TabView {
-  /** Whose it is, by id; "textus" for the app's own pages. */
+  /** Whose it is, by id; "folio" for the app's own pages. */
   plugin: string;
   /** Which of its views, or a file editor's type; a page's name. */
   view: string;

@@ -14,10 +14,10 @@ export type PluginCategory =
   | "ai"
   | "companions";
 /** One list with the manifest's reading in Rust, which leaves out a
- *  category this Textus doesn't know (manifest-rules.json). */
+ *  category this Folio doesn't know (manifest-rules.json). */
 export const PLUGIN_CATEGORIES = RULES.categories as readonly PluginCategory[];
 
-/** Where a plugin with no category, or one this Textus doesn't know, goes. */
+/** Where a plugin with no category, or one this Folio doesn't know, goes. */
 export type CategoryGroup = PluginCategory | "other";
 
 const LABELS: Record<CategoryGroup, TextKey> = {

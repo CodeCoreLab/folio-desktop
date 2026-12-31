@@ -346,7 +346,7 @@ export function noteLinkSource(link: NoteLinkParts): string {
   const name = noteStem(link.target.slice(link.target.lastIndexOf("/") + 1));
   const label =
     link.alias || (link.target ? name : (link.heading ?? `^${link.block}`));
-  // The path as every link Textus writes; the anchor's spaces as %20.
+  // The path as every link Folio writes; the anchor's spaces as %20.
   return (
     bang +
     linkSource(label, linkPath(link.target) + anchor.replace(/ /g, "%20"))

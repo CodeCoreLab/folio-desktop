@@ -26,14 +26,14 @@ export interface TabInfo {
   path?: string | null;
   /** Said on hover: what the name leaves out. */
   tip?: string;
-  /** Its content's own mark (a file Textus AI changed): its name in the
+  /** Its content's own mark (a file Folio AI changed): its name in the
    *  accent, as in the file tree. */
   marked?: boolean;
   /** In reading mode: a padlock before its name turns it off. */
   readOnly?: boolean;
   /** Pinned: a pin where its × was, and no closing it from the row. */
   pinned?: boolean;
-  /** How many of Textus AI's revisions wait in it: a count after its name. */
+  /** How many of Folio AI's revisions wait in it: a count after its name. */
   waiting?: number;
 }
 

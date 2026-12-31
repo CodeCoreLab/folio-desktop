@@ -59,7 +59,7 @@ const searchSetups = createSubscribers();
 export const notifyWebSearchSetup = searchSetups.publish;
 
 /// What the composer's Web search button can do with the chosen chat provider
-/// and model: its own search, or Textus's search service. Null until known.
+/// and model: its own search, or Folio's search service. Null until known.
 export function useWebSearchStatus(): WebSearchStatus | null {
   const { settings } = useSettings();
   const provider = settings.aiProvider;

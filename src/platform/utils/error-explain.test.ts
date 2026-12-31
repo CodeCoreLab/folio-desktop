@@ -22,7 +22,7 @@ describe("explainError", () => {
     expect(explainError(new Error(raw), en)).toBe(`${lead}\n${raw}`);
   });
 
-  it("says Textus' own errors by their code, in the user's language", () => {
+  it("says Folio' own errors by their code, in the user's language", () => {
     expect(explainError("Invalid name. [badName]", zh)).toBe(zh.errorBadName);
     expect(explainError("Already exists. [exists]", zh)).toBe(zh.errorExists);
     expect(explainError("PDF export failed [pdfFailed]", zh)).toBe("");

@@ -3,17 +3,17 @@ import { dirname, join, normalize, resolve } from "node:path";
 import type { Plugin } from "vite";
 
 /**
- * Serves the official plugins from a textus-plugins checkout under
- * /dev-plugins/, as the catalog would. The checkout is TEXTUS_PLUGINS_DIR or
+ * Serves the official plugins from a folio-plugins checkout under
+ * /dev-plugins/, as the catalog would. The checkout is FOLIO_PLUGINS_DIR or
  * a sibling folder; without one the catalog is empty.
  */
 export function pluginsCheckout(): string | null {
-  const named = process.env.TEXTUS_PLUGINS_DIR;
+  const named = process.env.FOLIO_PLUGINS_DIR;
   if (named)
     return existsSync(join(named, "libs.json")) ? resolve(named) : null;
   let dir = process.cwd();
   for (;;) {
-    const candidate = join(dir, "textus-plugins");
+    const candidate = join(dir, "folio-plugins");
     if (existsSync(join(candidate, "libs.json"))) return candidate;
     const up = dirname(dir);
     if (up === dir) return null;
@@ -30,7 +30,7 @@ export function catalog(root: string) {
       .sort()
       .map((id) => {
         const manifest = JSON.parse(
-          readFileSync(join(plugins, id, "textus-plugin.json"), "utf8"),
+          readFileSync(join(plugins, id, "folio-plugin.json"), "utf8"),
         );
         const files = readdirSync(join(plugins, id));
         // As the catalog release has them: README.md and README.<lang>.md,
@@ -48,7 +48,7 @@ export function catalog(root: string) {
         return {
           id,
           version: manifest.version,
-          official: manifest.publisher === "catvinci",
+          official: manifest.publisher === "codecorelab",
           readme,
           icon,
           manifest,
@@ -96,7 +96,7 @@ export function pluginFile(root: string, rel: string): string {
 
 export function devPlugins(): Plugin {
   return {
-    name: "textus-dev-plugins",
+    name: "folio-dev-plugins",
     apply: "serve",
     configureServer(server) {
       const root = pluginsCheckout();
@@ -108,7 +108,7 @@ export function devPlugins(): Plugin {
           res.setHeader("Content-Type", type);
           res.end(body);
         };
-        if (!root) return send(404, "No textus-plugins checkout", "text/plain");
+        if (!root) return send(404, "No folio-plugins checkout", "text/plain");
         const rel = path.slice("/dev-plugins/".length);
         if (rel === "index.json")
           return send(200, JSON.stringify(catalog(root)), TYPES.json);

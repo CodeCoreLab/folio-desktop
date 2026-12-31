@@ -48,7 +48,7 @@ function fakeWindow() {
   return { window: () => window, setSettings };
 }
 
-describe("textus requests in a window", () => {
+describe("folio requests in a window", () => {
   it("prints rows as aligned columns, or JSON with --json", () => {
     const list = [
       { id: "a", name: "Alpha" },

@@ -25,7 +25,7 @@ const open = async (
 ) => {
   const t = await openView(
     markdown,
-    { language, textusAi: true, enableCompletion: true },
+    { language, folioAi: true, enableCompletion: true },
     (md, settings) => createTestEditor(md, settings, { ai: true }),
   );
   vi.useFakeTimers();

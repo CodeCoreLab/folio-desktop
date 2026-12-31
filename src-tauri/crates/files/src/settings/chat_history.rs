@@ -151,7 +151,7 @@ impl ChatHistory {
         let _ = std::fs::remove_dir(&trash);
         // The files are gone now; the index says so at once too.
         if let Err(e) = self.index.flush() {
-            eprintln!("textus: cannot write {}: {e}", self.index.path.display());
+            eprintln!("folio: cannot write {}: {e}", self.index.path.display());
         }
     }
 
@@ -204,7 +204,7 @@ impl ChatHistory {
         let files = self.files.lock().unwrap();
         for store in files.values().chain([&self.index]) {
             if let Err(e) = store.flush() {
-                eprintln!("textus: cannot write {}: {e}", store.path.display());
+                eprintln!("folio: cannot write {}: {e}", store.path.display());
             }
         }
     }
@@ -218,7 +218,7 @@ impl ChatHistory {
             files.retain(|other, store| match store.flush() {
                 Ok(()) => false,
                 Err(e) => {
-                    eprintln!("textus: cannot write {}: {e}", file_of(other));
+                    eprintln!("folio: cannot write {}: {e}", file_of(other));
                     true
                 }
             });
@@ -238,7 +238,7 @@ impl ChatHistory {
         }
         let trash = self.dir.join(TRASH);
         if let Err(e) = std::fs::create_dir_all(&trash) {
-            eprintln!("textus: cannot create {}: {e}", trash.display());
+            eprintln!("folio: cannot create {}: {e}", trash.display());
             return;
         }
         for id in dropped.iter().filter_map(id_str).filter(|id| safe_id(id)) {
@@ -246,14 +246,14 @@ impl ChatHistory {
             // the latest; then nothing more may write it.
             let store = files.remove(id);
             if let Some(Err(e)) = store.as_ref().map(|s| s.flush()) {
-                eprintln!("textus: cannot write {}: {e}", file_of(id));
+                eprintln!("folio: cannot write {}: {e}", file_of(id));
             }
             let _held = store.as_ref().map(|s| s.discard());
             let name = file_of(id);
             match std::fs::rename(self.dir.join(&name), trash.join(&name)) {
                 Ok(()) => {}
                 Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-                Err(e) => eprintln!("textus: cannot move {name} to the trash: {e}"),
+                Err(e) => eprintln!("folio: cannot move {name} to the trash: {e}"),
             }
         }
     }
@@ -300,7 +300,7 @@ fn remove_file(path: &Path) {
     match std::fs::remove_file(path) {
         Ok(()) => {}
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-        Err(e) => eprintln!("textus: cannot delete {}: {e}", path.display()),
+        Err(e) => eprintln!("folio: cannot delete {}: {e}", path.display()),
     }
 }
 

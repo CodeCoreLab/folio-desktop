@@ -4,7 +4,7 @@ import { type PluginScope } from "./broker-scope";
 import { withParams } from "./api-params";
 
 /**
- * `textus.views.registerDatabaseView`: another way to show a database's
+ * `folio.views.registerDatabaseView`: another way to show a database's
  * rows (a timeline, a gallery) that the plugin drawing databases offers
  * beside its own. The rows go to the view's plugin, which answers a page
  * of HTML; scripts and handlers are taken out before the database's page

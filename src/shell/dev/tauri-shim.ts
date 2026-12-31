@@ -169,7 +169,7 @@ export function installTauriStandIn(disk?: Record<string, string>): void {
         // Settings live in localStorage when the page booted without the file store.
         let local: Record<string, unknown> = {};
         try {
-          local = JSON.parse(localStorage.getItem("catvinci-settings") ?? "{}");
+          local = JSON.parse(localStorage.getItem("codecorelab-settings") ?? "{}");
         } catch {
           // Nothing saved.
         }
@@ -511,7 +511,7 @@ export function installTauriStandIn(disk?: Record<string, string>): void {
   };
   w.__devSkills = skills;
   const skillCopyPath = (name: string) =>
-    `/home/dev/.config/textus/agent/skills/${name}.md`;
+    `/home/dev/.config/folio/agent/skills/${name}.md`;
   function skillCommand(
     cmd: string,
     args: Record<string, unknown> = {},
@@ -595,7 +595,7 @@ export function installTauriStandIn(disk?: Record<string, string>): void {
           skills.customized.add(name);
           skills.files.set(
             path,
-            `---\nname: ${name}\ndescription: The built-in ${name} skill, to change as you like.\nmetadata:\n  textus-based-on: "${name}@1"\n---\n\n# ${name}\n`,
+            `---\nname: ${name}\ndescription: The built-in ${name} skill, to change as you like.\nmetadata:\n  folio-based-on: "${name}@1"\n---\n\n# ${name}\n`,
           );
         }
         return Promise.resolve(path);
@@ -639,7 +639,7 @@ export function installTauriStandIn(disk?: Record<string, string>): void {
         // As the backend reads it, less its comment tolerance: {} with no
         // file, null for one that doesn't read as settings.
         const root = String(args.root ?? "").replace(/[\\/]+$/, "");
-        const text = files?.[`${root}/.textus/settings.json`];
+        const text = files?.[`${root}/.folio/settings.json`];
         if (text === undefined) return Promise.resolve({});
         try {
           const parsed: unknown = JSON.parse(text);
@@ -995,7 +995,7 @@ export function installTauriStandIn(disk?: Record<string, string>): void {
           ignore: [],
           detected: null,
         };
-        // The project's own .textus/settings.json applies; an Obsidian vault
+        // The project's own .folio/settings.json applies; an Obsidian vault
         // (a folder with a file under `.obsidian/`) is the one other app the
         // browser flows stand in for, offered until the project answers.
         let ours: Record<string, unknown> | null = null;
@@ -1003,7 +1003,7 @@ export function installTauriStandIn(disk?: Record<string, string>): void {
         for (let dir = path; dir.includes("/") && !ours;) {
           try {
             const file = JSON.parse(
-              files[`${dir}/.textus/settings.json`] ?? "{}",
+              files[`${dir}/.folio/settings.json`] ?? "{}",
             ) as { conventions?: Record<string, unknown> };
             if (file.conventions) {
               ours = file.conventions;
@@ -1016,7 +1016,7 @@ export function installTauriStandIn(disk?: Record<string, string>): void {
         }
         const mine = <T>(key: string) =>
           ours && ours[key] !== undefined
-            ? { value: ours[key] as T, app: "textus", root: oursRoot }
+            ? { value: ours[key] as T, app: "folio", root: oursRoot }
             : null;
         const applied = {
           ...none,
@@ -1160,7 +1160,7 @@ export function installTauriStandIn(disk?: Record<string, string>): void {
               },
             })),
           )
-        : Promise.reject(new Error("No textus-plugins checkout to list.")),
+        : Promise.reject(new Error("No folio-plugins checkout to list.")),
     ));
   const installFromDevCatalog = async (id: string) => {
     const entry = (await devCatalog()).find((e) => e.id === id);
@@ -1299,8 +1299,8 @@ export function installTauriStandIn(disk?: Record<string, string>): void {
         );
       case "plugin_install_catalog":
         return installFromDevCatalog(id).then(listedPlugin);
-      // The dev catalog's plugins all run on this Textus.
-      case "plugin_needs_textus":
+      // The dev catalog's plugins all run on this Folio.
+      case "plugin_needs_folio":
         return Promise.resolve(null);
       case "plugin_catalog_icon":
         return devCatalog().then(async (entries) => {
@@ -1534,7 +1534,7 @@ export function installTauriStandIn(disk?: Record<string, string>): void {
           (w.__devPluginStamps as Record<string, number> | undefined)?.[id] ??
             null,
         );
-      // Tools for Textus AI, and what each call answered.
+      // Tools for Folio AI, and what each call answered.
       case "plugin_ai_tools_set":
         w.__devAiTools = args.tools;
         return Promise.resolve(null);
@@ -1543,7 +1543,7 @@ export function installTauriStandIn(disk?: Record<string, string>): void {
           String(args.callId)
         ] = args.error ? { error: args.error } : { text: args.text };
         return Promise.resolve(null);
-      // textus:// links waiting for a window: `window.__devPluginUris`, taken once.
+      // folio:// links waiting for a window: `window.__devPluginUris`, taken once.
       case "plugin_take_uris": {
         const links = (w.__devPluginUris ?? []) as string[];
         w.__devPluginUris = [];
@@ -1558,13 +1558,13 @@ export function installTauriStandIn(disk?: Record<string, string>): void {
         forgetShimSecrets(id);
         return Promise.resolve(null);
       }
-      // A plugin Textus AI wrote: listed with its files, over an earlier
+      // A plugin Folio AI wrote: listed with its files, over an earlier
       // version of the same id.
       case "plugin_install_files": {
         const files = (args.files ?? []) as { path: string; text: string }[];
-        const manifestFile = files.find((f) => f.path === "textus-plugin.json");
+        const manifestFile = files.find((f) => f.path === "folio-plugin.json");
         if (!manifestFile)
-          return Promise.reject("No textus-plugin.json among the files.");
+          return Promise.reject("No folio-plugin.json among the files.");
         const pid = (JSON.parse(manifestFile.text) as { id: string }).id;
         if (!pid.startsWith("local."))
           return Promise.reject(
@@ -1617,7 +1617,7 @@ export function installTauriStandIn(disk?: Record<string, string>): void {
     // page.route - a custom scheme never reaches the network.
     // No plugin files are served here: their frames get data: URLs.
     convertFileSrc: (path: string, protocol = "asset") =>
-      protocol === "textus-plugin"
+      protocol === "folio-plugin"
         ? ""
         : `http://${protocol}.localhost/${encodeURIComponent(path)}`,
     invoke: (
@@ -1665,7 +1665,7 @@ export function installTauriStandIn(disk?: Record<string, string>): void {
         return Promise.resolve({ x: window.screenX, y: window.screenY });
       if (cmd === "plugin:window|scale_factor") return Promise.resolve(1);
       // iOS's Recently Deleted: what went there in `window.__devTrashed`.
-      if (cmd === "plugin:textus-files|trash") {
+      if (cmd === "plugin:folio-files|trash") {
         const path = String((args as { args?: { path?: unknown } }).args?.path);
         for (const disk of [w.__devFs, w.__devFiles] as Record<
           string,

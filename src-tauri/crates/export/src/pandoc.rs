@@ -135,10 +135,10 @@ pub async fn export_via_pandoc(
         // Only a Pandoc found where detect_pandoc looks: the page names
         // which, never a program of its own.
         if !pandoc_places().any(|c| c.to_string_lossy() == pandoc_path) {
-            return Err(format!("{pandoc_path} isn't a Pandoc Textus found."));
+            return Err(format!("{pandoc_path} isn't a Pandoc Folio found."));
         }
         if let Some(arg) = crate::pandoc_options::owned_arg(&options.extra_args) {
-            return Err(format!("The Pandoc argument {arg} is set by Textus."));
+            return Err(format!("The Pandoc argument {arg} is set by Folio."));
         }
         let mut args = pandoc_args(&format, &title);
         args[1].push_str(breaks_extension(options.hard_line_breaks));

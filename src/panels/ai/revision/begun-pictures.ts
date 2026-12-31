@@ -5,8 +5,8 @@ import {
 } from "./generated-images";
 
 /** The src of a picture line the model writes into new text, as in
- *  `![alt](textus-picture:16:9 what it shows)`. Keep in step with the backend. */
-const PICTURE_LINE = "textus-picture:";
+ *  `![alt](folio-picture:16:9 what it shows)`. Keep in step with the backend. */
+const PICTURE_LINE = "folio-picture:";
 
 /** The picture begun for each picture line, by call, announced before the
  *  line arrives. Only the latest calls are kept. */

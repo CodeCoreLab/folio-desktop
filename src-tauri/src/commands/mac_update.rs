@@ -1,6 +1,6 @@
-//! macOS: an update goes into the installed Textus.app in place. The
+//! macOS: an update goes into the installed Folio.app in place. The
 //! updater plugin swaps the whole bundle for the new one, so the folder at
-//! /Applications/Textus.app is another folder afterwards; the Dock keeps
+//! /Applications/Folio.app is another folder afterwards; the Dock keeps
 //! its icon for the folder it knew (now gone), and shows the new version as
 //! a second app. Here only the bundle's `Contents` is swapped: the bundle
 //! folder stays the one the Dock, Finder and LaunchServices know.
@@ -66,12 +66,12 @@ fn staging_dir(bundle: &Path) -> std::io::Result<PathBuf> {
     // Its own name each time: two installs never share one.
     static MADE: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
     let n = MADE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-    let dir = root.join(format!(".textus-update-{}-{n}", std::process::id()));
+    let dir = root.join(format!(".folio-update-{}-{n}", std::process::id()));
     std::fs::create_dir(&dir)?;
     Ok(dir)
 }
 
-/// The archive's `Textus.app/...` entries, into `into/...`.
+/// The archive's `Folio.app/...` entries, into `into/...`.
 fn unpack(bytes: &[u8], into: &Path) -> std::io::Result<()> {
     let mut archive = tar::Archive::new(flate2::read::GzDecoder::new(bytes));
     archive.set_preserve_permissions(true);
@@ -129,7 +129,7 @@ mod tests {
             header.set_size(text.len() as u64);
             header.set_mode(0o644);
             header.set_cksum();
-            tar.append_data(&mut header, format!("Textus.app/{name}"), text.as_bytes())
+            tar.append_data(&mut header, format!("Folio.app/{name}"), text.as_bytes())
                 .unwrap();
         }
         tar.into_inner().unwrap().finish().unwrap()
@@ -138,7 +138,7 @@ mod tests {
     #[test]
     fn the_bundle_folder_stays_the_one_the_dock_knows() {
         let dir = tempfile::tempdir().unwrap();
-        let bundle = dir.path().join("Textus.app");
+        let bundle = dir.path().join("Folio.app");
         std::fs::create_dir_all(bundle.join("Contents/MacOS")).unwrap();
         std::fs::write(bundle.join("Contents/Info.plist"), "old").unwrap();
         std::fs::write(bundle.join("Contents/MacOS/gone"), "old").unwrap();
@@ -146,21 +146,21 @@ mod tests {
 
         let bytes = app_archive(&[
             ("Contents/Info.plist", "new"),
-            ("Contents/MacOS/textus", "new"),
+            ("Contents/MacOS/folio", "new"),
         ]);
         install_contents(&bundle, &bytes).unwrap();
 
         assert_eq!(std::fs::metadata(&bundle).unwrap().ino(), before);
         let read = |p: &str| std::fs::read_to_string(bundle.join(p)).unwrap();
         assert_eq!(read("Contents/Info.plist"), "new");
-        assert_eq!(read("Contents/MacOS/textus"), "new");
+        assert_eq!(read("Contents/MacOS/folio"), "new");
         assert!(!bundle.join("Contents/MacOS/gone").exists());
     }
 
     #[test]
     fn an_archive_without_an_app_leaves_the_bundle_alone() {
         let dir = tempfile::tempdir().unwrap();
-        let bundle = dir.path().join("Textus.app");
+        let bundle = dir.path().join("Folio.app");
         std::fs::create_dir_all(bundle.join("Contents")).unwrap();
         std::fs::write(bundle.join("Contents/Info.plist"), "old").unwrap();
 

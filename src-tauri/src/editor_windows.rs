@@ -365,7 +365,7 @@ pub(crate) fn open_new_window(app: &tauri::AppHandle) -> tauri::Result<()> {
     build_window(app, &new_window_label(), None)
 }
 
-/// The Dock icon, Open Textus in the tray, or a relaunch while in the background:
+/// The Dock icon, Open Folio in the tray, or a relaunch while in the background:
 /// a minimised or hidden editor window comes back, or else the app opens as a
 /// launch would, so closing the last window and returning matches a relaunch.
 #[cfg(desktop)]

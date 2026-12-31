@@ -4,8 +4,8 @@
  * keyboard is connected, the system's text size. Only the app knows these;
  * the page reads them here and nowhere else.
  *
- * The app sets `window.__textusNative` before the page's first script where
- * it can, and again on every change, then dispatches `textus-native`, after
+ * The app sets `window.__folioNative` before the page's first script where
+ * it can, and again on every change, then dispatches `folio-native`, after
  * it has given the web view its new size. Same shape as
  * NativeViewport.swift's `snapshot()` and MainActivity.kt's `viewState()`.
  */
@@ -28,14 +28,14 @@ export interface NativeViewport {
 
 declare global {
   interface Window {
-    __textusNative?: NativeViewport;
+    __folioNative?: NativeViewport;
   }
 }
 
-export const NATIVE_VIEWPORT_EVENT = "textus-native";
+export const NATIVE_VIEWPORT_EVENT = "folio-native";
 
 export function nativeViewport(): NativeViewport | null {
-  return (typeof window !== "undefined" && window.__textusNative) || null;
+  return (typeof window !== "undefined" && window.__folioNative) || null;
 }
 
 /** Calls `listener` with each snapshot the app sends; returns a stop. */

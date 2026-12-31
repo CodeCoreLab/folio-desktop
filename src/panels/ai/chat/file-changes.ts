@@ -67,7 +67,7 @@ export function fileRunsOf(
   return runs;
 }
 
-/** Each file Textus AI changed this session, and its text before the
+/** Each file Folio AI changed this session, and its text before the
  *  first change (null for a file it made). */
 const bases = new Map<string, string | null>();
 const subscribers = createSubscribers();
@@ -84,19 +84,19 @@ export const changedFilesNow = () => snapshot;
 
 export const onChangedFiles = subscribers.subscribe;
 
-/** `file`'s text before Textus AI first changed it, or undefined where it
+/** `file`'s text before Folio AI first changed it, or undefined where it
  *  hasn't (or the change was undone). */
 export function textBeforeChanges(file: string): string | null | undefined {
   return bases.get(file);
 }
 
-/** The file reads as before again: no change of Textus AI's left to show. */
+/** The file reads as before again: no change of Folio AI's left to show. */
 export function changesSettled(file: string) {
   if (bases.delete(file)) publish();
   void keepBase(file, undefined);
 }
 
-/** `file`'s text before Textus AI wrote straight in, kept with the file so
+/** `file`'s text before Folio AI wrote straight in, kept with the file so
  *  its marks outlive a restart; undefined lets it go. */
 function keepBase(file: string, base: string | undefined) {
   return updateFileRevisions(file, ({ base: was, ...kept }) => {
@@ -105,7 +105,7 @@ function keepBase(file: string, base: string | undefined) {
   });
 }
 
-/** Its text before, noted as Textus AI first writes straight into it (the
+/** Its text before, noted as Folio AI first writes straight into it (the
  *  document open, its proposal taken at once). */
 export function noteBase(file: string, before: string) {
   if (bases.has(file)) return;
@@ -114,7 +114,7 @@ export function noteBase(file: string, before: string) {
   void keepBase(file, before);
 }
 
-/** A file opened: its text before Textus AI wrote into it, as kept. */
+/** A file opened: its text before Folio AI wrote into it, as kept. */
 export async function restoreBase(file: string) {
   if (bases.has(file)) return;
   const base = (await readFileRevisions(file))?.base;
@@ -123,7 +123,7 @@ export async function restoreBase(file: string) {
   publish();
 }
 
-/** The files Textus AI changed this session, until undone. */
+/** The files Folio AI changed this session, until undone. */
 export function useChangedFiles(): ReadonlySet<string> {
   return useSyncExternalStore(onChangedFiles, () => snapshot);
 }

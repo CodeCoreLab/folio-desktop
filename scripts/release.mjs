@@ -312,7 +312,7 @@ function checkVersionsAt(c, sha) {
     undefined
   )
     refuse(`${sha} is not on main.`);
-  const dir = join(mkdtempSync(join(tmpdir(), "textus-release-")), "tree");
+  const dir = join(mkdtempSync(join(tmpdir(), "folio-release-")), "tree");
   c.sh.read("git", "worktree", "add", "--quiet", "--detach", dir, sha);
   try {
     c.sh.read(
@@ -363,7 +363,7 @@ export async function release(c) {
   const found = detect(c);
   let { stage, pr, tagged } = found;
   c.stage = stage;
-  c.say(`Textus ${c.version}: ${STAGES[stage]}${pr ? ` (${pr.url})` : ""}`);
+  c.say(`Folio ${c.version}: ${STAGES[stage]}${pr ? ` (${pr.url})` : ""}`);
   if (stage === "closed")
     refuse(
       `Delete the branch ${c.branch}, here and on GitHub, to start again.`,
@@ -401,7 +401,7 @@ export function context(
     stable: isStable(opts.version),
     tag: `v${opts.version}`,
     branch: `release/${opts.version}`,
-    title: `Textus ${opts.version}`,
+    title: `Folio ${opts.version}`,
     notes: `docs/releases/${opts.version}.md`,
   };
 }

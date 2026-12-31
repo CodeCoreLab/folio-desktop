@@ -15,7 +15,7 @@ vi.mock("../ipc", () => ({
       disk.has(path) ? { kind: "present", version: "v" } : { kind: "gone" },
     // Rust's lenient read: comments allowed, null for a file that won't read.
     projectSettings: async (root: string) => {
-      const text = disk.get(`${root}/.textus/settings.json`) ?? "{}";
+      const text = disk.get(`${root}/.folio/settings.json`) ?? "{}";
       return text.includes("oops")
         ? null
         : JSON.parse(text.replace(/\/\/.*$/gm, ""));

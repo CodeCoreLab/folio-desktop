@@ -29,11 +29,11 @@ function run(
   return {
     info: {
       manifest: manifestAsRead({
-        id: "catvinci.remind",
+        id: "codecorelab.remind",
         name: "Remind",
         version: "0.1.0",
-        publisher: "catvinci",
-        engines: { textus: ">=1.3.0-beta.8" },
+        publisher: "codecorelab",
+        engines: { folio: ">=1.3.0-beta.8" },
         permissions: granted,
         ...manifest,
       }),
@@ -141,7 +141,7 @@ describe("scheduling and notifying", () => {
       job: { run: "remind", every: "1h" },
     });
     expect(ipc.set).toHaveBeenCalledWith(
-      "catvinci.remind",
+      "codecorelab.remind",
       "a",
       { run: "remind", every: "1h" },
       null,
@@ -158,7 +158,7 @@ describe("scheduling and notifying", () => {
       job,
     });
     expect(ipc.set).toHaveBeenLastCalledWith(
-      "catvinci.remind",
+      "codecorelab.remind",
       "a",
       job,
       "/notes",
@@ -169,13 +169,13 @@ describe("scheduling and notifying", () => {
       "schedule.set",
     )({ id: "b", job });
     expect(ipc.set).toHaveBeenLastCalledWith(
-      "catvinci.remind",
+      "codecorelab.remind",
       "b",
       job,
       "/notes",
     );
     await handler(run(["notifications"]), "schedule.set")({ id: "c", job });
-    expect(ipc.set).toHaveBeenLastCalledWith("catvinci.remind", "c", job, null);
+    expect(ipc.set).toHaveBeenLastCalledWith("codecorelab.remind", "c", job, null);
   });
 });
 
@@ -183,23 +183,23 @@ describe("the runtime in background code", () => {
   it("throws, saying why, where the editor or UI is reached", () => {
     const host = HOST_RUNTIME;
     const w = standIn<Record<string, unknown>>(window);
-    w.__textusBackground = true;
+    w.__folioBackground = true;
     w.createEndpoint = () => ({ call: () => Promise.resolve(), notify() {} });
     new Function("createEndpoint", host)(w.createEndpoint);
-    const textus = w.textus as Record<string, Record<string, unknown>>;
-    expect(() => textus.editor.getText).toThrow(
-      "textus.editor is not available in background code.",
+    const folio = w.folio as Record<string, Record<string, unknown>>;
+    expect(() => folio.editor.getText).toThrow(
+      "folio.editor is not available in background code.",
     );
-    expect(() => textus.ui.notice).toThrow(/textus.ui/);
-    expect(typeof textus.schedule.set).toBe("function");
-    expect(typeof textus.notify.show).toBe("function");
-    delete w.__textusBackground;
+    expect(() => folio.ui.notice).toThrow(/folio.ui/);
+    expect(typeof folio.schedule.set).toBe("function");
+    expect(typeof folio.notify.show).toBe("function");
+    delete w.__folioBackground;
   });
 
   it("deletes a secret set to nothing, never keeping the word null", async () => {
     const host = HOST_RUNTIME;
     const w = standIn<Record<string, unknown>>(window);
-    w.__textusBackground = true;
+    w.__folioBackground = true;
     const calls: [string, unknown][] = [];
     let handlers: Record<string, (params: unknown) => Promise<unknown>> = {};
     w.createEndpoint = (_port: unknown, given: typeof handlers) => {
@@ -216,11 +216,11 @@ describe("the runtime in background code", () => {
     window.dispatchEvent(
       new MessageEvent("message", {
         source: window,
-        data: { textus: "init", env: {} },
+        data: { folio: "init", env: {} },
         ports: [new MessageChannel().port1],
       }),
     );
-    (w.__textusDefine as (f: (m: { exports: object }) => void) => void)(
+    (w.__folioDefine as (f: (m: { exports: object }) => void) => void)(
       (module) => {
         module.exports = {
           run: (
@@ -235,6 +235,6 @@ describe("the runtime in background code", () => {
       "secrets.set",
       { key: "apiKey", value: null },
     ]);
-    delete w.__textusBackground;
+    delete w.__folioBackground;
   });
 });

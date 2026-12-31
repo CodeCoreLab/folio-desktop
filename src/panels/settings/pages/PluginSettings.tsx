@@ -24,7 +24,7 @@ import {
 import { basename } from "../../../platform/utils/path";
 import type { SettingContribution } from "../../plugins/store/manifest-types";
 
-/** A plugin's settings from its manifest, drawn like Textus's own: for every
+/** A plugin's settings from its manifest, drawn like Folio's own: for every
  *  document, or, with a folder open, for this project over those. */
 export function PluginSettingRows({
   record,

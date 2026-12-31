@@ -143,9 +143,9 @@ it("the deep link `providers` is Models, its group scrolled into view; Connectâ€
     const page = (e as CustomEvent<{ page: string }>).detail.page;
     seen.push(resolveSettingsPage(page));
   };
-  window.addEventListener("textus:open-settings-page", listen);
+  window.addEventListener("folio:open-settings-page", listen);
   act(() => showProvider("b"));
-  window.removeEventListener("textus:open-settings-page", listen);
+  window.removeEventListener("folio:open-settings-page", listen);
   expect(seen).toEqual(["models"]);
   expect(scrolled).toHaveBeenCalledTimes(2);
   expect(screen.getByText("detail of b")).toBeTruthy();

@@ -39,7 +39,7 @@ export const FileNode = memo(function FileNode({
   const mark = useFileMark(entry.path);
   const badge = useFileBadge(entry.path);
   const changed = !!mark?.changed;
-  // What Textus AI left here waiting for the writer, said after the name.
+  // What Folio AI left here waiting for the writer, said after the name.
   const waiting = mark?.pending
     ? plural(t.aiPendingCount, mark.pending, lang)
     : mark?.created

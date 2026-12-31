@@ -20,14 +20,14 @@ vi.mock("../../../platform/ipc", () => ({
         id: "local.later",
         dev: false,
         // The backend's reading of its engine range.
-        needsTextus: "99.0.0",
+        needsFolio: "99.0.0",
         manifest: JSON.stringify({
           id: "local.later",
           name: "Later",
           version: "0.1.0",
           publisher: "local",
           description: "Runs later.",
-          engines: { textus: ">=99.0.0" },
+          engines: { folio: ">=99.0.0" },
           main: "host.js",
           permissions: ["background"],
           contributes: {},
@@ -39,7 +39,7 @@ vi.mock("../../../platform/ipc", () => ({
 
 import { runWaitingJobs } from "./run-jobs";
 
-it("runs no job of a plugin this Textus no longer fits", async () => {
+it("runs no job of a plugin this Folio no longer fits", async () => {
   await runWaitingJobs({
     language: "en",
     platform: "macos",

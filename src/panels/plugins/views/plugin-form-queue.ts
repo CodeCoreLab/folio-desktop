@@ -1,5 +1,5 @@
 /**
- * textus.ui.form: a few fields in one dialog, drawn as Textus draws its own, so
+ * folio.ui.form: a few fields in one dialog, drawn as Folio draws its own, so
  * a plugin needs no webview to ask for them. Requests queue here; the
  * dialog (plugin-form.tsx) loads with the first.
  */

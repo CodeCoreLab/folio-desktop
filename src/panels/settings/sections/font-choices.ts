@@ -3,7 +3,7 @@
  * then the rest of what is installed. Recommended faces draw the
  * interface's language; the rest draw it or Latin text, since a Latin face
  * still serves a CJK document. A name the web view can't match changes
- * nothing, so it is left out, unless Textus serves it from its files.
+ * nothing, so it is left out, unless Folio serves it from its files.
  */
 
 import { useEffect, useMemo, useState } from "react";

@@ -69,7 +69,7 @@ export function usePluginDocumentAccess({
   }, [document, isActive, filePath]);
 }
 
-/** The rich editor's document: proposals shown as Textus AI's are. */
+/** The rich editor's document: proposals shown as Folio AI's are. */
 export function useEditorPluginDocument({
   run,
   isActive,

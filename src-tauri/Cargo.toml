@@ -1,12 +1,12 @@
 [package]
-name = "textus"
-version = "1.5.3"
-description = "Textus: an Integrated Writing Environment, designed for professional writing"
-authors = ["CatVinci Studio"]
+name = "folio"
+version = "1.6.0"
+description = "Folio: an Integrated Writing Environment, designed for professional writing"
+authors = ["CodeCoreLab"]
 edition = "2021"
 
 [workspace]
-members = ["crates/ai", "crates/aicompat", "crates/eval", "crates/export", "crates/files", "crates/plugins", "plugins/textus-files"]
+members = ["crates/ai", "crates/aicompat", "crates/eval", "crates/export", "crates/files", "crates/plugins", "plugins/folio-files"]
 resolver = "2"
 
 # Shipped builds (tauri build, tauri ios build) are sized for download:
@@ -38,7 +38,7 @@ opt-level = "s"
 # The `_lib` suffix may seem redundant but it is necessary
 # to make the lib name unique and wouldn't conflict with the bin name.
 # This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
-name = "textus_lib"
+name = "folio_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
@@ -65,7 +65,7 @@ semver = "1"
 # Keep the minor in step with @tauri-apps/api in package.json; the tauri
 # CLI warns when the JS and Rust versions drift apart.
 tauri = { version = "2.12", features = ["protocol-asset", "macos-private-api", "tray-icon", "unstable"] }
-# Decodes the paths of textus-plugin:// URLs (plugins/scheme.rs); in the tree via url.
+# Decodes the paths of folio-plugin:// URLs (plugins/scheme.rs); in the tree via url.
 percent-encoding = "2"
 tauri-plugin-opener = "2"
 tauri-plugin-oauth = "2"
@@ -93,7 +93,7 @@ plugins = { path = "crates/plugins" }
 export = { path = "crates/export" }
 
 # Markdown extraction (src/extract/), for chat attachments (commands/
-# attachment.rs) and Textus AI's project tools (ai/project.rs). Everything
+# attachment.rs) and Folio AI's project tools (ai/project.rs). Everything
 # the "+" button accepts has to become either text in the prompt or a base64
 # image part, so each format needs a reader:
 #   pdf-extract  PDF text layer (scanned/image-only PDFs have none, and are
@@ -109,7 +109,7 @@ export = { path = "crates/export" }
 #                are downloaded, but it is new code in the binary: this
 #                Markdown extraction as a whole took the Linux x86_64 release
 #                from 15.31 to 16.24 MB (+0.9 MB), nearly all of it
-#                html5ever and its entity table. Shared with Textus AI's
+#                html5ever and its entity table. Shared with Folio AI's
 #                web_fetch (ai/web/extract.rs): web search and web_fetch add
 #                no crates, and 0.30 MB to that binary (16.34 -> 16.63 MB,
 #                measured for 1.2.0).
@@ -152,7 +152,7 @@ regress = "0.10"
 unicode-normalization = "0.1"
 unicode-segmentation = "1"
 # Every folder walk (src/walk.rs): the sidebar's file-name search and
-# Textus AI's project tools. The walker ripgrep and fd use - parallel, and
+# Folio AI's project tools. The walker ripgrep and fd use - parallel, and
 # it honours .gitignore/.ignore and skips hidden files the way a writer's
 # tools already do. Pure Rust, so it builds for iOS as well.
 ignore = "0.4"
@@ -162,20 +162,20 @@ ignore = "0.4"
 # under #[cfg(desktop)]. iOS updates come through the App Store. Shared
 # plugins (opener, dialog) stay in [dependencies] above. See
 # docs/dev/ios-code-map.md.
-# iOS and Android document access (plugins/textus-files): pickers, security-scoped reads
+# iOS and Android document access (plugins/folio-files): pickers, security-scoped reads
 # and writes, remembered folders.
 # The scratch folder checks it is the user's own (ai/scratch.rs).
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
 
 [target.'cfg(any(target_os = "ios", target_os = "android"))'.dependencies]
-tauri-plugin-textus-files = { path = "plugins/textus-files" }
+tauri-plugin-folio-files = { path = "plugins/folio-files" }
 
 [target.'cfg(not(any(target_os = "ios", target_os = "android")))'.dependencies]
 # In step with @tauri-apps/plugin-updater and @tauri-apps/plugin-process.
 tauri-plugin-updater = "2.14"
 tauri-plugin-process = "2.4"
-# textus:// links for plugins (plugins/uri.rs).
+# folio:// links for plugins (plugins/uri.rs).
 tauri-plugin-deep-link = "2"
 # Rows of the file tree dragged out of the window go to Finder, Explorer or
 # another app as real files (commands/fs/drag_out.rs): the system's own drag
@@ -185,7 +185,7 @@ drag = "2.1"
 # (disk/hub/watcher.rs).
 notify = "9"
 # A notification's id, which its click names (src/schedule/notify/): random,
-# so a textus:// link from a web page can't name one. In the tree through tauri.
+# so a folio:// link from a web page can't name one. In the tree through tauri.
 
 # macOS-native PDF export (commands/export.rs): the themed document is
 # rendered in an offscreen WKWebView with createPDF and cut into A4 sheets
@@ -295,7 +295,7 @@ webview2-com = "0.39"
 # UI_Notifications, Data_Xml_Dom: plugins' toasts (src/schedule/notify/windows.rs).
 # Win32_UI_Input_KeyboardAndMouse, Win32_UI_HiDpi, Win32_Graphics_Gdi: the
 # cursor and its display's scale for a tab dragged out (src/tab_drag.rs).
-# Win32_System_Console: `textus` prints to the terminal that ran it (src/cli/handoff.rs).
+# Win32_System_Console: `folio` prints to the terminal that ran it (src/cli/handoff.rs).
 # Win32_Storage_FileSystem: whether a drive letter is a mapped network drive (src/network_fs.rs).
 windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_Console", "Win32_Storage_FileSystem", "Win32_System_SystemInformation", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Foundation", "UI_Notifications", "Data_Xml_Dom"] }
 windows-registry = "0.6"
@@ -317,7 +317,7 @@ zbus = "5"
 fontdb = { version = "0.24", default-features = false, features = ["fs", "memmap", "fontconfig"] }
 
 [target.'cfg(any(windows, target_os = "linux"))'.dependencies]
-# A second launch with a textus:// link hands it to the running app
+# A second launch with a folio:// link hands it to the running app
 # (plugins/uri.rs).
 tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
 
@@ -347,12 +347,12 @@ plugins = { path = "crates/plugins", features = ["specta", "test-kit"] }
 
 # wry with its open PR #1924, one commit on the release tauri resolves: on
 # Windows, Chinese/Japanese input could break for good after switching
-# between two Textus windows (wry#1908). The branch is wry's tag plus that
+# between two Folio windows (wry#1908). The branch is wry's tag plus that
 # commit and nothing else; drop this once a wry release has the fix. A
 # `cargo` warning that the patch "was not used" means tauri moved to a wry
 # the branch isn't based on: rebase the commit onto that tag.
 [patch.crates-io]
-wry = { git = "https://github.com/CatVinci-Studio/wry", rev = "3cea3291564b034dbbfeb6a2e9a7e996449cb0cd" }
+wry = { git = "https://github.com/CodeCoreLab/wry", rev = "3cea3291564b034dbbfeb6a2e9a7e996449cb0cd" }
 
 # The Recycle Bin (commands/trash_place.rs): macOS and Linux have the app's
 # own Trash, Windows still the crate's until IFileOperation.

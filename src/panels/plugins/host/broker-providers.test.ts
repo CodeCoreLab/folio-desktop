@@ -46,7 +46,7 @@ describe("file providers", () => {
       /isn't a folder/,
     );
     const opened: string[] = [];
-    window.addEventListener("textus:open-folder", (e) =>
+    window.addEventListener("folio:open-folder", (e) =>
       opened.push((e as CustomEvent<string>).detail),
     );
     ssh["files.openFolder"]({ url: "ssh://box/home" });

@@ -18,7 +18,7 @@ export const CONFIG_KEYS = [
 
 export type ConfigKey = (typeof CONFIG_KEYS)[number];
 
-const META = "textus-config";
+const META = "folio-config";
 
 /** The transaction telling the plugins `keys` changed: no edit, not in
  *  the undo history. */

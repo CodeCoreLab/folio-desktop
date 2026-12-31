@@ -48,7 +48,7 @@ pub fn ensure_global_agent_md(template: String) -> Result<String, String> {
 }
 
 /// Customize…: copies a built-in skill into the global skills/, where it
-/// replaces the built-in, marked `textus-based-on`, and returns its path. An
+/// replaces the built-in, marked `folio-based-on`, and returns its path. An
 /// existing skill of that name is never overwritten: its path is returned.
 #[tauri::command]
 #[cfg_attr(test, specta::specta)]
@@ -57,7 +57,7 @@ pub async fn customize_builtin_skill(name: String) -> Result<String, String> {
 }
 
 /// Reset to built-in: deletes the Customize… copies (those with
-/// `textus-based-on`); a same-named skill the user wrote is notACopy. Returns
+/// `folio-based-on`); a same-named skill the user wrote is notACopy. Returns
 /// the deleted paths, so the frontend can close tabs that would write them back.
 #[tauri::command]
 #[cfg_attr(test, specta::specta)]
@@ -65,7 +65,7 @@ pub async fn reset_builtin_skill(name: String) -> Result<Vec<String>, String> {
     ::ai::workspace::reset_builtin_skill(name).await
 }
 
-/// Sets the panel modes a user's skill applies in, rewriting `textus-modes` in
+/// Sets the panel modes a user's skill applies in, rewriting `folio-modes` in
 /// its file. A built-in's modes are fixed.
 #[tauri::command]
 #[cfg_attr(test, specta::specta)]
@@ -79,7 +79,7 @@ pub async fn set_skill_modes(
     ::ai::workspace::set_skill_modes(name, source, doc_path, workspace_root, modes).await
 }
 
-/// Turns a user's skill off for now, or on again, rewriting `textus-off` in
+/// Turns a user's skill off for now, or on again, rewriting `folio-off` in
 /// its file. A built-in is always on.
 #[tauri::command]
 #[cfg_attr(test, specta::specta)]

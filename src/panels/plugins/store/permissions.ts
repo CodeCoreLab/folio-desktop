@@ -1,4 +1,4 @@
-import { hasTextusAi } from "../../../platform/capabilities";
+import { hasFolioAi } from "../../../platform/capabilities";
 import { fill } from "../../../platform/i18n/fill";
 import type { Strings } from "../../../platform/i18n/strings";
 import type { Permission } from "./manifest";
@@ -31,12 +31,12 @@ export const PERMISSION_LABELS: Record<
   ssh: "pluginPermSsh",
 };
 
-/** The permissions worth naming to the user: where Textus AI isn't offered,
+/** The permissions worth naming to the user: where Folio AI isn't offered,
  *  the AI's (granted all the same, they do nothing there). */
 export function shownPermissions(
   permissions: readonly Permission[],
 ): Permission[] {
-  return hasTextusAi
+  return hasFolioAi
     ? [...permissions]
     : permissions.filter((p) => !p.startsWith("ai."));
 }

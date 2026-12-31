@@ -1,9 +1,9 @@
-// Lists dragged in a plugin page (`textus.drag`): one list into a new order
+// Lists dragged in a plugin page (`folio.drag`): one list into a new order
 // (`reorder`, API 1.7), or an item among several lists (`sortable`, 1.12),
 // on page-drag-core.js's pointer rules. Plain JavaScript, run after it.
 (function () {
   "use strict";
-  var drag = window.textus.drag;
+  var drag = window.folio.drag;
   var track = drag.track;
   var indexAt = drag.indexAt;
   // The core's own parts, for these lists alone: off the API.
@@ -18,7 +18,7 @@
     "textarea, select, [contenteditable]:not([contenteditable='false'])," +
     " input:not([type='checkbox']):not([type='radio']):not([type='button'])";
 
-  // The window's motion, as Textus gives its pages: a duration, an ease.
+  // The window's motion, as Folio gives its pages: a duration, an ease.
   function motion() {
     var style = getComputedStyle(document.documentElement);
     var ms = parseFloat(style.getPropertyValue("--dur-base"));
@@ -293,7 +293,7 @@
         document.body.append(ghost);
         scale = ghost.getBoundingClientRect().width / r.width || 1;
         ghost.style.width = r.width / scale + "px";
-        // Measured: now it may grow, as everything dragged in Textus does.
+        // Measured: now it may grow, as everything dragged in Folio does.
         ghost.classList.add("is-lifted");
         ghost.style.left = r.left / scale + "px";
         ghost.style.top = r.top / scale + "px";

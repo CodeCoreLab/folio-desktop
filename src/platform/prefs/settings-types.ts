@@ -46,12 +46,12 @@ export interface Settings {
   languageChosen: boolean;
   /// Appearance: follow the OS, or pin light/dark.
   theme: ThemeMode;
-  /** Off, Textus AI makes no request to any AI service, whatever the
+  /** Off, Folio AI makes no request to any AI service, whatever the
    *  features below are set to; they keep their values. Rust reads it too. */
-  textusAi: boolean;
+  folioAi: boolean;
   /** When a pause from the window bar's AI button ends (ms since the epoch).
    *  Null while it is on, or off until turned back on. */
-  textusAiResumeAt: number | null;
+  folioAiResumeAt: number | null;
   enableCompletion: boolean;
   enableGrammarCheck: boolean;
   /// How aggressive the grammar check is, from confident typos only up to
@@ -105,7 +105,7 @@ export interface Settings {
   /// shape change.
   agentModels: Record<string, string>;
   /** The external agent ("<plugin>/<agent id>", a plugin's
-   *  `contributes.agents`) Textus AI's chat talks to instead of a model;
+   *  `contributes.agents`) Folio AI's chat talks to instead of a model;
    *  "" for none. */
   chatAgent: string;
   /** What the user set for each external agent (its mode, model, effort:
@@ -117,13 +117,13 @@ export interface Settings {
   revisionDisplay: RevisionDisplay;
   /// Tone preset for inline completion suggestions.
   completionTone: CompletionTone;
-  /// Where inline completion comes from: "textus" (Textus AI) or a
+  /// Where inline completion comes from: "folio" (Folio AI) or a
   /// plugin's source, `<plugin id>#<its id>`.
   completionSource: string;
   /// "automatic", or a profile such as "zh-Hans-CN/fiction" the AI and the
   /// checks follow for that language. A project's style profile overrides it.
   writingConventions: string;
-  /// Textus AI's changes as revisions to review (the default) or written
+  /// Folio AI's changes as revisions to review (the default) or written
   /// straight in - the open document and the folder's other files alike.
   /// Other agents (Claude Code, Codex) go their own way.
   aiChangeMode: AiChangeMode;
@@ -148,7 +148,7 @@ export interface Settings {
   /// The proposal card's "Add sources as footnotes": remembered from the last
   /// card, not set in Settings.
   sourcesAsFootnotes: boolean;
-  /// Textus AI may keep requirements, preferences, style and facts it learns
+  /// Folio AI may keep requirements, preferences, style and facts it learns
   /// in a conversation. Rust reads it from settings.json.
   rememberAutomatically: boolean;
   /// In Research, a question's researcher may hand parts of it to helpers of
@@ -157,19 +157,19 @@ export interface Settings {
   /** Research checks every cited sentence against its sources' notes before
    *  the review's revision. Off: one more model call a section. */
   researchCheckClaims: boolean;
-  /// The MCP servers Textus AI may use; Rust reads them from the settings file.
+  /// The MCP servers Folio AI may use; Rust reads them from the settings file.
   mcpServers: McpServer[];
   /** A service on this computer at another address than its usual one
    *  (Magpie on another port), by provider id; read by the backend
    *  (ai/route.rs address). */
   providerAddresses: Record<string, string>;
-  /// Each plugin's settings, by plugin id; a project's `.textus/settings.json`
+  /// Each plugin's settings, by plugin id; a project's `.folio/settings.json`
   /// holds the same, over these.
   plugins: Record<string, Record<string, unknown>>;
   /// Whether the detached Agent window floats above other windows. Kept
   /// here rather than per-window so the choice survives closing it.
   pinAgentWindow: boolean;
-  /// The project folder, or "" for the document's own folder. Its `.textus/`
+  /// The project folder, or "" for the document's own folder. Its `.folio/`
   /// is read and it bounds the agent's file tools, so setting it lets the
   /// agent reach material that doesn't live next to the draft.
   agentWorkspaceRoot: string;
@@ -240,7 +240,7 @@ export interface Settings {
   } | null;
   /// Sidebar tabs the user took off the rail, by id.
   activityRailHidden: string[];
-  /// Plugins' sidebar tabs the user pinned among Textus's own at the rail's
+  /// Plugins' sidebar tabs the user pinned among Folio's own at the rail's
   /// top, by id, in order.
   activityRailPinned: string[];
   /// The rail's icons in the order they were dragged to, by id; kept with

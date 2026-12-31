@@ -6,18 +6,18 @@ export const complete = true;
 
 export default {
   agentPanelTitle: AI_NAME,
-  textusAiMenuHint: "Clique com o botão direito para pausar ou desativar",
-  textusAiClosePanel: "Fechar o painel",
-  textusAiPause: "Pausar por uma hora",
-  textusAiTurnOff: `Desativar ${AI_NAME}`,
-  textusAiPausedTooltip: `${AI_NAME} está em pausa até {time} · Clique para ativar`,
-  textusAiOffTooltip: `${AI_NAME} está desativada · Clique para ativar`,
-  textusAiOff: `${AI_NAME} está desativada`,
-  textusAiTurnOn: `Ativar ${AI_NAME}`,
-  announceTextusAiOn: `${AI_NAME} ativada.`,
-  announceTextusAiOff: `${AI_NAME} desativada.`,
-  shortcutToggleTextusAi: `Ativar ou desativar ${AI_NAME}`,
-  menuTextusAi: AI_NAME,
+  folioAiMenuHint: "Clique com o botão direito para pausar ou desativar",
+  folioAiClosePanel: "Fechar o painel",
+  folioAiPause: "Pausar por uma hora",
+  folioAiTurnOff: `Desativar ${AI_NAME}`,
+  folioAiPausedTooltip: `${AI_NAME} está em pausa até {time} · Clique para ativar`,
+  folioAiOffTooltip: `${AI_NAME} está desativada · Clique para ativar`,
+  folioAiOff: `${AI_NAME} está desativada`,
+  folioAiTurnOn: `Ativar ${AI_NAME}`,
+  announceFolioAiOn: `${AI_NAME} ativada.`,
+  announceFolioAiOff: `${AI_NAME} desativada.`,
+  shortcutToggleFolioAi: `Ativar ou desativar ${AI_NAME}`,
+  menuFolioAi: AI_NAME,
   agentPanelPopOut: "Abrir em uma janela separada",
   agentPanelResize: "Redimensionar o painel de IA",
   sidebarResize: "Redimensionar a barra lateral",
@@ -84,7 +84,7 @@ Vale a pena escrever aqui, por exemplo:
   Termos       Escreva “e-mail”, nunca “email”.
   Contexto     Escrevo reportagens longas de divulgação científica para o público geral.
 
-Instruções para uma só pasta ficam no .textus/agent.md dessa pasta
+Instruções para uma só pasta ficam no .folio/agent.md dessa pasta
 (menu da pasta no painel de IA › Editar instruções de escrita da pasta).
 Os dois são enviados; quando divergem, vale o da pasta.
 
@@ -210,7 +210,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   reviewNoteAskPrefix: "Sobre a sua nota “{comment}”: ",
   agentTabProject: "Memória",
   memoryBack: "Voltar à conversa",
-  memorySetup: "Ensine ao Textus AI como você escreve",
+  memorySetup: "Ensine ao Folio AI como você escreve",
   memoryStyle: "Estilo de escrita",
   memoryLibrary: "Biblioteca",
   memoryInstructions: "Instruções de escrita",
@@ -334,8 +334,8 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   imagesPerRequestLabel: "Imagens por pedido",
   imagesPerRequestOption: "{n} por pedido",
   imagesPerRequestHelp:
-    "O máximo de imagens que o Textus AI cria num pedido. Com uma chave de API cada uma custa dinheiro; com um plano, usa a cota dele. Diga quantas quer e ele cria essas, até este número.",
-  changePictureWithAi: "Mudar esta imagem com o Textus AI…",
+    "O máximo de imagens que o Folio AI cria num pedido. Com uma chave de API cada uma custa dinheiro; com um plano, usa a cota dele. Diga quantas quer e ele cria essas, até este número.",
+  changePictureWithAi: "Mudar esta imagem com o Folio AI…",
   oldPictureTrashQuestion:
     "A imagem nova já está no lugar. Mover a antiga, “{name}”, para a lixeira?",
   oldPictureKeep: "Manter",
@@ -355,11 +355,11 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   zoomTogetherLabel: "Ampliar todos os documentos juntos",
   zoomTogetherHint:
     "Ativado, um zoom muda o tamanho de todos os documentos de uma vez; desativado, cada aba mantém o seu. As configurações, as páginas de plugins e a IA não são ampliadas.",
-  aiChangeModeLabel: "Como o Textus AI revisa arquivos",
+  aiChangeModeLabel: "Como o Folio AI revisa arquivos",
   aiChangeModeRevision: "Como revisões para revisar",
   aiChangeModeDirect: "Escritas direto",
   aiChangeModeHint:
-    "Revisões: cada alteração – no documento aberto ou em outro arquivo da pasta – espera nesse arquivo até você aceitar ou recusar, e um arquivo criado pelo Textus AI espera para ser mantido. Escritas direto: as alterações entram na hora e ficam marcadas, cada resposta pode ser desfeita. A pesquisa escreve seu artigo direto no documento em ambos os casos.",
+    "Revisões: cada alteração – no documento aberto ou em outro arquivo da pasta – espera nesse arquivo até você aceitar ou recusar, e um arquivo criado pelo Folio AI espera para ser mantido. Escritas direto: as alterações entram na hora e ficam marcadas, cada resposta pode ser desfeita. A pesquisa escreve seu artigo direto no documento em ambos os casos.",
   aiPendingCount: {
     one: "{n} para revisar",
     many: "{n} para revisar",
@@ -389,7 +389,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   skillWarnCreateMode:
     "No modo Criar, poderia escrever ou mudar habilidades por si mesma. Deixe-a lá só se confiar em cada linha.",
   skillWarnPromptInjection:
-    "As instruções parecem tentar anular as do Textus AI («ignore as instruções anteriores»). Leia-a antes de a guardar.",
+    "As instruções parecem tentar anular as do Folio AI («ignore as instruções anteriores»). Leia-a antes de a guardar.",
   skillWarnHiddenText:
     "Contém caracteres invisíveis, que podem esconder instruções. Leia-a antes de a guardar.",
   chatShowCode: "Ver o código",
@@ -399,7 +399,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
     "Desenha na própria página, algo que um plugin não pode fazer: nada vai aparecer.",
   chatPluginCheckPermission: "Usa {permission} sem pedir essa permissão.",
   chatPluginCheckWhen:
-    "A condição de um item de menu lê {key}, que o Textus não define: o item nunca aparece.",
+    "A condição de um item de menu lê {key}, que o Folio não define: o item nunca aparece.",
   chatPluginCheckUnregistered: "Declara {id} mas nunca o registra.",
   chatPluginRunError: "Parou com: {error}",
   chatPluginFix: "Corrigir com IA",
@@ -662,7 +662,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
       "{n} itens estão numa unidade sem lixeira. Excluir de vez? Não dá para desfazer.",
   },
   errorPermission:
-    "O Textus não tem permissão para abrir este arquivo ou pasta. Verifique as permissões ou escolha outro local.",
+    "O Folio não tem permissão para abrir este arquivo ou pasta. Verifique as permissões ou escolha outro local.",
   errorNotFound:
     "O arquivo ou a pasta não está mais lá. Pode ter sido movido, renomeado ou excluído.",
   errorDiskFull: "O disco está cheio. Libere espaço e tente de novo.",
@@ -672,17 +672,17 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   errorTimeout: "Demorou demais. Verifique sua conexão e tente de novo.",
   errorNetwork:
     "Não foi possível conectar. Verifique sua conexão com a internet ou as configurações de proxy.",
-  errorFileTooBig: "Este arquivo é grande demais para abrir no Textus.",
+  errorFileTooBig: "Este arquivo é grande demais para abrir no Folio.",
   errorNotInEncoding:
     "Agora tem caracteres que sua codificação, GBK, não comporta. Converta para UTF-8 para salvá-los.",
-  errorNotDocument: "O Textus não consegue ler este arquivo como documento.",
+  errorNotDocument: "O Folio não consegue ler este arquivo como documento.",
   errorBadName:
     "Esse nome não pode ser usado. Um nome não pode ficar vazio nem conter / ou \\.",
   errorMoveIntoItself: "Uma pasta não pode ser movida para dentro dela mesma.",
   errorCopyIntoItself: "Uma pasta não pode ser copiada para dentro dela mesma.",
   errorPluginTooBig: "Este plugin é grande demais para instalar.",
   errorCatalogNewer:
-    "A loja de plugins precisa de uma versão mais nova do Textus. Atualize o Textus para vê-la.",
+    "A loja de plugins precisa de uma versão mais nova do Folio. Atualize o Folio para vê-la.",
   errorImageTooBig: "A imagem está vazia ou tem mais de 25 MB.",
   errorNoFolder: "Abra uma pasta primeiro.",
   errorFarPictures:
@@ -700,17 +700,17 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   errorTrashShownFolder:
     "A pasta que a árvore mostra não pode ir para a lixeira.",
   errorNoTrash: "Aqui não há lixeira para onde mover arquivos.",
-  errorOutsideDocuments: "Isso está fora da pasta do Textus.",
+  errorOutsideDocuments: "Isso está fora da pasta do Folio.",
   errorPluginBadPackage:
-    "Este não é um pacote de plugin que o Textus possa instalar.",
+    "Este não é um pacote de plugin que o Folio possa instalar.",
   errorPictureTooLarge: "A imagem é grande demais para enviar, mesmo reduzida.",
-  errorPictureUnreadable: "O Textus não conseguiu ler essa imagem.",
+  errorPictureUnreadable: "O Folio não conseguiu ler essa imagem.",
   errorPictureFormat:
-    "O Textus ainda não lê imagens HEIC ou AVIF aqui. Salve como JPEG ou PNG e anexe.",
+    "O Folio ainda não lê imagens HEIC ou AVIF aqui. Salve como JPEG ou PNG e anexe.",
   errorArchiveTooLarge:
     "Esse arquivo compactado é grande demais para descompactar.",
   errorSecretsFile:
-    "Este arquivo guarda as chaves do Textus; ele não é aberto aqui.",
+    "Este arquivo guarda as chaves do Folio; ele não é aberto aqui.",
   errorHttpsOnly: "Só uma página https:// abre em uma aba.",
   errorSkillTooLong: "Essa habilidade é longa demais para salvar.",
   errorNotSkill:
@@ -831,11 +831,11 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   navMarkdown: "Markdown",
   navAi: AI_NAME,
   navAbout: "Sobre",
-  aboutMadeBy: "Feito pela CatVinci Studio",
+  aboutMadeBy: "Feito pela CodeCoreLab",
   aboutShare: "Compartilhar",
   aboutStar: "Dar uma estrela no GitHub",
   aboutShareText:
-    "Estou usando o Textus: um ambiente de escrita integrado, gratuito e de código aberto, para escrever em Markdown de forma profissional em todas as plataformas. Experimente! https://textus.md",
+    "Estou usando o Folio: um ambiente de escrita integrado, gratuito e de código aberto, para escrever em Markdown de forma profissional em todas as plataformas. Experimente! https://textus.md",
   aboutQq: "Grupo do QQ",
   aboutLicenses: "Licenças de código aberto",
   navShortcuts: "Atalhos",
@@ -854,7 +854,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   updateChannelBeta: "Beta",
   backToStableLabel: "Voltar para a versão estável",
   backToStableConfirm:
-    "Instalar o Textus {version}, a versão estável? Ela é mais antiga que a sua beta ({beta}). Seus documentos não mudam; o que só a beta tem (os plugins, por exemplo) pode não continuar.",
+    "Instalar o Folio {version}, a versão estável? Ela é mais antiga que a sua beta ({beta}). Seus documentos não mudam; o que só a beta tem (os plugins, por exemplo) pode não continuar.",
   backToStableInstall: "Instalar {version}",
   backToStableNone: "No momento não há uma versão estável para a qual voltar.",
   aiCompletionLabel: "Autocompletar com IA",
@@ -910,7 +910,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   agentSkillsBuiltinTag: "Integrada",
   agentSkillsOpen: "Abrir",
   agentSkillsReset: "Redefinir",
-  madeByTextusAi: `Feito com ${AI_NAME}`,
+  madeByFolioAi: `Feito com ${AI_NAME}`,
   skillDelete: "Excluir",
   skillDeleteAsk: "Excluir “{name}”? Os arquivos vão para a Lixeira.",
   skillDeleteAskMobile: "Excluir “{name}”?",
@@ -1057,7 +1057,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   revisionsNotKept:
     "As alterações à espera da sua decisão não puderam ser guardadas no disco. Aceite-as ou recuse-as antes de fechar o documento, ou serão perdidas.",
   settingsNotSaved:
-    "Neste momento não é possível guardar as definições nem o estado da janela: o que mudar dura até fechar o Textus.",
+    "Neste momento não é possível guardar as definições nem o estado da janela: o que mudar dura até fechar o Folio.",
   agentNeedsFolder:
     "Abra primeiro uma pasta ou salve o documento: o agente trabalha numa pasta.",
   agentStopped: "{agent} parou.",
@@ -1078,7 +1078,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   pictureRedraw: "Redesenhar…",
   pictureRedrawTitle: "Redesenhar a imagem",
   pictureRedrawPrompt:
-    "O que a imagem mostra - altere e o Textus a desenha de novo:",
+    "O que a imagem mostra - altere e o Folio a desenha de novo:",
   pictureRedrawOk: "Redesenhar",
   agentThinking: "Pensando…",
   agentWritingEdit: "Escrevendo a alteração…",
@@ -1122,7 +1122,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   chatHistorySearch: "Pesquisar conversas",
   chatHistorySearchNone: "Nenhuma conversa tem estas palavras.",
   chatHistoryByYou: "Você",
-  chatHistoryByAi: "Textus AI",
+  chatHistoryByAi: "Folio AI",
   chatHistoryRestoreHint: "Reabrir esta conversa com o seu documento",
   chatHistoryDelete: "Apagar conversa",
   chatHistoryDeleteAsk: "Apagar “{title}”? Não será possível recuperá-la.",
@@ -1147,7 +1147,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   appErrorReload: "Recarregar",
   webViewTooOldTitle: "É preciso atualizar o Android System WebView",
   webViewTooOldBody:
-    "O Textus desenha a sua janela com o Android System WebView, e o deste telefone está na versão {version}. Atualize o Android System WebView (ou o Chrome) para a versão {needed} ou posterior no Google Play ou na loja de aplicativos do telefone e abra o Textus de novo.",
+    "O Folio desenha a sua janela com o Android System WebView, e o deste telefone está na versão {version}. Atualize o Android System WebView (ou o Chrome) para a versão {needed} ou posterior no Google Play ou na loja de aplicativos do telefone e abra o Folio de novo.",
   copyAsPlainText: "Copiar como texto simples",
   copyAsPlainTextShort: "Texto simples",
   copyAsHtmlShort: "HTML",
@@ -1268,10 +1268,10 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
     "Um arquivo .csl para a bibliografia. Sem ele, o Pandoc usa Chicago autor-data.",
   pandocArgsLabel: "Argumentos do Pandoc",
   pandocArgsHelp:
-    "Adicionados ao comando do Pandoc para este formato, palavra por palavra e nunca por um shell. Coloque entre aspas um valor com espaços. O Textus define --from, --to e --output.",
+    "Adicionados ao comando do Pandoc para este formato, palavra por palavra e nunca por um shell. Coloque entre aspas um valor com espaços. O Folio define --from, --to e --output.",
   pandocArgsAll: "Todos os formatos",
   pandocArgsFormat: "Formato",
-  pandocArgsOwned: "{arg} é definido pelo Textus; remova-o.",
+  pandocArgsOwned: "{arg} é definido pelo Folio; remova-o.",
   pandocErrorSettings:
     "Suas opções do Pandoc estão em Ajustes › {page} › {group} e nos argumentos avançados.",
   pdfLightColorsLabel: "Exportar PDFs em cores claras",
@@ -1433,7 +1433,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   reportKindQuestion: "Uma pergunta",
   reportAreaLabel: "Sobre",
   reportAreaEditor: "Escrita e edição",
-  reportAreaAi: "Textus AI",
+  reportAreaAi: "Folio AI",
   reportAreaPlugins: "Plugins e temas",
   reportAreaPanes: "Abas, painéis e janelas",
   reportAreaExport: "Exportação e impressão",
@@ -1517,8 +1517,8 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   updateDownloading: "Baixando a atualização…",
   updateFailed: "Falha na atualização:",
   updateViaPackageManager: `O ${APP_NAME} foi instalado pelo seu gerenciador de pacotes. Atualize-o por lá.`,
-  updatePortable: `Esta é a versão portátil do ${APP_NAME}: baixe a nova versão em textus.md e descompacte-a sobre esta pasta.`,
-  cliCommandLabel: "Instalar o Textus CLI",
+  updatePortable: `Esta é a versão portátil do ${APP_NAME}: baixe a nova versão em folio.md e descompacte-a sobre esta pasta.`,
+  cliCommandLabel: "Instalar o Folio CLI",
   cliCommandInstalled: "Instalado",
   cliCommandNotInstalled: "Não instalado",
   cliCommandInstallButton: "Instalar",
@@ -1614,9 +1614,9 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   settingsFileImportConfirm:
     "Substituir seus ajustes pelos deste arquivo? As chaves de API e os tokens de MCP deste computador são mantidos.",
   settingsFileImportReplace: "Substituir",
-  settingsFileNotSettings: "Este arquivo não contém ajustes do Textus.",
+  settingsFileNotSettings: "Este arquivo não contém ajustes do Folio.",
   settingsFileWithAi:
-    "Exportar também seus registros de IA, todas as conversas e memórias? O arquivo incluirá o que você escreveu para o Textus AI.",
+    "Exportar também seus registros de IA, todas as conversas e memórias? O arquivo incluirá o que você escreveu para o Folio AI.",
   settingsFileWithAiYes: "Incluir registros de IA",
   settingsFileSettingsOnly: "Só as configurações",
   settingsFileImportAi:
@@ -1658,11 +1658,11 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   tutorialEditorList: "Uma lista: `- leite`",
   tutorialEditorNumbered: "Numerada: `1. primeiro`",
   tutorialEditorTask: "Uma tarefa: `- [ ] retornar a ligação`",
-  tutorialAiTitle: "Textus AI",
+  tutorialAiTitle: "Folio AI",
   tutorialAiBody:
-    "Clique nas faíscas no canto superior direito para abrir o Textus AI.",
+    "Clique nas faíscas no canto superior direito para abrir o Folio AI.",
   tutorialAiBodyPhone:
-    "Toque nas faíscas no canto superior direito para abrir o Textus AI.",
+    "Toque nas faíscas no canto superior direito para abrir o Folio AI.",
   tutorialSignInTitle: "Entre em uma IA",
   tutorialSignInBody:
     "Clique em Entrar e use uma conta ou uma chave de API; o tour continua quando você entrar.",
@@ -1689,7 +1689,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   openFileFailed:
     "Não é possível abrir {name}: não é um documento de texto e nenhum plugin abre arquivos deste tipo.",
   openFileMuted:
-    "O Textus não abre {name} sozinho. Você desativou a sugestão do plugin que o abre. Para mostrá-la de novo: {where}.",
+    "O Folio não abre {name} sozinho. Você desativou a sugestão do plugin que o abre. Para mostrá-la de novo: {where}.",
   openFileMutedWhere: "o menu ⋯ do painel de plugins",
   openFileGone:
     "Não é possível abrir {name}: o arquivo não está mais lá. Talvez tenha sido movido, renomeado ou excluído.",
@@ -1790,7 +1790,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   privacyKeepUnsavedToggle:
     "Manter as alterações não salvas ao fechar, sem perguntar",
   privacyKeepUnsavedHelp:
-    "Fechar uma janela com alterações não salvas não pergunta mais se deve salvar: os documentos abrem de novo com as alterações na próxima vez que o Textus iniciar. Os arquivos ficam como estavam até você salvar.",
+    "Fechar uma janela com alterações não salvas não pergunta mais se deve salvar: os documentos abrem de novo com as alterações na próxima vez que o Folio iniciar. Os arquivos ficam como estavam até você salvar.",
   privacyDraftRecoveryClearHint:
     "Limpa os instantâneos que estiverem no disco. Esta ação não pode ser desfeita.",
   privacyClearButton: "Limpar",
@@ -1828,7 +1828,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   menuBringAllToFront: "Trazer Todas para a Frente",
   backgroundToggle: "Continuar em segundo plano",
   backgroundTrayUnavailable: `Este ambiente não tem bandeja: o libayatana-appindicator não está instalado. O ${APP_NAME} continua em segundo plano; abra-o de novo pelo lançador.`,
-  trayOpenTextus: `Abrir o ${APP_NAME}`,
+  trayOpenFolio: `Abrir o ${APP_NAME}`,
   navExtensions: "Extensões",
   extensionsTabPlugins: "Plugins",
   extensionsTabThemes: "Temas",
@@ -1886,7 +1886,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   createMakePlugin: "Crie seu plugin",
   createMakeSkill: "Crie sua habilidade",
   createNew: "Novo",
-  createAiOff: "Ative a Textus AI para criar.",
+  createAiOff: "Ative a Folio AI para criar.",
   createExamples: "Experimente",
   createExamplePluginTodo:
     "Uma lista de tarefas na barra lateral que guarda minhas tarefas mesmo sem pasta aberta",
@@ -1895,7 +1895,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   createExampleSkillWeekly:
     "Transforme minhas notas em um relatório semanal: feito, próximo e bloqueado",
   extensionsIntroPlugins:
-    "Novos painéis, tipos de arquivo e ferramentas para o Textus.",
+    "Novos painéis, tipos de arquivo e ferramentas para o Folio.",
   extensionsIntroThemes: "A aparência dos documentos, sobre o tema escolhido.",
   extensionsIntroMcp: `Servidores que dão mais ferramentas ao ${AI_NAME}.`,
   extensionsThemesNone: "Nenhum tema adicionado ainda.",
@@ -1970,10 +1970,10 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   providerStateOauth: "Conectado",
   providerStateKey: "Chave salva",
   providerStateNone: "Não conectado",
-  textusAiOffPage:
-    "O Textus AI está desativado, por isso estes ajustes aparecem esmaecidos. Ative-o no alto da página Modelos.",
-  textusAiSwitchHelp:
-    "Ativa ou desativa todos os recursos do Textus AI: conversa, ajuda de escrita, imagens. O botão da barra da janela, a paleta de comandos e seu atalho fazem o mesmo.",
+  folioAiOffPage:
+    "O Folio AI está desativado, por isso estes ajustes aparecem esmaecidos. Ative-o no alto da página Modelos.",
+  folioAiSwitchHelp:
+    "Ativa ou desativa todos os recursos do Folio AI: conversa, ajuda de escrita, imagens. O botão da barra da janela, a paleta de comandos e seu atalho fazem o mesmo.",
   researchGroup: "Pesquisa",
   providersGroup: "Provedores",
   chooseFile: "Escolher arquivo…",
@@ -1994,7 +1994,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   followChatProvider: "Igual à conversa",
   providerModelsGroup: "Modelos",
   allFilesAccessAsk:
-    "O Android vai pedir agora que você permita ao Textus gerenciar todos os arquivos. Com essa permissão, o Textus abre esta pasta diretamente: mais rápido, e as alterações de outros apps aparecem na hora. Sem ela, a pasta abre do mesmo jeito, um pouco mais devagar.",
+    "O Android vai pedir agora que você permita ao Folio gerenciar todos os arquivos. Com essa permissão, o Folio abre esta pasta diretamente: mais rápido, e as alterações de outros apps aparecem na hora. Sem ela, a pasta abre do mesmo jeito, um pouco mais devagar.",
   allFilesAccessContinue: "Continuar",
   allFilesAccessNotNow: "Agora não",
   providerKeysLocal: "As chaves ficam neste dispositivo.",
@@ -2015,7 +2015,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   pluginsCatalogKept:
     "Mostrando a lista da última vez - não foi possível obter uma mais recente: {reason}",
   pluginInstall: "Instalar",
-  pluginNeedsTextus: "Requer o Textus {version}",
+  pluginNeedsFolio: "Requer o Folio {version}",
   pluginInstalling: "Instalando…",
   pluginsSortLabel: "Ordenar por",
   pluginsSortPopular: "Mais instalados",
@@ -2055,8 +2055,8 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   floatingClose: "Fechar {name}",
   floatingToDesktop: "Levar {name} para a área de trabalho",
   floatingToWindow: "Devolver {name} à janela",
-  floatingOpenApp: "Abrir Textus",
-  floatingOpenAi: "Textus AI",
+  floatingOpenApp: "Abrir Folio",
+  floatingOpenAi: "Folio AI",
   pluginBackToList: "Todos os plugins",
   pluginSettingsScope: "Aplica-se a",
   pluginSettingsScopeGlobal: "Todos os documentos",
@@ -2084,13 +2084,13 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   pluginsAllHelp:
     "Desativados, nenhum plugin é executado e nada do que adicionam é mostrado. Seus plugins e as configurações deles são mantidos.",
   pluginsInstallHelp:
-    "Um pacote de plugin (.textusplugin) é copiado para o Textus. Uma pasta de plugin é carregada onde está, para testar um que você esteja escrevendo; ele é recarregado de lá.",
+    "Um pacote de plugin (.folioplugin) é copiado para o Folio. Uma pasta de plugin é carregada onde está, para testar um que você esteja escrevendo; ele é recarregado de lá.",
   pluginsInstallFile: "Instalar de um arquivo…",
   pluginFormPrevMonth: "Mês anterior",
   pluginFormNextMonth: "Próximo mês",
   pluginsLoadFolder: "Carregar pasta de plugin…",
   pluginsOpenScripts: "Abrir pasta de scripts",
-  pluginPackageFilter: "Plugin do Textus",
+  pluginPackageFilter: "Plugin do Folio",
   pluginsInstalledGroup: "Instalados",
   pluginOpenInstall: "Instalar e abrir",
   pluginOpenTurnOnButton: "Ativar e abrir",
@@ -2098,7 +2098,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   conventionsCardLine:
     "As configurações do {app} desta pasta guardam as imagens em {folder}",
   conventionsCardDetails:
-    "Configuração atual: {current}. Ao adotar, ela é salva em .textus/settings.json desta pasta e fica com a pasta.",
+    "Configuração atual: {current}. Ao adotar, ela é salva em .folio/settings.json desta pasta e fica com a pasta.",
   conventionsFolderRoot: "a própria pasta",
   conventionsFollow: "Adotar",
   conventionsDecline: "Manter a atual",
@@ -2115,7 +2115,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   pluginStatusBroken: "Não foi possível ler: {reason}",
   pluginStatusDesktopOnly:
     "Funciona só no computador, não no iPhone nem no iPad.",
-  pluginStatusIncompatible: "Feito para outra versão do Textus ({range}).",
+  pluginStatusIncompatible: "Feito para outra versão do Folio ({range}).",
   pluginStatusFailed: "Desativado: {reason}",
   pluginStatusAllOff: "Os plugins estão desativados.",
   pluginDevTag: "desenvolvimento",
@@ -2139,7 +2139,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
     "O seu nome como editor: minúsculas, números e hífenes. O seu nome no GitHub serve bem. Substitui “local” no id do plugin.",
   pluginExportChooseFolder: "Escolher uma pasta…",
   pluginExportDone:
-    "Exportado para {path}.\n\nFaça dessa pasta um repositório GitHub e envie uma etiqueta como v0.1.0: o fluxo de publicação dela publica o plugin. O README lá dentro explica como aparecer no Textus.",
+    "Exportado para {path}.\n\nFaça dessa pasta um repositório GitHub e envie uma etiqueta como v0.1.0: o fluxo de publicação dela publica o plugin. O README lá dentro explica como aparecer no Folio.",
   pluginUriNotTaken: "Nenhum plugin ativado abre este link: {link}",
   uriCommandConfirm: "Um link pede para executar “{command}”. Executar?",
   uriCommandRun: "Executar",
@@ -2167,10 +2167,10 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   pluginFolderUse: "Usar",
   pluginFolderSkip: "Não usar",
   pluginPermProjectData:
-    "Guardar os próprios dados na pasta aberta, em .textus/plugins",
-  pluginPermAiTools: "Dar ao Textus AI ferramentas próprias para usar",
+    "Guardar os próprios dados na pasta aberta, em .folio/plugins",
+  pluginPermAiTools: "Dar ao Folio AI ferramentas próprias para usar",
   pluginPermNotifications: "Mostrar notificações do sistema",
-  pluginPermAppearance: "Alterar as cores do Textus e dos seus documentos",
+  pluginPermAppearance: "Alterar as cores do Folio e dos seus documentos",
   pluginPermGitCommit: "Fazer commits do Git na pasta aberta com o seu Git",
   pluginPermGitSync:
     "Buscar, enviar e puxar o repositório Git da pasta aberta com o seu Git",
@@ -2196,7 +2196,7 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   pluginPermBackground:
     "Executar código num horário, mesmo com todas as janelas fechadas",
   pluginScheduleNotice:
-    "{name} agendou uma tarefa. Ela só é executada enquanto o Textus está aberto: ative “{setting}” para que também seja executada com todas as janelas fechadas.",
+    "{name} agendou uma tarefa. Ela só é executada enquanto o Folio está aberto: ative “{setting}” para que também seja executada com todas as janelas fechadas.",
   pluginPermNetwork: "Conectar-se a {host}",
   pluginPermHidden: "Ler {path} na pasta aberta",
   pluginPermCommands: "Executar os comandos de {plugin}",
@@ -2230,19 +2230,19 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   gitTrustAllow: "Confiar neste repositório",
   gitTrustRefused: "O Git não é usado aqui: o repositório não é confiável.",
   playgroundInApp: "Disponível no app",
-  playgroundDownload: "Baixar o Textus",
+  playgroundDownload: "Baixar o Folio",
   playgroundInAppNotice:
-    "Isso funciona no app Textus, não na demonstração on-line.",
+    "Isso funciona no app Folio, não na demonstração on-line.",
   playgroundResetSamples: "Restaurar os exemplos…",
   playgroundResetConfirm:
     "Deixar os arquivos de exemplo como eram? Suas alterações e os arquivos que você adicionou serão perdidos.",
   playgroundResetOk: "Restaurar",
   playgroundChatReply:
-    "A IA aqui é um conjunto de exemplos escritos de antemão e não conversa. Abra “{name}” e escolha Aprimorar, Revisar, Encurtar, Expandir, Resumir ou Traduzir para ver como as alterações são marcadas no documento. Para uma IA de verdade, [baixe o Textus](https://textus.md).",
+    "A IA aqui é um conjunto de exemplos escritos de antemão e não conversa. Abra “{name}” e escolha Aprimorar, Revisar, Encurtar, Expandir, Resumir ou Traduzir para ver como as alterações são marcadas no documento. Para uma IA de verdade, [baixe o Folio](https://textus.md).",
   playgroundSkillReply:
-    "A demonstração on-line não executa /{name}. Funciona no app: [baixe o Textus](https://textus.md).",
+    "A demonstração on-line não executa /{name}. Funciona no app: [baixe o Folio](https://textus.md).",
   playgroundExampleNote:
-    "Esta é uma resposta de exemplo escrita de antemão, não uma IA de verdade. [Baixe o Textus](https://textus.md) e conecte sua própria IA para fazer isso com qualquer texto.",
+    "Esta é uma resposta de exemplo escrita de antemão, não uma IA de verdade. [Baixe o Folio](https://textus.md) e conecte sua própria IA para fazer isso com qualquer texto.",
   playgroundExampleOnly:
-    "A IA aqui é um conjunto de exemplos escritos de antemão e só conhece “{name}” como estava escrito. Experimente nesse documento ou redefina os exemplos pelo menu. Para trabalhar no seu próprio texto, [baixe o Textus](https://textus.md).",
+    "A IA aqui é um conjunto de exemplos escritos de antemão e só conhece “{name}” como estava escrito. Experimente nesse documento ou redefina os exemplos pelo menu. Para trabalhar no seu próprio texto, [baixe o Folio](https://textus.md).",
 } satisfies Translation;

@@ -13,14 +13,14 @@ use tauri::Url;
 /// The app's own hosts, as Windows and Android serve its schemes.
 const OWN_HOSTS: [&str; 4] = [
     "tauri.localhost",
-    "textus-plugin.localhost",
+    "folio-plugin.localhost",
     "asset.localhost",
     "ipc.localhost",
 ];
 
 pub(crate) fn may_load(url: &Url, dev: bool) -> bool {
     match (url.scheme(), url.host_str()) {
-        ("tauri" | "textus-plugin" | "asset" | "about" | "blob" | "data" | "https", _) => true,
+        ("tauri" | "folio-plugin" | "asset" | "about" | "blob" | "data" | "https", _) => true,
         ("http", Some(host)) if OWN_HOSTS.contains(&host) => true,
         ("http", Some("localhost" | "127.0.0.1")) => dev,
         _ => false,
@@ -58,8 +58,8 @@ mod tests {
             "http://tauri.localhost/index.html?window=small",
             false
         ));
-        assert!(loads("http://textus-plugin.localhost/p/view.html", false));
-        assert!(loads("textus-plugin://localhost/p/view.html", false));
+        assert!(loads("http://folio-plugin.localhost/p/view.html", false));
+        assert!(loads("folio-plugin://localhost/p/view.html", false));
         assert!(loads("about:srcdoc", false));
         assert!(loads("https://www.youtube.com/embed/x", false));
         assert!(loads("http://localhost:1420/", true));

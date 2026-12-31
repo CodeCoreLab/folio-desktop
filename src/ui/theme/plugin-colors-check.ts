@@ -1,7 +1,7 @@
 import type { RGB } from "../tokens/palette";
 
 /**
- * The colours a plugin may set (plugin API `textus.appearance`): only the
+ * The colours a plugin may set (plugin API `folio.appearance`): only the
  * ones the others are drawn from, so whatever it picks the design keeps its
  * proportions. Each value is read back through the webview's own CSS parser
  * and must come out a colour, or for the frame's paint a gradient of them.

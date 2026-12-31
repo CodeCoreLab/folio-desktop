@@ -42,7 +42,7 @@ function named<T extends { url: string | null; name?: string }>(item: T): T {
 }
 
 const call = <T>(command: string, args?: Record<string, unknown>) =>
-  invoke<T>(`plugin:textus-files|${command}`, args ? { args } : undefined);
+  invoke<T>(`plugin:folio-files|${command}`, args ? { args } : undefined);
 
 async function entry(
   command: string,
@@ -99,9 +99,9 @@ export const nativeFiles = {
     void call<void>("edge_swipe", { on }).catch(() => {}),
   /** Android: Back (Tauri's back-button event) answered by `then`. */
   onBack: (then: () => void): void => void onBackButtonPress(then),
-  /** Android: Textus to the background, as Back does with nothing open. */
+  /** Android: Folio to the background, as Back does with nothing open. */
   toBackground: (): void => void call<void>("to_background").catch(() => {}),
-  /** What the app last told the page (window.__textusNative), asked for
+  /** What the app last told the page (window.__folioNative), asked for
    *  again. */
   viewState: () => call<NativeViewport>("view_state"),
   /** A file named `name` in the app's temporary folder, to share from. */
@@ -227,7 +227,7 @@ export async function restoreFolderAccess(): Promise<void> {
   );
 }
 
-/** The app's Documents folder ("On My iPhone > Textus"); null until it
+/** The app's Documents folder ("On My iPhone > Folio"); null until it
  *  resolves, and always on desktop. */
 export function useIOSDocumentsFolder(): string | null {
   const [dir, setDir] = useState<string | null>(null);

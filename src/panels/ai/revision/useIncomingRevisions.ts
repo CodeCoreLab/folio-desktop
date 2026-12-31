@@ -14,7 +14,7 @@ import {
 import type { ProposalToPlace, SelectionTarget } from "./pending-place";
 
 /**
- * Changes Textus AI kept as revisions for this file while it wasn't open
+ * Changes Folio AI kept as revisions for this file while it wasn't open
  * (file-revisions.ts), placed as revisions in its text once its editor is
  * ready, and again as more come. A file that reads otherwise than the
  * change found it gets none of them: the change is marked a conflict and

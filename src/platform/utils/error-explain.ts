@@ -7,7 +7,7 @@ const ERRORS = ERRORS_JSON as Record<string, { text: string | null }>;
 /**
  * A system's failures recognized in an error's text, said in the user's
  * language; the system's message (which Windows writes in its own
- * language, the others in English) stays below. Textus' own errors come
+ * language, the others in English) stays below. Folio' own errors come
  * with a code (i18n/errors.json).
  */
 const KINDS: { text: TextKey; pattern: RegExp }[] = [
@@ -56,7 +56,7 @@ export const isNotFoundError = (err: unknown) =>
 export function explainError(err: unknown, t: Strings): string {
   // An AI error's kind is said by its own surfaces (ai/error-messages.ts).
   const [raw] = splitAiMark(errorText(err));
-  // Textus' own, by its code: said in full in the user's language, or left
+  // Folio' own, by its code: said in full in the user's language, or left
   // to the caller's heading.
   const code = errorCode(raw);
   if (code) {

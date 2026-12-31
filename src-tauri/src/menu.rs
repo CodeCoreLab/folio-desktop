@@ -43,9 +43,9 @@ const INSERT_BLOCK_PREFIX: &str = "insert-block:";
 const TOGGLE_MARK_PREFIX: &str = "toggle-mark:";
 /// Help menu ids carry the bundled doc they open: "help-doc:<doc>".
 const HELP_DOC_PREFIX: &str = "help-doc:";
-/// Textus AI's master switch, flipped by the focused window, which owns the
+/// Folio AI's master switch, flipped by the focused window, which owns the
 /// setting. In no menu of the bar; the iPhone's app-drawn menu runs it.
-const TOGGLE_TEXTUS_AI_ID: &str = "toggle-textus-ai";
+const TOGGLE_FOLIO_AI_ID: &str = "toggle-folio-ai";
 
 /// Emit a menu event only to the window it is for. `emit_to`, not `emit` on
 /// a window handle: that one looks scoped but broadcasts to every window.
@@ -325,8 +325,8 @@ pub(crate) fn dispatch(app_handle: &tauri::AppHandle, id: &str, origin: Origin) 
             *crate::PENDING_SHOW_HELP.lock().unwrap() = Some(doc.to_string());
             let _ = crate::editor_windows::open_new_window(app_handle);
         }
-    } else if id == TOGGLE_TEXTUS_AI_ID {
-        emit_to_target(app_handle, origin, "menu-toggle-textus-ai");
+    } else if id == TOGGLE_FOLIO_AI_ID {
+        emit_to_target(app_handle, origin, "menu-toggle-folio-ai");
     } else if let Some(item) = table::find_item(id).or_else(|| table::find_own(id)) {
         let id = item
             .id

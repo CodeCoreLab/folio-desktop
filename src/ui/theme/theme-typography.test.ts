@@ -67,7 +67,7 @@ describe("typographyCss", () => {
     expect(css).toContain("font-family: var(--doc-font);");
   });
 
-  it("sets the variables Textus reads and the rules a Typora theme needs", () => {
+  it("sets the variables Folio reads and the rules a Typora theme needs", () => {
     const css = typographyCss(ALL, STACKS);
     expect(css).toContain(
       '--doc-mono-font: "JetBrains Mono", Menlo, monospace;',

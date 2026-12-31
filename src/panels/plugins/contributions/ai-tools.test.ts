@@ -8,7 +8,7 @@ vi.mock("../store/plugin-records", async (importOriginal) => {
       allOn: true,
       records: [
         {
-          id: "catvinci.tasks",
+          id: "codecorelab.tasks",
           status: "on",
           granted: ["ai.tools"],
           manifest: {
@@ -46,7 +46,7 @@ describe("plugin AI tools", () => {
   it("offers only a granted plugin's tools, with the translated description, not its key", () => {
     expect(offered()).toEqual([
       expect.objectContaining({
-        plugin: "catvinci.tasks",
+        plugin: "codecorelab.tasks",
         name: "list_tasks",
         description: "List the tasks in the open folder.",
       }),
@@ -117,12 +117,12 @@ describe("the app's own folder tools", () => {
       await import("../workspace/metadata-cache");
     await appTool("list_tags", { __root: "/ai" });
     expect(vi.mocked(refreshMetadataIndex)).toHaveBeenLastCalledWith(
-      "textus",
+      "folio",
       "/ai",
     );
     await appTool("list_tags", {});
     expect(vi.mocked(refreshMetadataIndex)).toHaveBeenLastCalledWith(
-      "textus",
+      "folio",
       "/v",
     );
   });

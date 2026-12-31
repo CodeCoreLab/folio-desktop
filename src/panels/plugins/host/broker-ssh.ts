@@ -22,7 +22,7 @@ const sessionOf = (value: unknown): number => {
   return value;
 };
 
-/** `textus.ssh`: a folder on a server through the user's own ssh; each host
+/** `folio.ssh`: a folder on a server through the user's own ssh; each host
  *  asked of the user once per plugin. */
 export function sshHandlers(p: PluginScope) {
   const desktop = () => {

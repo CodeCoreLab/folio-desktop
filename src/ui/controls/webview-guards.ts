@@ -13,7 +13,7 @@ function guardMiddlePaste(): void {
 }
 
 /**
- * Turns off the engine's own right-click menu (text fields take Textus's own,
+ * Turns off the engine's own right-click menu (text fields take Folio's own,
  * text-field-menu.tsx) in release builds, and in every build its
  * middle-click paste outside text. Its reload and print keys are the key
  * router's (utils/keys/key-router.ts).

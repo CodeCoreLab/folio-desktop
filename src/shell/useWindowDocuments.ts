@@ -207,7 +207,7 @@ function useSaving({ shell, settings, t }: Input, folder: string | null) {
   const { tabs, activeTabId } = tabState;
   const aiTitleFor = useDraftTitles(
     tabs,
-    settings.textusAi && settings.autoSuggestFilename
+    settings.folioAi && settings.autoSuggestFilename
       ? writingProviderOf(settings)
       : null,
     settings.writingModels[writingProviderOf(settings)] || null,

@@ -12,11 +12,11 @@ const ipc = {
   installFromCatalog: vi.fn(() => Promise.resolve()),
 };
 vi.mock("../../../platform/ipc", () => ({ plugins: ipc }));
-let textusAi = true;
+let folioAi = true;
 vi.mock("../../../platform/capabilities", async (actual) => ({
   ...(await actual<typeof import("../../../platform/capabilities")>()),
-  get hasTextusAi() {
-    return textusAi;
+  get hasFolioAi() {
+    return folioAi;
   },
 }));
 vi.mock("../manager", () => ({
@@ -56,7 +56,7 @@ const NEWER = `${major}.${minor + 1}.0`;
 const entry = (id: string, version: string, engine: string) => ({
   id,
   // What the backend reads off the range (catalog/fitting.rs).
-  needsTextus: engine === `>=${NEWER}` ? NEWER : null,
+  needsFolio: engine === `>=${NEWER}` ? NEWER : null,
   version,
   official: true,
   size: 1,
@@ -71,45 +71,45 @@ function fields(m: { id: string; version: string; engine: string }) {
     id: m.id,
     name: m.id,
     version: m.version,
-    publisher: "catvinci",
-    engines: { textus: m.engine },
+    publisher: "codecorelab",
+    engines: { folio: m.engine },
   };
 }
 
-describe("catalog versions this Textus can run", () => {
+describe("catalog versions this Folio can run", () => {
   beforeEach(async () => {
     installed.clear();
-    installed.set("catvinci.old", "0.1.0");
-    installed.set("catvinci.ok", "0.1.0");
+    installed.set("codecorelab.old", "0.1.0");
+    installed.set("codecorelab.ok", "0.1.0");
     ipc.installFromCatalog.mockClear();
     ipc.catalog.mockResolvedValue([
-      entry("catvinci.old", "0.2.0", `>=${NEWER}`),
-      entry("catvinci.ok", "0.2.0", `>=${APP_VERSION}`),
-      entry("catvinci.new", "1.0.0", `>=${NEWER}`),
+      entry("codecorelab.old", "0.2.0", `>=${NEWER}`),
+      entry("codecorelab.ok", "0.2.0", `>=${APP_VERSION}`),
+      entry("codecorelab.new", "1.0.0", `>=${NEWER}`),
     ]);
     await loadCatalog(true);
   });
 
   it("offers an update only when the new version runs here", () => {
-    expect(updateFor("catvinci.ok")).toBe("0.2.0");
-    expect(updateFor("catvinci.old")).toBeNull();
+    expect(updateFor("codecorelab.ok")).toBe("0.2.0");
+    expect(updateFor("codecorelab.old")).toBeNull();
   });
 
   it("never offers the catalog's build over a developer's loaded folder", () => {
-    dev.add("catvinci.ok");
-    expect(updateFor("catvinci.ok")).toBeNull();
-    dev.delete("catvinci.ok");
+    dev.add("codecorelab.ok");
+    expect(updateFor("codecorelab.ok")).toBeNull();
+    dev.delete("codecorelab.ok");
   });
 
-  it("names the Textus a plugin needs, and refuses to install it", async () => {
-    await expect(installFromCatalog("catvinci.new")).rejects.toThrow(NEWER);
+  it("names the Folio a plugin needs, and refuses to install it", async () => {
+    await expect(installFromCatalog("codecorelab.new")).rejects.toThrow(NEWER);
     expect(ipc.installFromCatalog).not.toHaveBeenCalled();
-    await installFromCatalog("catvinci.ok");
-    expect(ipc.installFromCatalog).toHaveBeenCalledWith("catvinci.ok");
+    await installFromCatalog("codecorelab.ok");
+    expect(ipc.installFromCatalog).toHaveBeenCalledWith("codecorelab.ok");
   });
 });
 
-describe("the catalog without Textus AI (iOS)", () => {
+describe("the catalog without Folio AI (iOS)", () => {
   const tools = {
     aiTools: [
       {
@@ -125,22 +125,22 @@ describe("the catalog without Textus AI (iOS)", () => {
     return { ...e, manifest: manifestAsRead({ ...read, ...extra }) };
   };
 
-  it("leaves out a plugin that says it needs Textus AI", async () => {
+  it("leaves out a plugin that says it needs Folio AI", async () => {
     ipc.catalog.mockResolvedValue([
-      withManifest("catvinci.keenable", {
-        needsTextusAi: true,
+      withManifest("codecorelab.keenable", {
+        needsFolioAi: true,
         contributes: tools,
       }),
-      withManifest("catvinci.heading-numbers", { contributes: tools }),
+      withManifest("codecorelab.heading-numbers", { contributes: tools }),
     ]);
-    textusAi = false;
+    folioAi = false;
     await loadCatalog(true);
     const shown = (s = catalogSnapshot()) =>
       s.status === "ready" ? s.items.map((i) => i.id) : [];
-    expect(shown()).toEqual(["catvinci.heading-numbers"]);
-    textusAi = true;
+    expect(shown()).toEqual(["codecorelab.heading-numbers"]);
+    folioAi = true;
     await loadCatalog(true);
-    expect(shown()).toEqual(["catvinci.keenable", "catvinci.heading-numbers"]);
+    expect(shown()).toEqual(["codecorelab.keenable", "codecorelab.heading-numbers"]);
   });
 });
 
@@ -155,35 +155,35 @@ describe("the catalog list", () => {
       id,
       installs,
       updated,
-      manifest: { name: id, description, author: "CatVinci Studio" },
+      manifest: { name: id, description, author: "CodeCoreLab" },
     });
   const list = [
-    item("catvinci.kanban", "Boards of cards", 50, "2026-11-01"),
-    item("catvinci.graph", "A graph view of your notes", 90, "2026-10-01"),
-    item("catvinci.abc", "Music notation", 10, "2026-11-05"),
+    item("codecorelab.kanban", "Boards of cards", 50, "2026-11-01"),
+    item("codecorelab.graph", "A graph view of your notes", 90, "2026-10-01"),
+    item("codecorelab.abc", "Music notation", 10, "2026-11-05"),
   ];
   const ids = (l: typeof list) => l.map((i) => i.id);
 
   it("finds a plugin when every word is in its name, description or maker", () => {
-    expect(ids(searchCatalog(list, "kanban"))).toEqual(["catvinci.kanban"]);
-    expect(ids(searchCatalog(list, "catvinci graph view"))).toEqual([
-      "catvinci.graph",
+    expect(ids(searchCatalog(list, "kanban"))).toEqual(["codecorelab.kanban"]);
+    expect(ids(searchCatalog(list, "codecorelab graph view"))).toEqual([
+      "codecorelab.graph",
     ]);
-    expect(searchCatalog(list, "CatVinci Studio")).toHaveLength(3);
+    expect(searchCatalog(list, "CodeCoreLab")).toHaveLength(3);
     expect(searchCatalog(list, "no such plugin")).toHaveLength(0);
   });
 
   it("sorts the most installed first, the latest first, or by name", () => {
     expect(ids(sortCatalog(list, "popular"))).toEqual([
-      "catvinci.graph",
-      "catvinci.kanban",
-      "catvinci.abc",
+      "codecorelab.graph",
+      "codecorelab.kanban",
+      "codecorelab.abc",
     ]);
-    expect(ids(sortCatalog(list, "newest"))[0]).toBe("catvinci.abc");
+    expect(ids(sortCatalog(list, "newest"))[0]).toBe("codecorelab.abc");
     expect(ids(sortCatalog(list, "name"))).toEqual([
-      "catvinci.abc",
-      "catvinci.graph",
-      "catvinci.kanban",
+      "codecorelab.abc",
+      "codecorelab.graph",
+      "codecorelab.kanban",
     ]);
   });
 });

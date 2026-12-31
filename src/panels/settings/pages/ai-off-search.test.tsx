@@ -9,7 +9,7 @@ import { pageProps } from "./types";
 
 vi.mock("../../../platform/capabilities", async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  hasTextusAi: true,
+  hasFolioAi: true,
   isMobileApp: false,
   canPickFolder: true,
   canRevealInFileManager: true,
@@ -19,7 +19,7 @@ vi.mock("../../../platform/prefs/SettingsContext", async (importOriginal) => ({
   useSettings: () => ({ settings: { language: "en" }, t: en }),
 }));
 vi.mock("../../../ui/registry/inline-sources", () => ({
-  TEXTUS_SOURCE: "textus",
+  FOLIO_SOURCE: "folio",
   useInlineSources: () => [],
 }));
 vi.mock("../sections/search-service", () => ({
@@ -38,7 +38,7 @@ vi.mock("../sections/skills", () => ({
 
 afterEach(cleanup);
 
-it("with Textus AI off a Textus AI page still draws its rows, dimmed, and the search reads them", () => {
+it("with Folio AI off a Folio AI page still draws its rows, dimmed, and the search reads them", () => {
   const page = settingsPage("chat")!;
   const Page = pageComponent(page);
   render(
@@ -46,11 +46,11 @@ it("with Textus AI off a Textus AI page still draws its rows, dimmed, and the se
       {...pageProps({
         t: en,
         settings: {
-          textusAi: false,
+          folioAi: false,
           enableAskAi: true,
           enableCompletion: true,
           enableGrammarCheck: true,
-          completionSource: "textus",
+          completionSource: "folio",
           completionTone: "auto",
           grammarStrictness: "standard",
           aiChangeMode: "revision",
@@ -66,7 +66,7 @@ it("with Textus AI off a Textus AI page still draws its rows, dimmed, and the se
   const fence =
     document.querySelector<HTMLFieldSetElement>(".settings-ai-off")!;
   expect(fence.disabled).toBe(true);
-  expect(document.body.textContent).toContain(en.textusAiOffPage);
+  expect(document.body.textContent).toContain(en.folioAiOffPage);
   const entries = harvestPage(document.body, "chat");
   expect(
     matchEntries(entries, en.aiCompletionLabel).map((m) => m.entry.group),

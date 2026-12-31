@@ -146,7 +146,7 @@ export function applyImportedTheme(
     // The built-in theme stands down only now, with this one in: in the
     // wait the page keeps the look it had.
     root.removeAttribute("data-content-theme");
-    // Turns Textus's own content ornaments off: an imported theme should
+    // Turns Folio's own content ornaments off: an imported theme should
     // look the way it does in Typora.
     root.setAttribute("data-user-theme", "");
     columnContainerFor("theme", adapted);

@@ -87,7 +87,7 @@ export async function reloadPlugin(id: string): Promise<void> {
   await loadPlugins(true);
 }
 
-/** A package or folder at `source`, or files Textus AI wrote, installed. */
+/** A package or folder at `source`, or files Folio AI wrote, installed. */
 export async function installPlugin(
   source: string | PluginFile[],
 ): Promise<string> {

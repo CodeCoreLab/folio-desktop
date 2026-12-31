@@ -12,7 +12,7 @@ fn folder() -> (tempfile::TempDir, String) {
     let dir = tempfile::tempdir().unwrap();
     std::fs::write(dir.path().join("a.md"), "One two three.\n").unwrap();
     std::fs::write(dir.path().join("open.md"), "Open.\n").unwrap();
-    std::fs::create_dir(dir.path().join(".textus")).unwrap();
+    std::fs::create_dir(dir.path().join(".folio")).unwrap();
     let conversation = format!("test-{}", change_id());
     (dir, conversation)
 }
@@ -61,7 +61,7 @@ fn changes_land_on_disk_inside_the_folder_and_undo_together() {
     for (args, why) in [
         (json!({"path": "open.md", "content": "x"}), "propose_edit"),
         (
-            json!({"path": ".textus/agent.md", "content": "x"}),
+            json!({"path": ".folio/agent.md", "content": "x"}),
             "start with",
         ),
         (json!({"path": "../out.md", "content": "x"}), "without `..`"),

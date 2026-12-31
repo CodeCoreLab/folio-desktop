@@ -209,7 +209,7 @@ pub fn request_user_text(context: &str, message: &str) -> String {
 }
 
 /// The current user message on the tool path: the preamble (the mode, what
-/// Textus AI remembers), the request context, then what the user wrote.
+/// Folio AI remembers), the request context, then what the user wrote.
 pub fn request_message(
     workspace: &AgentWorkspace,
     mode: AgentMode,

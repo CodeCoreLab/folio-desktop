@@ -1,6 +1,6 @@
 /**
  * What an external agent offers to set: its ACP config options (its mode,
- * model, effort), read into one shape. Textus starts an agent in the mode
+ * model, effort), read into one shape. Folio starts an agent in the mode
  * that asks before each change unless the user chose another: the agent's
  * own settings may start it at "accept everything" (Claude Code's
  * bypassPermissions).

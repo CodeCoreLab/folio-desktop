@@ -33,7 +33,7 @@ function callWithSignal(method, params, signal) {
   );
 }
 
-textus.metadata = {
+folio.metadata = {
   get: function (path) {
     return call("metadata.get", { path: String(path) });
   },
@@ -86,7 +86,7 @@ textus.metadata = {
   onDidChange: on("metadata"),
 };
 
-textus.git = {
+folio.git = {
   status: function () {
     return call("git.status");
   },
@@ -116,7 +116,7 @@ textus.git = {
   },
 };
 
-textus.net = {
+folio.net = {
   fetch: function (url, init) {
     init = init || {};
     var sent = callWithSignal(
@@ -148,7 +148,7 @@ textus.net = {
   },
 };
 
-textus.settings = {
+folio.settings = {
   get: function (key) {
     return call("settings.get", { key: String(key) });
   },
@@ -161,7 +161,7 @@ textus.settings = {
 // The notes in a document's margin, the writer's and plugins' (comments
 // and files.read, 1.8 preview): `add` puts one on the first place the words
 // are, `resolve` takes one away.
-textus.comments = {
+folio.comments = {
   list: function (path) {
     return call("comments.list", { path: String(path) });
   },
@@ -179,8 +179,8 @@ textus.comments = {
   onDidChange: on("comments"),
 };
 
-textus.ai = {
-  // Runs one of the manifest's contributes.aiTools when Textus AI
+folio.ai = {
+  // Runs one of the manifest's contributes.aiTools when Folio AI
   // calls it (ai.tools): `run(args)` answers with text for the model.
   registerTool: function (name, run) {
     aiTools.set(String(name), run);
@@ -188,7 +188,7 @@ textus.ai = {
       aiTools.delete(String(name));
     });
   },
-  // What Textus AI is doing and with which model, never what it says.
+  // What Folio AI is doing and with which model, never what it says.
   state: function () {
     return call("ai.state");
   },
@@ -198,7 +198,7 @@ textus.ai = {
   // monthly allowance of tokens.
   // Grey text after the caret when typing pauses (editor.read, 1.8):
   // `provide({ before, after, path })` answers the words to offer, or
-  // null. The user picks one source at a time in Settings › Textus AI.
+  // null. The user picks one source at a time in Settings › Folio AI.
   registerInlineCompletion: function (id, source) {
     id = String(id);
     inlineCompletions.set(id, source);
@@ -248,7 +248,7 @@ textus.ai = {
   },
 };
 
-textus.plugins = {
+folio.plugins = {
   get: function (id) {
     var other = String(id);
     return call("plugins.exports", { id: other }).then(function (names) {
@@ -268,9 +268,9 @@ textus.plugins = {
   },
 };
 
-textus.export = {
+folio.export = {
   // A format in File › Export (1.8): `export({ markdown, html, path })`
-  // answers the file's contents, text or bytes; Textus asks where and
+  // answers the file's contents, text or bytes; Folio asks where and
   // writes it.
   registerFormat: function (id, format) {
     id = String(id);
@@ -301,7 +301,7 @@ textus.export = {
   },
 };
 
-textus.uri = {
+folio.uri = {
   registerHandler: function (handler) {
     uriHandlers.push(handler);
     return disposable(function () {
@@ -310,8 +310,8 @@ textus.uri = {
   },
 };
 
-// Jobs Rust keeps and fires on time, with Textus's windows open or not.
-textus.schedule = {
+// Jobs Rust keeps and fires on time, with Folio's windows open or not.
+folio.schedule = {
   set: function (id, job) {
     return call("schedule.set", { id: String(id), job: plain(job) });
   },
@@ -323,7 +323,7 @@ textus.schedule = {
   },
 };
 
-textus.notify = {
+folio.notify = {
   show: function (notification) {
     return call("notify.show", plain(notification));
   },
@@ -331,7 +331,7 @@ textus.notify = {
 
 // Text as the app reads it: the status bar's count, a note's front
 // matter apart from its body, names in the file tree's order.
-textus.text = {
+folio.text = {
   count: function (markdown) {
     return call("text.count", { markdown: String(markdown) });
   },
@@ -354,7 +354,7 @@ textus.text = {
 
 // A document's past versions kept elsewhere (Git, a sync service): a
 // plugin offers its source, another (Version History) lists and reads them.
-textus.history = {
+folio.history = {
   registerSource: function (id, source) {
     id = String(id);
     historySources.set(id, source);
@@ -385,10 +385,10 @@ textus.history = {
   },
 };
 
-// Paths as Textus writes them: "/" between parts on every system (a "\\"
+// Paths as Folio writes them: "/" between parts on every system (a "\\"
 // is read as one), no permission, nothing leaves the frame. A provider's
 // path is a whole address: its "scheme://host/" stays its root.
-textus.path = (function () {
+folio.path = (function () {
   var ROOT = /^([A-Za-z][A-Za-z0-9+.-]+:\/\/[^/]*\/?|\/|[A-Za-z]:\/)/;
   var parts = function (path) {
     return String(path).replace(/\\/g, "/").split("/");
@@ -450,7 +450,7 @@ textus.path = (function () {
   };
 })();
 
-textus.appearance = {
+folio.appearance = {
   supportsFrameTexture: true,
   // Layered over the theme until disposed or the plugin stops.
   setColors: function (colors, options) {
@@ -470,7 +470,7 @@ textus.appearance = {
   onDidChange: on("appearance"),
 };
 
-textus.app = {
+folio.app = {
   // Kept up to date from the first time it is read.
   get state() {
     if (!listeners.has("appState")) on("appState")(function () {});

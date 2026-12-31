@@ -52,7 +52,7 @@ const CSS = {
 const THEME = { id: "t", name: "T", hasDark: true };
 const root = document.documentElement;
 const themeCss = () =>
-  document.getElementById("textus-custom-theme")?.textContent ?? "";
+  document.getElementById("folio-custom-theme")?.textContent ?? "";
 
 const setter: { current?: (patch: Partial<Settings>) => void } = {};
 function Probe() {
@@ -94,7 +94,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
-  document.getElementById("textus-custom-theme")?.remove();
+  document.getElementById("folio-custom-theme")?.remove();
   for (const name of ["data-theme", "data-content-theme", "data-user-theme"])
     root.removeAttribute(name);
 });

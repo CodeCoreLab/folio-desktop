@@ -47,7 +47,7 @@ pub async fn library_use(
     ::ai::project::library_use(doc_path, workspace_root, document).await
 }
 
-/// Creates `.textus/<rel>` with `template` unless it already exists, and
+/// Creates `.folio/<rel>` with `template` unless it already exists, and
 /// returns its absolute path.
 #[tauri::command]
 #[cfg_attr(test, specta::specta)]
@@ -60,7 +60,7 @@ pub async fn ensure_project_file(
     ::ai::project::ensure_project_file(doc_path, workspace_root, rel, template).await
 }
 
-/// "Learn my style": analyses the picked samples and writes `.textus/style.md`
+/// "Learn my style": analyses the picked samples and writes `.folio/style.md`
 /// (keeping the previous one as style.previous.md). Returns its path, which the
 /// frontend opens for review.
 #[tauri::command]

@@ -7,18 +7,18 @@ import type { Plural } from "../plural";
  */
 const en = {
   agentPanelTitle: AI_NAME,
-  textusAiMenuHint: "Right-click to pause or turn off",
-  textusAiClosePanel: "Close the panel",
-  textusAiPause: "Pause for an hour",
-  textusAiTurnOff: `Turn off ${AI_NAME}`,
-  textusAiPausedTooltip: `${AI_NAME} is paused until {time} · Click to turn on`,
-  textusAiOffTooltip: `${AI_NAME} is off · Click to turn on`,
-  textusAiOff: `${AI_NAME} is off`,
-  textusAiTurnOn: `Turn on ${AI_NAME}`,
-  announceTextusAiOn: `${AI_NAME} is on.`,
-  announceTextusAiOff: `${AI_NAME} is off.`,
-  shortcutToggleTextusAi: `Turn ${AI_NAME} on or off`,
-  menuTextusAi: AI_NAME,
+  folioAiMenuHint: "Right-click to pause or turn off",
+  folioAiClosePanel: "Close the panel",
+  folioAiPause: "Pause for an hour",
+  folioAiTurnOff: `Turn off ${AI_NAME}`,
+  folioAiPausedTooltip: `${AI_NAME} is paused until {time} · Click to turn on`,
+  folioAiOffTooltip: `${AI_NAME} is off · Click to turn on`,
+  folioAiOff: `${AI_NAME} is off`,
+  folioAiTurnOn: `Turn on ${AI_NAME}`,
+  announceFolioAiOn: `${AI_NAME} is on.`,
+  announceFolioAiOff: `${AI_NAME} is off.`,
+  shortcutToggleFolioAi: `Turn ${AI_NAME} on or off`,
+  menuFolioAi: AI_NAME,
   agentPanelPopOut: "Open in a separate window",
   agentPanelResize: "Resize the AI panel",
   sidebarResize: "Resize the sidebar",
@@ -83,7 +83,7 @@ Worth writing here, for example:
   Terms        Write "e-mail", never "email".
   Background   I write long-form science journalism for a general audience.
 
-Instructions for one folder only go in that folder's .textus/agent.md
+Instructions for one folder only go in that folder's .folio/agent.md
 (the AI panel's folder menu › Edit the folder's writing instructions).
 Both are sent; where they disagree, the folder's win.
 
@@ -204,7 +204,7 @@ type /name in a conversation to use one.
   reviewNoteAskPrefix: "About your note “{comment}”: ",
   agentTabProject: "Memory",
   memoryBack: "Back to the chat",
-  memorySetup: "Help Textus AI write like you",
+  memorySetup: "Help Folio AI write like you",
   memoryStyle: "Writing style",
   memoryLibrary: "Library",
   memoryInstructions: "Writing instructions",
@@ -328,8 +328,8 @@ type /name in a conversation to use one.
   imagesPerRequestLabel: "Pictures per request",
   imagesPerRequestOption: "{n} per request",
   imagesPerRequestHelp:
-    "The most pictures Textus AI makes for one request. Each costs money with an API key, or uses your plan's allowance; tell it how many and it makes that many, up to this.",
-  changePictureWithAi: "Change this picture with Textus AI…",
+    "The most pictures Folio AI makes for one request. Each costs money with an API key, or uses your plan's allowance; tell it how many and it makes that many, up to this.",
+  changePictureWithAi: "Change this picture with Folio AI…",
   oldPictureTrashQuestion:
     "The new picture is in. Move the old one, “{name}”, to the Trash?",
   oldPictureKeep: "Keep it",
@@ -348,11 +348,11 @@ type /name in a conversation to use one.
   zoomTogetherLabel: "Zoom all documents together",
   zoomTogetherHint:
     "On, a zoom sets every document's size at once; off, each tab keeps its own. Settings, plugin pages and the AI aren't zoomed.",
-  aiChangeModeLabel: "How Textus AI revises files",
+  aiChangeModeLabel: "How Folio AI revises files",
   aiChangeModeRevision: "As revisions to review",
   aiChangeModeDirect: "Written straight in",
   aiChangeModeHint:
-    "Revisions: every change - in the open document or another file of the folder - waits in that file for you to accept or reject, and a file Textus AI makes waits to be kept. Written straight in: changes land at once and stay marked, each reply undoable. Research writes its paper straight into the document either way.",
+    "Revisions: every change - in the open document or another file of the folder - waits in that file for you to accept or reject, and a file Folio AI makes waits to be kept. Written straight in: changes land at once and stay marked, each reply undoable. Research writes its paper straight into the document either way.",
   aiPendingCount: { one: "{n} to review", other: "{n} to review" },
   aiCreatedPending: "New, keep?",
   aiFileConflict: "Changed since - its revision wasn't placed",
@@ -375,7 +375,7 @@ type /name in a conversation to use one.
     "It draws on the page itself, which a plugin can't: nothing it draws will show.",
   chatPluginCheckPermission: "It uses {permission} without asking for it.",
   chatPluginCheckWhen:
-    "A menu item's condition reads {key}, which Textus doesn't set: the item never shows.",
+    "A menu item's condition reads {key}, which Folio doesn't set: the item never shows.",
   chatPluginCheckUnregistered: "It declares {id} but never sets it up.",
   chatPluginRunError: "It stopped with: {error}",
   chatPluginFix: "Fix with AI",
@@ -389,7 +389,7 @@ type /name in a conversation to use one.
   skillWarnCreateMode:
     "In Create mode it could write or change skills itself. Keep it there only if you trust every line.",
   skillWarnPromptInjection:
-    'Its instructions read like they try to override Textus AI\'s own ("ignore previous instructions"). Read it before you save it.',
+    'Its instructions read like they try to override Folio AI\'s own ("ignore previous instructions"). Read it before you save it.',
   skillWarnHiddenText:
     "It holds invisible characters, which can hide instructions. Read it before you save it.",
   chatShowCode: "Show the code",
@@ -643,7 +643,7 @@ type /name in a conversation to use one.
       "{n} items are on a drive with no Trash. Delete them for good? This can’t be undone.",
   },
   errorPermission:
-    "Textus isn't allowed to open this file or folder. Check its permissions, or choose another location.",
+    "Folio isn't allowed to open this file or folder. Check its permissions, or choose another location.",
   errorNotFound:
     "The file or folder isn't there any more. It may have been moved, renamed or deleted.",
   errorDiskFull: "The disk is full. Free up some space, then try again.",
@@ -653,17 +653,17 @@ type /name in a conversation to use one.
   errorTimeout: "It took too long. Check your connection, then try again.",
   errorNetwork:
     "Couldn't connect. Check your internet connection or proxy settings.",
-  errorFileTooBig: "This file is too large to open in Textus.",
+  errorFileTooBig: "This file is too large to open in Folio.",
   errorNotInEncoding:
     "It now has characters its encoding, GBK, can't hold. Convert it to UTF-8 to save them.",
-  errorNotDocument: "Textus can't read this file as a document.",
+  errorNotDocument: "Folio can't read this file as a document.",
   errorBadName:
     "That name can't be used. A name can't be empty or contain / or \\.",
   errorMoveIntoItself: "A folder can't be moved into itself.",
   errorCopyIntoItself: "A folder can't be copied into itself.",
   errorPluginTooBig: "This plugin is too large to install.",
   errorCatalogNewer:
-    "The plugin store needs a newer Textus. Update Textus to see it.",
+    "The plugin store needs a newer Folio. Update Folio to see it.",
   errorImageTooBig: "The picture is empty or larger than 25 MB.",
   errorNoFolder: "Open a folder first.",
   errorFarPictures:
@@ -680,14 +680,14 @@ type /name in a conversation to use one.
   errorTrashShownFolder:
     "The folder the tree shows can't be moved to the Trash.",
   errorNoTrash: "There is no Trash here to move files to.",
-  errorOutsideDocuments: "That is outside the Textus folder.",
-  errorPluginBadPackage: "This isn't a plugin package Textus can install.",
+  errorOutsideDocuments: "That is outside the Folio folder.",
+  errorPluginBadPackage: "This isn't a plugin package Folio can install.",
   errorPictureTooLarge: "That picture is too large to send, even made smaller.",
-  errorPictureUnreadable: "Textus couldn't read that picture.",
+  errorPictureUnreadable: "Folio couldn't read that picture.",
   errorPictureFormat:
-    "Textus can't read HEIC or AVIF pictures here yet. Save it as JPEG or PNG and attach that.",
+    "Folio can't read HEIC or AVIF pictures here yet. Save it as JPEG or PNG and attach that.",
   errorArchiveTooLarge: "That archive is too large to unpack.",
-  errorSecretsFile: "This file holds Textus's keys, so it isn't opened here.",
+  errorSecretsFile: "This file holds Folio's keys, so it isn't opened here.",
   errorHttpsOnly: "Only an https:// page opens in a tab.",
   errorSkillTooLong: "That skill is too long to save.",
   errorNotSkill: "That isn't a skill file: it needs a name and instructions.",
@@ -790,11 +790,11 @@ type /name in a conversation to use one.
   navMarkdown: "Markdown",
   navAi: AI_NAME,
   navAbout: "About",
-  aboutMadeBy: "Made by CatVinci Studio",
+  aboutMadeBy: "Made by CodeCoreLab",
   aboutShare: "Share it",
   aboutStar: "Star on GitHub",
   aboutShareText:
-    "I'm using Textus: a free, open-source Integrated Writing Environment for professional Markdown writing on every platform. Give it a try! https://textus.md",
+    "I'm using Folio: a free, open-source Integrated Writing Environment for professional Markdown writing on every platform. Give it a try! https://textus.md",
   aboutQq: "QQ group",
   aboutLicenses: "Open-source licenses",
   navShortcuts: "Shortcuts",
@@ -813,7 +813,7 @@ type /name in a conversation to use one.
   updateChannelBeta: "Beta",
   backToStableLabel: "Go back to the stable version",
   backToStableConfirm:
-    "Install Textus {version}, the stable version? It's older than the beta you have ({beta}). Your documents aren't touched; what only the beta has - its plugins, for one - may not come along.",
+    "Install Folio {version}, the stable version? It's older than the beta you have ({beta}). Your documents aren't touched; what only the beta has - its plugins, for one - may not come along.",
   backToStableInstall: "Install {version}",
   backToStableNone: "There's no stable version to go back to right now.",
   aiCompletionLabel: "AI completion",
@@ -868,7 +868,7 @@ type /name in a conversation to use one.
   agentSkillsBuiltinTag: "Built-in",
   agentSkillsOpen: "Open",
   agentSkillsReset: "Reset",
-  madeByTextusAi: `Made with ${AI_NAME}`,
+  madeByFolioAi: `Made with ${AI_NAME}`,
   skillDelete: "Delete",
   skillDeleteAsk: "Delete “{name}”? Its files go to the Trash.",
   skillDeleteAskMobile: "Delete “{name}”?",
@@ -1014,7 +1014,7 @@ type /name in a conversation to use one.
   revisionsNotKept:
     "Changes waiting for your decision couldn't be kept on disk. Accept or reject them before closing the document, or they will be gone.",
   settingsNotSaved:
-    "Settings and window state can't be saved right now: what you change lasts until Textus closes.",
+    "Settings and window state can't be saved right now: what you change lasts until Folio closes.",
   agentNeedsFolder:
     "Open a folder or save the document first: the agent works in a folder.",
   agentStopped: "{agent} stopped.",
@@ -1035,7 +1035,7 @@ type /name in a conversation to use one.
   pictureRedraw: "Redraw…",
   pictureRedrawTitle: "Redraw the picture",
   pictureRedrawPrompt:
-    "What the picture shows - change it and Textus draws it again:",
+    "What the picture shows - change it and Folio draws it again:",
   pictureRedrawOk: "Redraw",
   agentThinking: "Thinking…",
   agentWritingEdit: "Writing the edit…",
@@ -1067,7 +1067,7 @@ type /name in a conversation to use one.
   chatHistorySearch: "Search chats",
   chatHistorySearchNone: "No chat has these words.",
   chatHistoryByYou: "You",
-  chatHistoryByAi: "Textus AI",
+  chatHistoryByAi: "Folio AI",
   chatHistoryRestoreHint: "Reopen this chat with its document",
   chatHistoryDelete: "Delete chat",
   chatHistoryDeleteAsk: "Delete “{title}”? It can't be brought back.",
@@ -1088,7 +1088,7 @@ type /name in a conversation to use one.
   appErrorReload: "Reload",
   webViewTooOldTitle: "Android System WebView needs an update",
   webViewTooOldBody:
-    "Textus draws its window with Android System WebView, and this phone's is version {version}. Update Android System WebView (or Chrome) to version {needed} or later from Google Play or your phone's app store, then open Textus again.",
+    "Folio draws its window with Android System WebView, and this phone's is version {version}. Update Android System WebView (or Chrome) to version {needed} or later from Google Play or your phone's app store, then open Folio again.",
   copyAsPlainText: "Copy as Plain Text",
   copyAsPlainTextShort: "Plain Text",
   copyAsHtmlShort: "HTML",
@@ -1208,10 +1208,10 @@ type /name in a conversation to use one.
     "A .csl file for the bibliography. Without one, Pandoc uses Chicago author-date.",
   pandocArgsLabel: "Pandoc arguments",
   pandocArgsHelp:
-    "Added to Pandoc's command for this format, word by word and never through a shell. Quote a value that has spaces. Textus sets --from, --to and --output itself.",
+    "Added to Pandoc's command for this format, word by word and never through a shell. Quote a value that has spaces. Folio sets --from, --to and --output itself.",
   pandocArgsAll: "All formats",
   pandocArgsFormat: "Format",
-  pandocArgsOwned: "{arg} is set by Textus; take it out.",
+  pandocArgsOwned: "{arg} is set by Folio; take it out.",
   pandocErrorSettings:
     "Your Pandoc options are in Settings › {page} › {group}, and its Advanced arguments.",
   pdfLightColorsLabel: "Export PDFs in light colors",
@@ -1373,7 +1373,7 @@ type /name in a conversation to use one.
   reportKindQuestion: "A question",
   reportAreaLabel: "About",
   reportAreaEditor: "Writing and editing",
-  reportAreaAi: "Textus AI",
+  reportAreaAi: "Folio AI",
   reportAreaPlugins: "Plugins and themes",
   reportAreaPanes: "Tabs, panes and windows",
   reportAreaExport: "Export and printing",
@@ -1456,8 +1456,8 @@ type /name in a conversation to use one.
   updateDownloading: "Downloading update…",
   updateFailed: "Update failed:",
   updateViaPackageManager: `${APP_NAME} was installed by your package manager. Update it there.`,
-  updatePortable: `This is the portable ${APP_NAME}: download the new version from textus.md and unzip it over this folder.`,
-  cliCommandLabel: "Install Textus CLI",
+  updatePortable: `This is the portable ${APP_NAME}: download the new version from folio.md and unzip it over this folder.`,
+  cliCommandLabel: "Install Folio CLI",
   cliCommandInstalled: "Installed",
   cliCommandNotInstalled: "Not installed",
   cliCommandInstallButton: "Install",
@@ -1551,9 +1551,9 @@ type /name in a conversation to use one.
   settingsFileImportConfirm:
     "Replace your settings with the ones in this file? API keys and MCP tokens on this computer are kept.",
   settingsFileImportReplace: "Replace",
-  settingsFileNotSettings: "This file isn’t Textus settings.",
+  settingsFileNotSettings: "This file isn’t Folio settings.",
   settingsFileWithAi:
-    "Export your AI records too - every chat and memory? The file then holds what you wrote to Textus AI.",
+    "Export your AI records too - every chat and memory? The file then holds what you wrote to Folio AI.",
   settingsFileWithAiYes: "Include AI records",
   settingsFileSettingsOnly: "Settings only",
   settingsFileImportAi:
@@ -1592,9 +1592,9 @@ type /name in a conversation to use one.
   tutorialEditorList: "A list: `- milk`",
   tutorialEditorNumbered: "Numbered: `1. first`",
   tutorialEditorTask: "A to-do: `- [ ] call back`",
-  tutorialAiTitle: "Textus AI",
-  tutorialAiBody: "Click the sparkles at the top right to open Textus AI.",
-  tutorialAiBodyPhone: "Tap the sparkles at the top right to open Textus AI.",
+  tutorialAiTitle: "Folio AI",
+  tutorialAiBody: "Click the sparkles at the top right to open Folio AI.",
+  tutorialAiBodyPhone: "Tap the sparkles at the top right to open Folio AI.",
   tutorialSignInTitle: "Sign in to an AI",
   tutorialSignInBody:
     "Click Sign in and use an account or an API key; the tour goes on once you're in.",
@@ -1620,12 +1620,12 @@ type /name in a conversation to use one.
   wordImportNotice:
     "Opened {name} as a new Markdown document. Some formatting may look different than in Word; the Word file itself is unchanged.",
   openFileFailed:
-    "Textus can't open {name}: it isn't a text document, and no plugin opens files like it.",
+    "Folio can't open {name}: it isn't a text document, and no plugin opens files like it.",
   openFileMuted:
-    "Textus can't open {name} by itself. You turned off the suggestion of the plugin that opens it. To show it again: {where}.",
+    "Folio can't open {name} by itself. You turned off the suggestion of the plugin that opens it. To show it again: {where}.",
   openFileMutedWhere: "the ⋯ menu of the Plugins panel",
   openFileGone:
-    "Textus can't open {name}: it isn't there any more. It may have been moved, renamed or deleted.",
+    "Folio can't open {name}: it isn't there any more. It may have been moved, renamed or deleted.",
   wordImportFailed: "{name} couldn't be opened.",
   wordSaveRefused:
     "A Markdown document can't be saved over a Word document. Choose a name ending in .md.",
@@ -1724,7 +1724,7 @@ type /name in a conversation to use one.
   privacyDraftRecoveryToggle: "Recover unsaved content after a crash",
   privacyKeepUnsavedToggle: "Keep unsaved changes when closing, without asking",
   privacyKeepUnsavedHelp:
-    "Closing a window with unsaved changes doesn't ask to save: the documents open again with their changes next time Textus starts. The files themselves stay as they were until you save.",
+    "Closing a window with unsaved changes doesn't ask to save: the documents open again with their changes next time Folio starts. The files themselves stay as they were until you save.",
   privacyDraftRecoveryClearHint:
     "Removes any snapshots currently on disk. This can't be undone.",
   privacyClearButton: "Clear",
@@ -1762,7 +1762,7 @@ type /name in a conversation to use one.
   menuBringAllToFront: "Bring All to Front",
   backgroundToggle: "Keep running in the background",
   backgroundTrayUnavailable: `This desktop has no tray: libayatana-appindicator isn’t installed. ${APP_NAME} still keeps running; open it again from your launcher.`,
-  trayOpenTextus: `Open ${APP_NAME}`,
+  trayOpenFolio: `Open ${APP_NAME}`,
   // Plugins.
   navExtensions: "Extensions",
   extensionsTabPlugins: "Plugins",
@@ -1821,14 +1821,14 @@ type /name in a conversation to use one.
   createMakePlugin: "Make your plugin",
   createMakeSkill: "Make your skill",
   createNew: "New",
-  createAiOff: "Turn on Textus AI to create.",
+  createAiOff: "Turn on Folio AI to create.",
   createExamples: "Try one",
   createExamplePluginTodo:
     "A to-do list in the sidebar that keeps my tasks even with no folder open",
   createExampleThemeAmber: "A warm amber theme, light by day and dark at night",
   createExampleSkillWeekly:
     "Turn my notes into a weekly report with done, next and blocked",
-  extensionsIntroPlugins: "New panels, file types and tools, added to Textus.",
+  extensionsIntroPlugins: "New panels, file types and tools, added to Folio.",
   extensionsIntroThemes: "How documents look, on top of the theme you pick.",
   extensionsIntroMcp: `Servers that give ${AI_NAME} more tools.`,
   extensionsThemesNone: "No themes added yet.",
@@ -1898,10 +1898,10 @@ type /name in a conversation to use one.
   providerStateOauth: "Signed in",
   providerStateKey: "Key saved",
   providerStateNone: "Not connected",
-  textusAiOffPage:
-    "Textus AI is off, so these settings are dimmed. Turn it on at the top of the Models page.",
-  textusAiSwitchHelp:
-    "Turns every Textus AI feature on or off: chat, writing help, pictures. The button in the window bar, the command palette and its shortcut do the same.",
+  folioAiOffPage:
+    "Folio AI is off, so these settings are dimmed. Turn it on at the top of the Models page.",
+  folioAiSwitchHelp:
+    "Turns every Folio AI feature on or off: chat, writing help, pictures. The button in the window bar, the command palette and its shortcut do the same.",
   researchGroup: "Research",
   providersGroup: "Providers",
   chooseFile: "Choose File…",
@@ -1922,7 +1922,7 @@ type /name in a conversation to use one.
   followChatProvider: "Same as chat",
   providerModelsGroup: "Models",
   allFilesAccessAsk:
-    "Android will now ask you to let Textus manage all files. With it, Textus opens this folder directly: faster, and changes from other apps show up at once. Without it, the folder still opens, a little slower.",
+    "Android will now ask you to let Folio manage all files. With it, Folio opens this folder directly: faster, and changes from other apps show up at once. Without it, the folder still opens, a little slower.",
   allFilesAccessContinue: "Continue",
   allFilesAccessNotNow: "Not now",
   providerKeysLocal: "Keys stay on this device.",
@@ -1943,7 +1943,7 @@ type /name in a conversation to use one.
   pluginsCatalogKept:
     "Showing the list from last time - couldn’t get a newer one: {reason}",
   pluginInstall: "Install",
-  pluginNeedsTextus: "Needs Textus {version}",
+  pluginNeedsFolio: "Needs Folio {version}",
   pluginInstalling: "Installing…",
   pluginsSortLabel: "Sort by",
   pluginsSortPopular: "Most installed",
@@ -1979,8 +1979,8 @@ type /name in a conversation to use one.
   floatingClose: "Close {name}",
   floatingToDesktop: "Float {name} on the desktop",
   floatingToWindow: "Put {name} back in the window",
-  floatingOpenApp: "Open Textus",
-  floatingOpenAi: "Textus AI",
+  floatingOpenApp: "Open Folio",
+  floatingOpenAi: "Folio AI",
   pluginBackToList: "All plugins",
   pluginSettingsScope: "Applies to",
   pluginSettingsScopeGlobal: "Every document",
@@ -2008,13 +2008,13 @@ type /name in a conversation to use one.
   pluginsAllHelp:
     "Off, no plugin runs and nothing they add is shown. Your plugins and their settings stay as they are.",
   pluginsInstallHelp:
-    "A plugin package (.textusplugin) is copied into Textus. A plugin folder is loaded where it is, for trying out one you are writing; it reloads from there.",
+    "A plugin package (.folioplugin) is copied into Folio. A plugin folder is loaded where it is, for trying out one you are writing; it reloads from there.",
   pluginsInstallFile: "Install from file…",
   pluginFormPrevMonth: "Previous month",
   pluginFormNextMonth: "Next month",
   pluginsLoadFolder: "Load a plugin folder…",
   pluginsOpenScripts: "Open Scripts Folder",
-  pluginPackageFilter: "Textus plugin",
+  pluginPackageFilter: "Folio plugin",
   pluginsInstalledGroup: "Installed",
   pluginOpenInstall: "Install and open",
   pluginOpenTurnOnButton: "Turn on and open",
@@ -2022,7 +2022,7 @@ type /name in a conversation to use one.
   conventionsCardLine:
     "This folder's {app} settings store pictures in {folder}",
   conventionsCardDetails:
-    "Current setting: {current}. Adopting saves it in this folder's .textus/settings.json, so it stays with the folder.",
+    "Current setting: {current}. Adopting saves it in this folder's .folio/settings.json, so it stays with the folder.",
   conventionsFolderRoot: "the folder itself",
   conventionsFollow: "Adopt",
   conventionsDecline: "Keep Current",
@@ -2038,7 +2038,7 @@ type /name in a conversation to use one.
     "No skills added yet. Pick one under {section} below, or make your own.",
   pluginStatusBroken: "Can’t be read: {reason}",
   pluginStatusDesktopOnly: "Works on the computer only, not on iPhone or iPad.",
-  pluginStatusIncompatible: "Made for another version of Textus ({range}).",
+  pluginStatusIncompatible: "Made for another version of Folio ({range}).",
   pluginStatusFailed: "Turned off: {reason}",
   pluginStatusAllOff: "Plugins are off.",
   pluginDevTag: "development",
@@ -2062,7 +2062,7 @@ type /name in a conversation to use one.
     "Your name as its publisher - lowercase letters, digits and dashes. Your GitHub name works well. It replaces “local” in the plugin's id.",
   pluginExportChooseFolder: "Choose a Folder…",
   pluginExportDone:
-    "Exported to {path}.\n\nMake that folder a GitHub repository and push a tag such as v0.1.0: its release workflow publishes the plugin. The README in it says how to have it listed in Textus.",
+    "Exported to {path}.\n\nMake that folder a GitHub repository and push a tag such as v0.1.0: its release workflow publishes the plugin. The README in it says how to have it listed in Folio.",
   pluginUriNotTaken: "No plugin that is turned on opens this link: {link}",
   uriCommandConfirm: "A link asks to run “{command}”. Run it?",
   uriCommandRun: "Run",
@@ -2091,10 +2091,10 @@ type /name in a conversation to use one.
   pluginFolderUse: "Use Them",
   pluginFolderSkip: "Don't Use",
   pluginPermProjectData:
-    "Keep its own data in the open folder, in .textus/plugins",
-  pluginPermAiTools: "Give Textus AI tools of its own to use",
+    "Keep its own data in the open folder, in .folio/plugins",
+  pluginPermAiTools: "Give Folio AI tools of its own to use",
   pluginPermNotifications: "Show system notifications",
-  pluginPermAppearance: "Change the colors of Textus and your documents",
+  pluginPermAppearance: "Change the colors of Folio and your documents",
   pluginPermGitCommit: "Make Git commits in the open folder with your Git",
   pluginPermGitSync:
     "Fetch, push and pull the open folder's Git repository with your Git",
@@ -2119,7 +2119,7 @@ type /name in a conversation to use one.
     "Run an AI agent installed on this computer (it can read and change files)",
   pluginPermBackground: "Run code on a schedule, even with every window closed",
   pluginScheduleNotice:
-    "{name} scheduled something. It only runs while Textus is running: turn on “{setting}” so it also runs with every window closed.",
+    "{name} scheduled something. It only runs while Folio is running: turn on “{setting}” so it also runs with every window closed.",
   pluginPermNetwork: "Connect to {host}",
   pluginPermHidden: "Read {path} in the open folder",
   pluginPermCommands: "Run the commands of {plugin}",
@@ -2152,20 +2152,20 @@ type /name in a conversation to use one.
   gitTrustAllow: "Trust This Repository",
   gitTrustRefused: "Git isn't used here: the repository isn't trusted.",
   playgroundInApp: "Available in the app",
-  playgroundDownload: "Download Textus",
-  playgroundInAppNotice: "This works in the Textus app, not in the playground.",
+  playgroundDownload: "Download Folio",
+  playgroundInAppNotice: "This works in the Folio app, not in the playground.",
   playgroundResetSamples: "Reset the Samples…",
   playgroundResetConfirm:
     "Put the sample files back as they were? Your changes and any files you added are lost.",
   playgroundResetOk: "Reset",
   playgroundChatReply:
-    "The AI here is a set of examples written ahead, so it can't chat. Open “{name}” and press Polish, Proofread, Shorten, Expand, Summarize or Translate to see how changes are marked in the document. For a real AI, [download Textus](https://textus.md).",
+    "The AI here is a set of examples written ahead, so it can't chat. Open “{name}” and press Polish, Proofread, Shorten, Expand, Summarize or Translate to see how changes are marked in the document. For a real AI, [download Folio](https://textus.md).",
   playgroundSkillReply:
-    "The playground can't run /{name}. It works in the app: [download Textus](https://textus.md).",
+    "The playground can't run /{name}. It works in the app: [download Folio](https://textus.md).",
   playgroundExampleNote:
-    "This is an example answer written ahead, not a real AI. [Download Textus](https://textus.md) and connect your own AI to do this with any text.",
+    "This is an example answer written ahead, not a real AI. [Download Folio](https://textus.md) and connect your own AI to do this with any text.",
   playgroundExampleOnly:
-    "The AI here is a set of examples written ahead, and it only knows “{name}” as it was written. Try it on that document, or reset the samples from the menu. To work on your own text, [download Textus](https://textus.md).",
+    "The AI here is a set of examples written ahead, and it only knows “{name}” as it was written. Try it on that document, or reset the samples from the menu. To work on your own text, [download Folio](https://textus.md).",
 } satisfies Record<string, string | Plural>;
 
 export default en;

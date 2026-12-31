@@ -15,7 +15,7 @@ vi.mock("../../platform/prefs/settings-store", () => ({
 async function windowWith(boot: Record<string, unknown>, reload = false) {
   vi.resetModules();
   sessionStorage.clear();
-  if (reload) sessionStorage.setItem("textus-window-started", "1");
+  if (reload) sessionStorage.setItem("folio-window-started", "1");
   (window as Window & { __BOOT__?: unknown }).__BOOT__ = {
     rev: 1,
     label: "window-2",

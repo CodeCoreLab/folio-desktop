@@ -94,7 +94,7 @@ export function TutorialExperience({
 }) {
   const { settings } = useSettings();
   usePanelStep(tutorial);
-  const signedIn = useAiSteps(tutorial, settings.textusAi);
+  const signedIn = useAiSteps(tutorial, settings.folioAi);
 
   const { step, stop, stepIndex, totalSteps } = tutorial;
   const stopAt = step.stops?.[stop];

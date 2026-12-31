@@ -15,7 +15,7 @@ describe("what an agent's ACP answers say", () => {
     expect(capabilitiesOf(methods, { signIn: "api-key" }).signIn).toBe(
       "api-key",
     );
-    // "" in the manifest: Textus runs none.
+    // "" in the manifest: Folio runs none.
     expect(capabilitiesOf(methods, { signIn: "" }).signIn).toBeNull();
     // A terminal sign-in is the user's.
     expect(

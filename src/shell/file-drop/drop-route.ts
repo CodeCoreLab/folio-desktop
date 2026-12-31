@@ -12,7 +12,7 @@ export type DropPlace = "edge" | "bar" | "body";
 /** What a drop does with one file. */
 export type FileAction = "insert" | "open" | "folder";
 
-/** `isDocument`: a file Textus opens as a document of its own. */
+/** `isDocument`: a file Folio opens as a document of its own. */
 export function fileKindOf(
   path: string,
   isDir: boolean,

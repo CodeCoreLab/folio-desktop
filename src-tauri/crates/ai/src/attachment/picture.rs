@@ -66,7 +66,7 @@ fn encode(picture: DynamicImage) -> Result<Picture, String> {
 /// into a PNG first.
 #[cfg(target_os = "macos")]
 fn system_decode(path: &Path) -> Result<DynamicImage, String> {
-    let out = ::files::atomic::TempFile::create("textus-picture-", ".png", b"")
+    let out = ::files::atomic::TempFile::create("folio-picture-", ".png", b"")
         .map_err(|e| e.to_string())?;
     let status = std::process::Command::new("/usr/bin/sips")
         .args(["-s", "format", "png"])
@@ -100,7 +100,7 @@ mod tests {
 
     #[test]
     fn a_bmp_is_sent_as_jpeg_and_a_huge_one_made_smaller() {
-        let dir = std::env::temp_dir().join(format!("textus-picture-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("folio-picture-test-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("scan.bmp");
         std::fs::write(&path, bmp(4000, 1000)).unwrap();
@@ -115,7 +115,7 @@ mod tests {
 
     #[test]
     fn a_small_png_goes_as_it_is() {
-        let dir = std::env::temp_dir().join(format!("textus-picture-png-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("folio-picture-png-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("dot.png");
         let mut bytes = Vec::new();

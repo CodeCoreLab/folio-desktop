@@ -33,7 +33,7 @@ import { explainError } from "../../../platform/utils/error-explain";
 import { createSubscribers } from "../../../platform/utils/store";
 import { ShowAsButton } from "./ai-button-switch";
 
-// Settings > Textus AI: skills and the Writing conventions row. Skills are
+// Settings > Folio AI: skills and the Writing conventions row. Skills are
 // files, so these rows mirror and open them rather than embedding an editor.
 
 /** Fired after a skill changes here, so every section showing the list
@@ -195,7 +195,7 @@ export function OwnSkillsList({
                   </span>
                 )}
                 {madeHere(skill.name) && (
-                  <span className="tx-badge">{t.madeByTextusAi}</span>
+                  <span className="tx-badge">{t.madeByFolioAi}</span>
                 )}
               </span>
               <span className="tx-truncate settings-skill-desc">

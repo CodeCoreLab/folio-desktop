@@ -9,12 +9,12 @@ import { isImeKey } from "../../platform/utils/ime";
  */
 
 /** What the image's view hears when its menu asks to edit the path. */
-export const EDIT_IMAGE_PATH_EVENT = "textus-edit-image-path";
+export const EDIT_IMAGE_PATH_EVENT = "folio-edit-image-path";
 
 export const IMAGE_PATH_FIELD_CLASS = "image-path-field";
 
 /** The id path-completion registers its picture list under. */
-const IMAGE_PATHS_SOURCE = "textus.paths.image";
+const IMAGE_PATHS_SOURCE = "folio.paths.image";
 
 /** The folder's pictures as targets from `docPath`, escaped as a typed
  *  `![](…)` writes them; none outside a folder. */

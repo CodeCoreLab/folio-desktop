@@ -40,7 +40,7 @@ vi.mock("../../platform/prefs/SettingsContext", async (importOriginal) => ({
   ...(await importOriginal<
     typeof import("../../platform/prefs/SettingsContext")
   >()),
-  useSettings: () => ({ settings: { textusAi: ai.on }, setSettings: vi.fn() }),
+  useSettings: () => ({ settings: { folioAi: ai.on }, setSettings: vi.fn() }),
 }));
 vi.mock("../../panels/ai/chat/chat-models", () => ({
   useAiSignedIn: () => ai.signedIn,
@@ -78,7 +78,7 @@ function Harness({
 
 function resumeAt(stepId: string) {
   localStorage.setItem(
-    "textus-tutorial-progress",
+    "folio-tutorial-progress",
     JSON.stringify({ active: true, stepId, tabId: "practice" }),
   );
   render(<Harness />);

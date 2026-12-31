@@ -149,8 +149,8 @@ in `e2e/window.d.ts`, and a probe module types its own probe beside it.
 
 The official plugins no longer ship with the app. The dev server serves
 them from a checkout of `CatVinci-Studio/textus-plugins`
-(`vite.dev-plugins.ts`): the folder named by `TEXTUS_PLUGINS_DIR`, or a
-folder `textus-plugins` beside or above the repository, with `npm ci` run
+(`vite.dev-plugins.ts`): the folder named by `FOLIO_PLUGINS_DIR`, or a
+folder `folio-plugins` beside or above the repository, with `npm ci` run
 in it once. Without one the catalog is empty, and the plugin flows fail or
 skip. CI checks one out at a pinned commit in `ci.yml`'s e2e job; it is
 bumped on purpose, with the app change that needs it.
@@ -163,7 +163,7 @@ bumped on purpose, with the app change that needs it.
 | `pluginsAtStart(page, options)`                             | The same set-up without opening, for a flow that opens the window itself.                                                                       |
 | `hasPlugin(id)`                                             | Whether the checkout has plugin `id`; a flow for an unpublished plugin skips without it (`test.skip(!hasPlugin(…))`).                           |
 | `openPath(page, path)`                                      | Opens a file as Open Recent would, once the window listens.                                                                                     |
-| `openSidebarTab(page, name)`, `openSidebarList(page, name)` | Opens the sidebar on a plugin's tab: its frame, or the list Textus draws for it.                                                                |
+| `openSidebarTab(page, name)`, `openSidebarList(page, name)` | Opens the sidebar on a plugin's tab: its frame, or the list Folio draws for it.                                                                |
 | `tabFrame(page)`                                            | The frame of the plugin tab in front.                                                                                                           |
 
 ### A command the shim doesn't know
@@ -210,11 +210,11 @@ The save round trip (`src/shell/document-view/save-roundtrip*.test.ts`, see
 [markdown-roundtrip.md](markdown-roundtrip.md#the-round-trip-test)) is part
 of `npm test`. It tests platform-independent code, so CI runs it only in
 the `unit` shards; the native jobs' `npm test` skips it with
-`TEXTUS_SKIP_ROUNDTRIP=1`. On a pull request the shards skip the round trip
-over the repository's own docs (`TEXTUS_SKIP_DOCS_ROUNDTRIP=1`, 91 s); the
+`FOLIO_SKIP_ROUNDTRIP=1`. On a pull request the shards skip the round trip
+over the repository's own docs (`FOLIO_SKIP_DOCS_ROUNDTRIP=1`, 91 s); the
 nightly run and the full suite run it. Locally `npm run check` always runs it - on the
 help guides in English, Chinese and Japanese, all ten languages with
-`TEXTUS_ROUNDTRIP_ALL=1`.
+`FOLIO_ROUNDTRIP_ALL=1`.
 
 Layout and motion are checked as numbers in the engine's unit tests (the
 solver, the tab strip, the row insets, the drop zones): an e2e flow checks
@@ -226,7 +226,7 @@ WebKit too (`E2E_WEBKIT=1`), in CI's `e2e webkit` shards, which the `ci`
 check requires; the width sweep (`fit-sweep.spec.ts`) and the
 accessibility scan (`a11y.spec.ts`) run there only in the full suite
 (`E2E_FULL=1`), Chromium running them on every pull request. `playwright.webview.config.ts` runs the flows in an old Chromium you
-point it at, the oldest WebView2 Textus supports
+point it at, the oldest WebView2 Folio supports
 ([webview-support.md](webview-support.md#testing)); CI doesn't run it.
 
 `npm run bench:motion` is a measurement, not a test: it plays every
@@ -278,7 +278,7 @@ full suite.
 | Job                                      | Runs                                                                                                          | When             |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------- |
 | `check`                                  | `npm run check`, the playground's build, Android's `cargo clippy`; the docs round trip only in the full suite | always           |
-| `e2e chromium (N/2)`, `e2e webkit (N/3)` | every flow, with a pinned textus-plugins checkout; WebKit's width sweep and a11y scan only in the full suite  | always           |
+| `e2e chromium (N/2)`, `e2e webkit (N/3)` | every flow, with a pinned folio-plugins checkout; WebKit's width sweep and a11y scan only in the full suite  | always           |
 | `browser cache (chromium)`, `(webkit)`   | the Playwright browser fetched and cached when this version's is missing                                      | a push to `main` |
 | `native (macos-26)`, `(windows-2025)`    | `npm test`, then `npm run check -- --rust`                                                                    | the full suite   |
 | `linux-app`                              | the debug app built and driven under xvfb (`scripts/drive-linux.mjs`)                                         | the full suite   |
@@ -372,7 +372,7 @@ PERF_PLUGINS=none,tasks PERF_LABEL=after npm run bench:plugins
 `bench/perf/plugins.perf.ts` opens a folder of 5,000 notes (`bench/perf/large-folder.ts`:
 front matter, wikilinks, tags, dated tasks) with the 20k-block document in
 front, links, tags, tasks and drawn blocks among its paragraphs. For no
-plugin, each official plugin from the textus-plugins checkout alone, and
+plugin, each official plugin from the folio-plugins checkout alone, and
 all of them, it opens every sidebar tab a plugin adds and measures opening,
 long tasks while nothing is typed, typing in the middle (p50/p95 and long
 tasks) and switching to a small note, with the errors logged. Plugins'
@@ -380,7 +380,7 @@ frames are kept in the page's process, as in WebKit. Results land in
 `test-results/perf/`; `PERF_NOTES` sets the folder's size.
 
 A slow drive (SMB, a NAS) on any disk: in a debug build each disk call the
-folder walks and the plugins' index make waits `TEXTUS_DEV_DISK_LATENCY_MS`
+folder walks and the plugins' index make waits `FOLIO_DEV_DISK_LATENCY_MS`
 first (`src-tauri/crates/files/src/walk/io.rs`), for `npm run tauri dev` by hand, and
 `cargo test -p plugins --lib slow_drive_timings -- --ignored --nocapture` times the
 index at 49 and 500 notes. A release build has no such wait.
@@ -416,7 +416,7 @@ page holds (`bench/perf/memory-probe.ts`): DOM elements, Chromium's JS
 heap (through CDP), each live editor's document size and undo history
 (events, Replace All replacements, characters kept to put back), and the
 app's table of caches
-and kept state. That table is `window.__textusMemory()` in a development or
+and kept state. That table is `window.__folioMemory()` in a development or
 bench build: a holder lists itself with `holdsMemory(name, size)`
 (`src/platform/utils/memory-table.ts`) and says its entries and the characters or
 bytes it keeps; every `BoundedCache` (`src/platform/utils/bounded-cache.ts`) lists
@@ -615,7 +615,7 @@ pinned rather than trusted.
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ai::agent`             | The scripted agent loop end to end, history compaction, where the document rides (current turn only), focus-section selection on long docs.                                                                                                                             |
 | `ai::tools`             | `propose_edit`/`add_comment` anchor validation, including near-miss matching.                                                                                                                                                                                           |
-| `ai::project`           | Project folder access: containment, hidden files, size caps, search, `.textus/style.md` and `.textus/library/` parsing and relevance.                                                                                                                                   |
+| `ai::project`           | Project folder access: containment, hidden files, size caps, search, `.folio/style.md` and `.folio/library/` parsing and relevance.                                                                                                                                   |
 | `ai::workspace`         | Skill parsing, root resolution and the too-broad-folder guard.                                                                                                                                                                                                          |
 | `ai::client`            | Completion prompt assembly, candidate splitting, grammar-issue relocation (CJK offsets), merging the rules engine's findings.                                                                                                                                           |
 | `ai::rules`             | The writing-rules engine: every rule per language with its guards and never-flag cases, profiles and settings, Markdown blocks, majority, fix idempotency, post-processing, platform counts, timing. `sweep` (ignored) runs it over the help guides and eval documents. |
@@ -666,7 +666,7 @@ also needs the screen unlocked.
 `tauri-driver` (WebKitWebDriver): it starts on a document, takes typing and
 saves it to disk. CI's `rust-linux` job runs it under xvfb.
 
-`scripts/smoke-ios-sim.sh <Textus.app>` does the same for iOS in the
+`scripts/smoke-ios-sim.sh <Folio.app>` does the same for iOS in the
 simulator: past onboarding, so the window loads its plugins and menus as at
 every later launch, and alive 20 seconds on. CI's `ios` job runs it.
 
@@ -688,12 +688,12 @@ defaults side by side with the other current models. Results land in a
 and filter it, and the latest before/after results.
 
 Keys live in one env file, `.env.local` at the repository root (git-ignored;
-`TEXTUS_ENV_FILE` points elsewhere), one `NAME=value` per line -
+`FOLIO_ENV_FILE` points elsewhere), one `NAME=value` per line -
 `ANTHROPIC_API_KEY`, `VOLCENGINE_ARK_API_KEY` and so on - or in the
 environment, which wins. The older `.anthropic-api-key.local` still works.
 Without a key every test passes vacuously. A full run costs
 real money: run it through `node scripts/live-eval.mjs run`, which sets a
-budget and leaves the judge off (`TEXTUS_EVAL_JUDGE=1` turns it on), and
+budget and leaves the judge off (`FOLIO_EVAL_JUDGE=1` turns it on), and
 filter with `--filter` while iterating; `compare` then shows what a change
 did against the provider's baseline (docs/design/ai-eval.md, "Running it").
 The checking code itself is unit-tested and runs with the normal

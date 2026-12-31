@@ -147,7 +147,7 @@ mod tests {
 
     #[test]
     fn a_dropped_file_is_copied_under_its_own_name_or_a_numbered_one() {
-        let root = std::env::temp_dir().join(format!("textus-dropped-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("folio-dropped-{}", std::process::id()));
         let downloads = root.join("downloads");
         let assets = root.join("notes/assets");
         std::fs::create_dir_all(&downloads).unwrap();

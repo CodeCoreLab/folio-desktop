@@ -18,7 +18,7 @@ pub fn plugins_installed() -> Result<Vec<InstalledPlugin>, String> {
     ::plugins::install::plugins_installed()
 }
 
-/// Copies a plugin folder or unpacks a `.textusplugin` into `plugins/<id>/`,
+/// Copies a plugin folder or unpacks a `.folioplugin` into `plugins/<id>/`,
 /// replacing an earlier version. Its switch and grants are left as they were.
 #[tauri::command]
 #[cfg_attr(test, specta::specta)]
@@ -42,7 +42,7 @@ pub fn plugin_uninstall(id: String) -> Result<(), String> {
     ::plugins::install::plugin_uninstall(id)
 }
 
-/// The picker for Install from file… (`.textusplugin`s or zips, several at
+/// The picker for Install from file… (`.folioplugin`s or zips, several at
 /// once) or, with `folder`, Load a plugin folder….
 #[cfg(desktop)]
 #[tauri::command]
@@ -59,7 +59,7 @@ pub async fn plugin_pick_package(
             dialog.blocking_pick_folder().map(|p| vec![p.to_string()])
         } else {
             dialog
-                .add_filter(&filter_name, &["textusplugin", "zip"])
+                .add_filter(&filter_name, &["folioplugin", "zip"])
                 .blocking_pick_files()
                 .map(|ps| ps.iter().map(|p| p.to_string()).collect())
         }

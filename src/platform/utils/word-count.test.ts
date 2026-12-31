@@ -26,10 +26,10 @@ describe("countWords", () => {
   });
 
   it("leaves an image's turn and width out of its title", () => {
-    expect(countWords('![a](a.png "Shot {textus-rotate=90}")').words).toBe(
+    expect(countWords('![a](a.png "Shot {folio-rotate=90}")').words).toBe(
       countWords('![a](a.png "Shot")').words,
     );
-    expect(countWords("x {textus-width=50% textus-rotate=180}").words).toBe(1);
+    expect(countWords("x {folio-width=50% folio-rotate=180}").words).toBe(1);
   });
 
   it("counts characters as 文字数 does: letters, digits and CJK punctuation, no spaces or marks", () => {

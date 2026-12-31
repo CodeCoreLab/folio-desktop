@@ -3,7 +3,7 @@ import { explainError } from "../../platform/utils/error-explain";
 import { splitAiMark } from "../../platform/utils/error-text";
 
 /**
- * What kind of failure a provider error is, so Textus can say what to do in
+ * What kind of failure a provider error is, so Folio can say what to do in
  * the user's language above the provider's own message. The backend decides
  * it where the failure is known and marks the error with it
  * (src-tauri/crates/aicompat/src/error_kind.rs, same names); unmarked errors
@@ -51,7 +51,7 @@ export function aiErrorTexts(t: Strings): Record<AiErrorKind, string> {
   ) as Record<AiErrorKind, string>;
 }
 
-/** The provider's message with what to do above it, when Textus knows;
+/** The provider's message with what to do above it, when Folio knows;
  *  other failures as {@link explainError} says them. */
 export function explainAiError(text: string, t: Strings): string {
   const { message, kind } = readAiError(text);

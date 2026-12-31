@@ -1,7 +1,7 @@
 import { TEXT_RUNTIME } from "../text-runtime";
 import { describe, expect, it } from "vitest";
 
-/** Moment-style dates and template filling (runtime/text.js: textus.dates). */
+/** Moment-style dates and template filling (runtime/text.js: folio.dates). */
 type Dates = {
   format: (d: Date, format: string, language?: string) => string;
   day: (d: Date) => string;
@@ -29,7 +29,7 @@ type Dates = {
   ) => string;
 };
 /** The text runtime, as the host frame runs it. */
-const { dates } = new Function(`${TEXT_RUNTIME}; return __textusText;`)() as {
+const { dates } = new Function(`${TEXT_RUNTIME}; return __folioText;`)() as {
   dates: Dates;
 };
 

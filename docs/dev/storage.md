@@ -1,4 +1,4 @@
-# What Textus stores, and where
+# What Folio stores, and where
 
 Everything the app remembers between launches, so that it can be backed up
 and inspected.
@@ -13,19 +13,19 @@ changes.
 
 ## Directories
 
-The app identifier is `com.catvinci.textus`. Tauri's app directories:
+The app identifier is `com.codecorelab.folio`. Tauri's app directories:
 
 | Platform | Config directory                                                        | Data directory                        |
 | -------- | ----------------------------------------------------------------------- | ------------------------------------- |
-| Linux    | `~/.config/com.catvinci.textus/`                                        | `~/.local/share/com.catvinci.textus/` |
-| macOS    | `~/Library/Application Support/com.catvinci.textus/`                    | the same directory                    |
-| Windows  | `%APPDATA%\com.catvinci.textus\`                                        | the same directory                    |
-| iOS      | `Library/Application Support/com.catvinci.textus/` in the app container | the same directory                    |
+| Linux    | `~/.config/com.codecorelab.folio/`                                        | `~/.local/share/com.codecorelab.folio/` |
+| macOS    | `~/Library/Application Support/com.codecorelab.folio/`                    | the same directory                    |
+| Windows  | `%APPDATA%\com.codecorelab.folio\`                                        | the same directory                    |
+| iOS      | `Library/Application Support/com.codecorelab.folio/` in the app container | the same directory                    |
 
 (`$XDG_CONFIG_HOME` and `$XDG_DATA_HOME` move the Linux ones.) The cache
-directory is `~/.cache/com.catvinci.textus/` on Linux,
-`~/Library/Caches/com.catvinci.textus/` on macOS and
-`%LOCALAPPDATA%\com.catvinci.textus\` on Windows.
+directory is `~/.cache/com.codecorelab.folio/` on Linux,
+`~/Library/Caches/com.codecorelab.folio/` on macOS and
+`%LOCALAPPDATA%\com.codecorelab.folio\` on Windows.
 
 ## Files
 
@@ -41,17 +41,17 @@ an identifier, hence the directories).
 | `settings.json` †                                                                   | Every setting in Settings, plus zoom and the onboarding flags: `{"schemaVersion": 1, "settings": {...}}`. Field names and meanings are the `Settings` interface in `src/platform/prefs/settings-types.ts` (defaults and choices in `src/platform/prefs/settings-table/`; read back by `settings-normalise.ts`).                                                                                                                                                              |
 | `session.json`                                                                      | The documents each window had open, and where the window was (`frame`: its normal size and place and whether it was maximized or full screen, kept by Rust as it closes), for session restore (desktop). Closing the last window leaves it as it was: the next launch reopens those documents, and so does the Dock icon on macOS, where the app keeps running windowless. Where the caret was in each is in `ui-state.json` (`lastCarets`, the last 50 documents, by path). |
 | `themes/<id>/light.css`, `dark.css`                                                 | Imported themes, and themes installed from the theme gallery (**Settings › Appearance › Themes**). `settings.userThemes` lists them; a gallery theme's entry also has `gallery: {id, updated, source}`, the version installed, which is how an update is noticed.                                                                                                                                                                                                            |
-| `textus/agent.md`, `textus/skills/`                                                 | The global config folder: global writing instructions and skills ([AI-CONCEPTS.md](../design/ai-concepts.md)), including copies of built-in skills made with Customize… (marked `textus-based-on`) and the skills installed from the market.                                                                                                                                                                                                                                 |
-| `textus/memory/<slug>.md`                                                           | What Textus AI remembered about the user for every project, one memory per file (`ai::memory`). Off with `settings.rememberAutomatically`.                                                                                                                                                                                                                                                                                                                                   |
-| `textus/projects/<key>/`                                                            | What Textus AI keeps for one project folder, out of the user's folder (`ai::project_data`; the key is the folder's path made a file name, with a short hash): `memory/<slug>.md`, the project's memories, and `papers/<id>/`, the paper writer's runs. A `.textus/memory/` left by an older version is moved here when first read.                                                                                                                                           |
-| `textus/scripts/`                                                                   | Script plugins, one `.js` file each (`src-tauri/crates/plugins/src/scripts.rs`; desktop).                                                                                                                                                                                                                                                                                                                                                                                    |
+| `folio/agent.md`, `folio/skills/`                                                 | The global config folder: global writing instructions and skills ([AI-CONCEPTS.md](../design/ai-concepts.md)), including copies of built-in skills made with Customize… (marked `folio-based-on`) and the skills installed from the market.                                                                                                                                                                                                                                 |
+| `folio/memory/<slug>.md`                                                           | What Folio AI remembered about the user for every project, one memory per file (`ai::memory`). Off with `settings.rememberAutomatically`.                                                                                                                                                                                                                                                                                                                                   |
+| `folio/projects/<key>/`                                                            | What Folio AI keeps for one project folder, out of the user's folder (`ai::project_data`; the key is the folder's path made a file name, with a short hash): `memory/<slug>.md`, the project's memories, and `papers/<id>/`, the paper writer's runs. A `.folio/memory/` left by an older version is moved here when first read.                                                                                                                                           |
+| `folio/scripts/`                                                                   | Script plugins, one `.js` file each (`src-tauri/crates/plugins/src/scripts.rs`; desktop).                                                                                                                                                                                                                                                                                                                                                                                    |
 | `plugin_secrets.json`                                                               | Every plugin's secrets, apart from its settings and storage; owner-only (`crates/plugins/src/files.rs`).                                                                                                                                                                                                                                                                                                                                                                     |
 | `provider_keys.json`, `custom_endpoint.json`, `auth-codex.json`, `auth-claude.json` | AI credentials, and in `provider_keys.json` also the image hosts' tokens under ids starting `__image_host` (`credential_id` in `src-tauri/src/commands/image_host.rs`); owner-only on Unix.                                                                                                                                                                                                                                                                                  |
 
 `settings.json`'s `writingConventions` is also read by Rust
 (`ai::conventions`), which owns its meaning: `"automatic"` (the default; a
 missing field means the same), one profile such as `"en-GB/govuk"` (what
-Settings › Textus AI › Chat & writing › Writing help › Writing conventions stores; it applies to documents in
+Settings › Folio AI › Chat & writing › Writing help › Writing conventions stores; it applies to documents in
 that profile's language, the others stay Automatic), or `{ "zh-Hans": "zh-Hans-CN/tech", "en":
 "en-GB/govuk", "options": { "cjk-latin-space": "on" } }` - one profile per
 language key, `"automatic"` or a missing language meaning Automatic. The
@@ -83,9 +83,9 @@ the channel with each update check (`check_for_update` in
 | `clipboard-history.json` † | The clipboard history of versions before the Clipboard History plugin (1.3.10), newest first. Nothing in the app reads or writes it now.                                                                                                                                                                         |
 | `drafts/`                  | Crash recovery for unsaved documents, one snapshot per tab ([documents.md](documents.md#drafts-unsaved-writing-survives-a-crash)).                                                                                                                                                                               |
 | `undo/`                    | A document's undo history once its editor is let go or closed, used when it opens at the same text again; old ones go after 30 days, the oldest first past 50 MB.                                                                                                                                                |
-| `own-notes/`               | The writer's own notes and tracked changes per document, named by a hash of its path, never in the Markdown. A file renamed outside Textus loses them.                                                                                                                                                           |
-| `pending/`                 | Textus AI's undecided proposals per document, named by a hash of its path, with the pictures it made beside them.                                                                                                                                                                                                |
-| `plugins/<id>/`            | Installed plugins, each a folder with its `textus-plugin.json`.                                                                                                                                                                                                                                                  |
+| `own-notes/`               | The writer's own notes and tracked changes per document, named by a hash of its path, never in the Markdown. A file renamed outside Folio loses them.                                                                                                                                                           |
+| `pending/`                 | Folio AI's undecided proposals per document, named by a hash of its path, with the pictures it made beside them.                                                                                                                                                                                                |
+| `plugins/<id>/`            | Installed plugins, each a folder with its `folio-plugin.json`.                                                                                                                                                                                                                                                  |
 | `plugins/state.json`       | Whether plugins are on, each one's switch and the permissions granted, with a digest of what each grant approved and where the code came from (`src-tauri/crates/plugins/src/approval.rs`): a new version keeps only the grants it still matches.                                                                |
 | `plugins/schedule.json`    | Plugins' scheduled jobs (desktop; `src-tauri/src/schedule/`); `plugins/notification-clicks.json` for their notifications.                                                                                                                                                                                        |
 | `plugin-data/<id>/`        | Each plugin's own storage.                                                                                                                                                                                                                                                                                       |
@@ -124,7 +124,7 @@ rewrites only its own conversation and the index:
 - **Privacy › Clear chat history** deletes every conversation file in the
   folder and in `.trash/`, and empties the index. Deleting one conversation
   in the history list deletes its file (not into the trash).
-- A document saved under a new path by Textus (Save As, a rename in the
+- A document saved under a new path by Folio (Save As, a rename in the
   iPhone's document list) takes its conversations along
   (`chat_history_move_document`).
 - An index that is missing or corrupt while conversation files are there is
@@ -189,9 +189,9 @@ in `src/platform/storage/local.ts`.
   (`apply_app_theme`), on Linux and Windows it builds windows in the page's background
   colour and recolours open ones (`window_background`).
 
-## Project folders: `.textus/`
+## Project folders: `.folio/`
 
-A project's own settings live in its `.textus/` folder
+A project's own settings live in its `.folio/` folder
 ([AI-CONCEPTS.md](../design/ai-concepts.md)):
 
 | Path                            | What                                                                                                                                                          |
@@ -199,9 +199,9 @@ A project's own settings live in its `.textus/` folder
 | `agent.md`                      | The project's writing instructions.                                                                                                                           |
 | `settings.json`                 | Settings that go with the folder: plugins' values under `plugins`, the folder's conventions under `conventions` (`src/platform/storage/project-settings.ts`). |
 | `style.md`, `style.previous.md` | The style profile, and the one "Learn my style" replaced.                                                                                                     |
-| `library/<name>.md`             | The library, one entry per file; an entry Textus AI wrote has `remembered-by: textus-ai` in its front matter.                                                 |
+| `library/<name>.md`             | The library, one entry per file; an entry Folio AI wrote has `remembered-by: folio-ai` in its front matter.                                                 |
 | `skills/<name>.md`              | The project's skills.                                                                                                                                         |
 
 The project folder is the nearest folder holding the document that has a
-`.textus/` (up to, never including, the home folder or a drive root), else
+`.folio/` (up to, never including, the home folder or a drive root), else
 the document's own folder, unless one was chosen.

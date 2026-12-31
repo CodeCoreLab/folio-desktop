@@ -25,7 +25,7 @@ import {
 import { PLUGIN_ASK_REST_MS } from "../../../platform/utils/timing";
 
 /**
- * textus.metadata on the window's side: Rust's index of the open folder plus
+ * folio.metadata on the window's side: Rust's index of the open folder plus
  * what is worked out across documents (links, backlinks, tags, tasks).
  */
 

@@ -8,7 +8,7 @@ use super::json::{
 use super::types::*;
 use serde_json::Value;
 
-/// Textus's own document extensions: a plugin can't take them over.
+/// Folio's own document extensions: a plugin can't take them over.
 const OWN: &[&str] = &::files::extract::TEXT_DOCUMENT_EXTENSIONS;
 /// The longest snippet: a page, not a document.
 const LONGEST_SNIPPET: usize = 20_000;
@@ -32,7 +32,7 @@ fn is_language_name(word: &str) -> bool {
         && chars.all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || "+#._-".contains(c))
 }
 
-/// An extension in the list, without its dot, that isn't Textus's own.
+/// An extension in the list, without its dot, that isn't Folio's own.
 fn extensions_of(value: Option<&Value>, at: &str) -> Read<Vec<String>> {
     let extensions = list(value, at)?
         .iter()
@@ -45,7 +45,7 @@ fn extensions_of(value: Option<&Value>, at: &str) -> Read<Vec<String>> {
                 return Err(format!("{what} isn't an extension."));
             }
             if OWN.contains(&ext.as_str()) {
-                return Err(format!("{what} is Textus's own."));
+                return Err(format!("{what} is Folio's own."));
             }
             Ok(ext)
         })
@@ -122,7 +122,7 @@ pub fn folder_documents(c: &Json) -> Read<Vec<FolderDocumentContribution>> {
 }
 
 /// `codeLanguages`: languages coloured from a grammar file, read only once
-/// a fence names one. `taken`: the fences Textus draws itself.
+/// a fence names one. `taken`: the fences Folio draws itself.
 pub fn code_languages(c: &Json, taken: &[String]) -> Read<Vec<CodeLanguageContribution>> {
     each(c, "codeLanguages", |o, at| {
         let name = |value: Option<&Value>, what: &str| -> Read<String> {
@@ -131,7 +131,7 @@ pub fn code_languages(c: &Json, taken: &[String]) -> Read<Vec<CodeLanguageContri
                 return Err(format!("{what} \"{word}\" isn't a fence's language."));
             }
             if taken.contains(&word) {
-                return Err(format!("{what} \"{word}\" is drawn by Textus itself."));
+                return Err(format!("{what} \"{word}\" is drawn by Folio itself."));
             }
             Ok(word)
         };

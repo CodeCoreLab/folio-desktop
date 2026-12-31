@@ -77,7 +77,7 @@ pub fn forget_global(id: &str) -> Result<(), String> {
 }
 
 fn project_place(root: &Path, id: &str) -> PathBuf {
-    root.join(".textus").join("plugins").join(id)
+    root.join(".folio").join("plugins").join(id)
 }
 
 /// Refuses a link anywhere from `base` down to `path`: a shared folder may
@@ -409,20 +409,20 @@ mod tests {
 
     #[test]
     fn with_no_folder_open_the_project_place_is_hidden_beside_the_global_ones() {
-        let place = loose_dir(Path::new("/config/textus"), "local.todo");
+        let place = loose_dir(Path::new("/config/folio"), "local.todo");
         assert_eq!(
             place,
-            Path::new("/config/textus/plugins/.no-folder/local.todo")
+            Path::new("/config/folio/plugins/.no-folder/local.todo")
         );
         // No plugin's global place can be it: an id never starts with a dot.
         assert!(require_id(".no-folder").is_err());
     }
 
     #[test]
-    fn a_project_place_is_under_its_textus_folder() {
+    fn a_project_place_is_under_its_folio_folder() {
         assert_eq!(
-            project_place(Path::new("/notes"), "catvinci.kanban"),
-            Path::new("/notes/.textus/plugins/catvinci.kanban")
+            project_place(Path::new("/notes"), "codecorelab.kanban"),
+            Path::new("/notes/.folio/plugins/codecorelab.kanban")
         );
     }
 }

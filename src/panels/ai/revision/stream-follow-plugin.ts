@@ -15,7 +15,7 @@ const BELOW = 96;
  *  rewrite has reached (its reading cursor). */
 const WRITING = ".pending-insert-typing, .pending-reading";
 
-const streamFollowKey = new PluginKey("textus-stream-follow");
+const streamFollowKey = new PluginKey("folio-stream-follow");
 
 /** The page follows AI writing while the reader is with it. */
 export const streamFollow = () =>

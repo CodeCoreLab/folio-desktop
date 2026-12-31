@@ -1,6 +1,6 @@
 //! The formats File › Export writes through pandoc: one list with the
 //! frontend's (src/ui/registry/export-formats.json), for the native menu and
-//! `textus export`.
+//! `folio export`.
 
 use serde::Deserialize;
 use std::sync::LazyLock;
@@ -26,8 +26,8 @@ pub fn pandoc_formats() -> &'static [PandocFormat] {
     &FORMATS
 }
 
-/// The extension a `textus export --to` format's file takes: PDF, HTML or
-/// a pandoc writer's; None for one Textus doesn't write.
+/// The extension a `folio export --to` format's file takes: PDF, HTML or
+/// a pandoc writer's; None for one Folio doesn't write.
 pub fn export_extension(format: &str) -> Option<&'static str> {
     match format {
         "pdf" => Some("pdf"),

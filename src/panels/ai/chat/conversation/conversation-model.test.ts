@@ -59,7 +59,7 @@ const { commentCalls } = await import("../comment-args");
 const { addAgents } = await import("../../../plugins/contributions/agents");
 const { aiState } = await import("../../../plugins/ai-state");
 
-const settings = { ...normaliseSettings(null), textusAi: true };
+const settings = { ...normaliseSettings(null), folioAi: true };
 const NO_DOCUMENT = { markdown: "", blocks: [] };
 const reply = (text: string): AgentTurn[] => [
   { kind: "User", text },
@@ -129,7 +129,7 @@ describe("a conversation's model", () => {
     expect(seen.at(-1)).toBe(false);
   });
 
-  it("is named by Textus AI after its first exchange, and keeps that name", async () => {
+  it("is named by Folio AI after its first exchange, and keeps that name", async () => {
     const model = modelAt({
       docPath: "/notes/a.md",
       settings: { ...settings, aiProvider: "anthropic" },
@@ -147,7 +147,7 @@ describe("a conversation's model", () => {
   });
 
   it("tells plugins an external agent is at work, by its provider and name", async () => {
-    const remove = addAgents("catvinci.claude-code", [
+    const remove = addAgents("codecorelab.claude-code", [
       { id: "claude", name: "Claude Code", provider: "anthropic" },
     ]);
     let during: unknown = null;
@@ -158,7 +158,7 @@ describe("a conversation's model", () => {
     const model = modelAt({
       docPath: "/notes/a.md",
       workspaceRoot: "/notes",
-      settings: { ...settings, chatAgent: "catvinci.claude-code/claude" },
+      settings: { ...settings, chatAgent: "codecorelab.claude-code/claude" },
     });
     await model.actions.send(NO_DOCUMENT, "hi");
     expect(during).toEqual({ provider: "anthropic", id: "Claude Code" });
@@ -167,7 +167,7 @@ describe("a conversation's model", () => {
     const other = modelAt({ docPath: "/notes/b.md", workspaceRoot: "/notes" });
     model.actions.setAgent("");
     expect(other.snapshot().agent).toBe("");
-    other.actions.setAgent("catvinci.claude-code/claude");
+    other.actions.setAgent("codecorelab.claude-code/claude");
     expect(model.snapshot().agent).toBe("");
     agentRequest.mockClear();
     await other.actions.send(NO_DOCUMENT, "again");
@@ -175,9 +175,9 @@ describe("a conversation's model", () => {
     // A new conversation keeps who answered; one reopened, its own.
     const reopened = other.id;
     other.actions.reset();
-    expect(other.snapshot().agent).toBe("catvinci.claude-code/claude");
+    expect(other.snapshot().agent).toBe("codecorelab.claude-code/claude");
     model.actions.restore(reopened, []);
-    expect(model.snapshot().agent).toBe("catvinci.claude-code/claude");
+    expect(model.snapshot().agent).toBe("codecorelab.claude-code/claude");
     remove();
   });
 
@@ -355,7 +355,7 @@ describe("a conversation's model", () => {
     expect(model.settledSnapshot().history).toEqual(reply("一"));
   });
 
-  it("Textus AI turned off stops what runs", () => {
+  it("Folio AI turned off stops what runs", () => {
     const model = modelAt();
     agentMessage.mockImplementation(() => new Promise(() => {}));
     void model.actions.send(NO_DOCUMENT, "一");

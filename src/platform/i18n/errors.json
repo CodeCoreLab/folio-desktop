@@ -16,7 +16,7 @@
     "text": "errorFileTooBig"
   },
   "notDocument": {
-    "en": "It isn't a document Textus can read.",
+    "en": "It isn't a document Folio can read.",
     "text": "errorNotDocument"
   },
   "wordOnly": {
@@ -68,7 +68,7 @@
     "text": "errorNoTrash"
   },
   "outsideDocuments": {
-    "en": "Outside the Textus folder.",
+    "en": "Outside the Folio folder.",
     "text": "errorOutsideDocuments"
   },
   "noFolder": {
@@ -84,7 +84,7 @@
     "text": "errorPluginTooBig"
   },
   "pluginNoManifest": {
-    "en": "The package has no textus-plugin.json.",
+    "en": "The package has no folio-plugin.json.",
     "text": "errorPluginBadPackage"
   },
   "pluginBadPackage": {
@@ -92,7 +92,7 @@
     "text": "errorPluginBadPackage"
   },
   "catalogNewer": {
-    "en": "The plugin catalog is for a newer Textus - update Textus to see it.",
+    "en": "The plugin catalog is for a newer Folio - update Folio to see it.",
     "text": "errorCatalogNewer"
   },
   "imageTooBig": {
@@ -104,11 +104,11 @@
     "text": "errorPictureTooLarge"
   },
   "pictureUnreadable": {
-    "en": "Textus couldn't read that picture.",
+    "en": "Folio couldn't read that picture.",
     "text": "errorPictureUnreadable"
   },
   "pictureFormat": {
-    "en": "Textus can't read HEIC or AVIF pictures on this system yet. Save it as JPEG or PNG and attach that.",
+    "en": "Folio can't read HEIC or AVIF pictures on this system yet. Save it as JPEG or PNG and attach that.",
     "text": "errorPictureFormat"
   },
   "archiveTooLarge": {
@@ -116,7 +116,7 @@
     "text": "errorArchiveTooLarge"
   },
   "secretsFile": {
-    "en": "This file holds Textus's keys; it isn't opened here.",
+    "en": "This file holds Folio's keys; it isn't opened here.",
     "text": "errorSecretsFile"
   },
   "httpsOnly": {
@@ -164,7 +164,7 @@
     "text": "projectNoSamples"
   },
   "notRemembered": {
-    "en": "That file isn't one Textus AI remembered.",
+    "en": "That file isn't one Folio AI remembered.",
     "text": null
   },
   "unknownBuiltin": {

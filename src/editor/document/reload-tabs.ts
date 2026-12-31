@@ -16,7 +16,7 @@ import { BATCH_WRITE_MS } from "../../platform/utils/timing";
  * window starts with an empty sessionStorage, and so with none of this.
  */
 
-const KEY = "textus-reload-tabs";
+const KEY = "folio-reload-tabs";
 
 /** One tab as kept: a saved document by its path alone, read again from
  *  disk; one with unsaved text, or none of its own, with its text; a

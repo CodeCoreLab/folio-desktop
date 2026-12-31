@@ -9,17 +9,17 @@
 export const LOCAL_KEYS = {
   /** The settings where there is no Rust behind the page: the browser dev
    *  shim, the web playground, the unit tests. */
-  settings: "catvinci-settings",
+  settings: "codecorelab-settings",
   /** A provider's last fetched model list, by provider id. */
-  fetchedModels: (provider: string) => `textus-fetched-models:${provider}`,
+  fetchedModels: (provider: string) => `folio-fetched-models:${provider}`,
   /** By scope (a folder, a document): its live conversation, its open
    *  ones. */
-  liveConversation: "textus-ai-live:",
-  openConversations: "textus-ai-open:",
-  /** By conversation: who answers in it ("" Textus AI). */
-  conversationAgent: "textus-ai-agent:",
+  liveConversation: "folio-ai-live:",
+  openConversations: "folio-ai-open:",
+  /** By conversation: who answers in it ("" Folio AI). */
+  conversationAgent: "folio-ai-agent:",
   /** The window's tabs in order, past the app's end (tab-order.ts). */
-  tabOrder: "textus-tab-order",
+  tabOrder: "folio-tab-order",
 } as const;
 
 /** The value under `key`, or null when it is absent or can't be read. */

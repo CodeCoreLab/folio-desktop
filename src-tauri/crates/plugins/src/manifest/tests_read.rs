@@ -7,11 +7,11 @@ use serde_json::{json, Value};
 
 fn base() -> Value {
     json!({
-        "id": "catvinci.example",
+        "id": "codecorelab.example",
         "name": "Example",
         "version": "1.0.0",
-        "publisher": "catvinci",
-        "engines": { "textus": "^1.3.0" }
+        "publisher": "codecorelab",
+        "engines": { "folio": "^1.3.0" }
     })
 }
 
@@ -46,11 +46,11 @@ fn reads_what_a_plugin_adds() {
         "main": "host.js",
         "permissions": ["files.read", "network:api.zotero.org"],
         "contributes": {
-            "commands": [{ "command": "catvinci.example.hello", "title": "%hello%" }],
-            "keybindings": [{ "command": "catvinci.example.hello", "key": "Mod+Shift+H" }],
-            "menus": { "editor/context": [{ "command": "catvinci.example.hello" }] },
+            "commands": [{ "command": "codecorelab.example.hello", "title": "%hello%" }],
+            "keybindings": [{ "command": "codecorelab.example.hello", "key": "Mod+Shift+H" }],
+            "menus": { "editor/context": [{ "command": "codecorelab.example.hello" }] },
             "customEditors": [{
-                "viewType": "catvinci.example.pdf", "displayName": "PDF",
+                "viewType": "codecorelab.example.pdf", "displayName": "PDF",
                 "filenamePatterns": ["*.PDF"]
             }],
             "settings": [{
@@ -66,17 +66,17 @@ fn reads_what_a_plugin_adds() {
     assert_eq!(
         sent(&m.contributes.custom_editors[0]),
         json!({
-            "viewType": "catvinci.example.pdf", "displayName": "PDF",
+            "viewType": "codecorelab.example.pdf", "displayName": "PDF",
             "filenamePatterns": ["*.pdf"], "frontMatter": [], "priority": "default"
         })
     );
     assert_eq!(
         sent(&m.contributes.menus),
-        json!({ "editor/context": [{ "command": "catvinci.example.hello" }] })
+        json!({ "editor/context": [{ "command": "codecorelab.example.hello" }] })
     );
     // An editor may claim Markdown by its front matter alone, not by nothing.
     let board = |editor: Value| {
-        let mut e = json!({ "viewType": "catvinci.example.board", "displayName": "B" });
+        let mut e = json!({ "viewType": "codecorelab.example.board", "displayName": "B" });
         for (k, v) in editor.as_object().unwrap() {
             e[k] = v.clone();
         }
@@ -102,7 +102,7 @@ fn reads_files_as_documents_text_and_folders() {
             { "extensions": ["rmd"], "keep": { "blockStarts": [":::"], "braces": true, "jsx": false } }
         ])
     );
-    refused(types(json!([{ "extensions": ["md"] }])), "Textus's own");
+    refused(types(json!([{ "extensions": ["md"] }])), "Folio's own");
     refused(types(json!([{ "extensions": [] }])), "empty");
     refused(
         types(json!([{ "extensions": ["q"], "keep": { "braces": "yes" } }])),
@@ -129,7 +129,7 @@ fn reads_files_as_documents_text_and_folders() {
     );
     refused(
         text_files(json!([{ "extensions": ["txt"] }])),
-        "Textus's own",
+        "Folio's own",
     );
     refused(
         text_files(json!([{ "extensions": ["tex"], "language": "a b" }])),
@@ -150,7 +150,7 @@ fn reads_code_languages_and_icon_themes() {
     );
     refused(
         languages(json!([{ "id": "mermaid", "path": "m.json" }])),
-        "Textus itself",
+        "Folio itself",
     );
     refused(
         languages(json!([{ "id": "a b", "path": "m.json" }])),
@@ -201,10 +201,10 @@ fn refuses_what_would_let_a_plugin_take_anothers_place_or_reach_more() {
     );
     refused(
         contributes(json!({ "commands": [{ "command": "other.cmd", "title": "x" }] })),
-        "must start with \"catvinci.example.\"",
+        "must start with \"codecorelab.example.\"",
     );
     refused(
-        contributes(json!({ "keybindings": [{ "command": "catvinci.example.x", "key": "a" }] })),
+        contributes(json!({ "keybindings": [{ "command": "codecorelab.example.x", "key": "a" }] })),
         "not in contributes.commands",
     );
     refused(
@@ -215,85 +215,85 @@ fn refuses_what_would_let_a_plugin_take_anothers_place_or_reach_more() {
     // every plugin's links down with it.
     refused(
         contributes(json!({
-            "commands": [{ "command": "catvinci.example.x", "title": "x" }],
-            "links": [{ "pattern": "a\\-b", "command": "catvinci.example.x" }]
+            "commands": [{ "command": "codecorelab.example.x", "title": "x" }],
+            "links": [{ "pattern": "a\\-b", "command": "codecorelab.example.x" }]
         })),
         "not a regular expression",
     );
-    refused(read(json!({ "engines": {} })), "engines.textus");
+    refused(read(json!({ "engines": {} })), "engines.folio");
     refused(super::read("{nope"), "not JSON");
 }
 
 #[test]
-fn reads_a_command_that_runs_one_of_textuss_own_and_only_textuss() {
+fn reads_a_command_that_runs_one_of_folios_own_and_only_folios() {
     let runs = |command: &str| {
         contributes(json!({ "commands": [{
-            "command": "catvinci.example.h2", "title": "Heading 2",
+            "command": "codecorelab.example.h2", "title": "Heading 2",
             "runs": { "command": command, "args": ["h2"] }
         }] }))
     };
     assert_eq!(
-        sent(&runs("textus.insertBlock").unwrap().commands[0].runs),
-        json!({ "command": "textus.insertBlock", "args": ["h2"] })
+        sent(&runs("folio.insertBlock").unwrap().commands[0].runs),
+        json!({ "command": "folio.insertBlock", "args": ["h2"] })
     );
-    refused(runs("other.plugin.cmd"), "one of Textus's");
+    refused(runs("other.plugin.cmd"), "one of Folio's");
 }
 
 #[test]
 fn reads_completions_links_and_statuses() {
     let c = contributes(json!({ "completions": [
-        { "id": "catvinci.example.tex", "where": "math", "pattern": "\\\\[a-z]*" },
-        { "id": "catvinci.example.any", "pattern": "@\\w*", "title": "%dates%" },
-        { "id": "catvinci.example.look", "where": "code", "pattern": "(?<=\\s)\\w+" }
+        { "id": "codecorelab.example.tex", "where": "math", "pattern": "\\\\[a-z]*" },
+        { "id": "codecorelab.example.any", "pattern": "@\\w*", "title": "%dates%" },
+        { "id": "codecorelab.example.look", "where": "code", "pattern": "(?<=\\s)\\w+" }
     ] }))
     .unwrap();
     assert_eq!(
         sent(&c.completions),
         json!([
-            { "id": "catvinci.example.tex", "where": "math", "pattern": "\\\\[a-z]*" },
-            { "id": "catvinci.example.any", "where": "any", "pattern": "@\\w*", "title": "%dates%" },
-            { "id": "catvinci.example.look", "where": "code", "pattern": "(?<=\\s)\\w+" }
+            { "id": "codecorelab.example.tex", "where": "math", "pattern": "\\\\[a-z]*" },
+            { "id": "codecorelab.example.any", "where": "any", "pattern": "@\\w*", "title": "%dates%" },
+            { "id": "codecorelab.example.look", "where": "code", "pattern": "(?<=\\s)\\w+" }
         ])
     );
     let bad = |c: Value| contributes(json!({ "completions": [c] }));
     refused(
-        bad(json!({ "id": "catvinci.example.x", "pattern": "(" })),
+        bad(json!({ "id": "codecorelab.example.x", "pattern": "(" })),
         "not a regular expression",
     );
     refused(
-        bad(json!({ "id": "catvinci.example.x", "where": "table", "pattern": "a" })),
+        bad(json!({ "id": "codecorelab.example.x", "where": "table", "pattern": "a" })),
         "where",
     );
     refused(
         bad(json!({ "id": "other.x", "pattern": "a" })),
         "must start with",
     );
-    let command = json!({ "command": "catvinci.example.open", "title": "Open" });
+    let command = json!({ "command": "codecorelab.example.open", "title": "Open" });
     let link = |l: Value| contributes(json!({ "commands": [command], "links": [l] }));
     assert_eq!(
         sent(
-            &link(json!({ "pattern": "^https?://", "command": "catvinci.example.open" }))
+            &link(json!({ "pattern": "^https?://", "command": "codecorelab.example.open" }))
                 .unwrap()
                 .links
         ),
-        json!([{ "pattern": "^https?://", "command": "catvinci.example.open" }])
+        json!([{ "pattern": "^https?://", "command": "codecorelab.example.open" }])
     );
     refused(
-        link(json!({ "pattern": "(", "command": "catvinci.example.open" })),
+        link(json!({ "pattern": "(", "command": "codecorelab.example.open" })),
         "not a regular expression",
     );
     refused(
-        link(json!({ "pattern": "a", "command": "catvinci.example.other" })),
+        link(json!({ "pattern": "a", "command": "codecorelab.example.other" })),
         "not in contributes.commands",
     );
     let status = contributes(json!({
         "commands": [command],
-        "statusItems": [{ "id": "count", "text": "%words%", "command": "catvinci.example.open" }]
+        "statusItems": [{ "id": "count", "text": "%words%", "command": "codecorelab.example.open" }]
     }))
     .unwrap();
     assert_eq!(
         sent(&status.status_items),
-        json!([{ "id": "count", "text": "%words%", "command": "catvinci.example.open" }])
+        json!([{ "id": "count", "text": "%words%", "command": "codecorelab.example.open" }])
     );
     refused(
         contributes(json!({ "statusItems": [{ "id": "a", "text": "b", "command": "x.y" }] })),
@@ -302,24 +302,24 @@ fn reads_completions_links_and_statuses() {
 }
 
 #[test]
-fn leaves_out_kinds_a_later_textus_knows() {
+fn leaves_out_kinds_a_later_folio_knows() {
     let c = contributes(json!({ "suggestFor": ["wikilinks", "a-later-kind"] })).unwrap();
     assert_eq!(sent(&c.suggest_for), json!(["wikilinks"]));
     let m = read(json!({
         "permissions": ["files.read"],
         "contributes": {
-            "embeds": [{ "id": "catvinci.example.embed", "targets": ["note", "block", "pdf"] }],
+            "embeds": [{ "id": "codecorelab.example.embed", "targets": ["note", "block", "pdf"] }],
             "hovers": ["document", "later"]
         }
     }))
     .unwrap();
     assert_eq!(
         sent(&m.contributes.embeds),
-        json!([{ "id": "catvinci.example.embed", "targets": ["note", "block"] }])
+        json!([{ "id": "codecorelab.example.embed", "targets": ["note", "block"] }])
     );
     assert_eq!(sent(&m.contributes.hovers), json!(["document"]));
     // How a page takes the zoom: a known way kept, a later one left out.
-    let view = |zoom| json!({ "id": "catvinci.example.v", "title": "V", "zoom": zoom });
+    let view = |zoom| json!({ "id": "codecorelab.example.v", "title": "V", "zoom": zoom });
     let c = contributes(json!({ "views": [view("page"), view("later")] })).unwrap();
     assert_eq!(sent(&c.views)[0]["zoom"], json!("page"));
     assert_eq!(sent(&c.views)[1].get("zoom"), None);
@@ -340,8 +340,8 @@ fn reads_agents_and_their_own_sign_in() {
         "permissions": ["agents"],
         "platforms": ["desktop"],
         "contributes": { "agents": [
-            { "id": "catvinci.example.qwen", "name": "Qwen", "command": "npx", "signIn": "" },
-            { "id": "catvinci.example.codex", "name": "Codex", "command": "npx", "signIn": "chat-gpt" }
+            { "id": "codecorelab.example.qwen", "name": "Qwen", "command": "npx", "signIn": "" },
+            { "id": "codecorelab.example.codex", "name": "Codex", "command": "npx", "signIn": "chat-gpt" }
         ] }
     }))
     .unwrap();
@@ -397,14 +397,14 @@ fn reads_settings_of_every_kind_and_refuses_wrong_ones() {
         { "key": "tint", "type": "color", "default": "#AABBCC", "title": "Tint", "when": "on" },
         { "key": "h", "type": "number", "default": 3, "min": 1, "max": 9, "title": "H" },
         { "key": "words", "type": "list", "default": ["a"], "title": "Words" },
-        { "key": "go", "type": "button", "command": "catvinci.example.go", "title": "Go" }
+        { "key": "go", "type": "button", "command": "codecorelab.example.go", "title": "Go" }
     ]))
     .unwrap();
     assert_eq!(read[0].group.as_deref(), Some("A"));
     assert_eq!(read[1].when.as_deref(), Some("on"));
     assert_eq!((read[2].min, read[2].max), (Some(1.0), Some(9.0)));
     assert_eq!(sent(&read[3].default), json!(["a"]));
-    assert_eq!(read[4].command.as_deref(), Some("catvinci.example.go"));
+    assert_eq!(read[4].command.as_deref(), Some("codecorelab.example.go"));
     assert_eq!(read[4].default, None);
     for (setting, part) in [
         (
@@ -450,25 +450,25 @@ fn floating_views_stay_small_and_their_own() {
         |v: Value| contributes(json!({ "floatingViews": v })).map(|c| sent(&c.floating_views));
     assert_eq!(
         views(json!([
-            { "id": "catvinci.example.pet", "title": "Pet" },
-            { "id": "catvinci.example.timer", "title": "Timer", "width": 240.4, "height": 96, "place": "desktop" }
+            { "id": "codecorelab.example.pet", "title": "Pet" },
+            { "id": "codecorelab.example.timer", "title": "Timer", "width": 240.4, "height": 96, "place": "desktop" }
         ]))
         .unwrap(),
         json!([
-            { "id": "catvinci.example.pet", "title": "Pet", "width": 160, "height": 160, "place": "either" },
-            { "id": "catvinci.example.timer", "title": "Timer", "width": 240, "height": 96, "place": "desktop" }
+            { "id": "codecorelab.example.pet", "title": "Pet", "width": 160, "height": 160, "place": "either" },
+            { "id": "codecorelab.example.timer", "title": "Timer", "width": 240, "height": 96, "place": "desktop" }
         ])
     );
     refused(
-        views(json!([{ "id": "catvinci.example.big", "title": "Big", "width": 900 }])),
+        views(json!([{ "id": "codecorelab.example.big", "title": "Big", "width": 900 }])),
         "64 to 480",
     );
     refused(
         views(json!([{ "id": "other.plugin.pet", "title": "Pet" }])),
-        "must start with \"catvinci.example.\"",
+        "must start with \"codecorelab.example.\"",
     );
     refused(
-        views(json!([{ "id": "catvinci.example.pet", "title": "Pet", "place": "dock" }])),
+        views(json!([{ "id": "codecorelab.example.pet", "title": "Pet", "place": "dock" }])),
         "\"desktop\", \"window\" or \"either\"",
     );
 }
@@ -492,7 +492,7 @@ fn the_stand_ins_cases_are_read_as_recorded() {
         return;
     }
     assert!(
-        std::env::var_os("TEXTUS_WRITE_BINDINGS").is_some(),
+        std::env::var_os("FOLIO_WRITE_BINDINGS").is_some(),
         "src/panels/plugins/store/manifest-read-cases.json is out of date: run `npm run bindings`"
     );
     file["read"] = serde_json::json!(read);

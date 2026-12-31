@@ -6,16 +6,16 @@ import apiRemote from "./runtime/host-api-remote.js?raw";
 import handlers from "./runtime/host-handlers.js?raw";
 
 /**
- * The plugin host's runtime: the `textus` API a plugin's code is given, run
+ * The plugin host's runtime: the `folio` API a plugin's code is given, run
  * in the plugin's hidden, sandboxed frame (frames.ts) before its code. Every
  * call goes to the window as JSON-RPC (rpc.ts's createEndpoint, put in
  * front of it); the window checks it against what the plugin was granted.
  * Plain JavaScript in parts, joined here inside one function, so what the
  * parts share stays out of the plugin's reach. Its declared types are kept
- * in step by textus-types.test.ts; the joined text is linted as one script.
+ * in step by folio-types.test.ts; the joined text is linted as one script.
  */
 export const HOST_RUNTIME = [
-  "/* global createEndpoint, localized, __textusText */",
+  "/* global createEndpoint, localized, __folioText */",
   "(function () {",
   '"use strict";',
   core,

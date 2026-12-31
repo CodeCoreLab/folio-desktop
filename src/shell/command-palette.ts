@@ -96,7 +96,7 @@ function skipped(action: MenuAction): boolean {
   );
 }
 
-/** The palette's entries as the app is now (also `textus commands`). */
+/** The palette's entries as the app is now (also `folio commands`). */
 export function paletteNow(t: Strings = currentStrings()): PaletteEntry[] {
   const { shortcuts, commandShortcuts } = loadSettings();
   const listed = (c: { palette?: false; enabled?: () => boolean }) =>
@@ -130,7 +130,7 @@ export async function openCommandPalette(): Promise<void> {
 
 /**
  * The palette with a plugin's own items first (Vim's Ex commands), for
- * textus.ui.pick's `commands`: one of those resolves its value, an entry of
+ * folio.ui.pick's `commands`: one of those resolves its value, an entry of
  * the palette runs and resolves null, and Enter on text that matches nothing
  * resolves { typed: text }.
  */

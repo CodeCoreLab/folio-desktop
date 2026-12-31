@@ -52,7 +52,7 @@ pub struct PluginEntry {
     /// A plugin loaded from a folder in developer mode: that folder.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dev_path: Option<String>,
-    /// Installed from the catalog as CatVinci's own: Settings marks it Official.
+    /// Installed from the catalog as CodeCoreLab's own: Settings marks it Official.
     /// Never set by the window.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub official: bool,

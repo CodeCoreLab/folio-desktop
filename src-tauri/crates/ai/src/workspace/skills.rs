@@ -6,7 +6,7 @@ use super::*;
 pub use ::files::ids::safe_file_stem;
 
 /// The prefix of the app's own keys under a skill's `metadata:`.
-pub const META_PREFIX: &str = "textus";
+pub const META_PREFIX: &str = "folio";
 
 pub fn parse_skill_file(file_stem: &str, content: &str) -> AgentSkill {
     let (frontmatter, body) = split_frontmatter(content);
@@ -104,7 +104,7 @@ pub fn parse_skill_file(file_stem: &str, content: &str) -> AgentSkill {
     skill
 }
 
-/// Strips `<!-- -->` comments from a `.textus/` file or the global agent.md
+/// Strips `<!-- -->` comments from a `.folio/` file or the global agent.md
 /// before it reaches a prompt. An unterminated comment swallows the rest, as
 /// HTML would.
 pub fn strip_html_comments(text: &str) -> String {
@@ -285,7 +285,7 @@ pub fn reset_in(skills_dir: &Path, name: &str) -> Result<Vec<String>, String> {
     Ok(deleted)
 }
 
-/// `raw` with its `metadata:` key `textus-<key>` set to `value`: replaced, or
+/// `raw` with its `metadata:` key `folio-<key>` set to `value`: replaced, or
 /// added under `metadata:` at its keys' indent, adding that or the front
 /// matter when missing. A file with no front matter keeps its file's name
 /// (none is written), a leading BOM goes.

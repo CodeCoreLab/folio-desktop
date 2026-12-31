@@ -10,7 +10,7 @@ import {
 import { APP_TOOLS_OWNER, appTool } from "./app-ai-tools";
 
 /**
- * Tools plugins give Textus AI: the window tells Rust the tools of its on
+ * Tools plugins give Folio AI: the window tells Rust the tools of its on
  * plugins granted `ai.tools`, started or not; a call comes back as an event,
  * runs in the plugin and is answered.
  */

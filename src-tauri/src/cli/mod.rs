@@ -1,6 +1,6 @@
-//! The `textus` terminal command. `main` asks `entry` first: a command runs
+//! The `folio` terminal command. `main` asks `entry` first: a command runs
 //! here and the process exits before Tauri, a webview or a plugin starts;
-//! paths and a bare `textus` go on to the app as they always did.
+//! paths and a bare `folio` go on to the app as they always did.
 
 pub mod app;
 mod handoff;
@@ -89,7 +89,7 @@ fn report(result: Result<(), String>) -> i32 {
     match result {
         Ok(()) => 0,
         Err(why) => {
-            eprintln!("textus: {why}");
+            eprintln!("folio: {why}");
             1
         }
     }
@@ -115,7 +115,7 @@ impl Io<'_> {
     }
 
     pub fn warn(&mut self, text: &str) {
-        let _ = writeln!(self.err, "textus: {text}");
+        let _ = writeln!(self.err, "folio: {text}");
     }
 }
 
@@ -235,7 +235,7 @@ pub fn run(args: &[String], cwd: &Path, io: &mut Io, app: &dyn App) -> i32 {
     let result = match (command.runs, command.name) {
         (_, "help") => return help(rest.first(), io, app),
         (_, "version") => return version(io),
-        (Runs::NotYet, name) => Err(format!("'textus {name}' is not available yet.")),
+        (Runs::NotYet, name) => Err(format!("'folio {name}' is not available yet.")),
         (Runs::Open, _) => app.open(&handoff::absolute(&rest, cwd)).map(|()| 0),
         (Runs::App, name) => to_app(name, rest, &ctx, true, io, app),
         (Runs::Here, "list") => local::list(&ctx, &rest, io),
@@ -243,7 +243,7 @@ pub fn run(args: &[String], cwd: &Path, io: &mut Io, app: &dyn App) -> i32 {
         (Runs::Here, "search") => local::search(&ctx, &rest, io),
         (Runs::Here, "new") => local::new(&ctx, &rest, io),
         (Runs::Here, "move") => local::move_entry(&ctx, &rest, io),
-        (Runs::Here, name) => Err(format!("'textus {name}' has nothing to run.")),
+        (Runs::Here, name) => Err(format!("'folio {name}' has nothing to run.")),
     };
     result.unwrap_or_else(|why| {
         io.warn(&why);
@@ -271,7 +271,7 @@ fn to_app(
         json: ctx.json,
     };
     app.send(&request, launch, io)
-        .unwrap_or_else(|| Err("Textus isn't running.".into()))
+        .unwrap_or_else(|| Err("Folio isn't running.".into()))
 }
 
 /// A word that is no command of the table's: a plugin's tool while the app
@@ -301,8 +301,8 @@ fn plugin_command(
         }
         None => {
             io.warn(&format!(
-                "'{word}' is not a textus command. See 'textus help'. \
-                 (Plugins' commands work while Textus is running.)"
+                "'{word}' is not a folio command. See 'folio help'. \
+                 (Plugins' commands work while Folio is running.)"
             ));
             2
         }
@@ -334,8 +334,8 @@ fn help(topic: Option<&String>, io: &mut Io, app: &dyn App) -> i32 {
     };
     let listed = match app.send(&request, false, &mut buffer) {
         Some(Ok(0)) => String::from_utf8_lossy(&plugins).trim_end().to_string(),
-        Some(_) => "  (Textus didn't say which plugins add commands.)".to_string(),
-        None => "  (Shown while Textus is running: start it with 'textus'.)".to_string(),
+        Some(_) => "  (Folio didn't say which plugins add commands.)".to_string(),
+        None => "  (Shown while Folio is running: start it with 'folio'.)".to_string(),
     };
     let listed = if listed.is_empty() {
         "  (None: no plugin that is on adds one.)".to_string()

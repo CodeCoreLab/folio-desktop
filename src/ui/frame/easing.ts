@@ -18,7 +18,7 @@ function parseEasing(value: string): (t: number) => number {
   return (t) => t;
 }
 
-/** linear()'s stops, evenly spaced (Textus's springs give no positions). */
+/** linear()'s stops, evenly spaced (Folio's springs give no positions). */
 function linearStops(list: string): (t: number) => number {
   const stops = list.split(",").map((s) => parseFloat(s));
   const last = stops.length - 1;

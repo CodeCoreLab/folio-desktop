@@ -1,5 +1,5 @@
 //! The public theme gallery, browsed from Settings. Every request goes to
-//! Textus's own site, which passes the gallery repository's files on, by a
+//! Folio's own site, which passes the gallery repository's files on, by a
 //! path checked against the gallery's shape, so nothing can point the app at
 //! another host.
 
@@ -358,7 +358,7 @@ mod tests {
         let catalog = br#"{
             "version": 1, "updated": "2026-10-18T04:55:06Z", "count": 5,
             "themes": [
-                {"id": "plain", "name": "Plain", "author": "CatVinci-Studio",
+                {"id": "plain", "name": "Plain", "author": "CodeCoreLab",
                  "description": "Default look.", "license": "MIT",
                  "source": "https://github.com/CatVinci-Studio/textus-themes",
                  "created": "2026-10-18T04:55:06Z", "updated": "2026-10-18T04:55:06Z",
@@ -381,7 +381,7 @@ mod tests {
         let themes = parse_catalog(catalog).unwrap();
         let ids: Vec<&str> = themes.iter().map(|t| t.id.as_str()).collect();
         assert_eq!(ids, ["plain", "minimal"]);
-        assert_eq!(themes[0].author, "CatVinci-Studio");
+        assert_eq!(themes[0].author, "CodeCoreLab");
         assert_eq!(
             themes[0].previews,
             ["themes/plain/preview.png", "themes/plain/b.jpg"]

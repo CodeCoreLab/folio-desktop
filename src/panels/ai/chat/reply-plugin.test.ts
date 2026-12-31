@@ -7,7 +7,7 @@ const manifest = {
   version: "1.0.0",
   publisher: "local",
   description: "Counts the words of the selection.",
-  engines: { textus: "^1.3.0" },
+  engines: { folio: "^1.3.0" },
   main: "host.js",
   permissions: ["editor.read"],
   contributes: {
@@ -18,7 +18,7 @@ const manifest = {
 const reply = [
   "A command that counts the selection's words.",
   "",
-  "```json textus-plugin.json",
+  "```json folio-plugin.json",
   JSON.stringify(manifest, null, 2),
   "```",
   "",
@@ -50,7 +50,7 @@ describe("a plugin in a reply", () => {
     expect(plugin.error).toBeNull();
     expect(plugin.manifest?.id).toBe("local.word-count");
     expect(plugin.files.map((f) => f.path)).toEqual([
-      "textus-plugin.json",
+      "folio-plugin.json",
       "host.js",
       "README.md",
     ]);

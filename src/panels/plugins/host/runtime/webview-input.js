@@ -37,7 +37,7 @@ window.addEventListener(
   },
   { passive: false },
 );
-// No engine menu on a page, as in the window. A text field gets Textus's
+// No engine menu on a page, as in the window. A text field gets Folio's
 // own (undo, cut, copy, paste, select all), drawn by the window and done
 // here; a right-click the page itself didn't answer goes to the window,
 // whose menu has what it can do to the page there (a block's: delete it).

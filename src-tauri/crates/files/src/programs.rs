@@ -115,7 +115,7 @@ mod tests {
 
     #[test]
     fn a_program_is_found_on_the_path_and_a_path_is_taken_as_given() {
-        let dir = std::env::temp_dir().join(format!("textus-mcp-path-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("folio-mcp-path-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let tool = dir.join(if cfg!(windows) { "tool.exe" } else { "tool" });
         std::fs::write(&tool, "").unwrap();
@@ -129,7 +129,7 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn windows_takes_npx_cmd_over_the_shell_script_beside_it() {
-        let dir = std::env::temp_dir().join(format!("textus-mcp-npx-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("folio-mcp-npx-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("npx"), "").unwrap();
         std::fs::write(dir.join("npx.cmd"), "").unwrap();

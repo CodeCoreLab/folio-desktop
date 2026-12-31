@@ -11,13 +11,13 @@ export function errorText(err: unknown): string {
   return String(err);
 }
 
-/** A Textus error by its code, as the backend gives one (errors.rs): its
+/** A Folio error by its code, as the backend gives one (errors.rs): its
  *  English, then the code the user's words are found by. */
 export function ownError(code: keyof typeof ERRORS): string {
   return `${ERRORS[code].en} [${code}]`;
 }
 
-/** The code a Textus error ends with ("… [exists]"), or null. */
+/** The code a Folio error ends with ("… [exists]"), or null. */
 export function errorCode(text: string): string | null {
   return /\s\[([a-z][a-zA-Z]*)\]$/.exec(text)?.[1] ?? null;
 }
@@ -30,7 +30,7 @@ export function splitAiMark(text: string): [string, string | null] {
   return mark ? [text.slice(0, mark.index), mark[1]!] : [text, null];
 }
 
-/** Whether `err` is the Textus error `code` stands for (errors.json). */
+/** Whether `err` is the Folio error `code` stands for (errors.json). */
 export function isError(err: unknown, code: string): boolean {
   return errorCode(errorText(err)) === code;
 }

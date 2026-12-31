@@ -12,7 +12,7 @@ pub async fn folder_conventions(path: String) -> Result<Conventions, String> {
     files::conventions::folder_conventions(path).await
 }
 
-/// A project's own settings file (`.textus/settings.json`) as a whole, read
+/// A project's own settings file (`.folio/settings.json`) as a whole, read
 /// as the conventions read it (comments and trailing commas allowed); {}
 /// when it isn't there or is empty, null when it doesn't read as settings.
 #[tauri::command]

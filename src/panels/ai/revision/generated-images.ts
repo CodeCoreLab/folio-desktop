@@ -17,7 +17,7 @@ import { holdsMemory, mapSize } from "../../../platform/utils/memory-table";
  *  Until then the Markdown names each by a placeholder src, and only the
  *  preview holds its bytes, never the saved conversation. */
 
-const PREFIX = "textus-generated:";
+const PREFIX = "folio-generated:";
 
 /** The src a waiting picture has in its proposal's text. */
 export function generatedImageSrc(id: string): string {
@@ -26,7 +26,7 @@ export function generatedImageSrc(id: string): string {
 
 /** A whole placeholder: its id up to the src's closing parenthesis - not
  *  the start of one a stream has typed only so far. */
-const PLACEHOLDER = /textus-generated:([0-9a-z]+)(?=[)>\s"])/g;
+const PLACEHOLDER = /folio-generated:([0-9a-z]+)(?=[)>\s"])/g;
 
 /** A picture as a blob: URL, decoded once. A data: URL would put megabytes
  *  of base64 into Markdown parsed again on every typewriter frame. */
@@ -316,8 +316,8 @@ export function generatedImageSize(
  *  carried as a media-type parameter: the preview's Markdown renderer
  *  keeps a data: src and drops one in our own scheme. */
 const STUB = (id: string) =>
-  `data:image/gif;textus-generated=${id};base64,R0lGODlhAQABAAAAACw=`;
-const STUB_ID = /^data:image\/gif;textus-generated=([0-9a-z]+);/;
+  `data:image/gif;folio-generated=${id};base64,R0lGODlhAQABAAAAACw=`;
+const STUB_ID = /^data:image\/gif;folio-generated=([0-9a-z]+);/;
 
 /** The src a waiting picture is drawn by in the preview: its blob: URL
  *  once loaded, else a stand-in. */

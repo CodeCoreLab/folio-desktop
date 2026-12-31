@@ -1,6 +1,6 @@
 // A folder on a server, through the user's own ssh (permission ssh, desktop):
 // a link per host, its paths the server's, absolute.
-textus.ssh = {
+folio.ssh = {
   hosts: function () {
     return call("ssh.hosts");
   },
@@ -17,7 +17,7 @@ textus.ssh = {
     return call("ssh.read", { session: session, path: String(path) });
   },
   readText: function (session, path) {
-    return textus.ssh.read(session, path).then(decode);
+    return folio.ssh.read(session, path).then(decode);
   },
   write: function (session, path, data) {
     return call("ssh.write", {

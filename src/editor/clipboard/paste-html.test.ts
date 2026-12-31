@@ -48,7 +48,7 @@ describe("cleanPastedHtml", () => {
     expect(out.querySelector("[colspan],[rowspan]")).toBeNull();
   });
 
-  it("leaves Textus's own copies as they are", () => {
+  it("leaves Folio's own copies as they are", () => {
     const own =
       '<p data-pm-slice="1 1 []"><span style="font-weight:700">x</span></p><p></p>';
     expect(cleanPastedHtml(own)).toBe(own);

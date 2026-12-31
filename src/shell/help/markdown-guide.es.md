@@ -1,4 +1,4 @@
-# Guía de Markdown de Textus
+# Guía de Markdown de Folio
 
 Esta guía es también un documento que puedes cambiar: cinco minutos para lo que más vas a usar y, después, el resto según lo que quieras hacer. Cuando termines, ciérrala sin guardar.
 
@@ -7,7 +7,7 @@ Esta guía es también un documento que puedes cambiar: cinco minutos para lo qu
 
 ## Cinco minutos para empezar
 
-Markdown marca el formato con unos pocos símbolos, y Textus les da forma mientras escribes. Al principio de una línea, escribe:
+Markdown marca el formato con unos pocos símbolos, y Folio les da forma mientras escribes. Al principio de una línea, escribe:
 
 - `# ` y unas palabras: un encabezado; `## `: uno más pequeño.
 - `- `: una lista; `1. `: una lista numerada; `- [ ] `: una tarea.
@@ -23,17 +23,17 @@ Alrededor de las palabras: `**negrita**`, `*cursiva*`, `==resaltado==`, `` `cód
 
 ### Formas de escribir y modos
 
-Además del editor WYSIWYG y del modo código fuente (`Cmd+/`), Textus ofrece tres formas de escribir (en Windows y Linux, usa `Ctrl` en lugar de `Cmd`; Ajustes › Atajos de teclado muestra los atajos vigentes):
+Además del editor WYSIWYG y del modo código fuente (`Cmd+/`), Folio ofrece tres formas de escribir (en Windows y Linux, usa `Ctrl` en lugar de `Cmd`; Ajustes › Atajos de teclado muestra los atajos vigentes):
 
 - **Código y vista previa** (`Cmd+Shift+E`): el código Markdown a la izquierda y la vista previa a la derecha, con el desplazamiento sincronizado.
 - **Modo máquina de escribir**: la línea que escribes se queda en el centro de la ventana, en el editor, en el modo código fuente y en Código y vista previa.
 - **Modo zen** (`Cmd+Shift+J`): oculta todo menos el documento en el que estás y atenúa todos los párrafos salvo el que estás escribiendo. La × de arriba a la derecha, o el mismo atajo, te saca de él.
 
-Todos están en el menú **Visualización** (**Visualización › Vista de edición** para los dos primeros) y tienen su atajo y su entrada en la paleta de comandos; no están en Ajustes. Cada uno es un solo ajuste para todo Textus: cámbialo en cualquier ventana y todas las pestañas de todas las ventanas cambian con él, los documentos que abras después aparecen en él y Textus vuelve a abrirse en él la próxima vez.
+Todos están en el menú **Visualización** (**Visualización › Vista de edición** para los dos primeros) y tienen su atajo y su entrada en la paleta de comandos; no están en Ajustes. Cada uno es un solo ajuste para todo Folio: cámbialo en cualquier ventana y todas las pestañas de todas las ventanas cambian con él, los documentos que abras después aparecen en él y Folio vuelve a abrirse en él la próxima vez.
 
-**Visualización › Vista de edición › Modo lectura** (también en el menú contextual de una pestaña) impide que un documento cambie, ya sea al escribir, pegar, soltar, deshacer, por Textus AI o por los complementos. Un candado junto al título lo indica; haz clic en él para volver a permitir cambios.
+**Visualización › Vista de edición › Modo lectura** (también en el menú contextual de una pestaña) impide que un documento cambie, ya sea al escribir, pegar, soltar, deshacer, por Folio AI o por los complementos. Un candado junto al título lo indica; haz clic en él para volver a permitir cambios.
 
-**Visualización › Paleta de comandos…** (`Cmd+Shift+P`) encuentra todo lo que hacen los menús, y cada comando que añade un complemento, escribiendo unas letras de su nombre. También cambia el aspecto (claro, oscuro o el del sistema) y el tema del editor, y activa o desactiva Textus AI. **Edición › Buscar…** (`Cmd+F`) busca en el documento, **Edición › Reemplazar…** (`Cmd+Option+F`) lo abre con la fila de reemplazo y `Cmd+G` va a la siguiente coincidencia.
+**Visualización › Paleta de comandos…** (`Cmd+Shift+P`) encuentra todo lo que hacen los menús, y cada comando que añade un complemento, escribiendo unas letras de su nombre. También cambia el aspecto (claro, oscuro o el del sistema) y el tema del editor, y activa o desactiva Folio AI. **Edición › Buscar…** (`Cmd+F`) busca en el documento, **Edición › Reemplazar…** (`Cmd+Option+F`) lo abre con la fila de reemplazo y `Cmd+G` va a la siguiente coincidencia.
 
 El panel **Esquema** de la barra lateral muestra los encabezados del documento; haz clic en uno para ir a él. Haz clic derecho en el esquema para **Expandir todo** y **Contraer todo**, o haz `Option`-clic (`Alt`-clic) en la flecha de un encabezado para plegarlos o desplegarlos todos a la vez.
 
@@ -78,7 +78,7 @@ def fib(n: int) -> int:
 
 ```rust
 fn main() {
-    let greeting = "¡Hola, Textus!";
+    let greeting = "¡Hola, Folio!";
     println!("{greeting}");
 }
 ```
@@ -122,9 +122,9 @@ Un diagrama de secuencia:
 ```mermaid
 sequenceDiagram
     participant Tú
-    participant Textus
-    Tú->>Textus: Escribes Markdown
-    Textus-->>Tú: Lo representa en vivo
+    participant Folio
+    Tú->>Folio: Escribes Markdown
+    Folio-->>Tú: Lo representa en vivo
 ```
 
 **Motor de diagramas** (Ajustes › Edición › Documento › Avanzado) elige quién dibuja estos bloques: Mermaid, el predeterminado, o Pele, que es más rápido pero distribuye los diagramas a su manera y omite algunas funciones; un diagrama que Pele no puede dibujar lo dibuja Mermaid.
@@ -135,7 +135,7 @@ Sus colores siguen el aspecto: una paleta gris y sobria en el claro y la oscura 
 
 ### Imágenes
 
-Pega una imagen directamente desde el portapapeles: Textus la guarda e inserta la referencia. Dónde va se decide en **Ajustes › Edición › Imágenes**. **En este equipo**, va a una **Subcarpeta** de la carpeta del documento, `assets/` por defecto, cuyo nombre puedes cambiar; la otra opción es **La misma carpeta que el documento**. Ajustes muestra el enlace que recibe la imagen pegada. Con **Subir a un servidor de imágenes**, se envía en cambio a PicGo / PicList, SM.MS, Imgur o a un endpoint tuyo (**Personalizado**).
+Pega una imagen directamente desde el portapapeles: Folio la guarda e inserta la referencia. Dónde va se decide en **Ajustes › Edición › Imágenes**. **En este equipo**, va a una **Subcarpeta** de la carpeta del documento, `assets/` por defecto, cuyo nombre puedes cambiar; la otra opción es **La misma carpeta que el documento**. Ajustes muestra el enlace que recibe la imagen pegada. Con **Subir a un servidor de imágenes**, se envía en cambio a PicGo / PicList, SM.MS, Imgur o a un endpoint tuyo (**Personalizado**).
 
 Un endpoint personalizado recibe `multipart/form-data` con un campo `file` y puede devolver la URL pública como texto sin formato o en un campo JSON configurable. Los archivos subidos pueden renombrarse automáticamente, mantener su nombre original o pedirte un nombre antes de cada subida. Las referencias a imágenes existentes no se modifican al cambiar el modo de almacenamiento.
 
@@ -145,7 +145,7 @@ O escribe la referencia a mano:
 ![texto alternativo](assets/screenshot.png)
 ```
 
-Las incrustaciones de Obsidian, como `![[image.png]]` o `![[attachments/image.png|300]]`, también muestran la imagen: Textus busca el archivo en la bóveda de Obsidian del documento y guarda la incrustación tal como está escrita.
+Las incrustaciones de Obsidian, como `![[image.png]]` o `![[attachments/image.png|300]]`, también muestran la imagen: Folio busca el archivo en la bóveda de Obsidian del documento y guarda la incrustación tal como está escrita.
 
 Para ver una imagen de cerca, haz doble clic en ella o pulsa **Ampliar imagen** en su esquina superior derecha (los diagramas tienen el mismo botón): desplaza o pellizca para hacer zoom, arrastra para moverla, haz doble clic para volver a encajarla y pulsa `Esc` para cerrar. Arrastra el tirador del borde derecho de una imagen para cambiar su tamaño. **Imágenes en su propia línea** (Ajustes › Edición › Imágenes) coloca en el centro o a la izquierda las imágenes que ocupan solas una línea, en el editor y en las exportaciones a HTML y PDF.
 
@@ -163,7 +163,7 @@ El árbol también es un pequeño gestor de archivos. El nombre de la carpeta su
 
 Arrastra archivos desde el Finder o el Explorador de archivos a la ventana para abrirlos: los documentos se abren en pestañas, las imágenes entran en el documento donde las sueltas y una carpeta se abre en la barra lateral. **Archivo › Copiar ruta** copia la ruta completa del documento activo.
 
-Desde una terminal, `textus notas.md` abre un archivo en Textus; **Ajustes › General** instala el comando `textus` si todavía no está. Hace más sin abrir ninguna ventana: `textus search <palabras>` las busca en los archivos de una carpeta, `textus read` muestra un PDF o un archivo de Word como Markdown y `textus help` enumera todos los comandos, también los de los complementos.
+Desde una terminal, `folio notas.md` abre un archivo en Folio; **Ajustes › General** instala el comando `folio` si todavía no está. Hace más sin abrir ninguna ventana: `folio search <palabras>` las busca en los archivos de una carpeta, `folio read` muestra un PDF o un archivo de Word como Markdown y `folio help` enumera todos los comandos, también los de los complementos.
 
 **Archivo › Abrir…** también abre un documento de Word (`.docx`), y lo mismo pasa al soltarlo en la ventana: se convierte en un documento Markdown nuevo con el mismo nombre, aún sin guardar, con sus títulos, listas, tablas, enlaces, notas al pie e imágenes. Las imágenes van, al guardarlo, adonde **Ajustes › Edición › Imágenes** pone las pegadas, y **Guardar** propone un archivo `.md` junto al de Word. Parte del formato puede verse distinto; el archivo de Word nunca cambia. Solo en escritorio.
 
@@ -173,7 +173,7 @@ Desde una terminal, `textus notas.md` abre un archivo en Textus; **Ajustes › G
 
 ### Seguir abierto en segundo plano
 
-Activa **Ajustes › General › Sistema › Seguir abierto en segundo plano** y, al cerrar la última ventana, Textus sigue abierto, con su icono en el área de notificación (Windows), la bandeja del sistema (Linux) o la barra de menús (Mac). **Abrir Textus** en el menú del icono te devuelve tus documentos; **Salir de Textus** ahí cierra Textus del todo. GNOME solo muestra el icono de bandeja con la extensión AppIndicator.
+Activa **Ajustes › General › Sistema › Seguir abierto en segundo plano** y, al cerrar la última ventana, Folio sigue abierto, con su icono en el área de notificación (Windows), la bandeja del sistema (Linux) o la barra de menús (Mac). **Abrir Folio** en el menú del icono te devuelve tus documentos; **Salir de Folio** ahí cierra Folio del todo. GNOME solo muestra el icono de bandeja con la extensión AppIndicator.
 
 ## La ventana
 
@@ -184,7 +184,7 @@ De izquierda a derecha:
 - **La barra de actividad**: la columna de iconos. **Archivos** (el árbol de archivos), **Esquema** (los encabezados del documento), **Buscar** (en toda la carpeta), **Complementos** y después los paneles que añaden los complementos. **Ajustes** (el engranaje) está al pie. Haz clic en un icono para abrir su panel en la barra lateral; vuelve a hacer clic para cerrar la barra lateral. Arrastra los iconos para reordenarlos; haz clic derecho para mostrarlos u ocultarlos.
 - **La barra lateral**: un panel cada vez. `Cmd+\` o el botón de la barra lateral de arriba la muestra y la oculta; arrastra su borde para ensancharla.
 - **Islas**: los documentos. Cada isla es una fila de pestañas con la página debajo; las pestañas están en la barra de la parte superior de la ventana. Divide la ventana y varias islas quedan una junto a otra (consulta **Islas y pestañas** más abajo). La **barra de formato** que cruza la parte superior de cada documento tiene los botones del menú Formato; **Visualización › Barra de formato** la oculta.
-- **Textus AI**: los destellos a la derecha de la barra superior (`Cmd+Shift+L`) abren sus conversaciones como pestañas, en una isla propia a la derecha. La **Guía de funciones de IA**, en el menú Ayuda, lo explica.
+- **Folio AI**: los destellos a la derecha de la barra superior (`Cmd+Shift+L`) abren sus conversaciones como pestañas, en una isla propia a la derecha. La **Guía de funciones de IA**, en el menú Ayuda, lo explica.
 - **Ajustes** (`Cmd+,` o el engranaje): la lista de páginas en la barra lateral y la página en una pestaña.
 
 En Windows y Linux, el menú está detrás del botón ☰ de arriba a la izquierda, o a lo largo de la parte superior con **Mostrar la barra de menús** en Ajustes › Apariencia › Interfaz. El recuento de palabras está abajo a la derecha de cada documento.
@@ -198,23 +198,23 @@ Cada grupo de pestañas con la página debajo es una **isla**. Una isla muestra 
 - **Visualización › Dividir a la derecha** (`Cmd+Option+S`) y **Visualización › Dividir hacia abajo** dividen la isla en la que estás; **Visualización › Cerrar la división** vuelve a una sola.
 - Arrastra la línea entre dos islas para cambiar su tamaño.
 - **Mantén pulsado `Cmd`** (`Ctrl`) un momento con dos o más islas abiertas: cada una muestra un número, y `Cmd+1`… `Cmd+6` va a esa isla.
-- Cierra la última pestaña de una isla y la isla desaparece. Toda la distribución vuelve cuando abres Textus de nuevo.
+- Cierra la última pestaña de una isla y la isla desaparece. Toda la distribución vuelve cuando abres Folio de nuevo.
 
-`Cmd+N` (o `Cmd+T`) abre una pestaña nueva, `Cmd+Shift+N` una ventana nueva, y **Archivo › Reabrir pestaña cerrada** (`Cmd+Shift+T`) recupera los documentos que cerraste, empezando por el último. El **+** al final de una fila abre una pestaña nueva en esa isla. Un clic con el botón central cierra una pestaña; el menú contextual de una pestaña tiene **Cerrar las demás**, **Cerrar pestañas a la izquierda**, **Cerrar pestañas a la derecha** y **Cerrar las guardadas** (las pestañas con cambios sin guardar siguen abiertas), **Copiar ruta** y **Mostrar en Archivos**. Cuando Textus se vuelve a abrir, cada ventana vuelve con sus propias pestañas.
+`Cmd+N` (o `Cmd+T`) abre una pestaña nueva, `Cmd+Shift+N` una ventana nueva, y **Archivo › Reabrir pestaña cerrada** (`Cmd+Shift+T`) recupera los documentos que cerraste, empezando por el último. El **+** al final de una fila abre una pestaña nueva en esa isla. Un clic con el botón central cierra una pestaña; el menú contextual de una pestaña tiene **Cerrar las demás**, **Cerrar pestañas a la izquierda**, **Cerrar pestañas a la derecha** y **Cerrar las guardadas** (las pestañas con cambios sin guardar siguen abiertas), **Copiar ruta** y **Mostrar en Archivos**. Cuando Folio se vuelve a abrir, cada ventana vuelve con sus propias pestañas.
 
 ## Complementos, temas y habilidades
 
-El panel **Complementos** (la pieza de puzle de la barra de actividad) muestra en **Disponibles** los complementos que puedes añadir: teclas de Vim y Emacs, un lector de PDF, gráficos, un grafo de conocimiento, herramientas de escritura y más. Los temas están en **Ajustes › Temas**, y las habilidades en **Ajustes › Textus AI › Habilidades**. Cada uno tiene un solo botón (**Instalar** y después **Actualizar**, **Desactivar** o **Activar**) y **Desinstalar** en el menú de al lado. La página de un complemento explica cómo se usa, y sus comandos aparecen en el menú **Complementos** y en la paleta de comandos.
+El panel **Complementos** (la pieza de puzle de la barra de actividad) muestra en **Disponibles** los complementos que puedes añadir: teclas de Vim y Emacs, un lector de PDF, gráficos, un grafo de conocimiento, herramientas de escritura y más. Los temas están en **Ajustes › Temas**, y las habilidades en **Ajustes › Folio AI › Habilidades**. Cada uno tiene un solo botón (**Instalar** y después **Actualizar**, **Desactivar** o **Activar**) y **Desinstalar** en el menú de al lado. La página de un complemento explica cómo se usa, y sus comandos aparecen en el menú **Complementos** y en la paleta de comandos.
 
 ## Obtener ayuda
 
-**Ayuda › Informar de un problema…** (también en **Ajustes › Acerca de**, en Ayuda) abre un formulario breve. Indica qué tipo de informe es, sobre qué parte de Textus trata y, si es un error, su gravedad, y luego cuenta qué ha fallado; Textus añade su versión, tu sistema, tus complementos, tus ajustes sin nada privado y los errores recientes, y te lo muestra todo antes de enviar nada. **Enviar** lo registra por ti como incidencia en GitHub, sin necesidad de cuenta de GitHub, y te dice su número; **Enviar en GitHub** abre en su lugar el formulario de GitHub; **Copiar** lo pone en el portapapeles para un chat o un correo. Lo que escribes se convierte en una incidencia pública; el correo o el WeChat que dejes, por si podemos preguntarte más, solo le llega al equipo.
+**Ayuda › Informar de un problema…** (también en **Ajustes › Acerca de**, en Ayuda) abre un formulario breve. Indica qué tipo de informe es, sobre qué parte de Folio trata y, si es un error, su gravedad, y luego cuenta qué ha fallado; Folio añade su versión, tu sistema, tus complementos, tus ajustes sin nada privado y los errores recientes, y te lo muestra todo antes de enviar nada. **Enviar** lo registra por ti como incidencia en GitHub, sin necesidad de cuenta de GitHub, y te dice su número; **Enviar en GitHub** abre en su lugar el formulario de GitHub; **Copiar** lo pone en el portapapeles para un chat o un correo. Lo que escribes se convierte en una incidencia pública; el correo o el WeChat que dejes, por si podemos preguntarte más, solo le llega al equipo.
 
-**Ajustes › Acerca de › Ayuda** también vuelve a mostrar el tutorial de bienvenida, abre las guías y lleva a **Acerca de Textus**, con la versión y **Buscar actualizaciones** (en un Mac, también **Textus › Buscar actualizaciones…**). **Ayuda › Únete a la comunidad** abre la página de la comunidad.
+**Ajustes › Acerca de › Ayuda** también vuelve a mostrar el tutorial de bienvenida, abre las guías y lleva a **Acerca de Folio**, con la versión y **Buscar actualizaciones** (en un Mac, también **Folio › Buscar actualizaciones…**). **Ayuda › Únete a la comunidad** abre la página de la comunidad.
 
 ## Referencia: todo lo que puedes escribir
 
-Aquí está todo el Markdown que entiende Textus; compáralo con el código fuente (`Cmd+/`).
+Aquí está todo el Markdown que entiende Folio; compáralo con el código fuente (`Cmd+/`).
 
 ### Encabezados y citas
 
@@ -242,7 +242,7 @@ Subíndices y superíndices como en Typora y Pandoc: H~2~O (`H~2~O`), x^2^ (`x^2
 
 Al escribir `(`, `[`, `{`, unas comillas o un paréntesis de un método de entrada chino o japonés, como `（`, `【` o `「`, se añade su pareja de cierre tras el cursor: escribir el cierre lo salta, Retroceso justo después de la apertura borra los dos y, con texto seleccionado, la pareja lo rodea. **Cerrar (), [] y «»**, en **Ajustes › Edición › Documento**, lo desactiva.
 
-Los enlaces se ven así: [el repositorio de Textus](https://github.com/CatVinci-Studio/Textus). Con Ctrl/⌘+clic se sigue un enlace: uno web se abre en el navegador, uno a otro archivo Markdown lo abre en una pestaña y uno a `#un-encabezado` desplaza hasta él. Un clic normal pone el cursor en el enlace y muestra su Markdown, `[texto](url)`, para editarlo ahí mismo; al salir el cursor vuelve a ser un enlace. También se representa el HTML en línea, como las teclas <kbd>Cmd</kbd> + <kbd>S</kbd>, y lo mismo los bloques plegables `<details>`, las tablas HTML, algunos estilos en línea (color, fondo, tamaño, grosor, alineación, subrayado y tachado) y el `<svg>` en línea, que se muestra como imagen. Los scripts y el resto del HTML se quedan como código. Un enlace a un encabezado de otro archivo, como `[ver](notas.md#un-encabezado)`, abre ese archivo en ese encabezado. Los wikilinks de Obsidian (`[[Nota]]`, `[[Nota|texto]]` y `[[Nota#Encabezado]]`) se abren igual, desde la carpeta del documento o desde cualquier parte de su bóveda; ellos y las `#etiquetas` al principio de una línea se guardan tal como se escribieron.
+Los enlaces se ven así: [el repositorio de Folio](https://github.com/CodeCoreLab/folio-desktop). Con Ctrl/⌘+clic se sigue un enlace: uno web se abre en el navegador, uno a otro archivo Markdown lo abre en una pestaña y uno a `#un-encabezado` desplaza hasta él. Un clic normal pone el cursor en el enlace y muestra su Markdown, `[texto](url)`, para editarlo ahí mismo; al salir el cursor vuelve a ser un enlace. También se representa el HTML en línea, como las teclas <kbd>Cmd</kbd> + <kbd>S</kbd>, y lo mismo los bloques plegables `<details>`, las tablas HTML, algunos estilos en línea (color, fondo, tamaño, grosor, alineación, subrayado y tachado) y el `<svg>` en línea, que se muestra como imagen. Los scripts y el resto del HTML se quedan como código. Un enlace a un encabezado de otro archivo, como `[ver](notas.md#un-encabezado)`, abre ese archivo en ese encabezado. Los wikilinks de Obsidian (`[[Nota]]`, `[[Nota|texto]]` y `[[Nota#Encabezado]]`) se abren igual, desde la carpeta del documento o desde cualquier parte de su bóveda; ellos y las `#etiquetas` al principio de una línea se guardan tal como se escribieron.
 
 **Muestras antes de los códigos de color** (Ajustes › Edición › Documento) pone un pequeño cuadrado del color delante de un código de color. **Solo en el código** lo muestra en el código en línea que es un color, como `#0af` o `rgb(0 128 255)`, y delante de los valores de color de los bloques de código; **En todo el texto**, también delante de los escritos en el texto con seis u ocho dígitos, como #ff8800, o como función de color, como hsl(210 100% 50%). Los códigos cortos en el texto, las etiquetas como #cafe, los números como #234 y los enlaces se quedan como están.
 

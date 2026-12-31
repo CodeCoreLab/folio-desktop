@@ -1,4 +1,4 @@
-import { hasTextusAi } from "../../../platform/capabilities";
+import { hasFolioAi } from "../../../platform/capabilities";
 import { plugins as pluginsIpc } from "../../../platform/ipc";
 import { getWindowAccess } from "../app-bridge";
 import { changesSince } from "./changes";
@@ -27,10 +27,10 @@ function readmeNames(language: string): string[] {
 
 const AI_TOOLS = /<!-- ai-tools -->[\s\S]*?<!-- \/ai-tools -->\s*/g;
 
-/** `text` as shown here: without the section listing its tools for Textus
+/** `text` as shown here: without the section listing its tools for Folio
  *  AI (between the catalog's ai-tools markers) where there is none. */
-export function readmeHere(text: string, textusAi = hasTextusAi): string {
-  return textusAi ? text : text.replace(AI_TOOLS, "").trimEnd() + "\n";
+export function readmeHere(text: string, folioAi = hasFolioAi): string {
+  return folioAi ? text : text.replace(AI_TOOLS, "").trimEnd() + "\n";
 }
 
 /** An installed plugin's README, or null when it has none. */

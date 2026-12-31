@@ -10,7 +10,7 @@ for code in the app itself.
 
 All four are gathered in [`src/plugin-api.ts`](../../src/plugin-api.ts). A
 development build (`npm run dev`) puts the same object on
-`window.__textusPlugins`, so you can try an extension from the console.
+`window.__folioPlugins`, so you can try an extension from the console.
 Every `register` returns the
 function that takes back what it added.
 
@@ -109,5 +109,5 @@ variables are listed in
 
 The plugin API built on these registries is in
 [plugins/guide.md](plugins/guide.md), typed in
-[textus.d.ts](textus.d.ts), with the manifest's
-[JSON Schema](textus-plugin.schema.json).
+[folio.d.ts](folio.d.ts), with the manifest's
+[JSON Schema](folio-plugin.schema.json).

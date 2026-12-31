@@ -18,10 +18,10 @@ export function hostDocument(pluginCode: string, background = false): string {
     "<!doctype html><html><head><meta charset='utf-8'>",
     `<meta http-equiv="Content-Security-Policy" content="${HOST_CSP}">`,
     ...(background
-      ? ["<script>window.__textusBackground = true;</script>"]
+      ? ["<script>window.__folioBackground = true;</script>"]
       : []),
     `<script>${inElement(`${RPC_SOURCE}\n${textRuntime}\n${HOST_RUNTIME}`, "script")}</script>`,
-    `<script>__textusDefine(function (module, exports, textus) {\n${inElement(pluginCode, "script")}\n});</script>`,
+    `<script>__folioDefine(function (module, exports, folio) {\n${inElement(pluginCode, "script")}\n});</script>`,
     "</head><body></body></html>",
   ].join("\n");
 }

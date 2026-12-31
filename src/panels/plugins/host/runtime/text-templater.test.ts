@@ -1,7 +1,7 @@
 import { TEXT_RUNTIME } from "../text-runtime";
 import { describe, expect, it } from "vitest";
 
-/** Templater's tags, as textus.templates fills them (runtime/text-templater.js). */
+/** Templater's tags, as folio.templates fills them (runtime/text-templater.js). */
 type Filled = { text: string; cursor: number | null; skipped: string[] };
 type Templater = {
   fill: (
@@ -18,7 +18,7 @@ type Templater = {
 };
 /** The text runtime, as the host frame runs it. */
 const { templater: tp } = new Function(
-  `${TEXT_RUNTIME}; return __textusText;`,
+  `${TEXT_RUNTIME}; return __folioText;`,
 )() as { templater: Templater };
 
 // Saturday, 2026-11-07, 09:03.

@@ -161,7 +161,7 @@ function useFollowingActions(input: WiringInput) {
  *  the macOS menu bar), and the menu's keys. */
 function useNativeMenu(input: WiringInput) {
   const { shell, docs, settings, t } = input;
-  const { textusAi, panels } = shell;
+  const { folioAi, panels } = shell;
   // The system turning dark or light under "Follow system" counts too.
   const dark = useSyncExternalStore(onAppearance, () =>
     isEffectiveDark(settings.theme),
@@ -172,7 +172,7 @@ function useNativeMenu(input: WiringInput) {
   const menuChecks = {
     sidebar: panels.panelOpen,
     agentPanel: panels.agentPanel.open,
-    textusAi: textusAi.on,
+    folioAi: folioAi.on,
     sourceMode: !!activeTab.sourceMode && !activeTab.splitView,
     splitView: !!activeTab.sourceMode && !!activeTab.splitView,
     typewriter: settings.typewriterMode,
@@ -199,7 +199,7 @@ function useCommandsFor(
   actions: ReturnType<typeof useDocumentActions>,
 ) {
   const { shell, docs, settings, setSettings, t } = input;
-  const { tabState, panels, textusAi } = shell;
+  const { tabState, panels, folioAi } = shell;
   const { activeTabId, liveTabs } = tabState;
   const { openFolder, openPathInTab } = docs;
   useAppCommands({
@@ -212,7 +212,7 @@ function useCommandsFor(
     onToggleAgentPanel: panels.toggleAgentPanel,
     onToggleSplitView: docs.toggleSplitView,
     onToggleZenMode: docs.toggleZenMode,
-    onToggleTextusAi: textusAi.toggle,
+    onToggleFolioAi: folioAi.toggle,
     onToggleTypewriter: () =>
       setSettings({ typewriterMode: !settings.typewriterMode }),
     onToggleAppearance: () =>

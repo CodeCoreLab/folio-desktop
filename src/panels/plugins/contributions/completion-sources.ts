@@ -55,7 +55,7 @@ function pluginItem(plugin: string, value: unknown): PanelItem | null {
     const id = command.id;
     const args = Array.isArray(command.args) ? command.args : [];
     // Only the plugin's own commands or the app's, as its menus run them.
-    if (id.startsWith(`${plugin}.`) || id.startsWith("textus."))
+    if (id.startsWith(`${plugin}.`) || id.startsWith("folio."))
       item.run = () => void runCommand(id, args);
   }
   return item;

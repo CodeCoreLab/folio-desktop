@@ -86,7 +86,7 @@ export interface UiState {
   editablePaths: string[];
   /** Documents pinned in their row, by path (document/pinned.ts). */
   pinnedPaths: string[];
-  /** Files Textus AI left something in, by path: revisions waiting, a file
+  /** Files Folio AI left something in, by path: revisions waiting, a file
    *  it made waiting to be kept, a file it wrote straight in. */
   aiFileMarks: Record<string, AiFileMark>;
   /** Embeds folded, and opened as cards, kept apart before: moved into
@@ -145,7 +145,7 @@ export interface ThemeChromeCache {
   css: string;
 }
 
-/** What Textus AI left in one file. */
+/** What Folio AI left in one file. */
 export interface AiFileMark {
   /** Revisions waiting for the writer, there or still to place. */
   pending?: number;

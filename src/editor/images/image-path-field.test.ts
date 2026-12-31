@@ -77,7 +77,7 @@ describe("Edit Path", () => {
 
   it("offers the folder's pictures from the picture completion's list", async () => {
     removeSource = addCompletionSource({
-      id: "textus.paths.image",
+      id: "folio.paths.image",
       owner: "core",
       where: "text",
       pattern: /$/,

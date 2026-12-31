@@ -5,7 +5,7 @@ import { fill } from "../../../platform/i18n/fill";
 import { requestWorkshop } from "../../ai/chat/create-request";
 import { extensionsTabs } from "../pages/extensions-tab";
 
-/** The workshop lives in Extensions › Create, which only shows where Textus
+/** The workshop lives in Extensions › Create, which only shows where Folio
  *  AI is offered (not on iOS): elsewhere nothing offers it. */
 const workshopShown = extensionsTabs().includes("create");
 import { useRef, useState } from "react";
@@ -102,7 +102,7 @@ async function exportThemeCss(t: Strings, customCss: string): Promise<void> {
   ]
     .filter(Boolean)
     .join("\n");
-  const css = `/* Textus theme - exported from Settings › Appearance › Themes.
+  const css = `/* Folio theme - exported from Settings › Appearance › Themes.
    Edit it, then bring it back with Import CSS… there.
    #write is the document; .milkdown wraps it. */
 
@@ -126,11 +126,11 @@ ${typeRules}
   /* font-family: "Songti SC", serif; */
 }
 
-/* Textus's ornaments - delete any you don't want */
+/* Folio's ornaments - delete any you don't want */
 ${ornamentRules()}
 ${customCss.trim() ? `\n/* Custom CSS */\n${customCss}\n` : ""}`;
   const picked = await exportDoc.exportSaveDialog(
-    "textus-theme.css",
+    "folio-theme.css",
     "CSS",
     "css",
   );

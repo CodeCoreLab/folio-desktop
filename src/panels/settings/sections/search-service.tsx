@@ -16,7 +16,7 @@ import { auth } from "../../../platform/ipc";
 import { Select } from "../../../ui/controls/Select";
 import { SecretInput, SettingRow, VERBATIM_INPUT } from "./controls";
 
-/** Settings › Textus AI › Web search: the service Textus searches with when
+/** Settings › Folio AI › Web search: the service Folio searches with when
  *  the model has none of its own, and its key. */
 
 /** A search service's name as the UI shows it - brand names, but for the
@@ -59,7 +59,7 @@ export function useSearchServiceStatus(): MatteringStatus | null {
   return searchServiceMatters(status, settings.searchService) ? status : null;
 }
 
-/** Settings › Textus AI › Search service: what web_search uses when the chat
+/** Settings › Folio AI › Search service: what web_search uses when the chat
  *  model can't search itself. Shown only when that matters, or when a service
  *  was chosen before. */
 export function SearchServiceSection({

@@ -56,7 +56,7 @@ interface Planned {
   file: DraggedFile;
   kind: FileKind;
   action: FileAction;
-  /** Whether Textus itself can put it in, should its plugin decline. */
+  /** Whether Folio itself can put it in, should its plugin decline. */
   own: boolean;
 }
 
@@ -337,7 +337,7 @@ export function fileDropOnDocuments(wiring: FileDropWiring): DocumentDrop {
         return true;
       }
       const root = wiring.linkRoot();
-      /** Claimed by a plugin that then gave nothing, where Textus can't put
+      /** Claimed by a plugin that then gave nothing, where Folio can't put
        *  them in either: opened instead of lost. */
       const declined: Planned[] = [];
       const produce = async (doc: FileDropTarget) => {

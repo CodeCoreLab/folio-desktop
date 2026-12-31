@@ -2,7 +2,7 @@ import { createSubscribers } from "../../platform/utils/store";
 import type { VerbatimRules } from "../markdown/verbatim-rules";
 
 /**
- * The kinds of file the plugins that are on add to Textus's own: documents
+ * The kinds of file the plugins that are on add to Folio's own: documents
  * by extension, folders opened as one document, text files with a
  * language. The plugins' store writes it whenever its plugins change
  * (plugin-records.ts); what names a file reads it here, below the plugins.

@@ -53,14 +53,14 @@ interface TextPoint {
 export interface ActiveDocumentAccess {
   path: string | null;
   text(): string;
-  /** Its blocks as Textus AI is shown them: what an edit names by `block`. */
+  /** Its blocks as Folio AI is shown them: what an edit names by `block`. */
   blocks(): SentBlock[];
   /** The selection: its plain text, and as Markdown (null when empty). */
   selection(): { text: string; markdown: string | null };
   /** Where the selection starts and the caret is, in its Markdown: lines
    *  and columns from 0. */
   cursor(): { anchor: TextPoint; head: TextPoint } | null;
-  /** Shows an edit as a proposal the user accepts or rejects, as Textus
+  /** Shows an edit as a proposal the user accepts or rejects, as Folio
    *  AI's are; false when it can't be placed. */
   propose(callId: string, proposal: EditProposal): boolean;
   /** Makes the edits at once, as one undo step; false when one can't be
@@ -171,9 +171,9 @@ export interface PluginEventMap {
   settings: { key: string; value: unknown };
   /** A key the editor handed the plugin holding the keyboard, to it only. */
   editorKey: string;
-  /** A Textus window came to the front, went behind, or the last closed. */
+  /** A Folio window came to the front, went behind, or the last closed. */
   appState: AppState;
-  /** What Textus AI is doing and with which model, never what it says. */
+  /** What Folio AI is doing and with which model, never what it says. */
   aiState: AiState;
   /** Which of the window's panels are open. */
   panels: PanelsState;

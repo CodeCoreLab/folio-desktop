@@ -34,7 +34,7 @@ const COPIES_NOW = {
   "src-tauri/crates/aicompat/src/system_proxy.rs | src-tauri/crates/aicompat/src/system_proxy.rs": 1,
 };
 
-const out = mkdtempSync(join(tmpdir(), "textus-jscpd-"));
+const out = mkdtempSync(join(tmpdir(), "folio-jscpd-"));
 let report;
 try {
   execFileSync(

@@ -6,8 +6,8 @@ import { HOLD_MS } from "../../../../platform/utils/timing";
 import pageDrag from "./page-drag.js?raw";
 import { standIn } from "../../../../platform/utils/stand-in";
 
-/** textus.drag's track and sortable (API 1.12): the rules every drag in
- *  Textus keeps, for a mouse and a finger, and an item among lists. */
+/** folio.drag's track and sortable (API 1.12): the rules every drag in
+ *  Folio keeps, for a mouse and a finger, and an item among lists. */
 
 type Handlers = {
   start?: (x: number, y: number) => unknown;
@@ -34,10 +34,10 @@ type Drag = {
   reorder: unknown;
   indexAt: (items: Element[], at: number, axis: "x" | "y") => number;
 };
-const drag = () => standIn<{ textus: { drag: Drag } }>(window).textus.drag;
+const drag = () => standIn<{ folio: { drag: Drag } }>(window).folio.drag;
 
 beforeAll(() => {
-  standIn<{ textus: object }>(window).textus = {};
+  standIn<{ folio: object }>(window).folio = {};
   for (const code of [PAGE_RULES_SOURCE, pageDragCore, pageDrag])
     (0, eval)(code);
 });

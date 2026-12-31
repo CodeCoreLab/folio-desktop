@@ -4,10 +4,10 @@ import { SettingsIndexing } from "../indexing";
 import "./ai-off.css";
 
 /**
- * A Textus AI page while Textus AI is off: its rows still show, dimmed and
+ * A Folio AI page while Folio AI is off: its rows still show, dimmed and
  * untouchable (a disabled fieldset takes every control in it), and drawn as
  * for the search index, so nothing in them fetches or signs in. One line says
- * why. Textus AI on, the page is drawn as it is.
+ * why. Folio AI on, the page is drawn as it is.
  */
 export function AiOffFence({
   off,
@@ -25,7 +25,7 @@ export function AiOffFence({
   return (
     <>
       {note && (
-        <p className="tx-list-note settings-ai-off-note">{t.textusAiOffPage}</p>
+        <p className="tx-list-note settings-ai-off-note">{t.folioAiOffPage}</p>
       )}
       <SettingsIndexing.Provider value>
         <fieldset className="settings-ai-off" disabled>

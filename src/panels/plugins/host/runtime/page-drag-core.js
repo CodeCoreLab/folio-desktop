@@ -1,6 +1,6 @@
 /* global PAGE_RULES */
-// Pointer drags in a plugin page (`textus.drag`, API 1.7 and 1.12), by
-// mouse or finger: the rules every drag in Textus keeps. A mouse drags once
+// Pointer drags in a plugin page (`folio.drag`, API 1.7 and 1.12), by
+// mouse or finger: the rules every drag in Folio keeps. A mouse drags once
 // it moves 5 px; a finger once it has held still a moment (before that, a
 // move is a scroll), and the page doesn't scroll under a lifted finger.
 // Plain JavaScript, run after page-kit.js; page-drag.js builds the lists'
@@ -387,7 +387,7 @@
     return items.length;
   }
 
-  window.textus.drag = {
+  window.folio.drag = {
     track: track,
     indexAt: indexAt,
     // page-drag.js's, not the API's.

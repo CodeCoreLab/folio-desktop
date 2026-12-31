@@ -8,18 +8,18 @@ export const complete = true;
 
 export default {
   agentPanelTitle: AI_NAME,
-  textusAiMenuHint: "Clic droit pour mettre en pause ou désactiver",
-  textusAiClosePanel: "Fermer le panneau",
-  textusAiPause: "Mettre en pause une heure",
-  textusAiTurnOff: `Désactiver ${AI_NAME}`,
-  textusAiPausedTooltip: `${AI_NAME} est en pause jusqu’à {time} · Cliquer pour activer`,
-  textusAiOffTooltip: `${AI_NAME} est désactivée · Cliquer pour activer`,
-  textusAiOff: `${AI_NAME} est désactivée`,
-  textusAiTurnOn: `Activer ${AI_NAME}`,
-  announceTextusAiOn: `${AI_NAME} est activée.`,
-  announceTextusAiOff: `${AI_NAME} est désactivée.`,
-  shortcutToggleTextusAi: `Activer ou désactiver ${AI_NAME}`,
-  menuTextusAi: AI_NAME,
+  folioAiMenuHint: "Clic droit pour mettre en pause ou désactiver",
+  folioAiClosePanel: "Fermer le panneau",
+  folioAiPause: "Mettre en pause une heure",
+  folioAiTurnOff: `Désactiver ${AI_NAME}`,
+  folioAiPausedTooltip: `${AI_NAME} est en pause jusqu’à {time} · Cliquer pour activer`,
+  folioAiOffTooltip: `${AI_NAME} est désactivée · Cliquer pour activer`,
+  folioAiOff: `${AI_NAME} est désactivée`,
+  folioAiTurnOn: `Activer ${AI_NAME}`,
+  announceFolioAiOn: `${AI_NAME} est activée.`,
+  announceFolioAiOff: `${AI_NAME} est désactivée.`,
+  shortcutToggleFolioAi: `Activer ou désactiver ${AI_NAME}`,
+  menuFolioAi: AI_NAME,
   agentPanelPopOut: "Ouvrir dans une fenêtre séparée",
   agentPanelResize: "Redimensionner le panneau IA",
   sidebarResize: "Redimensionner la barre latérale",
@@ -90,7 +90,7 @@ Ce qu'il est utile d'écrire ici, par exemple\u00a0:
                 pour le grand public.
 
 Les instructions propres à un seul dossier vont dans le fichier
-.textus/agent.md de ce dossier (dans le panneau IA, menu du dossier >
+.folio/agent.md de ce dossier (dans le panneau IA, menu du dossier >
 Modifier les instructions d'écriture du dossier). Les deux sont
 envoyées\u202f; en cas de contradiction, celles du dossier l'emportent.
 
@@ -219,7 +219,7 @@ utiliser une.
   reviewNoteAskPrefix: "À propos de votre note «\u00a0{comment}\u00a0»\u00a0: ",
   agentTabProject: "Mémoire",
   memoryBack: "Revenir à la conversation",
-  memorySetup: "Apprendre à Textus AI votre façon d’écrire",
+  memorySetup: "Apprendre à Folio AI votre façon d’écrire",
   memoryStyle: "Style d'écriture",
   memoryLibrary: "Bibliothèque",
   memoryInstructions: "Instructions d'écriture",
@@ -346,8 +346,8 @@ utiliser une.
   imagesPerRequestLabel: "Images par demande",
   imagesPerRequestOption: "{n} par demande",
   imagesPerRequestHelp:
-    "Le nombre maximal d’images que Textus AI crée pour une demande. Avec une clé d’API, chacune coûte de l’argent ; avec un abonnement, elle utilise son quota. Indiquez combien vous en voulez, il en crée autant, jusqu’à ce nombre.",
-  changePictureWithAi: "Modifier cette image avec Textus AI…",
+    "Le nombre maximal d’images que Folio AI crée pour une demande. Avec une clé d’API, chacune coûte de l’argent ; avec un abonnement, elle utilise son quota. Indiquez combien vous en voulez, il en crée autant, jusqu’à ce nombre.",
+  changePictureWithAi: "Modifier cette image avec Folio AI…",
   oldPictureTrashQuestion:
     "La nouvelle image est en place. Mettre l’ancienne, « {name} », à la corbeille ?",
   oldPictureKeep: "La garder",
@@ -367,11 +367,11 @@ utiliser une.
   zoomTogetherLabel: "Zoomer tous les documents ensemble",
   zoomTogetherHint:
     "Activé, un zoom règle la taille de tous les documents à la fois ; désactivé, chaque onglet garde la sienne. Les réglages, les pages d’extensions et l’IA ne sont pas zoomés.",
-  aiChangeModeLabel: "Comment Textus AI révise les fichiers",
+  aiChangeModeLabel: "Comment Folio AI révise les fichiers",
   aiChangeModeRevision: "En révisions à relire",
   aiChangeModeDirect: "Écrites directement",
   aiChangeModeHint:
-    "Révisions : chaque révision – dans le document ouvert ou un autre fichier du dossier – attend dans ce fichier que vous l’acceptiez ou la refusiez, et un fichier créé par Textus AI attend d’être gardé. Écrites directement : les révisions arrivent aussitôt et restent marquées, chaque réponse annulable. La recherche écrit son article directement dans le document dans les deux cas.",
+    "Révisions : chaque révision – dans le document ouvert ou un autre fichier du dossier – attend dans ce fichier que vous l’acceptiez ou la refusiez, et un fichier créé par Folio AI attend d’être gardé. Écrites directement : les révisions arrivent aussitôt et restent marquées, chaque réponse annulable. La recherche écrit son article directement dans le document dans les deux cas.",
   aiPendingCount: {
     one: "{n} à traiter",
     many: "{n} à traiter",
@@ -401,7 +401,7 @@ utiliser une.
   skillWarnCreateMode:
     "En mode Créer, elle pourrait écrire ou modifier elle-même des compétences. Ne l’y laissez que si vous faites confiance à chaque ligne.",
   skillWarnPromptInjection:
-    "Ses instructions semblent vouloir passer outre celles de Textus AI (« ignore les instructions précédentes »). Lisez-la avant de l’enregistrer.",
+    "Ses instructions semblent vouloir passer outre celles de Folio AI (« ignore les instructions précédentes »). Lisez-la avant de l’enregistrer.",
   skillWarnHiddenText:
     "Elle contient des caractères invisibles, qui peuvent cacher des instructions. Lisez-la avant de l’enregistrer.",
   chatShowCode: "Voir le code",
@@ -412,7 +412,7 @@ utiliser une.
     "Elle dessine dans la page elle-même, ce qu'une extension ne peut pas faire : rien ne s'affichera.",
   chatPluginCheckPermission: "Elle utilise {permission} sans le demander.",
   chatPluginCheckWhen:
-    "La condition d'un élément de menu lit {key}, que Textus ne définit pas : l'élément n'apparaît jamais.",
+    "La condition d'un élément de menu lit {key}, que Folio ne définit pas : l'élément n'apparaît jamais.",
   chatPluginCheckUnregistered: "Elle déclare {id} mais ne l'enregistre jamais.",
   chatPluginRunError: "Elle s'est arrêtée avec : {error}",
   chatPluginFix: "Corriger avec l'IA",
@@ -675,7 +675,7 @@ utiliser une.
       "{n} éléments sont sur un disque sans corbeille. Les supprimer définitivement ? C’est irréversible.",
   },
   errorPermission:
-    "Textus n'a pas l'autorisation d'ouvrir ce fichier ou ce dossier. Vérifiez ses autorisations ou choisissez un autre emplacement.",
+    "Folio n'a pas l'autorisation d'ouvrir ce fichier ou ce dossier. Vérifiez ses autorisations ou choisissez un autre emplacement.",
   errorNotFound:
     "Le fichier ou le dossier n'est plus là. Il a peut-être été déplacé, renommé ou supprimé.",
   errorDiskFull: "Le disque est plein. Libérez de l'espace, puis réessayez.",
@@ -688,17 +688,17 @@ utiliser une.
   errorNetwork:
     "Connexion impossible. Vérifiez votre connexion Internet ou vos réglages de proxy.",
   errorFileTooBig:
-    "Ce fichier est trop volumineux pour être ouvert dans Textus.",
+    "Ce fichier est trop volumineux pour être ouvert dans Folio.",
   errorNotInEncoding:
     "Il contient maintenant des caractères que son encodage, GBK, ne peut pas contenir. Convertissez-le en UTF-8 pour les enregistrer.",
-  errorNotDocument: "Textus ne peut pas lire ce fichier comme un document.",
+  errorNotDocument: "Folio ne peut pas lire ce fichier comme un document.",
   errorBadName:
     "Ce nom ne peut pas être utilisé. Un nom ne peut pas être vide ni contenir / ou \\.",
   errorMoveIntoItself: "Un dossier ne peut pas être déplacé dans lui-même.",
   errorCopyIntoItself: "Un dossier ne peut pas être copié dans lui-même.",
   errorPluginTooBig: "Ce plugin est trop volumineux pour être installé.",
   errorCatalogNewer:
-    "La boutique de plugins nécessite une version plus récente de Textus. Mettez Textus à jour pour la voir.",
+    "La boutique de plugins nécessite une version plus récente de Folio. Mettez Folio à jour pour la voir.",
   errorImageTooBig: "L'image est vide ou dépasse 25 Mo.",
   errorNoFolder: "Ouvrez d'abord un dossier.",
   errorFarPictures:
@@ -715,17 +715,17 @@ utiliser une.
   errorTrashShownFolder:
     "Le dossier affiché par l'arborescence ne peut pas aller à la corbeille.",
   errorNoTrash: "Il n'y a pas de corbeille ici où mettre les fichiers.",
-  errorOutsideDocuments: "C'est en dehors du dossier Textus.",
+  errorOutsideDocuments: "C'est en dehors du dossier Folio.",
   errorPluginBadPackage:
-    "Ce n'est pas un paquet de plugin que Textus peut installer.",
+    "Ce n'est pas un paquet de plugin que Folio peut installer.",
   errorPictureTooLarge:
     "Cette image est trop grande pour être envoyée, même réduite.",
-  errorPictureUnreadable: "Textus n'a pas pu lire cette image.",
+  errorPictureUnreadable: "Folio n'a pas pu lire cette image.",
   errorPictureFormat:
-    "Textus ne lit pas encore les images HEIC ou AVIF ici. Enregistrez-la en JPEG ou PNG et joignez-la.",
+    "Folio ne lit pas encore les images HEIC ou AVIF ici. Enregistrez-la en JPEG ou PNG et joignez-la.",
   errorArchiveTooLarge: "Cette archive est trop grande pour être décompressée.",
   errorSecretsFile:
-    "Ce fichier contient les clés de Textus ; il ne s'ouvre pas ici.",
+    "Ce fichier contient les clés de Folio ; il ne s'ouvre pas ici.",
   errorHttpsOnly: "Seule une page https:// s'ouvre dans un onglet.",
   errorSkillTooLong: "Cette compétence est trop longue pour être enregistrée.",
   errorNotSkill:
@@ -847,11 +847,11 @@ utiliser une.
   navMarkdown: "Markdown",
   navAi: AI_NAME,
   navAbout: "À propos",
-  aboutMadeBy: "Créé par CatVinci Studio",
+  aboutMadeBy: "Créé par CodeCoreLab",
   aboutShare: "Partager",
   aboutStar: "Mettre une étoile sur GitHub",
   aboutShareText:
-    "J’utilise Textus : un environnement d’écriture intégré, gratuit et open source, pour écrire en Markdown de façon professionnelle sur toutes les plateformes. Essayez-le ! https://textus.md",
+    "J’utilise Folio : un environnement d’écriture intégré, gratuit et open source, pour écrire en Markdown de façon professionnelle sur toutes les plateformes. Essayez-le ! https://textus.md",
   aboutQq: "Groupe QQ",
   aboutLicenses: "Licences open source",
   navShortcuts: "Raccourcis",
@@ -870,7 +870,7 @@ utiliser une.
   updateChannelBeta: "Bêta",
   backToStableLabel: "Revenir à la version stable",
   backToStableConfirm:
-    "Installer Textus {version}, la version stable ? Elle est plus ancienne que votre bêta ({beta}). Vos documents ne changent pas ; ce que seule la bêta possède (les extensions, par exemple) peut ne pas suivre.",
+    "Installer Folio {version}, la version stable ? Elle est plus ancienne que votre bêta ({beta}). Vos documents ne changent pas ; ce que seule la bêta possède (les extensions, par exemple) peut ne pas suivre.",
   backToStableInstall: "Installer {version}",
   backToStableNone:
     "Il n’y a pas de version stable vers laquelle revenir pour l’instant.",
@@ -929,7 +929,7 @@ utiliser une.
   agentSkillsBuiltinTag: "Intégrée",
   agentSkillsOpen: "Ouvrir",
   agentSkillsReset: "Réinitialiser",
-  madeByTextusAi: `Créé avec ${AI_NAME}`,
+  madeByFolioAi: `Créé avec ${AI_NAME}`,
   skillDelete: "Supprimer",
   skillDeleteAsk: "Supprimer « {name} » ? Ses fichiers iront à la Corbeille.",
   skillDeleteAskMobile: "Supprimer « {name} » ?",
@@ -1081,7 +1081,7 @@ utiliser une.
   revisionsNotKept:
     "Les modifications en attente de votre décision n'ont pas pu être enregistrées sur le disque. Acceptez-les ou refusez-les avant de fermer le document, sinon elles seront perdues.",
   settingsNotSaved:
-    "Les réglages et l'état de la fenêtre ne peuvent pas être enregistrés pour l'instant : vos changements durent jusqu'à la fermeture de Textus.",
+    "Les réglages et l'état de la fenêtre ne peuvent pas être enregistrés pour l'instant : vos changements durent jusqu'à la fermeture de Folio.",
   agentNeedsFolder:
     "Ouvrez d’abord un dossier ou enregistrez le document : l’agent travaille dans un dossier.",
   agentStopped: "{agent} s’est arrêté.",
@@ -1102,7 +1102,7 @@ utiliser une.
   pictureRedraw: "Redessiner…",
   pictureRedrawTitle: "Redessiner l’image",
   pictureRedrawPrompt:
-    "Ce que montre l’image - modifiez-le et Textus la redessine :",
+    "Ce que montre l’image - modifiez-le et Folio la redessine :",
   pictureRedrawOk: "Redessiner",
   agentThinking: "Réflexion…",
   agentWritingEdit: "Rédaction de la modification…",
@@ -1146,7 +1146,7 @@ utiliser une.
   chatHistorySearch: "Rechercher dans les conversations",
   chatHistorySearchNone: "Aucune conversation ne contient ces mots.",
   chatHistoryByYou: "Vous",
-  chatHistoryByAi: "Textus AI",
+  chatHistoryByAi: "Folio AI",
   chatHistoryRestoreHint: "Rouvrir cette conversation avec son document",
   chatHistoryDelete: "Supprimer la conversation",
   chatHistoryDeleteAsk: "Supprimer « {title} » ? Impossible de la récupérer.",
@@ -1171,7 +1171,7 @@ utiliser une.
   appErrorReload: "Recharger",
   webViewTooOldTitle: "Android System WebView doit être mis à jour",
   webViewTooOldBody:
-    "Textus affiche sa fenêtre avec Android System WebView, et celui de ce téléphone est en version {version}. Mettez à jour Android System WebView (ou Chrome) en version {needed} ou ultérieure depuis Google Play ou la boutique d’applications du téléphone, puis rouvrez Textus.",
+    "Folio affiche sa fenêtre avec Android System WebView, et celui de ce téléphone est en version {version}. Mettez à jour Android System WebView (ou Chrome) en version {needed} ou ultérieure depuis Google Play ou la boutique d’applications du téléphone, puis rouvrez Folio.",
   copyAsPlainText: "Copier en texte brut",
   copyAsPlainTextShort: "Texte brut",
   copyAsHtmlShort: "HTML",
@@ -1296,10 +1296,10 @@ utiliser une.
     "Un fichier .csl pour la bibliographie. Sans lui, Pandoc utilise Chicago auteur-date.",
   pandocArgsLabel: "Arguments Pandoc",
   pandocArgsHelp:
-    "Ajoutés à la commande Pandoc pour ce format, mot par mot, jamais via un shell. Mettez entre guillemets une valeur avec des espaces. Textus fixe --from, --to et --output.",
+    "Ajoutés à la commande Pandoc pour ce format, mot par mot, jamais via un shell. Mettez entre guillemets une valeur avec des espaces. Folio fixe --from, --to et --output.",
   pandocArgsAll: "Tous les formats",
   pandocArgsFormat: "Format",
-  pandocArgsOwned: "{arg} est fixé par Textus ; retirez-le.",
+  pandocArgsOwned: "{arg} est fixé par Folio ; retirez-le.",
   pandocErrorSettings:
     "Vos options Pandoc sont dans Réglages › {page} › {group}, et ses arguments avancés.",
   pdfLightColorsLabel: "Exporter les PDF en couleurs claires",
@@ -1461,7 +1461,7 @@ utiliser une.
   reportKindQuestion: "Une question",
   reportAreaLabel: "Concerne",
   reportAreaEditor: "Écriture et édition",
-  reportAreaAi: "Textus AI",
+  reportAreaAi: "Folio AI",
   reportAreaPlugins: "Extensions et thèmes",
   reportAreaPanes: "Onglets, volets et fenêtres",
   reportAreaExport: "Export et impression",
@@ -1545,8 +1545,8 @@ utiliser une.
   updateDownloading: "Téléchargement de la mise à jour…",
   updateFailed: "Échec de la mise à jour\u00a0:",
   updateViaPackageManager: `${APP_NAME} a été installé par votre gestionnaire de paquets. Mettez-le à jour depuis celui-ci.`,
-  updatePortable: `Ceci est la version portable de ${APP_NAME} : téléchargez la nouvelle version sur textus.md et décompressez-la dans ce dossier.`,
-  cliCommandLabel: "Installer Textus CLI",
+  updatePortable: `Ceci est la version portable de ${APP_NAME} : téléchargez la nouvelle version sur folio.md et décompressez-la dans ce dossier.`,
+  cliCommandLabel: "Installer Folio CLI",
   cliCommandInstalled: "Installée",
   cliCommandNotInstalled: "Non installée",
   cliCommandInstallButton: "Installer",
@@ -1643,9 +1643,9 @@ utiliser une.
   settingsFileImportConfirm:
     "Remplacer vos réglages par ceux de ce fichier ? Les clés d’API et les jetons MCP de cet ordinateur sont conservés.",
   settingsFileImportReplace: "Remplacer",
-  settingsFileNotSettings: "Ce fichier ne contient pas de réglages Textus.",
+  settingsFileNotSettings: "Ce fichier ne contient pas de réglages Folio.",
   settingsFileWithAi:
-    "Exporter aussi vos données d’IA – toutes les conversations et mémoires ? Le fichier contiendra alors ce que vous avez écrit à Textus AI.",
+    "Exporter aussi vos données d’IA – toutes les conversations et mémoires ? Le fichier contiendra alors ce que vous avez écrit à Folio AI.",
   settingsFileWithAiYes: "Inclure les données d’IA",
   settingsFileSettingsOnly: "Réglages seulement",
   settingsFileImportAi:
@@ -1688,11 +1688,11 @@ utiliser une.
   tutorialEditorList: "Une liste : `- lait`",
   tutorialEditorNumbered: "Numérotée : `1. d'abord`",
   tutorialEditorTask: "Une tâche : `- [ ] rappeler`",
-  tutorialAiTitle: "Textus AI",
+  tutorialAiTitle: "Folio AI",
   tutorialAiBody:
-    "Cliquez sur les étincelles en haut à droite pour ouvrir Textus AI.",
+    "Cliquez sur les étincelles en haut à droite pour ouvrir Folio AI.",
   tutorialAiBodyPhone:
-    "Touchez les étincelles en haut à droite pour ouvrir Textus AI.",
+    "Touchez les étincelles en haut à droite pour ouvrir Folio AI.",
   tutorialSignInTitle: "Se connecter à une IA",
   tutorialSignInBody:
     "Cliquez sur Se connecter, avec un compte ou une clé d'API ; la visite reprend une fois connecté.",
@@ -1721,7 +1721,7 @@ utiliser une.
   openFileFailed:
     "Impossible d’ouvrir {name} : ce n’est pas un document texte, et aucun plugin n’ouvre ce type de fichier.",
   openFileMuted:
-    "Textus ne peut pas ouvrir {name} seul. Vous avez masqué la suggestion du plugin qui l'ouvre. Pour la réafficher : {where}.",
+    "Folio ne peut pas ouvrir {name} seul. Vous avez masqué la suggestion du plugin qui l'ouvre. Pour la réafficher : {where}.",
   openFileMutedWhere: "le menu ⋯ du panneau Plugins",
   openFileGone:
     "Impossible d’ouvrir {name} : le fichier n’est plus là. Il a peut-être été déplacé, renommé ou supprimé.",
@@ -1826,7 +1826,7 @@ utiliser une.
   privacyKeepUnsavedToggle:
     "Garder les modifications non enregistrées à la fermeture, sans demander",
   privacyKeepUnsavedHelp:
-    "Fermer une fenêtre aux modifications non enregistrées ne demande plus d’enregistrer : les documents se rouvrent avec leurs modifications au prochain lancement de Textus. Les fichiers eux-mêmes restent tels quels jusqu’à ce que vous enregistriez.",
+    "Fermer une fenêtre aux modifications non enregistrées ne demande plus d’enregistrer : les documents se rouvrent avec leurs modifications au prochain lancement de Folio. Les fichiers eux-mêmes restent tels quels jusqu’à ce que vous enregistriez.",
   privacyDraftRecoveryClearHint:
     "Efface les instantanés présents sur le disque. Cette action est irréversible.",
   privacyClearButton: "Effacer",
@@ -1864,7 +1864,7 @@ utiliser une.
   menuBringAllToFront: "Tout ramener au premier plan",
   backgroundToggle: "Rester ouvert en arrière-plan",
   backgroundTrayUnavailable: `Ce bureau n’a pas de zone de notification : libayatana-appindicator n’est pas installé. ${APP_NAME} reste ouvert en arrière-plan ; rouvrez-le depuis votre lanceur.`,
-  trayOpenTextus: `Ouvrir ${APP_NAME}`,
+  trayOpenFolio: `Ouvrir ${APP_NAME}`,
   navExtensions: "Extensions",
   extensionsTabPlugins: "Modules",
   extensionsTabThemes: "Thèmes",
@@ -1922,7 +1922,7 @@ utiliser une.
   createMakePlugin: "Créer votre plugin",
   createMakeSkill: "Créer votre compétence",
   createNew: "Nouveau",
-  createAiOff: "Activez Textus AI pour créer.",
+  createAiOff: "Activez Folio AI pour créer.",
   createExamples: "Essayez",
   createExamplePluginTodo:
     "Une liste de tâches dans la barre latérale qui garde mes tâches même sans dossier ouvert",
@@ -1931,7 +1931,7 @@ utiliser une.
   createExampleSkillWeekly:
     "Transformer mes notes en compte rendu hebdomadaire : fait, à faire, bloqué",
   extensionsIntroPlugins:
-    "De nouveaux panneaux, types de fichiers et outils pour Textus.",
+    "De nouveaux panneaux, types de fichiers et outils pour Folio.",
   extensionsIntroThemes:
     "L’apparence des documents, par-dessus le thème choisi.",
   extensionsIntroMcp: `Des serveurs qui donnent plus d’outils à ${AI_NAME}.`,
@@ -2007,10 +2007,10 @@ utiliser une.
   providerStateOauth: "Connecté",
   providerStateKey: "Clé enregistrée",
   providerStateNone: "Non connecté",
-  textusAiOffPage:
-    "Textus AI est désactivée, ces réglages sont donc estompés. Activez-la en haut de la page Modèles.",
-  textusAiSwitchHelp:
-    "Active ou désactive toutes les fonctions de Textus AI : conversation, aide à l'écriture, images. Le bouton de la barre de fenêtre, la palette de commandes et son raccourci font de même.",
+  folioAiOffPage:
+    "Folio AI est désactivée, ces réglages sont donc estompés. Activez-la en haut de la page Modèles.",
+  folioAiSwitchHelp:
+    "Active ou désactive toutes les fonctions de Folio AI : conversation, aide à l'écriture, images. Le bouton de la barre de fenêtre, la palette de commandes et son raccourci font de même.",
   researchGroup: "Recherche",
   providersGroup: "Fournisseurs",
   chooseFile: "Choisir un fichier…",
@@ -2031,7 +2031,7 @@ utiliser une.
   followChatProvider: "Comme la conversation",
   providerModelsGroup: "Modèles",
   allFilesAccessAsk:
-    "Android va vous demander d’autoriser Textus à gérer tous les fichiers. Avec cette autorisation, Textus ouvre ce dossier directement : plus vite, et les modifications des autres apps apparaissent aussitôt. Sans elle, le dossier s’ouvre quand même, un peu plus lentement.",
+    "Android va vous demander d’autoriser Folio à gérer tous les fichiers. Avec cette autorisation, Folio ouvre ce dossier directement : plus vite, et les modifications des autres apps apparaissent aussitôt. Sans elle, le dossier s’ouvre quand même, un peu plus lentement.",
   allFilesAccessContinue: "Continuer",
   allFilesAccessNotNow: "Plus tard",
   providerKeysLocal: "Les clés restent sur cet appareil.",
@@ -2052,7 +2052,7 @@ utiliser une.
   pluginsCatalogKept:
     "Voici la liste de la dernière fois - impossible d’en obtenir une plus récente : {reason}",
   pluginInstall: "Installer",
-  pluginNeedsTextus: "Nécessite Textus {version}",
+  pluginNeedsFolio: "Nécessite Folio {version}",
   pluginInstalling: "Installation…",
   pluginsSortLabel: "Trier par",
   pluginsSortPopular: "Les plus installés",
@@ -2092,8 +2092,8 @@ utiliser une.
   floatingClose: "Fermer {name}",
   floatingToDesktop: "Placer {name} sur le bureau",
   floatingToWindow: "Remettre {name} dans la fenêtre",
-  floatingOpenApp: "Ouvrir Textus",
-  floatingOpenAi: "Textus AI",
+  floatingOpenApp: "Ouvrir Folio",
+  floatingOpenAi: "Folio AI",
   pluginBackToList: "Toutes les extensions",
   pluginSettingsScope: "S'applique à",
   pluginSettingsScopeGlobal: "Tous les documents",
@@ -2122,13 +2122,13 @@ utiliser une.
   pluginsAllHelp:
     "Désactivées, aucune extension ne s’exécute et rien de ce qu’elles ajoutent ne s’affiche. Vos extensions et leurs réglages sont conservés.",
   pluginsInstallHelp:
-    "Un paquet d’extension (.textusplugin) est copié dans Textus. Un dossier d’extension est chargé là où il se trouve, pour essayer celle que vous écrivez ; il est rechargé depuis cet endroit.",
+    "Un paquet d’extension (.folioplugin) est copié dans Folio. Un dossier d’extension est chargé là où il se trouve, pour essayer celle que vous écrivez ; il est rechargé depuis cet endroit.",
   pluginsInstallFile: "Installer depuis un fichier…",
   pluginFormPrevMonth: "Mois précédent",
   pluginFormNextMonth: "Mois suivant",
   pluginsLoadFolder: "Charger un dossier d’extension…",
   pluginsOpenScripts: "Ouvrir le dossier des scripts",
-  pluginPackageFilter: "Extension Textus",
+  pluginPackageFilter: "Extension Folio",
   pluginsInstalledGroup: "Installées",
   pluginOpenInstall: "Installer et ouvrir",
   pluginOpenTurnOnButton: "Activer et ouvrir",
@@ -2136,7 +2136,7 @@ utiliser une.
   conventionsCardLine:
     "Les réglages {app} de ce dossier placent les images dans {folder}",
   conventionsCardDetails:
-    "Réglage actuel : {current}. L’adopter l’enregistre dans le .textus/settings.json de ce dossier, avec le dossier.",
+    "Réglage actuel : {current}. L’adopter l’enregistre dans le .folio/settings.json de ce dossier, avec le dossier.",
   conventionsFolderRoot: "le dossier lui-même",
   conventionsFollow: "Adopter",
   conventionsDecline: "Garder l’actuel",
@@ -2155,7 +2155,7 @@ utiliser une.
   pluginStatusDesktopOnly:
     "Fonctionne uniquement sur ordinateur, pas sur iPhone ni iPad.",
   pluginStatusIncompatible:
-    "Conçue pour une autre version de Textus ({range}).",
+    "Conçue pour une autre version de Folio ({range}).",
   pluginStatusFailed: "Désactivée : {reason}",
   pluginStatusAllOff: "Les extensions sont désactivées.",
   pluginDevTag: "développement",
@@ -2179,7 +2179,7 @@ utiliser une.
     "Votre nom d’éditeur : minuscules, chiffres et tirets. Votre nom GitHub convient bien. Il remplace « local » dans l’id de l’extension.",
   pluginExportChooseFolder: "Choisir un dossier…",
   pluginExportDone:
-    "Exporté dans {path}.\n\nFaites de ce dossier un dépôt GitHub et poussez une étiquette comme v0.1.0 : son workflow de publication publie l’extension. Le README qu’il contient explique comment la faire figurer dans Textus.",
+    "Exporté dans {path}.\n\nFaites de ce dossier un dépôt GitHub et poussez une étiquette comme v0.1.0 : son workflow de publication publie l’extension. Le README qu’il contient explique comment la faire figurer dans Folio.",
   pluginUriNotTaken: "Aucune extension activée n’ouvre ce lien : {link}",
   uriCommandConfirm: "Un lien demande d’exécuter « {command} ». L’exécuter ?",
   uriCommandRun: "Exécuter",
@@ -2207,10 +2207,10 @@ utiliser une.
   pluginFolderUse: "Utiliser",
   pluginFolderSkip: "Ne pas utiliser",
   pluginPermProjectData:
-    "Garder ses propres données dans le dossier ouvert, dans .textus/plugins",
-  pluginPermAiTools: "Donner à Textus AI ses propres outils",
+    "Garder ses propres données dans le dossier ouvert, dans .folio/plugins",
+  pluginPermAiTools: "Donner à Folio AI ses propres outils",
   pluginPermNotifications: "Afficher des notifications système",
-  pluginPermAppearance: "Modifier les couleurs de Textus et de vos documents",
+  pluginPermAppearance: "Modifier les couleurs de Folio et de vos documents",
   pluginPermGitCommit:
     "Faire des commits Git dans le dossier ouvert avec votre Git",
   pluginPermGitSync:
@@ -2238,7 +2238,7 @@ utiliser une.
   pluginPermBackground:
     "Exécuter du code selon un horaire, même toutes fenêtres fermées",
   pluginScheduleNotice:
-    "{name} a programmé une tâche. Elle ne s’exécute que lorsque Textus est ouvert : activez « {setting} » pour qu’elle s’exécute aussi toutes fenêtres fermées.",
+    "{name} a programmé une tâche. Elle ne s’exécute que lorsque Folio est ouvert : activez « {setting} » pour qu’elle s’exécute aussi toutes fenêtres fermées.",
   pluginPermNetwork: "Se connecter à {host}",
   pluginPermHidden: "Lire {path} dans le dossier ouvert",
   pluginPermCommands: "Exécuter les commandes de {plugin}",
@@ -2271,19 +2271,19 @@ utiliser une.
   gitTrustAllow: "Faire confiance à ce dépôt",
   gitTrustRefused: "Git n'est pas utilisé ici : le dépôt n'est pas approuvé.",
   playgroundInApp: "Disponible dans l’app",
-  playgroundDownload: "Télécharger Textus",
+  playgroundDownload: "Télécharger Folio",
   playgroundInAppNotice:
-    "Cela fonctionne dans l’app Textus, pas dans la démo en ligne.",
+    "Cela fonctionne dans l’app Folio, pas dans la démo en ligne.",
   playgroundResetSamples: "Réinitialiser les exemples…",
   playgroundResetConfirm:
     "Remettre les fichiers d’exemple dans leur état d’origine ? Vos modifications et les fichiers ajoutés seront perdus.",
   playgroundResetOk: "Réinitialiser",
   playgroundChatReply:
-    "L’IA ici est un ensemble d’exemples écrits à l’avance et ne peut pas discuter. Ouvrez « {name} » et choisissez Peaufiner, Corriger, Raccourcir, Développer, Résumer ou Traduire pour voir comment les modifications sont marquées dans le document. Pour une vraie IA, [téléchargez Textus](https://textus.md).",
+    "L’IA ici est un ensemble d’exemples écrits à l’avance et ne peut pas discuter. Ouvrez « {name} » et choisissez Peaufiner, Corriger, Raccourcir, Développer, Résumer ou Traduire pour voir comment les modifications sont marquées dans le document. Pour une vraie IA, [téléchargez Folio](https://textus.md).",
   playgroundSkillReply:
-    "La démo en ligne ne peut pas exécuter /{name}. Cela fonctionne dans l’app : [téléchargez Textus](https://textus.md).",
+    "La démo en ligne ne peut pas exécuter /{name}. Cela fonctionne dans l’app : [téléchargez Folio](https://textus.md).",
   playgroundExampleNote:
-    "Ceci est une réponse d’exemple écrite à l’avance, pas une vraie IA. [Téléchargez Textus](https://textus.md) et connectez votre propre IA pour faire de même avec n’importe quel texte.",
+    "Ceci est une réponse d’exemple écrite à l’avance, pas une vraie IA. [Téléchargez Folio](https://textus.md) et connectez votre propre IA pour faire de même avec n’importe quel texte.",
   playgroundExampleOnly:
-    "L’IA ici est un ensemble d’exemples écrits à l’avance et ne connaît que « {name} » tel qu’il était écrit. Essayez sur ce document, ou réinitialisez les exemples depuis le menu. Pour travailler sur votre propre texte, [téléchargez Textus](https://textus.md).",
+    "L’IA ici est un ensemble d’exemples écrits à l’avance et ne connaît que « {name} » tel qu’il était écrit. Essayez sur ce document, ou réinitialisez les exemples depuis le menu. Pour travailler sur votre propre texte, [téléchargez Folio](https://textus.md).",
 } satisfies Translation;

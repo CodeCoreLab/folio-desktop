@@ -78,7 +78,7 @@ export async function nameAfter(
   conversation: AgentTurn[],
 ) {
   const { settings } = env;
-  if (model.isNamed || !settings.textusAi || !settings.aiProvider) return;
+  if (model.isNamed || !settings.folioAi || !settings.aiProvider) return;
   if (conversation.filter((turn) => turn.kind === "User").length !== 1) return;
   const id = model.id;
   const excerpt = conversation

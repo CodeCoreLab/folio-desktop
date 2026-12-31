@@ -1,7 +1,7 @@
-// Templater's tags (<% tp.date.now() %> and the like), as textus.templates
+// Templater's tags (<% tp.date.now() %> and the like), as folio.templates
 // fills them: the second part of the text runtime (text-runtime.ts), on the
 // dates of the first. Plain JavaScript, put into the host frame as is.
-/* global __textusText */
+/* global __folioText */
 (function (root) {
   var dates = root.dates;
   const TAG = /<%([-_*+]?)([\s\S]*?)([-_]?)%>/g;
@@ -150,4 +150,4 @@
   }
 
   root.templater = { fill: fill, place: place };
-})(__textusText);
+})(__folioText);

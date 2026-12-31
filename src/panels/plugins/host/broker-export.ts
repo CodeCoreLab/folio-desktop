@@ -22,7 +22,7 @@ export function stopPluginExport(plugin: string): void {
     }
 }
 
-/** `textus.export.registerFormat`: a format in File › Export that the
+/** `folio.export.registerFormat`: a format in File › Export that the
  *  plugin's code writes. */
 export function exportFormatHandlers(p: PluginScope) {
   return {

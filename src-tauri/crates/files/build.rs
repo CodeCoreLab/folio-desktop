@@ -12,10 +12,10 @@ fn main() {
     app_version();
 }
 
-/// `TEXTUS_VERSION`: the app's version, from its own Cargo.toml (the one
+/// `FOLIO_VERSION`: the app's version, from its own Cargo.toml (the one
 /// file of the five a release bumps that Rust reads). A library's own
 /// CARGO_PKG_VERSION is the library's, 0.1.0: read as the app's, every
-/// plugin was "made for another Textus" (1.5.0-rc.2).
+/// plugin was "made for another Folio" (1.5.0-rc.2).
 fn app_version() {
     let dir = std::env::var("CARGO_MANIFEST_DIR").expect("cargo sets it");
     let manifest = std::path::Path::new(&dir).join("../../Cargo.toml");
@@ -39,5 +39,5 @@ fn app_version() {
             )
         })
         .expect("the app's [package] has a version");
-    println!("cargo:rustc-env=TEXTUS_VERSION={version}");
+    println!("cargo:rustc-env=FOLIO_VERSION={version}");
 }

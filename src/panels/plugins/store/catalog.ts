@@ -17,8 +17,8 @@ import { compareNames } from "../../../platform/utils/name-order";
 import { createSubscribers } from "../../../platform/utils/store";
 
 /**
- * The plugins Textus offers to install, from the textus-plugins catalog that
- * Rust fetches, checks and installs. No plugin comes with Textus.
+ * The plugins Folio offers to install, from the folio-plugins catalog that
+ * Rust fetches, checks and installs. No plugin comes with Folio.
  */
 
 export interface CatalogItem {
@@ -40,9 +40,9 @@ export interface CatalogItem {
   updated?: string;
   /** Not offered to install any more (merged into another); updated still. */
   unlisted?: boolean;
-  /** The Textus it needs, when not this one: the backend reads its engine
+  /** The Folio it needs, when not this one: the backend reads its engine
    *  range (catalog/fitting.rs). */
-  needsTextus: string | null;
+  needsFolio: string | null;
 }
 
 export type { SkillEntry };
@@ -98,7 +98,7 @@ function item(entry: PluginCatalogEntry): CatalogItem | null {
     installs30: entry.installs30 ?? undefined,
     updated: entry.updated ?? undefined,
     unlisted: entry.unlisted || undefined,
-    needsTextus: entry.needsTextus ?? null,
+    needsFolio: entry.needsFolio ?? null,
   };
 }
 
@@ -168,10 +168,10 @@ export function catalogAtHand(): Promise<void> {
   });
 }
 
-/** The Textus version the catalog's `item` needs, when it is newer than
+/** The Folio version the catalog's `item` needs, when it is newer than
  *  this one; null when it runs here. */
-export const neededTextus = (item: CatalogItem): string | null =>
-  item.needsTextus;
+export const neededFolio = (item: CatalogItem): string | null =>
+  item.needsFolio;
 
 /** The catalog's item `id`, once the catalog is read. */
 export function catalogItem(
@@ -184,7 +184,7 @@ export function catalogItem(
 }
 
 /** The catalog's newer version of an installed plugin, if it has one that
- *  runs on this Textus; one that needs a newer Textus waits for it, and a
+ *  runs on this Folio; one that needs a newer Folio waits for it, and a
  *  developer's loaded folder is never replaced. */
 export function updateFor(
   id: string,
@@ -197,7 +197,7 @@ export function updateFor(
   const offered = catalogItem(id, from);
   return installed &&
     offered &&
-    !neededTextus(offered) &&
+    !neededFolio(offered) &&
     compareVersions(offered.version, installed) > 0
     ? offered.version
     : null;
@@ -205,13 +205,13 @@ export function updateFor(
 
 /** Installs (or updates) `id` from the catalog. A new plugin is turned on,
  *  which asks for its permissions; an update keeps it as it was. One that
- *  needs a newer Textus is refused before anything is fetched. */
+ *  needs a newer Folio is refused before anything is fetched. */
 export async function installFromCatalog(id: string): Promise<void> {
   const offered = catalogItem(id);
-  const needs = offered && neededTextus(offered);
+  const needs = offered && neededFolio(offered);
   if (needs)
     throw new Error(
-      fill(currentStrings().pluginNeedsTextus, { version: needs }),
+      fill(currentStrings().pluginNeedsFolio, { version: needs }),
     );
   const before = pluginRecord(id);
   await pluginsIpc.installFromCatalog(id);

@@ -1,4 +1,4 @@
-//! Reading `textus-plugin.json` whole: what the window shows and runs is
+//! Reading `folio-plugin.json` whole: what the window shows and runs is
 //! what this returns, so every rule is here once.
 
 use super::json::{list, object, object_or_empty, optional_text, text, text_or_empty, Read};
@@ -11,12 +11,12 @@ use std::collections::BTreeMap;
 /// in English, for the plugin's author.
 pub fn read(manifest: &str) -> Read<PluginManifest> {
     let json: Value = serde_json::from_str(manifest)
-        .map_err(|e| format!("textus-plugin.json is not JSON: {e}"))?;
+        .map_err(|e| format!("folio-plugin.json is not JSON: {e}"))?;
     read_value(&json)
 }
 
 pub fn read_value(json: &Value) -> Read<PluginManifest> {
-    let m = object(json, "textus-plugin.json")?;
+    let m = object(json, "folio-plugin.json")?;
     let id = text(m.get("id"), "id")?;
     super::super::require_id(&id)
         .map_err(|_| format!("id \"{id}\" must be publisher.name, lowercase."))?;
@@ -52,7 +52,7 @@ pub fn read_value(json: &Value) -> Read<PluginManifest> {
         })
         .collect::<Read<Vec<_>>>()?;
     // What makes a plugin the desktop's only (manifest-rules.json). Keeping
-    // Textus running in the background makes desktop the default, but a
+    // Folio running in the background makes desktop the default, but a
     // plugin that only asks for that works without it where there is no
     // tray, and naming ios says so.
     let desktop_only: Vec<_> = RULES
@@ -104,10 +104,10 @@ pub fn read_value(json: &Value) -> Read<PluginManifest> {
             );
         }
     }
-    let needs_textus_ai = match m.get("needsTextusAi") {
+    let needs_folio_ai = match m.get("needsFolioAi") {
         None => false,
         Some(Value::Bool(b)) => *b,
-        Some(_) => return Err("needsTextusAi is true or false.".into()),
+        Some(_) => return Err("needsFolioAi is true or false.".into()),
     };
     let contributes = super::contributes::contributes(m.get("contributes"), &id)?;
     let listed = serde_json::to_value(&contributes).unwrap_or_default();
@@ -131,7 +131,7 @@ pub fn read_value(json: &Value) -> Read<PluginManifest> {
         icon: optional_text(m.get("icon"), "icon")?,
         license: optional_text(m.get("license"), "license")?,
         repository: optional_text(m.get("repository"), "repository")?,
-        engine: text(engines.get("textus"), "engines.textus")?,
+        engine: text(engines.get("folio"), "engines.folio")?,
         platforms,
         main: main(m.get("main"))?,
         background,
@@ -141,8 +141,8 @@ pub fn read_value(json: &Value) -> Read<PluginManifest> {
             .map(|(i, e)| text(Some(e), &format!("activationEvents[{i}]")))
             .collect::<Read<Vec<_>>>()?,
         requires,
-        needs_textus_ai,
-        // One this Textus doesn't know reads as none: an older Textus still
+        needs_folio_ai,
+        // One this Folio doesn't know reads as none: an older Folio still
         // lists the plugin, under Other.
         category: RULES.categories.contains(&category).then_some(category),
         contributes,

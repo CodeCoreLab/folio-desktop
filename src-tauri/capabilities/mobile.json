@@ -1,8 +1,8 @@
 {
   "$schema": "../gen/schemas/mobile-schema.json",
   "identifier": "mobile",
-  "description": "iOS and Android: document access outside the app's own folder (plugins/textus-files).",
+  "description": "iOS and Android: document access outside the app's own folder (plugins/folio-files).",
   "platforms": ["iOS", "android"],
   "windows": ["main"],
-  "permissions": ["textus-files:default"]
+  "permissions": ["folio-files:default"]
 }

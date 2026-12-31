@@ -110,9 +110,9 @@ fn a_plugin_reaches_no_hidden_file_but_the_folders_own_settings() {
     for shut in strings(&cases["shut"]) {
         assert!(in_folder(root.path(), Path::new(&shut)).is_err(), "{shut}");
     }
-    std::fs::create_dir_all(root.path().join(".textus/plugins/a.b")).unwrap();
-    assert!(plugin_path(root.path(), Path::new(".textus/plugins/a.b/x.json"), "a.b").is_ok());
-    assert!(plugin_path(root.path(), Path::new(".textus/plugins/a.b/x.json"), "c.d").is_err());
+    std::fs::create_dir_all(root.path().join(".folio/plugins/a.b")).unwrap();
+    assert!(plugin_path(root.path(), Path::new(".folio/plugins/a.b/x.json"), "a.b").is_ok());
+    assert!(plugin_path(root.path(), Path::new(".folio/plugins/a.b/x.json"), "c.d").is_err());
 }
 
 #[test]

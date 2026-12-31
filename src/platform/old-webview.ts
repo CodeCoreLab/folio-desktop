@@ -1,5 +1,5 @@
 /**
- * Android draws Textus with the system's WebView, which updates from the app
+ * Android draws Folio with the system's WebView, which updates from the app
  * store apart from Android itself. One that stopped updating (a phone
  * without Google Play, or with updates turned off) can be years old. Below
  * Chromium 105 `:has()` and container queries are missing, which the whole

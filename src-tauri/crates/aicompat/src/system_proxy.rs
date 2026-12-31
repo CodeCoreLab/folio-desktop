@@ -1,13 +1,13 @@
 //! Where the system's proxy is found: the environment, the settings each
 //! OS keeps, and (Windows) an automatic-configuration script or one
 //! discovered by WPAD - read like the browser reads them, so an intranet
-//! that only reaches the internet through a proxy works for Textus too.
+//! that only reaches the internet through a proxy works for Folio too.
 
 use crate::http::{current_route, Route};
 use std::time::Duration;
 
 /// The system's proxy for web requests, read again after a few seconds so
-/// a proxy switched on while Textus runs is followed. One proxy for all:
+/// a proxy switched on while Folio runs is followed. One proxy for all:
 /// the system's bypass list isn't read; this computer is always direct.
 pub(crate) fn system_proxy() -> Option<String> {
     use std::sync::Mutex;
@@ -159,7 +159,7 @@ fn system_proxy_winhttp_now() -> Option<String> {
 
     let session = unsafe {
         WinHttpOpen(
-            wide("Textus").as_ptr(),
+            wide("Folio").as_ptr(),
             WINHTTP_ACCESS_TYPE_NO_PROXY,
             std::ptr::null(),
             std::ptr::null(),

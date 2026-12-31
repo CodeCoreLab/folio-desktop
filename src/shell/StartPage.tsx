@@ -200,7 +200,7 @@ export function StartPage({ t }: { t: Strings }) {
             width={128}
             height={128}
           />
-          <h1 className="start-page-title">Textus</h1>
+          <h1 className="start-page-title">Folio</h1>
         </header>
         <StartActions t={t} />
         {anyRecent && (

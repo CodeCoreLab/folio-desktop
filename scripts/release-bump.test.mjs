@@ -91,8 +91,8 @@ describe("version bump", () => {
     const moved = (file) =>
       file === "src-tauri/Cargo.toml"
         ? read(file).replace(
-            'name = "textus"\n',
-            'name = "textus"\nedition = "2021"\n',
+            'name = "folio"\n',
+            'name = "folio"\nedition = "2021"\n',
           )
         : read(file);
     expect(() => bumpFiles(moved, "9.8.7")).toThrow("src-tauri/Cargo.toml");

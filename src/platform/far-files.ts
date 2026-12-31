@@ -63,7 +63,7 @@ export const RESERVED_SCHEMES: readonly string[] = [
   "blob",
   "asset",
   "tauri",
-  "textus",
+  "folio",
   "mailto",
 ];
 

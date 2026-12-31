@@ -1,4 +1,4 @@
-//! The plugins Textus offers to install, from the textus-plugins catalog. Only
+//! The plugins Folio offers to install, from the folio-plugins catalog. Only
 //! Rust fetches the catalog and packages, from fixed addresses, and checks each
 //! package's SHA-256, so "Official" is decided here, not by the window.
 
@@ -19,11 +19,11 @@ use sha2::{Digest, Sha256};
 use skills::{install_skill_in, SKILL_EXISTS};
 use std::sync::Mutex;
 
-/// Where the catalog names its files: the textus-plugins repository's
+/// Where the catalog names its files: the folio-plugins repository's
 /// releases. Anything else in it is left out.
 const PACKAGE_PREFIX: &str = "https://github.com/CatVinci-Studio/textus-plugins/releases/download/";
 
-/// Where the app reads them: Textus's own site passes each release file on,
+/// Where the app reads them: Folio's own site passes each release file on,
 /// so the store works where GitHub can't be reached.
 const MIRROR_PREFIX: &str = "https://textus.md/plugin-release/";
 const CATALOG_URL: &str = "https://textus.md/plugin-release/catalog/index.json";
@@ -82,14 +82,14 @@ pub struct CatalogEntry {
     /// offered to install: a plugin merged into another.
     #[serde(default)]
     pub unlisted: bool,
-    /// Its earlier versions, newest first, for a Textus the newest needs a
+    /// Its earlier versions, newest first, for a Folio the newest needs a
     /// newer one than (fitting.rs).
     #[serde(default)]
     pub versions: Vec<fitting::EarlierVersion>,
-    /// The Textus it needs, when not this one (fitting.rs): set here, never
+    /// The Folio it needs, when not this one (fitting.rs): set here, never
     /// read from the catalog.
     #[serde(default, skip_deserializing)]
-    pub needs_textus: Option<String>,
+    pub needs_folio: Option<String>,
 }
 
 /// One skill in the catalog, listed beside the plugins in the market.
@@ -105,12 +105,12 @@ pub struct SkillEntry {
     pub author: String,
     #[serde(default)]
     pub official: bool,
-    /// The panel modes it works in (its file's `textus-modes`); Write's
+    /// The panel modes it works in (its file's `folio-modes`); Write's
     /// when the catalog doesn't say.
     #[serde(default = "write_mode")]
     pub modes: Vec<::ai::agent::AgentMode>,
     /// Its name and one-line hint by UI language code, for the market to
-    /// show (its file's `textus-label-<code>`).
+    /// show (its file's `folio-label-<code>`).
     #[serde(default)]
     pub labels: std::collections::BTreeMap<String, ::ai::workspace::SkillLabel>,
     pub url: String,
@@ -143,10 +143,10 @@ static FETCHED_SKILLS: Mutex<Vec<SkillEntry>> = Mutex::new(Vec::new());
 /// A skill file this large is not a skill.
 const MAX_SKILL: u64 = 256 * 1024;
 
-/// The catalog's address: the published one, or TEXTUS_PLUGIN_CATALOG for
+/// The catalog's address: the published one, or FOLIO_PLUGIN_CATALOG for
 /// testing one before it is published.
 fn catalog_url() -> String {
-    std::env::var("TEXTUS_PLUGIN_CATALOG").unwrap_or_else(|_| CATALOG_URL.to_string())
+    std::env::var("FOLIO_PLUGIN_CATALOG").unwrap_or_else(|_| CATALOG_URL.to_string())
 }
 
 fn parse_all(text: &str) -> Result<(Vec<CatalogEntry>, Vec<SkillEntry>), String> {
@@ -235,7 +235,7 @@ pub fn plugin_catalog_cached() -> Option<Vec<CatalogEntry>> {
 }
 
 /// Installs `id` from the catalog last fetched after checking its package,
-/// marked Official when the catalog says it is CatVinci's.
+/// marked Official when the catalog says it is CodeCoreLab's.
 pub async fn plugin_install_catalog(id: String) -> Result<install::InstalledPlugin, String> {
     super::require_id(&id)?;
     let entry = FETCHED
@@ -307,10 +307,10 @@ pub fn installed_version(root: &std::path::Path, id: &str) -> Option<String> {
     Some(manifest.get("version")?.as_str()?.to_string())
 }
 
-/// The Textus a plugin's engine range asks for, when not this one: for a
+/// The Folio a plugin's engine range asks for, when not this one: for a
 /// plugin written in Create mode, before it is installed.
-pub fn plugin_needs_textus(range: String) -> Option<String> {
-    fitting::needs_textus(&range, fitting::APP)
+pub fn plugin_needs_folio(range: String) -> Option<String> {
+    fitting::needs_folio(&range, fitting::APP)
 }
 
 #[cfg(test)]

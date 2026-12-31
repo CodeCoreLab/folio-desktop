@@ -1,6 +1,6 @@
 # Agent guide
 
-We use AI coding assistants on Textus ourselves, and so do some of our
+We use AI coding assistants on Folio ourselves, and so do some of our
 contributors. This file is what we hand them: where things are, and the
 few rules that have gone wrong before and must not again. The full rules
 are in [CONTRIBUTING.md](CONTRIBUTING.md) and the documents it links; if
@@ -8,7 +8,7 @@ this file and they ever disagree, they win - and please tell us.
 
 ## Where things are
 
-Textus is a Markdown editor for macOS, Windows, Linux, iPhone, iPad and
+Folio is a Markdown editor for macOS, Windows, Linux, iPhone, iPad and
 Android, built with Tauri 2: a React + TypeScript frontend in `src/` and a
 Rust backend in `src-tauri/`.
 
@@ -53,8 +53,8 @@ is dropped; ask before leaving one out.
   stale.
 - **Drag with pointer events** (`src/ui/drag/pointer-drag.ts`), never HTML drag
   and drop: the window's file drop swallows it.
-- **The e2e plugin flows need a textus-plugins checkout** beside the
-  repository or at `TEXTUS_PLUGINS_DIR`; without one the catalog is empty
+- **The e2e plugin flows need a folio-plugins checkout** beside the
+  repository or at `FOLIO_PLUGINS_DIR`; without one the catalog is empty
   ([testing.md](docs/dev/testing.md#the-official-plugins)).
 - **Keep the code shape** in [code-style.md](docs/dev/code-style.md)
   (file size, hooks a component, pure logic apart from side effects,
@@ -86,7 +86,7 @@ is dropped; ask before leaving one out.
 
 - Never commit or print secrets: anything named `*.local`, API keys, tokens,
   `AuthKey_*.p8`, signing keys.
-- Never run an installed Textus (`/usr/bin/textus`, `/Applications/Textus.app`)
+- Never run an installed Folio (`/usr/bin/folio`, `/Applications/Folio.app`)
   for testing, and never point a test build at a real user's data. Run
   `npm run tauri dev` with throwaway data folders (on Linux set
   `XDG_DATA_HOME`, `XDG_CONFIG_HOME`, `XDG_CACHE_HOME` and `XDG_STATE_HOME`
@@ -96,7 +96,7 @@ is dropped; ask before leaving one out.
   scratch folder instead. Don't kill processes you didn't start.
 - Don't drive the user's desktop (synthetic key presses, focusing windows)
   without being asked.
-- The updater: Textus publishes `textus-latest.json`, never `latest.json`
+- The updater: Folio publishes `folio-latest.json`, never `latest.json`
   (that name belongs to old Levis installs). `npm run check` guards this;
   don't work around it.
 - Don't change signing, notarization, release or store workflows unless the

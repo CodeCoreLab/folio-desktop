@@ -42,8 +42,8 @@ function markdownFiles(dir: string): [string, string][] {
 // in the full suite (pull requests skip them; the corpus covers the same
 // constructs). The native jobs skip every round trip.
 describe.skipIf(
-  process.env.TEXTUS_SKIP_ROUNDTRIP === "1" ||
-    process.env.TEXTUS_SKIP_DOCS_ROUNDTRIP === "1",
+  process.env.FOLIO_SKIP_ROUNDTRIP === "1" ||
+    process.env.FOLIO_SKIP_DOCS_ROUNDTRIP === "1",
 )(
   "saving after an edit keeps the rest of the developer and design docs and loses nothing",
   () => {

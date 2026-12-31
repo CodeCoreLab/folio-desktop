@@ -15,7 +15,7 @@ import type {
 import { looksLikeLatex } from "../../platform/utils/markdown-math";
 
 /** The mdast shapes this file reads and makes (remark-math's own types live
- *  in a package Textus doesn't depend on directly). */
+ *  in a package Folio doesn't depend on directly). */
 interface MdastNode {
   type: string;
   value?: string;

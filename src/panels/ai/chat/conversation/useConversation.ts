@@ -26,7 +26,7 @@ export function useLiveConversationId(scope: string | null): string | null {
 
 /**
  * `model` as React reads it. Out of sight (`streaming` false) it changes
- * with the turns, not with every frame of a reply. Textus AI turned off -
+ * with the turns, not with every frame of a reply. Folio AI turned off -
  * here, in Settings or in another window - stops what is running.
  */
 export function useConversation(
@@ -37,7 +37,7 @@ export function useConversation(
     model.subscribe,
     streaming ? model.snapshot : model.settledSnapshot,
   );
-  const aiOn = useSettings().settings.textusAi;
+  const aiOn = useSettings().settings.folioAi;
   useEffect(() => {
     if (!aiOn) stopConversations();
   }, [aiOn]);

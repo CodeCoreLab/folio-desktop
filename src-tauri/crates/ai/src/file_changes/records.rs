@@ -21,7 +21,7 @@ pub fn load(record: &Path, id: &str) -> Result<FileChange, String> {
 /// Where `conversation`'s changes are kept: the app's data, which the
 /// system doesn't clear as it does a temporary folder (they undo changes to
 /// the user's files, and hold a file taken away where there is no Trash).
-/// Those an older Textus kept in the conversation's scratch folder move
+/// Those an older Folio kept in the conversation's scratch folder move
 /// there the first time.
 pub fn record_of(conversation: &str) -> Result<PathBuf, String> {
     let scratch = crate::scratch::conversation_dir(conversation)?.join("changes");

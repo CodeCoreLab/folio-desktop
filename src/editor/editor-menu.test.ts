@@ -101,7 +101,7 @@ const options = (pos: number | null): ContextMenuOptions => ({
   t,
   imagePos: pos,
   addedItems: [],
-  addedLabel: t.menuTextusAi,
+  addedLabel: t.menuFolioAi,
   copyOrCut: () => {},
   copyAsPlainText: () => {},
   copyAsHtml: () => {},
@@ -175,7 +175,7 @@ describe("the editor menu", () => {
       `${t.menuFormat} › ${t.toolbarBold} | ${t.toolbarItalic} | ${t.menuStrikethrough} | ${t.toolbarHighlight} | ${t.menuInlineCode} | - | ${t.menuClearFormatting}`,
       `${t.menuParagraph} › ${t.blockText} | ${[1, 2, 3].map((n) => t.menuHeadingTemplate.replace("{n}", String(n))).join(" | ")} | - | ${t.menuBulletList} | ${t.menuOrderedList} | ${t.menuTaskList} | ${t.menuBlockquote} | ${t.blockCallout} | ${t.menuCodeBlock}`,
       `${t.menuInsertGroup} › ${t.menuMathBlock} | ${t.menuTable} | ${t.menuImage} | ${t.menuFootnote} | ${t.menuDivider}`,
-      `${t.menuTextusAi} › Ask | Continue`,
+      `${t.menuFolioAi} › Ask | Continue`,
     ]);
   });
 
@@ -262,7 +262,7 @@ describe("the editor menu", () => {
 
     rotateImage(run, imagePos, 1);
     expect(view.state.doc.nodeAt(imagePos)?.attrs.title).toBe(
-      "{textus-rotate=90}",
+      "{folio-rotate=90}",
     );
     expect(view.state.selection).toBeInstanceOf(NodeSelection);
     rotateImage(run, imagePos, -1);

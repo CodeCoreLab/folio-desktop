@@ -82,8 +82,8 @@ export default tseslint.config(
       sourceType: "script",
       globals: {
         ...globals.browser,
-        textus: "readonly",
-        acquireTextusApi: "readonly",
+        folio: "readonly",
+        acquireFolioApi: "readonly",
         exports: "writable",
         module: "writable",
       },

@@ -185,7 +185,7 @@ fn generated_e2e_fixtures_are_current() {
         return;
     }
     assert!(
-        std::env::var_os("TEXTUS_WRITE_BINDINGS").is_some(),
+        std::env::var_os("FOLIO_WRITE_BINDINGS").is_some(),
         "e2e/fixtures/generated/ai-edits.json is out of date with the backend: run `npm run bindings`"
     );
     std::fs::create_dir_all(path.parent().unwrap()).unwrap();

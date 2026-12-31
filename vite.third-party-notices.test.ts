@@ -86,7 +86,7 @@ describe("third-party notices", () => {
     expect(md).toMatch(/## NOTICE files\n\n### z 1\.0\.0/);
   });
 
-  it("refuses a package with no license or one that would bind Textus's code", () => {
+  it("refuses a package with no license or one that would bind Folio's code", () => {
     const build = (license: string) => () =>
       noticesMarkdown([pkg({ license, texts: ["x"] })], "", () => "x");
     expect(build("GPL-3.0-only")).toThrow(/GPL-3\.0-only/);

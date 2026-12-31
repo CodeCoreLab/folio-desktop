@@ -54,13 +54,13 @@ function corpusFiles(): [string, string][] {
       const path = join(dir, entry.name);
       if (entry.isDirectory()) walk(path);
       else if (entry.name.endsWith(".md"))
-        files.push([`textus/${path}`, join(root, path)]);
+        files.push([`folio/${path}`, join(root, path)]);
     }
   };
   walk("docs");
   walk("src/shell/help");
   for (const name of readdirSync(root))
-    if (name.endsWith(".md")) files.push([`textus/${name}`, join(root, name)]);
+    if (name.endsWith(".md")) files.push([`folio/${name}`, join(root, name)]);
   // ROUNDTRIP_ONLY: only the files whose id has this text in it, to look
   // at one failure.
   const only = process.env.ROUNDTRIP_ONLY;

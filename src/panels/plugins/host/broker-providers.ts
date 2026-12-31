@@ -16,7 +16,7 @@ import { type PluginScope } from "./broker-scope";
 import { withParams } from "./api-params";
 
 /**
- * `textus.files.registerProvider`: paths of a plugin's own scheme
+ * `folio.files.registerProvider`: paths of a plugin's own scheme
  * (`ssh://host/…`) read and written by the plugin, so a folder it serves
  * opens in the sidebar and its documents in tabs like any other.
  */

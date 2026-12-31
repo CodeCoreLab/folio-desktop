@@ -55,7 +55,7 @@ export function useAgentOptions(agent: string | null): AgentOptionsMenu | null {
           [agent]: { ...chosen, [id]: value },
         },
       });
-      // Textus's own switch never goes to the agent.
+      // Folio's own switch never goes to the agent.
       if (id !== APPROVAL) setAgentOption(agent, id, value);
     },
     // While a session runs, the mode it reported: the agent may have
@@ -83,7 +83,7 @@ const byKind = (options: AgentOption[]) => {
 };
 
 /** The agent the chat talks to and its slash commands, while `answers`
- *  (it answers this composer); null when Textus AI does. */
+ *  (it answers this composer); null when Folio AI does. */
 export function useAgentCommands(
   answers: boolean,
 ): { name: string; commands: AgentCommand[] } | null {

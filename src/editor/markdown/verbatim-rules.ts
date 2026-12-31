@@ -20,7 +20,7 @@ const MDX: VerbatimRules = {
   jsx: true,
 };
 
-/** Textus's own document types that keep syntax, by extension. */
+/** Folio's own document types that keep syntax, by extension. */
 export const BUILT_IN_KEEP: Readonly<Record<string, VerbatimRules>> = {
   mdx: MDX,
 };

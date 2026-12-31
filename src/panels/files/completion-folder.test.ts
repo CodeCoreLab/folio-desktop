@@ -59,16 +59,16 @@ it("[[ and a path list the folder open now, straight after another", async () =>
     registerPathCompletion({ image: () => "Images", link: () => "Files" }),
   );
   openFolder("/one");
-  expect(await listed("textus.notes", "[[", null)).toEqual(["one"]);
-  expect(await listed("textus.paths.link", "[a](", "/one/doc.md")).toEqual([
+  expect(await listed("folio.notes", "[[", null)).toEqual(["one"]);
+  expect(await listed("folio.paths.link", "[a](", "/one/doc.md")).toEqual([
     "one.md",
   ]);
   openFolder("/two");
-  expect(await listed("textus.notes", "[[", null)).toEqual(["two"]);
-  expect(await listed("textus.paths.link", "[a](", "/two/doc.md")).toEqual([
+  expect(await listed("folio.notes", "[[", null)).toEqual(["two"]);
+  expect(await listed("folio.paths.link", "[a](", "/two/doc.md")).toEqual([
     "two.md",
   ]);
   openFolder(null);
-  expect(await listed("textus.notes", "[[", null)).toBeNull();
-  expect(await listed("textus.paths.link", "[a](", "/two/doc.md")).toBeNull();
+  expect(await listed("folio.notes", "[[", null)).toBeNull();
+  expect(await listed("folio.paths.link", "[a](", "/two/doc.md")).toBeNull();
 });

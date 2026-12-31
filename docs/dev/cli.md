@@ -1,17 +1,17 @@
-# The `textus` command
+# The `folio` command
 
-`textus` is the app's own binary, run by a small script that
-`src-tauri/src/commands/cli.rs` installs (macOS `/usr/local/bin/textus`,
-Windows `bin\textus.cmd`, the Linux AppImage `~/.local/bin/textus`; the .deb
-and .rpm ship the binary as `/usr/bin/textus`). The script sets
-`TEXTUS_CLI=1` so the binary knows a terminal started it.
+`folio` is the app's own binary, run by a small script that
+`src-tauri/src/commands/cli.rs` installs (macOS `/usr/local/bin/folio`,
+Windows `bin\folio.cmd`, the Linux AppImage `~/.local/bin/folio`; the .deb
+and .rpm ship the binary as `/usr/bin/folio`). The script sets
+`FOLIO_CLI=1` so the binary knows a terminal started it.
 
 ## How a command line is read
 
 `main()` calls `cli::entry()` (`src-tauri/src/cli/mod.rs`) before anything
 else:
 
-- No arguments, paths, flags or `textus://` links: the app, as before. From
+- No arguments, paths, flags or `folio://` links: the app, as before. From
   the script, the binary hands them on and returns at once (`open -a` on
   macOS, a detached process elsewhere, `cli/handoff.rs`); started by the
   system, it goes on to `run()`.
@@ -26,13 +26,13 @@ A command wins over a file of the same name; `./list` opens the file.
 
 - **In the binary** (`cli/local.rs`): `help`, `version`, `list`, `read`,
   `search`, `new`, `move`. They use the AI project tools' walk, search and
-  extraction (`ai/project/`, `extract/`), so `textus list` lists what the
+  extraction (`ai/project/`, `extract/`), so `folio list` lists what the
   agent can read.
 - **In the running app**: `commands`, `plugin`, `theme`, `skill`, `export`,
-  and plugins' AI tools as `textus <plugin> <tool>`. The app starts a
+  and plugins' AI tools as `folio <plugin> <tool>`. The app starts a
   listener in setup (`cli/app.rs`): a Unix socket in the app's data folder
   (macOS) or `$XDG_RUNTIME_DIR` (Linux), owner-only and checked against the
-  peer's uid, or a named pipe `\\.\pipe\textus-cli-<user>` on Windows. The
+  peer's uid, or a named pipe `\\.\pipe\folio-cli-<user>` on Windows. The
   command sends one JSON line and reads `{"out":…}`, `{"err":…}` and a final
   `{"exit":…}` (`cli/ipc.rs`). If no app answers, the command starts it and
   waits up to 30 seconds; plugin tools never start it.

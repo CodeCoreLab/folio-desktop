@@ -19,7 +19,7 @@ import { SecretInput, SettingRow, VERBATIM_INPUT } from "./controls";
 import { explainError } from "../../../platform/utils/error-explain";
 
 /** The sentence naming the picture folder the document's project sets (its
- *  .textus/settings.json, or another app's settings it follows), which
+ *  .folio/settings.json, or another app's settings it follows), which
  *  wins over Settings there; null when it sets none. */
 function useProjectPictures(docPath: string | null, t: Strings): string | null {
   const [found, setFound] = useState<string | null>(null);

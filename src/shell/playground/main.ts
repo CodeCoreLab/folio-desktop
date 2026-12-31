@@ -59,7 +59,7 @@ async function start(): Promise<void> {
   // The playground's folder is the window's, restored as an iPad restores its
   // last one: there is no picking another.
   setUiState("openFolder", PLAYGROUND_ROOT);
-  // A first visit starts with the files and Textus AI's buttons in view,
+  // A first visit starts with the files and Folio AI's buttons in view,
   // beside the page: on a phone's width the page alone.
   // The playground's AI is examples written ahead (playground-ai/playground-examples.ts):
   // the composer names its model so, under a provider that needs no

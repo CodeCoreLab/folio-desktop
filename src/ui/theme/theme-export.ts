@@ -21,7 +21,7 @@ export function cssBlocks(
   }));
 }
 
-/** Textus's own ornaments rewritten as plain `#write` rules. Importing any
+/** Folio's own ornaments rewritten as plain `#write` rules. Importing any
  *  theme switches those ornaments off, so an exported theme must carry them. */
 export function ornamentRules(css: string = contentBaseCss): string {
   return cssBlocks(css)

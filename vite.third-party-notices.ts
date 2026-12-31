@@ -8,7 +8,7 @@ import type { Plugin } from "vite";
 /** The file Settings › About opens (src/shell/help/licenses.ts). */
 export const LICENSES_FILE = "open-source-licenses.md";
 
-// The licenses of everything third-party that ships inside Textus, written
+// The licenses of everything third-party that ships inside Folio, written
 // into the build as third-party-notices.md (Settings › About › Open-source
 // licenses). npm packages are the ones the bundle really holds; Rust crates
 // are the ones compiled for the platform Tauri builds for.
@@ -47,7 +47,7 @@ const PREFERRED = [
   "Unicode-3.0",
   "MPL-2.0",
 ];
-/** Licenses that would bind Textus's own code: a build never ships them. */
+/** Licenses that would bind Folio's own code: a build never ships them. */
 const REFUSED = /\b(A?GPL|LGPL|SSPL|EUPL|CC-BY-NC)/i;
 
 /** The npm package directory a bundled module comes from. */
@@ -318,7 +318,7 @@ export function noticesMarkdown(
   return (
     [
       "# Open-source licenses",
-      "Textus is made by CatVinci Studio and the Textus contributors and released under the MIT License. It includes the open-source software below; each keeps its own license, and the copyright lines are its authors'.",
+      "Folio is made by CodeCoreLab and the Folio contributors and released under the MIT License. It includes the open-source software below; each keeps its own license, and the copyright lines are its authors'.",
       handCopied
         .replace(/^# .*\n+/, "")
         .replace(/^Code and artwork.*\n+/m, "")
@@ -334,7 +334,7 @@ export function noticesMarkdown(
  *  a build for the web (tests, the playground) has only the npm side. */
 export function thirdPartyNotices(): Plugin {
   return {
-    name: "textus-third-party-notices",
+    name: "folio-third-party-notices",
     apply: "build",
     generateBundle() {
       const dirs = new Set<string>();

@@ -45,7 +45,7 @@ describe("text font and character spacing", () => {
   it("keeps a stored spacing within Word's range and step", () => {
     const load = (by: unknown) => {
       localStorage.setItem(
-        "catvinci-settings",
+        "codecorelab-settings",
         JSON.stringify({
           docLetterSpacing: "expanded",
           docLetterSpacingBy: by,
@@ -63,7 +63,7 @@ describe("text font and character spacing", () => {
   it("follows the theme until a font is chosen", () => {
     expect(loadSettings().docFont).toBe("");
     localStorage.setItem(
-      "catvinci-settings",
+      "codecorelab-settings",
       JSON.stringify({ docFont: " Songti SC " }),
     );
     expect(loadSettings().docFont).toBe("Songti SC");

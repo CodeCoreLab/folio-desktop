@@ -14,7 +14,7 @@ import {
 vi.mock("../../ui/controls/moves", () => ({ enter: vi.fn(() => null) }));
 
 // No boot snapshot here: ui-state keeps the tab in localStorage.
-const KEY = "textus-sidebar-tab";
+const KEY = "folio-sidebar-tab";
 
 beforeAll(installTestLocalStorage);
 beforeEach(() => localStorage.clear());

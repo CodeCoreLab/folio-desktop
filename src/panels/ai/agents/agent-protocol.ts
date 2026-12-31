@@ -12,7 +12,7 @@
 import { isRecord } from "../../../platform/utils/is-record";
 import type { ExternalAgent } from "../../plugins/contributions/agents";
 
-/** What `initialize` answered, as far as Textus reads it. */
+/** What `initialize` answered, as far as Folio reads it. */
 export interface Initialized {
   authMethods?: { id: string; type?: string }[];
   agentCapabilities?: { promptCapabilities?: { image?: boolean } };
@@ -22,7 +22,7 @@ export interface Initialized {
 export interface AgentCapabilities {
   /** It reads images in a prompt. */
   images: boolean;
-  /** The sign-in Textus may run for it when it asks for one: the one its
+  /** The sign-in Folio may run for it when it asks for one: the one its
    *  plugin names (`signIn`), else one the agent runs itself (a browser
    *  opens); a sign-in it wants run in a terminal is the user's, as its
    *  setup says. */

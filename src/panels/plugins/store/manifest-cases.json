@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "publisher": "a",
     "engines": {
-      "textus": "^1.3.0"
+      "folio": "^1.3.0"
     },
     "main": "host.js"
   },
@@ -40,7 +40,7 @@
       "main": ["a.js", "b.js"]
     },
     {
-      "needsTextusAi": true,
+      "needsFolioAi": true,
       "category": "ai"
     },
     {
@@ -159,7 +159,7 @@
       "permissions": ["root"]
     },
     {
-      "permissions": ["commands:textus"]
+      "permissions": ["commands:folio"]
     },
     {
       "platforms": ["android"]
@@ -194,7 +194,7 @@
       "platforms": ["desktop", "ios"]
     },
     {
-      "needsTextusAi": "yes"
+      "needsFolioAi": "yes"
     },
     {
       "category": 3

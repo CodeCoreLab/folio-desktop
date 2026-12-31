@@ -2,7 +2,7 @@
 // window asks of the plugin, and the start.
 
 // Background code has no editor, UI or layout to reach.
-if (window.__textusBackground)
+if (window.__folioBackground)
   [
     "editor",
     "ui",
@@ -16,12 +16,12 @@ if (window.__textusBackground)
     "plugins",
     "appearance",
   ].forEach(function (name) {
-    textus[name] = new Proxy(
+    folio[name] = new Proxy(
       {},
       {
         get: function () {
           throw new Error(
-            "textus." + name + " is not available in background code.",
+            "folio." + name + " is not available in background code.",
           );
         },
       },
@@ -411,7 +411,7 @@ var handlers = {
 window.addEventListener("message", function receive(event) {
   if (event.source !== window.parent || app) return;
   var data = event.data;
-  if (!data || data.textus !== "init" || !event.ports[0]) return;
+  if (!data || data.folio !== "init" || !event.ports[0]) return;
   window.removeEventListener("message", receive);
   env = data.env;
   app = createEndpoint(event.ports[0], handlers);
@@ -436,9 +436,9 @@ window.addEventListener("unhandledrejection", function (event) {
 
 // The plugin's code, wrapped by frames.ts: CommonJS style, as VS Code's
 // extensions are - `exports.activate = (ctx) => {...}`.
-window.__textusDefine = function (factory) {
-  delete window.__textusDefine;
-  factory.call(module.exports, module, module.exports, textus);
+window.__folioDefine = function (factory) {
+  delete window.__folioDefine;
+  factory.call(module.exports, module, module.exports, folio);
 };
 // For code that reaches for the API without the wrapper's argument.
-window.textus = textus;
+window.folio = folio;

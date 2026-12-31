@@ -1,5 +1,5 @@
-/* @textus/plugin-ui: the base every plugin webview gets, so a panel looks
-   like the rest of Textus without its own CSS. Uses only the theme variables
+/* @folio/plugin-ui: the base every plugin webview gets, so a panel looks
+   like the rest of Folio without its own CSS. Uses only the theme variables
    plugins are given. */
 
 :root {
@@ -9,7 +9,7 @@
   color-scheme: dark;
 }
 
-/* Scroll bars as Textus draws its own (ds-surfaces.css): thin, and shown
+/* Scroll bars as Folio draws its own (ds-surfaces.css): thin, and shown
    only while their scroller moves (engine/controls/scroll-reveal.ts) or under the pointer. */
 ::-webkit-scrollbar {
   width: 12px;

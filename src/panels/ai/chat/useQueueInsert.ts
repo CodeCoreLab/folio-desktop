@@ -3,7 +3,7 @@ import type { QueuedMessage } from "./MessageQueue";
 import type { AgentTurn } from "../types";
 
 /**
- * A waiting message sent now: Textus AI's reply takes it at its next step
+ * A waiting message sent now: Folio AI's reply takes it at its next step
  * and goes on with it in mind; an external agent can't be told in the
  * middle of a reply, so it stops there and this message goes first.
  */

@@ -26,7 +26,7 @@ interface Stop {
 
 /**
  * The one bar over the bottom of the document while anything waits in it:
- * Textus AI's changes (else the writer's own) and the review notes, its ‹ ›
+ * Folio AI's changes (else the writer's own) and the review notes, its ‹ ›
  * going through all of them in the document's order.
  */
 export function ReviewBars({

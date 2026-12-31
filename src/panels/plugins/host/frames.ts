@@ -57,7 +57,7 @@ export function inElement(code: string, tag: "script" | "style"): string {
 }
 
 /** The plugins' own files, as served on macOS and Linux, and on Windows. */
-const PLUGIN_FILES = "textus-plugin: http://textus-plugin.localhost";
+const PLUGIN_FILES = "folio-plugin: http://folio-plugin.localhost";
 
 /** A webview's CSP: its own inline and `data:`/`blob:` content and the
  *  plugins' files; from the HTTPS hosts its plugin was granted
@@ -116,10 +116,10 @@ export function webviewDocument(
     `<meta http-equiv="Content-Security-Policy" content="${webviewCsp(options.frameHosts)}">`,
   ].join("\n");
   const head = [
-    `<style id="textus-theme">${inElement(options.themeCss, "style")}</style>`,
-    `<style id="textus-ui">${inElement(pluginUiCss, "style")}</style>`,
-    `<style id="textus-shared">${inElement(SHARED_CSS, "style")}</style>`,
-    `<script type="application/json" id="textus-locale">${inElement(locale, "script")}</script>`,
+    `<style id="folio-theme">${inElement(options.themeCss, "style")}</style>`,
+    `<style id="folio-ui">${inElement(pluginUiCss, "style")}</style>`,
+    `<style id="folio-shared">${inElement(SHARED_CSS, "style")}</style>`,
+    `<script type="application/json" id="folio-locale">${inElement(locale, "script")}</script>`,
     `<script>${inElement(`${RPC_SOURCE}\n${SCROLL_REVEAL_SOURCE}\n${textRuntime}\n${webviewRuntime}\n${PAGE_RULES_SOURCE}\n${pageKitRuntime}\n${pageToolsRuntime}\n${pageDragCoreRuntime}\n${pageDragRuntime}`, "script")}</script>`,
   ].join("\n");
   const theme = options.dark ? "dark" : "light";
@@ -240,7 +240,7 @@ export class FrameLink {
     const endpoint = createEndpoint(channel.port1, this.handlers);
     this.endpoint = endpoint;
     this.frame.contentWindow?.postMessage(
-      { textus: "init", ...this.init() },
+      { folio: "init", ...this.init() },
       "*",
       [channel.port2],
     );

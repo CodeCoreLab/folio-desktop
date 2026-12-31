@@ -22,7 +22,7 @@ export function addEmojiCompletion(heading: () => string): void {
   if (added) return;
   added = true;
   addCompletionSource({
-    id: "textus.emoji",
+    id: "folio.emoji",
     owner: "core",
     where: "text",
     // Left to a plugin listing emoji itself (Quick Insert).

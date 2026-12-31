@@ -1,15 +1,15 @@
-# Uploading files with the Textus Sync API
+# Uploading files with the Folio Sync API
 
 ## Quick start
 
 1. Create an API token in **Settings > Developer**.
-2. Install the client with `npm install @textus/sync`.
+2. Install the client with `npm install @folio/sync`.
 3. Call `upload()` with the file path and the target folder.
 
 ```js
-import { SyncClient } from "@textus/sync";
+import { SyncClient } from "@folio/sync";
 
-const client = new SyncClient({ token: process.env.TEXTUS_TOKEN });
+const client = new SyncClient({ token: process.env.FOLIO_TOKEN });
 
 async function uploadAll(paths) {
   for (const path of paths) {

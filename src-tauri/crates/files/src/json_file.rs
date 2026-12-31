@@ -1,4 +1,4 @@
-//! A JSON file Textus keeps: read back, or, when it no longer parses, moved
+//! A JSON file Folio keeps: read back, or, when it no longer parses, moved
 //! aside for recovery by hand so a fresh one can take its place - one bad
 //! byte never locks the user out of what the file held.
 
@@ -54,11 +54,11 @@ pub fn parse_or_set_aside<T: DeserializeOwned>(path: &Path, bytes: &[u8]) -> Opt
         Err(error) => {
             match set_aside(path) {
                 Ok(moved) => eprintln!(
-                    "textus: {} is not valid JSON ({error}); moved it to {}",
+                    "folio: {} is not valid JSON ({error}); moved it to {}",
                     path.display(),
                     moved.display()
                 ),
-                Err(e) => eprintln!("textus: cannot move aside {}: {e}", path.display()),
+                Err(e) => eprintln!("folio: cannot move aside {}: {e}", path.display()),
             }
             None
         }
@@ -68,7 +68,7 @@ pub fn parse_or_set_aside<T: DeserializeOwned>(path: &Path, bytes: &[u8]) -> Opt
 /// `path` moved aside, for a file that can't be used as it is.
 pub fn move_aside(path: &Path) {
     if let Err(e) = set_aside(path) {
-        eprintln!("textus: cannot move aside {}: {e}", path.display());
+        eprintln!("folio: cannot move aside {}: {e}", path.display());
     }
 }
 

@@ -41,7 +41,7 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 it("opens a row's menu for a finger held on it, as a right-click does", () => {
-  render(<PluginListPane plugin="catvinci.tags" view="tags" />);
+  render(<PluginListPane plugin="codecorelab.tags" view="tags" />);
   const [row, plain] = screen.getAllByRole("treeitem");
   fireEvent.pointerDown(row, {
     pointerType: "touch",
@@ -55,7 +55,7 @@ it("opens a row's menu for a finger held on it, as a right-click does", () => {
   // The tap after it opens what it is on.
   fireEvent.keyDown(document, { key: "Escape" });
   fireEvent.click(plain);
-  expect(askPlugin).toHaveBeenCalledWith("catvinci.tags", "$listSelect", {
+  expect(askPlugin).toHaveBeenCalledWith("codecorelab.tags", "$listSelect", {
     view: "tags",
     item: items[1],
   });

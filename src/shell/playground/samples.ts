@@ -1,7 +1,7 @@
 import type { Lang } from "../../platform/i18n/langs";
 
 /** The folder the playground's files live in. */
-export const PLAYGROUND_ROOT = "/Textus";
+export const PLAYGROUND_ROOT = "/Folio";
 
 /** The English samples: seeded beside the Chinese ones for every other UI
  *  language. The novel stays Chinese everywhere. */

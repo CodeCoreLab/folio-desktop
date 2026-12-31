@@ -1,8 +1,8 @@
-# Welcome to Textus
+# Welcome to Folio
 
 This page has a little of everything: headings, lists, a table, a formula, code and a picture. Click anywhere to edit it; the Markdown marks show only where you need them.
 
-![Textus](images/textus.svg)
+![Folio](images/folio.svg)
 
 ## Lists
 
@@ -41,7 +41,7 @@ $$
 def greet(name):
     return f"Hello, {name}!"
 
-print(greet("Textus"))
+print(greet("Folio"))
 ```
 
 > Quotes work too. These files live only in your browser and are never uploaded anywhere.

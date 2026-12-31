@@ -33,7 +33,7 @@
   width: 100%;
 }
 
-/* A quarter turn ({textus-rotate=D} in the title, image-rotation.ts). A
+/* A quarter turn ({folio-rotate=D} in the title, image-rotation.ts). A
    half turn keeps the footprint; a quarter turn swaps it, so the wrapper
    takes the turned aspect ratio and the picture is laid across it.
    `rotate` and `translate` rather than `transform`: only the turn

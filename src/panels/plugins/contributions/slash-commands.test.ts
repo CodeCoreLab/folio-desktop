@@ -30,7 +30,7 @@ const item = (label: string, keywords?: string) => ({
 /** What the panel's / group lists for `text` before the caret. */
 function labels(text: string): string[] {
   const match = matchSources(completionSources(), text, "text").find(
-    (m) => m.source.id === "textus.slash",
+    (m) => m.source.id === "folio.slash",
   );
   if (!match) return [];
   const list = prepareList(slashPanelItems());
@@ -54,13 +54,13 @@ it("finds an item by its name, its English name, or a Chinese name in pinyin", (
 
 it("replaces only the / word, not the space before it", () => {
   const match = matchSources(completionSources(), "see /tab", "text").find(
-    (m) => m.source.id === "textus.slash",
+    (m) => m.source.id === "folio.slash",
   );
   expect(match?.match).toBe("/tab");
   expect(match?.query).toBe("tab");
 });
 
-it("lists Textus's blocks while a plugin asks, then plugins' own", () => {
+it("lists Folio's blocks while a plugin asks, then plugins' own", () => {
   expect(labels("/table")).toEqual([]);
   const stop = askBlockMenu("test.quick");
   remove = addSlashItems("test.kanban", [item("Board")], "test.kanban#board");
@@ -71,7 +71,7 @@ it("lists Textus's blocks while a plugin asks, then plugins' own", () => {
   expect(types[0]).toEqual({
     id: "paragraph",
     label: "Text",
-    source: "textus",
+    source: "folio",
   });
   expect(types.at(-1)).toEqual({
     id: "board",

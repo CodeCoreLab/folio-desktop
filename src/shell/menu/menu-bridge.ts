@@ -26,7 +26,7 @@ interface MenuBridgeHandlers {
   t: Strings;
   /** Opens the sidebar on the tab with this id. */
   showSidebarTab: (id: string) => void;
-  /** Opens Textus AI's panel; left open if it is. */
+  /** Opens Folio AI's panel; left open if it is. */
   onOpenAgentPanel: () => void;
   openRecentFile: (path: string) => Promise<void>;
 }

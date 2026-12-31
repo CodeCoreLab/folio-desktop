@@ -5,7 +5,7 @@ const NAMES = [
   "红楼梦/第001回 甄士隐梦幻识通灵 贾雨村风尘怀闺秀.md",
   "AI 写的草稿.md",
   "功能示范.md",
-  "images/textus.svg",
+  "images/folio.svg",
   "Welcome.md",
   "AI draft.md",
 ];
@@ -43,12 +43,12 @@ describe("the samples a first visit gets", () => {
     expect(
       paths.filter((p) => p.startsWith(`${PLAYGROUND_ROOT}/红楼梦/`)),
     ).toHaveLength(5);
-    expect(files[`${PLAYGROUND_ROOT}/images/textus.svg`]).toMatch(/^<svg/);
+    expect(files[`${PLAYGROUND_ROOT}/images/folio.svg`]).toMatch(/^<svg/);
     expect(files[`${PLAYGROUND_ROOT}/功能示范.md`]).toContain(
-      "images/textus.svg",
+      "images/folio.svg",
     );
     expect(files[`${PLAYGROUND_ROOT}/Welcome.md`]).toContain(
-      "images/textus.svg",
+      "images/folio.svg",
     );
     const draft = files[`${PLAYGROUND_ROOT}/AI 写的草稿.md`];
     expect(draft.length).toBeGreaterThan(500);
