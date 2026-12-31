@@ -207,9 +207,10 @@ impl FileEdits {
         let mut inside = PathBuf::new();
         for part in relative.components() {
             match part {
-                Component::Normal(name) if is_hidden(&name.to_string_lossy()) => {
-                    return Err("Files and folders whose names start with \".\" (.git, .folio) aren't changed.".to_string())
-                }
+                Component::Normal(name) if is_hidden(&name.to_string_lossy()) => return Err(
+                    "Files and folders whose names start with \".\" (.git, .folio) aren't changed."
+                        .to_string(),
+                ),
                 Component::Normal(name) => inside.push(name),
                 Component::CurDir => {}
                 _ => return Err("Give the path from the folder, without `..`.".to_string()),

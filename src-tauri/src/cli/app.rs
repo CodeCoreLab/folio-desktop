@@ -239,10 +239,7 @@ async fn plugin_tool(word: &str, args: &[String]) -> Answer {
     let arguments = match tool_args::arguments(&tool.parameters, &args[1..]) {
         Ok(arguments) => arguments,
         Err(why) => {
-            return Answer::fail(
-                format!("{why} See 'folio {word} {} --help'.", tool.name),
-                2,
-            )
+            return Answer::fail(format!("{why} See 'folio {word} {} --help'.", tool.name), 2)
         }
     };
     let id = format!("cli-{}", CALLS.fetch_add(1, Ordering::Relaxed));
@@ -378,10 +375,7 @@ async fn export(app: &AppHandle, request: Request) -> Answer {
     } else if written(&job.out).await {
         Answer::ok(target)
     } else {
-        Answer::fail(
-            "The export didn't finish; Folio says why in its window.",
-            1,
-        )
+        Answer::fail("The export didn't finish; Folio says why in its window.", 1)
     };
     export::cli_target::set(None);
     answer

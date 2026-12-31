@@ -114,8 +114,8 @@ pub fn export_to(source: &Path, publisher: &str, folder: &Path) -> Result<PathBu
     copy_files(source, &target)?;
     if new_id != id {
         rename_id(&target, &id, &new_id)?;
-        let renamed = std::fs::read_to_string(target.join("folio-plugin.json"))
-            .map_err(|e| e.to_string())?;
+        let renamed =
+            std::fs::read_to_string(target.join("folio-plugin.json")).map_err(|e| e.to_string())?;
         manifest = serde_json::from_str(&renamed).map_err(|e| e.to_string())?;
     }
     manifest["id"] = new_id.clone().into();

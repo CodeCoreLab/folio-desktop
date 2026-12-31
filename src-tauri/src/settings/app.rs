@@ -106,7 +106,9 @@ pub(crate) fn proxy_changed(settings: &Value) {
     if aicompat::http::set_route(route).is_err() {
         // A setting that can't be parsed (a typo) must not pass for one in
         // use: say so, then follow the system's proxy.
-        eprintln!("folio: proxy setting left out, requests follow the system's: the address didn't parse");
+        eprintln!(
+            "folio: proxy setting left out, requests follow the system's: the address didn't parse"
+        );
         let _ = aicompat::http::set_route(Route::System);
     }
 }

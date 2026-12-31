@@ -113,8 +113,7 @@ mod tests {
     use super::*;
 
     fn scratch(tag: &str) -> PathBuf {
-        let dir =
-            std::env::temp_dir().join(format!("folio-drag-out-{tag}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("folio-drag-out-{tag}-{}", std::process::id()));
         std::fs::create_dir_all(dir.join("notes/inner")).unwrap();
         std::fs::write(dir.join("notes/a.md"), "a").unwrap();
         std::fs::write(dir.join("notes/inner/b.md"), "b").unwrap();

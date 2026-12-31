@@ -111,7 +111,9 @@ fn a_screenshot_from_anywhere_else_is_left_out() {
     let (plugins, _) = parse_all(&text).unwrap();
     assert_eq!(
         plugins[0].screenshots,
-        vec![format!("{MIRROR_PREFIX}catalog/shot-codecorelab.tasks-1.png")]
+        vec![format!(
+            "{MIRROR_PREFIX}catalog/shot-codecorelab.tasks-1.png"
+        )]
     );
 }
 
@@ -135,7 +137,10 @@ fn the_published_catalog_and_its_packages_check_out() {
     ::files::runtime::block_on(async {
         let entries = parse(&fetch().await.expect("the catalog")).expect("readable");
         assert!(entries.len() >= 11, "{} plugins", entries.len());
-        let tasks = entries.iter().find(|e| e.id == "codecorelab.tasks").unwrap();
+        let tasks = entries
+            .iter()
+            .find(|e| e.id == "codecorelab.tasks")
+            .unwrap();
         assert!(tasks.official);
         let bytes = client()
             .unwrap()
@@ -195,7 +200,10 @@ fn a_package_comes_through_the_install_counter() {
     let base = std::env::var("FOLIO_EXT_STATS").expect("FOLIO_EXT_STATS");
     ::files::runtime::block_on(async {
         let entries = parse(&fetch().await.expect("the catalog")).expect("readable");
-        let tasks = entries.iter().find(|e| e.id == "codecorelab.tasks").unwrap();
+        let tasks = entries
+            .iter()
+            .find(|e| e.id == "codecorelab.tasks")
+            .unwrap();
         let package = ext_stats::Download {
             kind: ext_stats::Kind::Plugin,
             id: &tasks.id,

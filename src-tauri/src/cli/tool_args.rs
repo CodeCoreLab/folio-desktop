@@ -169,7 +169,12 @@ mod tests {
     #[test]
     fn the_command_is_named_for_the_plugin_as_the_model_names_it() {
         assert_eq!(short_name("codecorelab.word-count"), "word-count");
-        let text = usage("codecorelab.word-count", "count", "Counts words.", &schema());
+        let text = usage(
+            "codecorelab.word-count",
+            "count",
+            "Counts words.",
+            &schema(),
+        );
         assert!(text.starts_with(
             "Usage: folio word-count count [--exact <boolean>] [--limit <integer>] --text <string>"
         ));

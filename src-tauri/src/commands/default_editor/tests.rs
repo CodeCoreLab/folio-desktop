@@ -55,9 +55,7 @@ fn windows_lists_folio_under_open_with_without_taking_the_default() {
     );
     assert_eq!(
         find(r"Software\RegisteredApplications", "Folio"),
-        Some(&registry::Data::Text(
-            r"Software\Folio\Capabilities".into()
-        ))
+        Some(&registry::Data::Text(r"Software\Folio\Capabilities".into()))
     );
     // Everything stays under HKEY_CURRENT_USER's Software.
     assert!(values.iter().all(|v| v.key.starts_with(r"Software\")));
@@ -92,17 +90,11 @@ fn linux_finds_the_packaged_desktop_entry_in_search_order() {
     let installed =
         |paths: &'static [&'static str]| move |p: &Path| paths.iter().any(|q| p == Path::new(q));
     assert_eq!(
-        installed_desktop_id(
-            &dirs,
-            installed(&["/usr/share/applications/Folio.desktop"])
-        ),
+        installed_desktop_id(&dirs, installed(&["/usr/share/applications/Folio.desktop"])),
         Some("Folio.desktop")
     );
     assert_eq!(
-        installed_desktop_id(
-            &dirs,
-            installed(&["/usr/share/applications/folio.desktop"])
-        ),
+        installed_desktop_id(&dirs, installed(&["/usr/share/applications/folio.desktop"])),
         Some("folio.desktop")
     );
     // An AppImage installs nothing.

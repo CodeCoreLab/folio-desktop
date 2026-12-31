@@ -179,23 +179,33 @@ mod tests {
     #[test]
     fn the_model_reads_the_list_a_plugin_and_its_files() {
         let tmp = tempfile::tempdir().unwrap();
-        let tasks = plugin(&tmp.path().join("tasks"), "codecorelab.tasks", "codecorelab");
+        let tasks = plugin(
+            &tmp.path().join("tasks"),
+            "codecorelab.tasks",
+            "codecorelab",
+        );
         let mine = plugin(&tmp.path().join("mine"), "local.mine", "local");
         let all = vec![tasks, mine];
         let listed = answer(&all, "{}");
-        assert!(listed.contains("- codecorelab.tasks: Tasks 1.1.0, by codecorelab - a change is a copy"));
+        assert!(listed
+            .contains("- codecorelab.tasks: Tasks 1.1.0, by codecorelab - a change is a copy"));
         assert!(listed.contains("- local.mine: Tasks 1.1.0, the user's own"));
         let one = answer(&all, r#"{"id":"codecorelab.tasks"}"#);
-        assert!(one.contains("\"publisher\":\"codecorelab\"") && one.contains("host.js (28 bytes)"));
+        assert!(
+            one.contains("\"publisher\":\"codecorelab\"") && one.contains("host.js (28 bytes)")
+        );
         assert!(one.contains("lib/a.js (1 bytes)"));
         let file = answer(&all, r#"{"id":"codecorelab.tasks","path":"host.js"}"#);
         assert!(file.ends_with("exports.activate = () => {};"));
         // Not text, not its own, not there.
-        assert!(answer(&all, r#"{"id":"codecorelab.tasks","path":"icon.png"}"#).contains("isn't text"));
         assert!(
-            answer(&all, r#"{"id":"codecorelab.tasks","path":"../mine/host.js"}"#)
-                .contains("isn't a file of this plugin")
+            answer(&all, r#"{"id":"codecorelab.tasks","path":"icon.png"}"#).contains("isn't text")
         );
+        assert!(answer(
+            &all,
+            r#"{"id":"codecorelab.tasks","path":"../mine/host.js"}"#
+        )
+        .contains("isn't a file of this plugin"));
         // Hidden, as the listing leaves it out.
         std::fs::write(tmp.path().join("tasks/.env"), "TOKEN=1").unwrap();
         assert!(answer(&all, r#"{"id":"codecorelab.tasks","path":".env"}"#)
