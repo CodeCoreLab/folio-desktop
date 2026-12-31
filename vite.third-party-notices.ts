@@ -343,7 +343,11 @@ export function thirdPartyNotices(): Plugin {
         if (dir && existsSync(join(dir, "package.json"))) dirs.add(dir);
       }
       const packages = [...dirs].map(npmPackage).filter((p) => p !== null);
-      const triple = process.env.TAURI_ENV_TARGET_TRIPLE;
+      const raw = process.env.TAURI_ENV_TARGET_TRIPLE;
+      // Tauri's universal macOS pseudo-target has no rustc spec for
+      // `cargo metadata --filter-platform`; its crates match the arm64 slice.
+      const triple =
+        raw === "universal-apple-darwin" ? "aarch64-apple-darwin" : raw;
       if (triple) packages.push(...shippedCrates(cargoMetadata(triple)));
       const handCopied = readFileSync("THIRD-PARTY-NOTICES.md", "utf8");
       this.emitFile({
