@@ -34,7 +34,6 @@ jobs:
 
   desktop:
     name: ${{ matrix.name }}
-    needs: web
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     strategy:
@@ -46,7 +45,7 @@ jobs:
             args: ""
             artifact: folio-windows-amd64
           - name: macOS universal
-            os: macos-15
+            os: macos-15-intel
             args: "--target universal-apple-darwin"
             artifact: folio-macos-universal
           - name: Linux amd64
