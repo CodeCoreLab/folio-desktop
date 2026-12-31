@@ -2,7 +2,7 @@
  * The README's pictures: one large window of the Markdown tour, then small
  * cards, each cut around the thing it shows with an even margin. Light,
  * Default theme, at 2x, in each README language's UI. Not a test.
- * Env: LANGS (as shot-kit.ts), TEXTUS_PLUGINS_DIR for the plugin cards.
+ * Env: LANGS (as shot-kit.ts), FOLIO_PLUGINS_DIR for the plugin cards.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -303,7 +303,7 @@ async function start(page: Page, options: Parameters<typeof launch>[1]) {
     // Large words in a small card; the tour's window keeps its own.
     settings: { zoom: 1.35, ...options.settings },
     storage: {
-      "textus-plugin-card-answers": JSON.stringify({
+      "folio-plugin-card-answers": JSON.stringify({
         "content:wikilinks": "never",
       }),
       ...options.storage,
@@ -316,9 +316,9 @@ async function start(page: Page, options: Parameters<typeof launch>[1]) {
 function pluginWord(id: string, key: string, ui: string): string {
   const root = pluginsCheckout();
   if (!root)
-    throw new Error("no textus-plugins checkout: set TEXTUS_PLUGINS_DIR");
+    throw new Error("no folio-plugins checkout: set FOLIO_PLUGINS_DIR");
   const manifest = JSON.parse(
-    readFileSync(path.join(root, "plugins", id, "textus-plugin.json"), "utf8"),
+    readFileSync(path.join(root, "plugins", id, "folio-plugin.json"), "utf8"),
   ) as { l10n: Record<string, Record<string, string>> };
   return manifest.l10n[ui]?.[key] ?? manifest.l10n.en[key];
 }
@@ -372,16 +372,16 @@ const STORE_SKILLS = [
 function storeSkills(names: string[]) {
   const root = pluginsCheckout();
   if (!root)
-    throw new Error("no textus-plugins checkout: set TEXTUS_PLUGINS_DIR");
+    throw new Error("no folio-plugins checkout: set FOLIO_PLUGINS_DIR");
   return names.map((name) => {
     const text = readFileSync(path.join(root, "skills", `${name}.md`), "utf8");
     const meta = (key: string) =>
-      new RegExp(`^ {2}textus-${key}: "([^"]*)"`, "m").exec(text)?.[1];
+      new RegExp(`^ {2}folio-${key}: "([^"]*)"`, "m").exec(text)?.[1];
     const labels: Record<
       string,
       { label: string; hint: string; aliases: string[] }
     > = {};
-    for (const m of text.matchAll(/^ {2}textus-label-([\w-]+): "([^"]*)"/gm))
+    for (const m of text.matchAll(/^ {2}folio-label-([\w-]+): "([^"]*)"/gm))
       labels[m[1]] = {
         label: m[2],
         hint: meta(`hint-${m[1]}`) ?? "",
@@ -523,7 +523,7 @@ for (const lang of LANGS) {
       });
       // The AI's conversation, opened as a person opens it.
       if (panel) {
-        await page.getByRole("button", { name: "Textus AI" }).first().click();
+        await page.getByRole("button", { name: "Folio AI" }).first().click();
         // The document back in use beside it, as after clicking into it.
         await page
           .locator(".tab-pill", { hasText: sample.title })
@@ -656,7 +656,7 @@ for (const lang of LANGS) {
         },
         settings: { zoom: 1 },
         storage: {
-          "textus-agent-last-mode": JSON.stringify({ mode: "write" }),
+          "folio-agent-last-mode": JSON.stringify({ mode: "write" }),
         },
       });
       // The conversation after the edit was taken: the note tightened, the
@@ -667,7 +667,7 @@ for (const lang of LANGS) {
           (m) => !("call_id" in m) || m.call_id !== "e1",
         ),
       });
-      await page.getByRole("button", { name: "Textus AI" }).first().click();
+      await page.getByRole("button", { name: "Folio AI" }).first().click();
       const composer = page.locator(".ai-tab:visible textarea");
       // A conversation under way, then / for a skill.
       await composer.fill(sample.ask);
@@ -692,11 +692,11 @@ for (const lang of LANGS) {
         },
       });
       await page.evaluate(() => window.__devEmitTauriEvent("menu-settings"));
-      // Textus AI › Models: the model choice over the providers (the deep
+      // Folio AI › Models: the model choice over the providers (the deep
       // link `providers` scrolls to them).
       await page.evaluate(() =>
         window.dispatchEvent(
-          new CustomEvent("textus:open-settings-page", {
+          new CustomEvent("folio:open-settings-page", {
             detail: { page: "providers" },
           }),
         ),
@@ -743,11 +743,11 @@ for (const lang of LANGS) {
     test("plugin: graph", async ({ page }) => {
       await page.setViewportSize(WINDOW);
       await openNotes(page, {
-        "catvinci.graph": ["files.read", "editor.read"],
+        "codecorelab.graph": ["files.read", "editor.read"],
       });
       // The note on the left, its graph in an island beside it.
       await emitTo(page, "menu-split-right");
-      await emitTo(page, "menu-plugin-command", "catvinci.graph.open");
+      await emitTo(page, "menu-plugin-command", "codecorelab.graph.open");
       const blank = page.locator(".tab-pill").filter({
         hasNotText: /\.md$|Graph|图|圖|グラフ|그래프|Grafo|Graphe|Graph|Граф/,
       });
@@ -774,7 +774,7 @@ for (const lang of LANGS) {
     test("plugin: quick preview", async ({ page }) => {
       await page.setViewportSize(WINDOW);
       await openNotes(page, {
-        "catvinci.quick-preview": ["editor.read", "files.read"],
+        "codecorelab.quick-preview": ["editor.read", "files.read"],
       });
       await canned(page, {
         resolve_note_link: {
@@ -812,7 +812,7 @@ for (const lang of LANGS) {
       const ui = LANGUAGES[lang].ui;
       const [status, words, links] = BASE_KEYS[lang] ?? BASE_KEYS.en;
       const states = ["todo", "doing", "done"].map((key) =>
-        pluginWord("catvinci.kanban", key, ui),
+        pluginWord("codecorelab.kanban", key, ui),
       );
       const titles = Object.keys(sample.notes);
       const cjk = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
@@ -842,7 +842,7 @@ filters:
     - file.path != this.file.path
 views:
   - type: table
-    name: ${pluginWord("catvinci.database", "table", ui)}
+    name: ${pluginWord("codecorelab.database", "table", ui)}
     order:
       - file.name
       - ${status}
@@ -857,7 +857,7 @@ views:
         file: { path: pagePath, content: pageDoc },
         plugins: {
           plugins: {
-            "catvinci.database": [
+            "codecorelab.database": [
               "files.read",
               "files.write",
               "editor.read",
@@ -877,7 +877,7 @@ views:
       // The sidebar's Pages tab: the page and its entries as a tree.
       await page
         .getByRole("button", {
-          name: pluginWord("catvinci.database", "pages.name", ui),
+          name: pluginWord("codecorelab.database", "pages.name", ui),
         })
         .first()
         .click()
@@ -908,13 +908,13 @@ views:
       await openNotes(
         page,
         {
-          "catvinci.version-history": [
+          "codecorelab.version-history": [
             "files.read",
             "editor.read",
             "editor.propose",
           ],
         },
-        { "catvinci.version-history": { every: "0" } },
+        { "codecorelab.version-history": { every: "0" } },
         `${whole.slice(0, cut)}\n`,
       );
       for (let i = 0; i < 3; i++) {
@@ -944,7 +944,7 @@ views:
         .locator(".activity-rail")
         .getByRole("button", {
           name: pluginWord(
-            "catvinci.version-history",
+            "codecorelab.version-history",
             "history",
             LANGUAGES[lang].ui,
           ),

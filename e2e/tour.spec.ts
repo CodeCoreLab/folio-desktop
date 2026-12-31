@@ -20,7 +20,7 @@ test("the tour walks the window, moving on as each thing is done", async ({
 
   const title = page.locator(".tour-title");
   const primary = page.locator(".tour-card .tx-button.primary");
-  await expect(title).toHaveText("欢迎使用 Textus");
+  await expect(title).toHaveText("欢迎使用 Folio");
   await primary.click();
 
   // The sidebar opens through the hole, from the rail's own button.
@@ -69,10 +69,10 @@ test("the tour walks the window, moving on as each thing is done", async ({
   await page.keyboard.press("Enter");
   await expect(done).toHaveCount(3);
   await page.keyboard.type("- [ ] 回电话");
-  await expect(title).toHaveText("Textus AI");
+  await expect(title).toHaveText("Folio AI");
 
   // Not signed in: the AI's own panel asks; skipping goes to the end.
-  await page.getByRole("button", { name: "Textus AI" }).first().click();
+  await page.getByRole("button", { name: "Folio AI" }).first().click();
   await expect(title).toHaveText("登录 AI");
   // The card moves beside the panel as that opens: pressed once it rests.
   const card = page.locator(".tour-card");

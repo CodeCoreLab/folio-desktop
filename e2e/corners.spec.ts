@@ -35,7 +35,7 @@ test("the setting changes them at once, and Round is the look as it was", async 
   await emit(page, "menu-settings");
   await page.evaluate(() =>
     window.dispatchEvent(
-      new CustomEvent("textus:open-settings-page", {
+      new CustomEvent("folio:open-settings-page", {
         detail: { page: "look-basic" },
       }),
     ),

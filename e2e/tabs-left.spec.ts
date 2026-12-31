@@ -21,7 +21,7 @@ test("every tab left at once still keeps its editor's state", async ({
       markdown: `# Tab ${i}\n\n${body}`,
     });
   const kept = await page.evaluate(
-    () => window.__textusMemory!()["tabs left: editors"].entries,
+    () => window.__folioMemory!()["tabs left: editors"].entries,
   );
   // The seven before the one in front (and the window's first, if it had
   // an editor).

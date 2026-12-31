@@ -21,7 +21,7 @@ Principles, from the roadmap:
   none.
 - A plugin that fails or is slow is turned off and says why.
 - A plugin never changes a document by itself: an edit is a proposal the
-  user accepts, as Textus AI's are.
+  user accepts, as Folio AI's are.
 
 ## 1. What a plugin is
 
@@ -31,28 +31,28 @@ catalog (`index.json`) listing them with their SHA-256 - and the Plugins panel's
 **Available** list (on a phone, Settings › Extensions) installs one from there: Rust fetches the catalog
 from a fixed address, downloads the package, checks it and installs it
 into the app's data folder, `plugins/<id>/`, marking it Official in
-`state.json` when the catalog says it is CatVinci's (src-tauri/crates/plugins/src/
+`state.json` when the catalog says it is CodeCoreLab's (src-tauri/crates/plugins/src/
 catalog.rs). Others install from a file or, in developer mode, a folder.
 All are the same kind of plugin, run the same way.
 
-A folder (or a `.textusplugin` zip of one) with a manifest,
-`textus-plugin.json`, and its built code.
+A folder (or a `.folioplugin` zip of one) with a manifest,
+`folio-plugin.json`, and its built code.
 
 ```jsonc
 {
-  "id": "catvinci.pdf-viewer", // publisher.name, lowercase
+  "id": "codecorelab.pdf-viewer", // publisher.name, lowercase
   "name": "PDF Viewer",
   "version": "1.0.0",
-  "publisher": "catvinci",
+  "publisher": "codecorelab",
   "description": "Open PDFs in a tab, beside your notes.",
   "icon": "icon.png",
   "license": "MIT",
-  "repository": "https://github.com/catvinci-studio/textus-pdf-viewer",
-  "engines": { "textus": "^1.2.0" },
+  "repository": "https://github.com/codecorelab-studio/folio-pdf-viewer",
+  "engines": { "folio": "^1.2.0" },
   "main": "dist/host.js", // runs in the plugin host (section 4)
   "activationEvents": [
-    "onCustomEditor:catvinci.pdf",
-    "onCommand:catvinci.pdf.open",
+    "onCustomEditor:codecorelab.pdf",
+    "onCommand:codecorelab.pdf.open",
   ],
   "permissions": ["workspace.read"],
   "contributes": {/* section 2 */},
@@ -77,11 +77,11 @@ let a plugin break the editor.
 | `sidebarTabs`             | A tab in the sidebar, its panel a webview                                                                                                                                                 | sidebar-tabs.tsx       |
 | `views`                   | A panel beside the document, or a tab of its own (like a document tab)                                                                                                                    | new: view slots        |
 | `customEditors`           | Open a file type in a tab: PDF, Word, images, SVG, CSV                                                                                                                                    | new: open-with         |
-| `configuration`           | Settings, declared as a schema; Textus draws the rows                                                                                                                                     | settings-pages.tsx     |
+| `configuration`           | Settings, declared as a schema; Folio draws the rows                                                                                                                                     | settings-pages.tsx     |
 | `settingsPage`            | A page of its own in Settings, a webview, for what a schema can't say                                                                                                                     | settings-pages.tsx     |
 | `themes`                  | Document and interface themes (CSS), as the market's themes are                                                                                                                           | theme/                 |
-| `skills`                  | Skills for Textus AI (`.md`)                                                                                                                                                              | panels/ai/skills       |
-| `aiTools`                 | Tools Textus AI may call - read-only or proposing - when the user allows it per plugin                                                                                                    | ai tools registry, new |
+| `skills`                  | Skills for Folio AI (`.md`)                                                                                                                                                              | panels/ai/skills       |
+| `aiTools`                 | Tools Folio AI may call - read-only or proposing - when the user allows it per plugin                                                                                                    | ai tools registry, new |
 | `slashCommands`           | `/name` in the AI composer and the editor                                                                                                                                                 | new                    |
 | `codeBlockRenderers`      | Draw a fenced block of a language (` ```chart `) in the preview and in exports                                                                                                            | new, like Mermaid's    |
 | `exporters` / `importers` | A format to export to or open from                                                                                                                                                        | export/, new           |
@@ -102,7 +102,7 @@ A plugin has a status - what Settings shows, decided in one table
 ```mermaid
 flowchart LR
     F([its files read]) -- "manifest can't be read" --> B[broken]
-    F -- "made for another Textus" --> C[incompatible]
+    F -- "made for another Folio" --> C[incompatible]
     F -- "switch saved off" --> OFF[off]
     F -- "switch saved on" --> ON[on]
     OFF -- "switched on,<br/>permissions granted" --> ON
@@ -154,12 +154,12 @@ script-src 'unsafe-inline'; img-src data: blob:; style-src 'unsafe-inline'`:
    `blob:` URL of that file, read from the plugin's folder only. Its CSP
    allows inline and `data:`/`blob:` scripts, styles and images, and frames
    (`frame-src`) only for a plugin granted the network for that host - the
-   web view. Textus injects its theme variables into each webview, and a
-   small UI kit (`@textus/plugin-ui`: buttons, rows, inputs, the same CSS as
-   Settings), so a plugin's view looks like Textus and follows the theme
+   web view. Folio injects its theme variables into each webview, and a
+   small UI kit (`@folio/plugin-ui`: buttons, rows, inputs, the same CSS as
+   Settings), so a plugin's view looks like Folio and follows the theme
    and dark mode.
 3. **Renderers** (`codeBlockRenderers`) - run in the plugin host; they return
-   SVG or HTML that Textus sanitizes (the same sanitizer as raw HTML in
+   SVG or HTML that Folio sanitizes (the same sanitizer as raw HTML in
    documents) before it goes into the page.
 
 Watchdog, in the app (the broker, section 5):
@@ -186,15 +186,15 @@ webview  ⇄  broker (app window)  ⇄  plugin host (worker)
   granted permissions before doing anything, and hands privileged work to
   Rust through plugin-scoped commands (section 6).
 - Messages are structured-clone data only, typed by the
-  `@textus/plugin-api` package: a `.d.ts` of the whole API and a small
-  runtime that turns `textus.workspace.readFile(...)` into an RPC call.
+  `@folio/plugin-api` package: a `.d.ts` of the whole API and a small
+  runtime that turns `folio.workspace.readFile(...)` into an RPC call.
   Events (`onDidChangeActiveDocument`, `onDidSave`, `onDidChangeSelection`,
   `onDidChangeTheme`) are subscriptions the broker pushes.
 - A webview talks to its own plugin's host only
-  (`textus.postMessage` / `onDidReceiveMessage`, as VS Code's webviews do),
+  (`folio.postMessage` / `onDidReceiveMessage`, as VS Code's webviews do),
   never to the app directly.
-- The API is versioned by `engines.textus`; a plugin asking for a version
-  this Textus doesn't have isn't loaded, and Settings says why.
+- The API is versioned by `engines.folio`; a plugin asking for a version
+  this Folio doesn't have isn't loaded, and Settings says why.
 
 The API, by namespace (first version):
 
@@ -209,7 +209,7 @@ The API, by namespace (first version):
 | `storage`   | get/set its own data and settings, secrets in the keychain   | -                  |
 | `net`       | fetch, to the hosts listed                                   | `network:<host>`   |
 | `clipboard` | read, write                                                  | `clipboard`        |
-| `ai`        | ask Textus AI with the user's model                          | `ai`               |
+| `ai`        | ask Folio AI with the user's model                          | `ai`               |
 | `editor`    | registerCodeBlockRenderer, registerSlashCommand              | -                  |
 
 ## 6. Permissions in the backend
@@ -227,13 +227,13 @@ The API, by namespace (first version):
   - `plugin_http`: the host must be in the plugin's `network:` list, HTTPS
     only (plain HTTP for localhost if declared), no cookies, a size limit;
   - `plugin_storage_*`: the plugin's own folder, `plugins/<id>/data/`,
-    with its quota; secrets in the keychain under `textus-plugin:<id>`.
+    with its quota; secrets in the keychain under `folio-plugin:<id>`.
 - **Updates.** An update that asks for more is installed but left disabled
   until the user grants the new permissions.
 - **Proposals, not edits.** `document.propose` goes through the same
-  pending-edit path as Textus AI: shown in place, accepted or rejected by
+  pending-edit path as Folio AI: shown in place, accepted or rejected by
   the user, undoable.
-- **AI.** A plugin's `aiTools` are offered to Textus AI only when the user
+- **AI.** A plugin's `aiTools` are offered to Folio AI only when the user
   allows that plugin in the conversation's tools, and only read or propose.
   `ai` lets a plugin ask the user's model; the request is marked as the
   plugin's in the chat history.
@@ -249,14 +249,14 @@ A **Plugins** page in Settings (a built-in page in settings-pages.tsx):
   market…** (opens the market, section 8).
 - **Installed**: one row per plugin - icon, name, publisher, version, a
   switch, and why it isn't running when it isn't (its manifest can't be
-  read, it is made for another Textus, or it was turned off because it
+  read, it is made for another Folio, or it was turned off because it
   failed: "PDF Viewer stopped answering - Turn back on"; section 3).
   Clicking a row opens its page.
 - **A plugin's page** (a page of its own inside the tab, as Get plugins is):
   - what it adds (commands, views, file types), its permissions with
     Revoke beside each, the folders it may read;
   - its settings, drawn from its `configuration` schema with the same rows
-    as Textus's own (a boolean is a switch, an enum a select, a string or
+    as Folio's own (a boolean is a switch, an enum a select, a string or
     number a field), then its own `settingsPage` if it has one;
   - Update / Disable / Uninstall, its storage use, "Report a problem"
     (opens the plugin's repository issues).
@@ -276,7 +276,7 @@ Search in Settings finds plugins' setting rows too.
 The Plugins panel lists each plugin as a card with its switch; on a phone
 Settings › Extensions does (src/panels/settings/pages/ExtensionsPage.tsx), and
 themes and skills have the pages Settings › Appearance › Themes and
-Settings › Textus AI › Skills.
+Settings › Folio AI › Skills.
 Each kind comes from where it is simplest to keep and to review:
 
 | Kind    | Where it comes from                                                                           | Installed as                                       |
@@ -287,7 +287,7 @@ Each kind comes from where it is simplest to keep and to review:
 | MCP     | anything with an MCP server; four common ones are ready to add (src/settings/mcp.ts)          | a command or a URL in `mcpServers`                 |
 
 A plugin or theme someone else wrote is reviewed before it is listed: a
-pull request on textus-plugins, a maintainer's `/approve` on the theme
+pull request on folio-plugins, a maintainer's `/approve` on the theme
 issue. Skills stay in the app for now - a few kilobytes of text each -
 and are made optional by their switches; a catalog of skills written by
 others can come later in the same shape as the plugins'. MCP servers are
@@ -302,6 +302,6 @@ switch is on (src-tauri/crates/ai/src/mcp/).
    PDF viewer and version history as the first official plugins.
 2. **beta.2** - the market repository, its checks and publishing, the
    in-app market and install flow, the website's market; themes moved over.
-3. **beta.3** - the other official plugins, `aiTools`, `/plugin` (Textus AI
-   writes a plugin), the template repository and `@textus/market` CLI.
+3. **beta.3** - the other official plugins, `aiTools`, `/plugin` (Folio AI
+   writes a plugin), the template repository and `@folio/market` CLI.
 4. **1.3.0**.

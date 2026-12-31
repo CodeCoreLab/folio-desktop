@@ -6,7 +6,7 @@ import worker from "./worker";
 
 const PLUGINS =
   "https://github.com/CatVinci-Studio/textus-plugins/releases/download/";
-const APP = { "user-agent": "Textus/1.3.0-beta.7" };
+const APP = { "user-agent": "Folio/1.3.0-beta.7" };
 
 /** D1 as the Worker uses it, over an in-memory SQLite with the migration. */
 function d1() {
@@ -54,14 +54,14 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-const plugin = "kind=plugin&id=catvinci.tasks&version=0.1.1";
+const plugin = "kind=plugin&id=codecorelab.tasks&version=0.1.1";
 
 describe("a download through the endpoint", () => {
   it("adds one to the day's total and goes on to the package", async () => {
     const first = await download(`${plugin}&event=install`);
     expect(first.status).toBe(302);
     expect(first.headers.get("location")).toBe(
-      `${PLUGINS}catvinci.tasks-v0.1.1/catvinci.tasks-0.1.1.zip`,
+      `${PLUGINS}codecorelab.tasks-v0.1.1/codecorelab.tasks-0.1.1.zip`,
     );
     await download(`${plugin}&event=install`);
     await download(`${plugin}&event=update`);
@@ -83,7 +83,7 @@ describe("a download through the endpoint", () => {
 
   it("goes nowhere but a package its catalog would list", async () => {
     for (const query of [
-      "kind=plugin&id=catvinci.tasks&version=../../x",
+      "kind=plugin&id=codecorelab.tasks&version=../../x",
       "kind=plugin&id=evil.com/x&version=1.0.0",
       "kind=theme&id=plain&file=../index.json",
       "kind=theme&id=Plain",
@@ -108,7 +108,7 @@ describe("the package a download asks for", () => {
     ).toMatch(/plain\/light\.css$/);
   });
 
-  it("is on Textus's own site when the app asks for it there", () => {
+  it("is on Folio's own site when the app asks for it there", () => {
     const site = { via: "site", version: "1.0.0" };
     expect(packageUrl({ ...site, kind: "plugin", id: "a.b" })).toBe(
       "https://textus.md/plugin-release/a.b-v1.0.0/a.b-1.0.0.zip",
@@ -135,15 +135,15 @@ describe("the totals", () => {
         .prepare("INSERT INTO daily VALUES (?, 'plugin', ?, ?, ?, ?)")
         .run(day, id, version, event, n);
     const today = new Date().toISOString().slice(0, 10);
-    add("2020-01-01", "catvinci.tasks", "0.1.0", "install", 5);
-    add(today, "catvinci.tasks", "0.1.1", "install", 2);
-    add(today, "catvinci.tasks", "0.1.1", "reinstall", 7);
-    add(today, "catvinci.tasks", "0.1.1", "update", 3);
-    add("2020-01-01", "catvinci.tasks", "0.1.0", "update", 9);
+    add("2020-01-01", "codecorelab.tasks", "0.1.0", "install", 5);
+    add(today, "codecorelab.tasks", "0.1.1", "install", 2);
+    add(today, "codecorelab.tasks", "0.1.1", "reinstall", 7);
+    add(today, "codecorelab.tasks", "0.1.1", "update", 3);
+    add("2020-01-01", "codecorelab.tasks", "0.1.0", "update", 9);
     const response = await call("stats");
     expect(response.headers.get("cache-control")).toContain("max-age");
     const stats = await response.json();
-    expect(stats.plugin["catvinci.tasks"]).toEqual({
+    expect(stats.plugin["codecorelab.tasks"]).toEqual({
       installs: 7,
       installs30: 2,
       updates30: 3,

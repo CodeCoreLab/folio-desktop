@@ -22,12 +22,12 @@ import {
 // the app that shows it ships.
 
 const PAGES: [plugin: string, file: string][] = [
-  ["catvinci.kanban", "board.md"],
-  ["catvinci.canvas", "map.canvas"],
-  ["catvinci.pdf-viewer", "doc.pdf"],
-  ["catvinci.image-viewer", "pic.png"],
-  ["catvinci.word-reader", "letter.docx"],
-  ["catvinci.database", "tasks.base"],
+  ["codecorelab.kanban", "board.md"],
+  ["codecorelab.canvas", "map.canvas"],
+  ["codecorelab.pdf-viewer", "doc.pdf"],
+  ["codecorelab.image-viewer", "pic.png"],
+  ["codecorelab.word-reader", "letter.docx"],
+  ["codecorelab.database", "tasks.base"],
 ];
 
 /** The least a control to tap measures across, in the page's pixels. */
@@ -36,7 +36,7 @@ const LEAST_TAP_PX = 24;
 const permissions = (id: string): string[] =>
   JSON.parse(
     readFileSync(
-      join(pluginsCheckout()!, "plugins", id, "textus-plugin.json"),
+      join(pluginsCheckout()!, "plugins", id, "folio-plugin.json"),
       "utf8",
     ),
   ).permissions ?? [];

@@ -8,14 +8,14 @@ import { hasPlugin, pluginsAtStart } from "./plugin-helpers";
 // A chart page in the document draws at the document's zoom itself (its
 // root zoomed, webview-api.js): the official mind map fits its block at
 // any zoom, by its layout size, from 0.3.8 on.
-const ID = "catvinci.markmap";
+const ID = "codecorelab.markmap";
 const fitsByLayout = () => {
   if (!hasPlugin(ID)) return false;
   const manifest = join(
     pluginsCheckout()!,
     "plugins",
     ID,
-    "textus-plugin.json",
+    "folio-plugin.json",
   );
   const [major, minor, patch] = JSON.parse(readFileSync(manifest, "utf8"))
     .version.split(".")

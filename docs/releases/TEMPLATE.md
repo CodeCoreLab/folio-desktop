@@ -1,6 +1,6 @@
 ## What's new
 
-Textus X.Y.Z <one sentence: what this release is about, e.g. "improves PDF export and fixes two Windows issues">.
+Folio X.Y.Z <one sentence: what this release is about, e.g. "improves PDF export and fixes two Windows issues">.
 
 ### New
 

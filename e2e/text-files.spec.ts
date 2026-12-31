@@ -14,7 +14,7 @@ async function withTexFiles(page: Page, plugin: boolean) {
     name: "Test TeX",
     version: "1.0.0",
     publisher: "local",
-    engines: { textus: ">=1.4.0" },
+    engines: { folio: ">=1.4.0" },
     main: "host.js",
     activationEvents: ["onStartupFinished"],
     permissions: ["editor.read", "files.write"],
@@ -29,8 +29,8 @@ async function withTexFiles(page: Page, plugin: boolean) {
   // A Markdown tool's habits: it rewrites on save and underlines every
   // block. Neither may reach a text file.
   const host = `exports.activate = function () {
-    textus.files.onWillSave(function (e) { return e.text.split("**").join("__"); });
-    textus.editor.registerDiagnostics("all", {
+    folio.files.onWillSave(function (e) { return e.text.split("**").join("__"); });
+    folio.editor.registerDiagnostics("all", {
       check: function (blocks) {
         return blocks.map(function (b) { return { block: b.id, severity: "warning", message: "Markdown rule" }; });
       },
@@ -51,7 +51,7 @@ async function withTexFiles(page: Page, plugin: boolean) {
       // opens, was turned down for good (its card's "never").
       if (!plugin) {
         localStorage.setItem(
-          "textus-plugin-card-answers",
+          "folio-plugin-card-answers",
           JSON.stringify({ "open:.tex": "never" }),
         );
         return;

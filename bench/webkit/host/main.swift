@@ -181,7 +181,7 @@ final class Host {
     let height = c["height"] as? Double ?? 900
     let config = WKWebViewConfiguration()
     config.setURLSchemeHandler(
-      Files(root: URL(fileURLWithPath: dist, isDirectory: true)), forURLScheme: "textus-runner")
+      Files(root: URL(fileURLWithPath: dist, isDirectory: true)), forURLScheme: "folio-runner")
     config.websiteDataStore = .nonPersistent()
     let content = config.userContentController
     content.add(console, name: "runnerConsole")
@@ -215,7 +215,7 @@ final class Host {
     loaded.done = { error in
       if let error { done(.failure(Failure(message: error))) } else { done(.success(true)) }
     }
-    webView.load(URLRequest(url: URL(string: "textus-runner://app/")!))
+    webView.load(URLRequest(url: URL(string: "folio-runner://app/")!))
   }
 
   // {body, frame?}: a function body; what it returns (awaited) comes back

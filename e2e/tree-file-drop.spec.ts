@@ -160,7 +160,7 @@ test("let go on a file's row the tree copies into its folder; Don't Ask Again st
   await emit(page, "menu-settings");
   await page.evaluate(() =>
     window.dispatchEvent(
-      new CustomEvent("textus:open-settings-page", {
+      new CustomEvent("folio:open-settings-page", {
         detail: { page: "system" },
       }),
     ),

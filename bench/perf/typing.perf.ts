@@ -44,7 +44,7 @@ const PORT = Number(process.env.BENCH_PORT ?? 1471);
 const OUT = "test-results/typing";
 const XIYOUJI =
   process.env.TYPING_XIYOUJI ??
-  "/Volumes/Extend1/Projects/Textus/software/testcases/xiyouji/西游记（全本）.md";
+  "/Volumes/Extend1/Projects/Folio/software/testcases/xiyouji/西游记（全本）.md";
 
 test.use({
   ...(ENGINE === "webkit"
@@ -69,7 +69,7 @@ const TEXT = "the quick brown fox jumps over the lazy dog ";
 /** Real books (TYPING_BOOKS, a folder) by name, or a generated document. */
 const BOOKS =
   process.env.TYPING_BOOKS ??
-  "/Volumes/Extend1/Projects/Textus/software/testcases";
+  "/Volumes/Extend1/Projects/Folio/software/testcases";
 const BOOK_FILES: Record<string, string> = {
   xiyouji: XIYOUJI,
   shuihu: `${BOOKS}/sidamingzhu/水浒传（全本）.md`,

@@ -32,12 +32,12 @@ test.use({
 const checkout = pluginsCheckout();
 const manifests = checkout
   ? readdirSync(join(checkout, "plugins"))
-      .filter((id) => id.startsWith("catvinci."))
+      .filter((id) => id.startsWith("codecorelab."))
       .sort()
       .map((id) => {
         const m = JSON.parse(
           readFileSync(
-            join(checkout, "plugins", id, "textus-plugin.json"),
+            join(checkout, "plugins", id, "folio-plugin.json"),
             "utf8",
           ),
         ) as { permissions?: string[] };
@@ -54,7 +54,7 @@ const grants = (ids: string[]) =>
 const SETS: { name: string; ids: string[] }[] = [
   { name: "none", ids: [] },
   ...manifests.map((m) => ({
-    name: m.id.replace("catvinci.", ""),
+    name: m.id.replace("codecorelab.", ""),
     ids: [m.id],
   })),
   { name: "all", ids: manifests.map((m) => m.id) },

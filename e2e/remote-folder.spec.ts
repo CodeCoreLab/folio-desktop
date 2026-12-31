@@ -68,7 +68,7 @@ async function openMemoryFolder(
       deleteEntry: async (url: string) => disk.delete(url),
     });
     window.dispatchEvent(
-      new CustomEvent("textus:open-folder", { detail: "mem://box/notes" }),
+      new CustomEvent("folio:open-folder", { detail: "mem://box/notes" }),
     );
   }, files);
 }

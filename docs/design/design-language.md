@@ -1,6 +1,6 @@
-# Textus design standard
+# Folio design standard
 
-The rules every surface of Textus is built to: the app, its official plugins, third-party plugins and themes. It is written to be followed by people and by AI agents without further explanation; where a rule needs a judgement, it says what to weigh.
+The rules every surface of Folio is built to: the app, its official plugins, third-party plugins and themes. It is written to be followed by people and by AI agents without further explanation; where a rule needs a judgement, it says what to weigh.
 
 ## How to read this document
 
@@ -17,7 +17,7 @@ These are decision rules, used to settle cases the sections below don't cover.
 
 1. **The document gets the most visual weight.** Interface chrome (bars, panels, menus) uses the UI font, small type roles, neutral colours and at most one accent colour on screen at a time. Colour, larger type and decoration belong to the document, where a theme sets them. When a control and the text compete for attention, reduce the control.
 2. **One source for every surface.** The app, plugin pages and plugin popups read the same variables, the same component stylesheet and the same icon set. A component's look is defined once; nothing copies it.
-3. **Prefer what Textus draws.** A plugin uses the app's lists, menus, dialogs, settings rows and status items before drawing its own page, and draws its own page only from the shared components (section 17).
+3. **Prefer what Folio draws.** A plugin uses the app's lists, menus, dialogs, settings rows and status items before drawing its own page, and draws its own page only from the shared components (section 17).
 4. **Themes own colour and document typography; this standard owns geometry.** Sizes, spacing, radii, elevation and motion are the same under every theme.
 5. **Other products are references, not templates.** A pattern from another app is adopted only as a principle (its density, its order of interaction) and drawn with this standard's tokens and components. If the standard lacks something, the standard is extended first.
 6. **Every rule that can be checked is checked** (section 18.3).
@@ -87,14 +87,14 @@ Each interface colour has exactly one job. A new surface MUST pick its colours f
 
 ### 3.2a One palette
 
-The default theme is Apple's system palette (Textus 1.3.13). A theme gives base colours - paper, ink, muted, line, accent, mark and the tones - and everything else is derived from them at fixed ratios: frames, selections, highlights (mark over paper), alerts (note = accent, tip = green, important = purple, warning = mark, caution = red), syntax tokens, find matches, review notes. A colour used as words steps towards the text so a bright base colour still reads. No surface MAY keep a palette of its own.
+The default theme is Apple's system palette (Folio 1.3.13). A theme gives base colours - paper, ink, muted, line, accent, mark and the tones - and everything else is derived from them at fixed ratios: frames, selections, highlights (mark over paper), alerts (note = accent, tip = green, important = purple, warning = mark, caution = red), syntax tokens, find matches, review notes. A colour used as words steps towards the text so a bright base colour still reads. No surface MAY keep a palette of its own.
 
 ### 3.3 Contrast
 
 - Body and secondary text MUST reach 4.5:1 against its background in every built-in theme, light and dark (3:1 for text 18 px and up). Lower emphasis is made with a lighter colour, never with `opacity` on text.
 - `prefers-contrast: more` turns secondary colours into the text colour and thickens rings and hairlines; `forced-colors: active` gives cards and bars a `CanvasText` border.
 
-### 3.4 Tones: categorical colours - In force (Textus 1.3.2)
+### 3.4 Tones: categorical colours - In force (Folio 1.3.2)
 
 Tags, board columns, graph groups, chart series, timelines and mind-map branches need several distinguishable colours. They MUST come from the tone set, never from a plugin's own palette or a library's default:
 
@@ -181,21 +181,21 @@ Two heights: `--control-height` 30 (36) for forms, dialogs and a Settings row's 
 | Sidebar panel         | 32-high title row (title, up to two circle icon buttons) → optional search field (capsule) → content (list rows 28 high) → empty state                         |
 | Tab view              | 36-high toolbar (start: navigation and view switching; end: actions, the primary button last) → content on the document background                             |
 | Block in the document | _Figure_ (a chart, a diagram): framed, centred, exported as a picture. _Record_ (a database): no frame (`frame: "none"`), a 32-high bar flush with the content |
-| Settings page         | Declared settings, drawn by Textus; a custom page only with the settings group style                                                                           |
-| Popup                 | Menus, selects, tooltips and dialogs are drawn by Textus (5.5)                                                                                                 |
+| Settings page         | Declared settings, drawn by Folio; a custom page only with the settings group style                                                                           |
+| Popup                 | Menus, selects, tooltips and dialogs are drawn by Folio (5.5)                                                                                                 |
 
 **Empty states** say in one sentence what will appear and how to get it, with at most one button, centred, in `footnote`.
 
 **Nothing to list draws no box.** A group with no rows - or only the note that says there are none - is not framed: Settings' group, a card grid and a list in a plugin page show one line of muted `footnote` text, or nothing, and never an empty card around it (`SettingsGroup` drops the frame by itself). A group that is shown must have something in it: a section that may render nothing is decided once, by the page, and passed down, not asked again by the section.
 
-### 5.5 Surfaces - In force (Textus 1.3.9)
+### 5.5 Surfaces - In force (Folio 1.3.9)
 
 Every surface that appears in the window is one of these. Each row says where it sits, when it comes and goes, what it may hold, and the one thing to use for it. A new surface takes a row; if none fits, this table is extended first - never a new box.
 
 | Surface                                                                                                  | Where                                                                                         | Comes and goes                                                                                                                       | May hold                                                                                                                                                                      | Use                                                                                                                                                                                                                            | Must not                                                                                                   |
 | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
 | Window regions: title bar (with status items), tab bar, sidebar panel, tab view, AI panel, review margin | Fixed regions, flat                                                                           | Always, or toggled by the user                                                                                                       | Their own bars and lists; status items as buttons                                                                                                                             | Sidebar: `views.registerList` or a webview; tab view: `layout.openView`; status: `ui.setStatusItem` (a plugin with several items gets one button opening `useMenuButton`)                                                      | Shadows; a header row of their own making (icon buttons are `ui/controls/IconButton.tsx`)                  |
-| Corner card                                                                                              | Bottom right (`CornerStack corner="end"`), bottom left for start-up notes, `--z-toast`        | Something to act on: an update, a plugin suggestion, drafts brought back. Stays until answered; never takes the focus                | One line, at most two buttons (one primary), ×, optional details opened from the line                                                                                         | `ui/controls/CornerToast.tsx` (`CornerToast` in a `CornerStack`); plugins only through `textus.offerPlugin`                                                                                                                    | Closing itself; a second card style                                                                        |
+| Corner card                                                                                              | Bottom right (`CornerStack corner="end"`), bottom left for start-up notes, `--z-toast`        | Something to act on: an update, a plugin suggestion, drafts brought back. Stays until answered; never takes the focus                | One line, at most two buttons (one primary), ×, optional details opened from the line                                                                                         | `ui/controls/CornerToast.tsx` (`CornerToast` in a `CornerStack`); plugins only through `folio.offerPlugin`                                                                                                                    | Closing itself; a second card style                                                                        |
 | Note                                                                                                     | Bottom centre, `--z-toast`                                                                    | Says something and goes by itself (4.5 s, 12 s with an action); a pointer resting on it holds it; the same note said again stays one | Text, its source, at most one action, or a progress bar with Cancel                                                                                                           | `showNotice`, `startProgress` (`ui/controls/notices.tsx`); plugins `ui.notice`, `ui.progress*`                                                                                                                                 | A note system of its own                                                                                   |
 | Bar over the document                                                                                    | Find bar (top end), review bar (bottom centre)                                                | While its task lasts; Escape closes the find bar                                                                                     | Fields and pill buttons                                                                                                                                                       | Their components                                                                                                                                                                                                               | Blur (7)                                                                                                   |
 | Popover                                                                                                  | Next to what opened it, `--z-popover`; menus the `menu` layer                                 | Hover, a click or a key; a press outside or Escape closes it (not while an input method composes)                                    | Menu rows (`ContextMenu`, at the pointer or hung from a button with `useMenuButton`); a select (`Select`); a typing list (the `/` panel); a hover card; an InfoTip or Tooltip | `.floating-surface` for the box; `useCloseOnOutsideClick` for closing; `ui/controls/placement.ts` (`clampLeft`, `clampTop`, `opensBelow`) or `usePlacement` for placing                                                        | Its own border, radius, background or shadow; its own outside-click or Escape listener; a hard-coded layer |
@@ -210,7 +210,7 @@ Every surface that appears in the window is one of these. Each row says where it
 
 **Lists you type into** (the `/` panel, the command palette, the file search, the chat's `/` and `@`) filter with `platform/utils/list-filter.ts`: a label starting with the query first, then a word starting with it, inside it, every word, then pinyin. The option the keys are on is selected (9).
 
-### 5.6 Sizes and scale - In force (Textus 1.3.12)
+### 5.6 Sizes and scale - In force (Folio 1.3.12)
 
 Every size in the interface is written once, in **interface pixels** on the 4 px grid, and drawn at the interface's size. Nothing - the app, a plugin, a script - draws a fixed number of screen pixels.
 
@@ -232,7 +232,7 @@ Every size in the interface is written once, in **interface pixels** on the 4 px
 - **Side panels** (sidebar, AI panel): each keeps its own width in interface px; in a small window it is drawn narrower. A panel takes at most 45% of the window; the document keeps at least 360 × scale beside both panels; a squeezed panel can go down to 200 × scale and keeps 100 × scale of room to be dragged in. The handle's range (keys, readers) is the range in force, not the panel's ideal one.
 - **One header line.** The sidebar's header, every tab bar and the AI panel's header end on `--header-height` (the window bar + 36 × scale). The sidebar's fill and edge run up to the window's top (only the window's controls sit there); the AI panel's start under the window bar, whose right end - the word count, the window's buttons - is the page's. The sidebar's search row sits a few px under the islands' top edge (3 / 4 / 5 at Small / Medium / Large).
 - **Popups** keep `EDGE` (8) from the window's edge and `GAP` (6) from what opened them, both scaled; a menu is at most 280 × scale tall.
-- **A block in the document** (a block a plugin draws: a base, a plot, a board) sizes by one rule; Textus holds the block's box, and the page inside keeps to it:
+- **A block in the document** (a block a plugin draws: a base, a plot, a board) sizes by one rule; Folio holds the block's box, and the page inside keeps to it:
   - _Width_: the text column, or as wide as its page's content says it needs (`setContentWidth`): from the text's left edge, narrower than the text or on to the page's right edge, the text's gutter kept there, as a Markdown table is (`--page-room`, `editor-lists-tables.css`; with review notes beside the text, the text column). A fence with `wide` runs on to the pane's edge less 24 px either side (`block-layout.ts`). What is wider than that scrolls sideways inside the block (a base fades its right edge while more is there); the block never widens the column. A base's block is as wide as its table, never narrower than its whole bar (page count included), so the bar and the `</>` button end at the table's right edge; scrolled sideways, its bar and its foot (New, Show N more) stay put and its titles stay at the left (with an edge), except on a block too narrow to hold them and more. A base's columns start at 12.5em (the title's 17.5em), are dragged to any width from 64 px and kept as `columnSize`; each row is one line.
   - _Height_: as tall as its page, up to the smaller of 1200 px and 70% of the window's height (`PluginCodeBlock.tsx`); past that its page scrolls inside. A page that scrolls inside shows that more is below, so a row cut by the edge reads as going on, never as clipped: a base's table or list ends between two rows, its other views fade their foot. A base shows 10 rows (or its `limit`) and "Show N more" in a document; in a .base tab, 25 and more as it is scrolled to, its bar and its table's head staying in sight. A Markdown table, which has no such cap, grows with its rows; as wide as its columns need from the text's left edge up to the page's right one, it scrolls sideways only past that (a table in a list or a quote keeps to its column).
   - _Edge_: a framed block shows a faint edge while pointed at or in use. A block whose manifest says `frame: "none"` (a base, which draws its own lines, as a Markdown table does) shows none - only its `</>` button on hover - except while the whole block is selected from the keyboard.
@@ -240,13 +240,13 @@ Every size in the interface is written once, in **interface pixels** on the 4 px
 
 **Reusing it.** The pieces live together and are the only way in: `src/ui/tokens/chrome-scale.ts` (`chromeScale`, `scaledPx`), `src/ui/controls/useChromeScale.ts`, `src/ui/controls/side-panel-width.ts`, `src/ui/tokens/scale-lengths.ts`, `vite.chrome-scale.ts`. A new surface uses them; it doesn't measure the window or the text size itself.
 
-### 5.7 Islands and tabs - In force (Textus 1.3.13)
+### 5.7 Islands and tabs - In force (Folio 1.3.13)
 
-- **A window holds islands; an island holds tabs.** An island is only layout: a row of tabs over a rounded sheet (`src/ui/layout/`). Tabs are the content - documents, plugin views, web pages, the start page, Textus AI's conversations, Settings' page and a plugin's page - and any island takes any tab. An island its last tab leaves goes away.
+- **A window holds islands; an island holds tabs.** An island is only layout: a row of tabs over a rounded sheet (`src/ui/layout/`). Tabs are the content - documents, plugin views, web pages, the start page, Folio AI's conversations, Settings' page and a plugin's page - and any island takes any tab. An island its last tab leaves goes away.
 - **Dragging moves tabs.** A tab dragged out of its row joins the island it is let go over, in its row or anywhere in its middle; within an island's outer tenth at its sides, or a twentieth at its top or bottom (stacking is the rarer wish), it makes a new island there. The zones are read from the layout as the drag began, and the one aimed at holds a little past its line, so the islands making room never move the target under the pointer; the move is made only on release. A file dragged in from the sidebar or a file manager shows where it will open the same way - one dashed outline in a row, its own pill on the pointer, a file already open moving its own tab - and the edge it came onto the documents by opens an island only once the pointer rests there (`ENTRY_EDGE_DWELL`, 300 ms), so passing over it on the way in moves nothing. A whole island moves only with Alt (Option) held. A window moved by its bar only moves, even with one tab: its tab joins another window only when pulled out of its row. Whatever a drag does has no menu item.
 - **Numbers.** With ⌘ (Ctrl) held alone for half a second and two or more islands in the window, each island shows its number at its middle, in reading order; ⌘1–⌘6 then goes to that island's tab in front instead of making a heading. They leave when ⌘ is let go, at any other key, a press of the pointer, or the window losing the focus; nothing of them stays on screen (`src/ui/layout/island-numbers.ts`).
 - **Tab widths.** A tab is as wide as its name and its fixed parts - the ×'s room always among them, shown or not, so no tab changes width as it opens or another closes - between the narrowest and the widest a tab may be. When the row can't hold them the widest give way first, a name that no longer fits fading out at its end; once even the narrowest don't fit, the row scrolls and lists every tab. One pure function decides it (`src/ui/controls/tabs/tab-widths.ts`).
-- **Textus AI.** Its button opens the conversation's tab in an island of its own on the right; pressed again while that tab is in front of an island of AI tabs only, it closes them; in front of an island it shares, it does nothing; anywhere else it brings the tab to the front. Closing a conversation's tab closes the conversation (it stays in History).
+- **Folio AI.** Its button opens the conversation's tab in an island of its own on the right; pressed again while that tab is in front of an island of AI tabs only, it closes them; in front of an island it shares, it does nothing; anywhere else it brings the tab to the front. Closing a conversation's tab closes the conversation (it stays in History).
 - **Settings.** The rail's gear (and ⌘,) opens the sidebar on Settings' list of pages, grouped and folded, with the one settings search; picking a page replaces the page in the one Settings tab. A page has no title or description line - the list and the tab say which it is.
 - **Plugins.** The rail's puzzle opens the sidebar on the plugin list (search, ⋯); a plugin opens its own page in a tab named "Plugin: name", so it never reads as a tab the plugin opens itself.
 - **Sidebar panels.** The panel starts at the window's top where nothing of the bar's is over the sidebar (a Mac in full screen, Windows, Linux), else right under the bar (a Mac's traffic lights). Its name is drawn only when chosen in Settings: on the window bar's line, or under the traffic lights. Its first row is its search - only for a panel that searches - with the panel's actions (⋯) beside it. A sidebar panel holds what is used at a glance; forms and setup go on a page in a tab.
@@ -254,7 +254,7 @@ Every size in the interface is written once, in **interface pixels** on the 4 px
 - **Zen** shows the tab in use alone, nothing else; the split comes back when Zen ends. An × at the top right leaves it.
 - **Documents always open as tabs** (no new-window choice); a tab dragged out of the window opens a window of its own.
 
-### 5.8 Phones and tablets - In force (Textus 1.4.6)
+### 5.8 Phones and tablets - In force (Folio 1.4.6)
 
 The interface follows the device's form, not its system. A phone (iPhone or
 Android) has the phone layout, and both phones look and behave the same; a
@@ -397,8 +397,8 @@ The official gallery keeps one theme per distinct character (a calm default, war
 ### 15.1 Tiers, most preferred first
 
 1. **Declared**: commands, menu items, `/` items, key bindings, status items, settings.
-2. **Drawn by Textus**: lists and trees (`views.registerList`), dialogs (`ui.message`, `confirm`, `input`, `pick`, `form`), hover cards, editor decorations.
-3. **A page of the plugin's, built from the shared components**, with popups drawn by Textus.
+2. **Drawn by Folio**: lists and trees (`views.registerList`), dialogs (`ui.message`, `confirm`, `input`, `pick`, `form`), hover cards, editor decorations.
+3. **A page of the plugin's, built from the shared components**, with popups drawn by Folio.
 4. **Free drawing** (a chart library, a PDF, a canvas): colours from the tones and interface tokens; the bars and buttons around it from tier 3.
 
 A plugin MUST use the lowest tier that can do the job.
@@ -411,19 +411,19 @@ A plugin MUST use the lowest tier that can do the job.
 - Every control has a name; the page works from the keyboard.
 - A code block page reports its content height (the runtime does this) and never sizes itself to 100% of its frame.
 
-### 15.3 What a plugin page is given - In force (Textus 1.3.2)
+### 15.3 What a plugin page is given - In force (Folio 1.3.2)
 
 Every plugin page (a sidebar tab, a tab view, a code block, a settings page) gets, before its own HTML and with no setup:
 
 1. **The tokens**: every role token on the list in `src/panels/plugins/views/theme-vars.ts` - colours (tones included), type roles, spacing, shapes, control heights, durations and curves, the popover shadow - kept current when the theme or appearance changes.
 2. **The app's own stylesheets**: `src/ui/motion/motion.css`, `src/ui/tokens/design-system.css` and `src/ui/controls/components.css`, the same files the window loads. A `tx-` class in a page is the app's control from the same rule, not a copy.
-3. **Base element styles** (`src/panels/plugins/host/runtime/plugin-ui.css`): bare `button`, `input`, `select`, `textarea`, headings, links, `.toolbar`, `.list`, `.empty` already look like Textus.
+3. **Base element styles** (`src/panels/plugins/host/runtime/plugin-ui.css`): bare `button`, `input`, `select`, `textarea`, headings, links, `.toolbar`, `.list`, `.empty` already look like Folio.
 4. **Attributes on `<html>`**: `data-theme` (`light` | `dark`), `data-platform`, and `data-window-chrome="mobile"` on a phone, so controls take the phone's sizes there.
-5. **The page API** from `acquireTextusApi()` (or `textus`): `t()`, `postMessage`, `onMessage`, `getState` / `setState`, `onExport`, and `menu()` (15.5).
+5. **The page API** from `acquireFolioApi()` (or `folio`): `t()`, `postMessage`, `onMessage`, `getState` / `setState`, `onExport`, and `menu()` (15.5).
 
 A plugin MUST NOT ship its own copy of any of these, and MUST NOT restyle a `tx-` class.
 
-### 15.4 The components, and how to write them - In force (Textus 1.3.12)
+### 15.4 The components, and how to write them - In force (Folio 1.3.12)
 
 The list of controls a plugin page may use, with their markup, is
 [docs/dev/plugins/ui.md](../dev/plugins/ui.md) › Controls - one list, for
@@ -439,14 +439,14 @@ data-icon="…">`): `text`, `number`, `select`, `multi`, `date`, `checkbox`,
 
 Layout around the controls uses the spacing and layout tokens (5.6), never
 fixed pixels. Nothing in a page draws a shadow except a lifted, dragged
-item and Textus's popups.
+item and Folio's popups.
 
-### 15.5 Menus - In force (Textus 1.3.2)
+### 15.5 Menus - In force (Folio 1.3.2)
 
-A right-click menu or a dropdown in a page MUST be Textus's own:
+A right-click menu or a dropdown in a page MUST be Folio's own:
 
 ```js
-const api = acquireTextusApi();
+const api = acquireFolioApi();
 button.addEventListener("click", async (event) => {
   const choice = await api.menu(
     [
@@ -466,7 +466,7 @@ button.addEventListener("click", async (event) => {
 });
 ```
 
-Items: `{ label, value, checked, danger, disabled }`, `"separator"`, or `{ label, items }` for one level of submenu. The promise resolves to the chosen item's `value` (its `label` when it has none) or `null`. On a phone the same call shows the same menu. Free text a menu can't hold - a name, a search - goes in a field in the page, or in `textus.ui.input` from the plugin's host code.
+Items: `{ label, value, checked, danger, disabled }`, `"separator"`, or `{ label, items }` for one level of submenu. The promise resolves to the chosen item's `value` (its `label` when it has none) or `null`. On a phone the same call shows the same menu. Free text a menu can't hold - a name, a search - goes in a field in the page, or in `folio.ui.input` from the plugin's host code.
 
 Planned: `api.select()` for a field's dropdown and `data-tooltip` for the app's tooltips. Until then use `menu()` with `checked` for a choice, and give an icon button a `title` as well as its `aria-label` (the one hint a page can show); `title` goes when `data-tooltip` comes.
 
@@ -511,14 +511,14 @@ Planned: `api.select()` for a field's dropdown and `data-tooltip` for the app's 
 
 No `<style>` is needed for any of it. A page's own CSS is for layout only (grid, flex, widths), with token values.
 
-### 15.8 Where a plugin puts things - In force (Textus 1.3.13)
+### 15.8 Where a plugin puts things - In force (Folio 1.3.13)
 
 One rule for every plugin:
 
 1. **Content** - a board, a database, a reader - opens in a tab (`layout.openView`).
-2. **Settings and setup** - a server address, keys, options - go on the plugin's own page, which Textus draws from its declared settings and opens in a tab (`layout.openSettings()`).
+2. **Settings and setup** - a server address, keys, options - go on the plugin's own page, which Folio draws from its declared settings and opens in a tab (`layout.openSettings()`).
 3. **Quick or frequent things** - a status, a list to pick from, "sync now" - go in a sidebar panel: simple, at a glance, no forms.
-4. **An AI plugin** (an outside agent, `contributes.agents`) gets a button at the window bar's end, beside Textus AI's, drawn from the plugin's icon: a press opens the AI with that agent; pressed again while it is in use, it acts as the AI button does. The plugin draws nothing there itself.
+4. **An AI plugin** (an outside agent, `contributes.agents`) gets a button at the window bar's end, beside Folio AI's, drawn from the plugin's icon: a press opens the AI with that agent; pressed again while it is in use, it acts as the AI button does. The plugin draws nothing there itself.
 
 ## 16. Front-end architecture
 

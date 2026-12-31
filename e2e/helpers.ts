@@ -61,7 +61,7 @@ export async function openApp(
       // there fires a storage event that reverts the import.
       if (window.top !== window) return;
       localStorage.setItem(
-        "catvinci-settings",
+        "codecorelab-settings",
         JSON.stringify({
           language: "zh",
           languageChosen: true,

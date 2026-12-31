@@ -1,6 +1,6 @@
 # AI paper: the long-form writing agent
 
-How Textus AI writes a long paper (5,000-10,000 characters) from a topic:
+How Folio AI writes a long paper (5,000-10,000 characters) from a topic:
 research, an outline the user approves, sections drafted in parallel, a
 review, references. Built in steps; this document says what each part is
 for and marks what exists so far.
@@ -34,7 +34,7 @@ topic, files ─► ① plan research ─► ② research helpers ─► dossier
    written into the document as they come - each under its heading as its
    writer writes it - with nothing to accept: the user asked for the paper,
    and one Undo takes it out.
-5. **Figures**: generated pictures (`textus-picture:`), Mermaid, ```chart
+5. **Figures**: generated pictures (`folio-picture:`), Mermaid, ```chart
    blocks from the dossier's data, and pictures found on the web with their
    source and licence.
 6. **Review**: a read-only helper checks for claims without a source,
@@ -191,8 +191,8 @@ it, lazily loaded. Each stage and helper is one run of
   with `submit_section`, checked for length (60-150% of its target, prose
   only), citations (`[n](address)` for this section's sources only, never a
   bare `[n]`) and its planned figures: a `mermaid block, a `chart block
-  whose JSON the renderer can draw, a `textus-picture:` line, or a
-  `<!-- textus-figure web: … -->` mark until a web picture is found. Its
+  whose JSON the renderer can draw, a `folio-picture:` line, or a
+  `<!-- folio-figure web: … -->` mark until a web picture is found. Its
   diagrams and charts are then drawn (`paper/figures.rs`): the run sends
   them as `drawFigures`, the window draws each with Mermaid itself - which
   Pele falls back to and exports use - and the chart renderer
@@ -232,7 +232,7 @@ it, lazily loaded. Each stage and helper is one run of
 - **Finish** (`paper/finish.rs`): picture lines are begun with the user's
   image model (`images::place_pictures`, up to its per-send limit, which
   also caps the pictures the outline may plan) and become
-  `textus-generated:` pictures; without an image model they are dropped.
+  `folio-generated:` pictures; without an image model they are dropped.
   Then every diagram and chart is drawn once more, for sections no
   writer's check saw drawn (kept from an earlier run, repaired, or kept on
   a last try), and one that still doesn't draw is taken out - before the
@@ -307,7 +307,7 @@ it, lazily loaded. Each stage and helper is one run of
   `references/` folder the helpers are told to search it first.
 
 - **Web pictures** (`paper/web_figures.rs`, `web/commons.rs`): a writer marks
-  a `web` figure as `<!-- textus-figure web: caption | English search words
+  a `web` figure as `<!-- folio-figure web: caption | English search words
 -->`. Before the figures are numbered each mark becomes the best picture
   on Wikimedia Commons - Commons only, since a picture from any other page
   comes with no licence to use it - kept in the picture store like a
@@ -357,7 +357,7 @@ it, lazily loaded. Each stage and helper is one run of
   limits - are in `tuning.rs`, each with the run it came from; a
   section's problems carry whether they are soft (`Problem { soft }`),
   so rewording a check can't change what is kept. To try other wording
-  without building again, point `TEXTUS_PAPER_PROMPTS` at a folder laid
+  without building again, point `FOLIO_PAPER_PROMPTS` at a folder laid
   out as `prompts/` with only the files to change (a debug build reads
   it; a release build never does); `live_paper` keeps each run under its
   prompts' fingerprint, so two wordings can be run and compared.

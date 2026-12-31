@@ -58,7 +58,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     await expect(page.locator(".plugins-panel-row").first()).toBeVisible();
     await scan(page, "plugins");
 
-    await page.getByRole("button", { name: "Textus AI" }).first().click();
+    await page.getByRole("button", { name: "Folio AI" }).first().click();
     await expect(page.locator(".ai-tab")).toBeVisible();
     await scan(page, "ai");
   });

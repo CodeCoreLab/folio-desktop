@@ -1,19 +1,19 @@
 ---
-name: textus-theme
-description: Author or modify a Textus editor theme - a Typora-compatible CSS file for the theme gallery (CatVinci-Studio/textus-themes) or that users import, or the default look. Use when adding a theme, changing theme colours, touching --doc-* / --sidebar-* / --ui-bg CSS variables, debugging why a theme only half-applies or looks wrong in dark mode, or working on the theme picker in Settings.
+name: folio-theme
+description: Author or modify a Folio editor theme - a Typora-compatible CSS file for the theme gallery (CatVinci-Studio/textus-themes) or that users import, or the default look. Use when adding a theme, changing theme colours, touching --doc-* / --sidebar-* / --ui-bg CSS variables, debugging why a theme only half-applies or looks wrong in dark mode, or working on the theme picker in Settings.
 ---
 
-# Authoring a Textus theme
+# Authoring a Folio theme
 
 ## The two things called "theme"
 
 They are different mechanisms and the distinction decides everything else.
 
-**The built-in look** is Textus's default (`src/theme/content-base.css` and the
+**The built-in look** is Folio's default (`src/theme/content-base.css` and the
 `--doc-*` defaults in `src/engine/tokens/base.css`). Paper, Slate and Forest are built-in
 palettes over it (`src/theme/content-themes.css`, three blocks each: light,
 system dark, pinned dark; `--doc-*` only). Every other look is a theme in the
-gallery (`textus-themes`) or a user's imported file. Parchment was withdrawn
+gallery (`folio-themes`) or a user's imported file. Parchment was withdrawn
 in 1.3.2; a setting naming it falls back to the default.
 
 **Imported themes** are arbitrary Typora-compatible CSS files a user picks in
@@ -125,7 +125,7 @@ and `--ui-danger`, which the dark palette already tunes.
 ## Adding a theme
 
 New looks are gallery themes, not built-ins: one self-contained CSS file in
-`textus-themes/themes/<id>/` with light and dark, following
+`folio-themes/themes/<id>/` with light and dark, following
 `docs/design/design-language.md` section 14 - what a theme may change, what it
 must provide, and, for a theme on a known palette, the nine `--tone-*`
 variables so tags, charts and the graph use its colours. Port a famous theme by
@@ -163,12 +163,12 @@ on a Mac. Prefer `em`, `rem`, `%` and `vw`.
 
 **Why a plain `blockquote {}` wins.** How document elements look (headings,
 quotes, links, rules, code, list rhythm, tables) lives in
-`src/editor/content-base.css`, inside `@layer textus-content`. Unlayered CSS
+`src/editor/content-base.css`, inside `@layer folio-content`. Unlayered CSS
 beats layered CSS regardless of specificity, so an imported theme's bare
 element selectors override the built-in look. What makes the editor _work_
 (list markers, carets, previews, table layout and resize handles) stays
 unlayered in `milkdown-theme.css` so a theme can't break it. While an imported
-theme is active, `<html>` carries `data-user-theme` and Textus's own ornaments
+theme is active, `<html>` carries `data-user-theme` and Folio's own ornaments
 (h2 rule, h3 bar, h4 dot, tinted quote, accent hr) switch off, so a theme
 looks the way it does in Typora. A new built-in _look_ rule belongs in
 `content-base.css`; a new _behaviour_ rule in `milkdown-theme.css`.
@@ -180,7 +180,7 @@ CodeMirror's `.cm-s-inner`/`.CodeMirror` (the code block's `<pre>`) and
 `.cm-*` tokens (refractor's `.token.*`), `.md-task-list-item` and
 `.task-list-done`, `pre.md-meta-block` (front matter) and `.md-image`. It
 also adds Typora's base rules for `--monospace` and `--select-text-*` when
-the theme sets them. Token colours sit in the `textus-content` layer, so a
+the theme sets them. Token colours sit in the `folio-content` layer, so a
 theme's token rules win.
 
 **Imports are single-file**: `hasDark` is `false` for anything imported through

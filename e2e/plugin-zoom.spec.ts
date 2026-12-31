@@ -14,7 +14,7 @@ const manifest = {
   version: "0.1.0",
   publisher: "example",
   main: "host.js",
-  engines: { textus: ">=1.4.11" },
+  engines: { folio: ">=1.4.11" },
   contributes: {
     codeBlocks: [
       { language: "plain" },
@@ -41,18 +41,18 @@ const manifest = {
 // told (its zoom and scale) and has (its root's CSS zoom).
 const host = `exports.activate = function () {
   var page = '<p id="line" style="margin:0;font-size:calc(13px * var(--ui-text-scale, 1))">Aa</p><div style="height:80px"></div>' +
-    '<script>var api = acquireTextusApi();' +
+    '<script>var api = acquireFolioApi();' +
     'var show = function () { var l = document.getElementById("line");' +
     'l.dataset.zoom = String(api.view.zoom); l.dataset.scale = String(api.view.scale);' +
     'l.dataset.root = document.documentElement.style.zoom || "1"; };' +
     'api.onDidChangeView(show); show();</scr' + 'ipt>';
   ["plain", "small", "scaled"].forEach(function (language) {
-    textus.views.registerCodeBlock(language, {
+    folio.views.registerCodeBlock(language, {
       render: function (block, webview) { webview.html = page; },
     });
   });
   ["still", "told"].forEach(function (name) {
-    textus.views.registerFileEditor("example.zooms." + name, {
+    folio.views.registerFileEditor("example.zooms." + name, {
       resolve: function (document, webview) { webview.html = page; },
     });
   });

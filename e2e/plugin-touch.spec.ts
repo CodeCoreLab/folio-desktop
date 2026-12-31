@@ -16,7 +16,7 @@ import {
 const permissions = (id: string): string[] =>
   JSON.parse(
     readFileSync(
-      join(pluginsCheckout()!, "plugins", id, "textus-plugin.json"),
+      join(pluginsCheckout()!, "plugins", id, "folio-plugin.json"),
       "utf8",
     ),
   ).permissions ?? [];
@@ -26,7 +26,7 @@ const BOARD =
 
 async function openBoard(page: Page) {
   await openWithPlugins(page, {
-    plugins: { "catvinci.kanban": permissions("catvinci.kanban") },
+    plugins: { "codecorelab.kanban": permissions("codecorelab.kanban") },
     folder: { "/work/notes/board.md": BOARD },
   });
   await openPath(page, "/work/notes/board.md");
@@ -49,7 +49,7 @@ test.describe("on a phone", () => {
   test("a board's round icon buttons and checkboxes take a fingertip's tap around them", async ({
     page,
   }) => {
-    test.skip(!hasPlugin("catvinci.kanban"), "no plugins checkout");
+    test.skip(!hasPlugin("codecorelab.kanban"), "no plugins checkout");
     await openBoard(page);
     const frame = tabFrame(page);
     const targets = await frame
@@ -91,7 +91,7 @@ test.describe("on a tablet", () => {
     // The app's own timers moved on at once, not waited out (page.clock).
     await page.clock.install();
     test.skip(browserName !== "chromium", "touch input by CDP");
-    test.skip(!hasPlugin("catvinci.kanban"), "no plugins checkout");
+    test.skip(!hasPlugin("codecorelab.kanban"), "no plugins checkout");
     await openBoard(page);
     const heads = tabFrame(page).locator(".list-head");
     const todo = (await heads.nth(0).boundingBox())!;
@@ -117,9 +117,9 @@ test.describe("on a tablet", () => {
     browserName,
   }) => {
     test.skip(browserName !== "chromium", "touch input by CDP");
-    test.skip(!hasPlugin("catvinci.tags"), "no plugins checkout");
+    test.skip(!hasPlugin("codecorelab.tags"), "no plugins checkout");
     await openWithPlugins(page, {
-      plugins: { "catvinci.tags": permissions("catvinci.tags") },
+      plugins: { "codecorelab.tags": permissions("codecorelab.tags") },
       folder: { "/work/notes/a.md": "# A\n\n#project\n" },
     });
     await openPath(page, "/work/notes/a.md");

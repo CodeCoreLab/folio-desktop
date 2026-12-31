@@ -14,7 +14,7 @@ async function openPanel(page: Page) {
   await page.setViewportSize({ width: 1200, height: 760 });
   await openApp(page, { settings: { language: "en", menuBarShown: false } });
   await pasteMarkdown(page, "# Chapter\n\nSome rather wordy words.");
-  await page.getByRole("button", { name: "Textus AI" }).first().click();
+  await page.getByRole("button", { name: "Folio AI" }).first().click();
 }
 
 test("the empty panel's buttons send their ask on the whole document, then become chips", async ({
@@ -115,7 +115,7 @@ test("no buttons once every one is switched off", async ({ page }) => {
     },
   });
   await pasteMarkdown(page, "Some words.");
-  await page.getByRole("button", { name: "Textus AI" }).first().click();
+  await page.getByRole("button", { name: "Folio AI" }).first().click();
   await expect(panel(page).locator(".agent-panel-empty")).toBeVisible();
   await expect(grid(page)).toHaveCount(0);
 });

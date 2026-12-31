@@ -14,7 +14,7 @@ const manifest = {
   version: "0.1.0",
   publisher: "example",
   main: "host.js",
-  engines: { textus: ">=1.5.1" },
+  engines: { folio: ">=1.5.1" },
   contributes: {
     codeBlocks: [
       { language: "board", frame: "none", zoom: "fixed", width: "full" },
@@ -27,11 +27,11 @@ const manifest = {
 // it was told.
 const host = `exports.activate = function () {
   var page = '<p id="line" style="margin:0;font-size:calc(13px * var(--ui-text-scale, 1))">Aa</p><div style="height:80px"></div>' +
-    '<script>var api = acquireTextusApi();' +
+    '<script>var api = acquireFolioApi();' +
     'var show = function () { document.getElementById("line").dataset.zoom = String(api.view.zoom); };' +
     'api.onDidChangeView(show); show();</scr' + 'ipt>';
   ["board", "note"].forEach(function (language) {
-    textus.views.registerCodeBlock(language, {
+    folio.views.registerCodeBlock(language, {
       render: function (block, webview) { webview.html = page; },
     });
   });
@@ -133,7 +133,7 @@ test("a fixed block keeps the interface's size through the document's zoom and t
 /** Settings › content width, as the Settings page writes it. */
 async function setContentWidth(page: Page, contentWidth: string) {
   await page.evaluate((contentWidth) => {
-    const key = "catvinci-settings";
+    const key = "codecorelab-settings";
     const next = JSON.stringify({
       ...JSON.parse(localStorage.getItem(key) ?? "{}"),
       contentWidth,

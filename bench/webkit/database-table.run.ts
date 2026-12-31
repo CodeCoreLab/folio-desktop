@@ -11,11 +11,11 @@ import { record } from "./report";
 // never moves, is never cut and never scrolls the page; what the block
 // asks of the window doesn't follow the window; and a pinch tells the
 // block no zoom until it lands, which lays it out once. Needs the
-// plugins checkout (TEXTUS_PLUGINS_DIR). DB_SHOTS=<dir> also saves
+// plugins checkout (FOLIO_PLUGINS_DIR). DB_SHOTS=<dir> also saves
 // pictures of each state.
 //   npx playwright test -c playwright.bench.config.ts --project=webkit-host database-table
 
-const PLUGIN = "catvinci.database";
+const PLUGIN = "codecorelab.database";
 const SHOTS = process.env.DB_SHOTS ? resolve(process.env.DB_SHOTS) : null;
 const COLUMNS = [
   "start_day",

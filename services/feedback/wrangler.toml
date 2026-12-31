@@ -1,16 +1,16 @@
 # Deploy from this folder: CLOUDFLARE_ACCOUNT_ID=... npx wrangler@4 deploy
-name = "textus-feedback"
+name = "folio-feedback"
 main = "worker.ts"
 compatibility_date = "2026-10-01"
 routes = [
-  { pattern = "textus.md/api/feedback", zone_name = "textus.md" },
+  { pattern = "folio.md/api/feedback", zone_name = "folio.md" },
   # Installed versions before 1.3.9 post here.
-  { pattern = "textus.catvinci.com/api/feedback", zone_name = "catvinci.com" },
+  { pattern = "folio.codecorelab.com/api/feedback", zone_name = "codecorelab.com" },
 ]
 
 [vars]
-REPO = "CatVinci-Studio/Textus"
-MAIL_FROM = "feedback@catvinci.com"
+REPO = "CodeCoreLab/folio-desktop"
+MAIL_FROM = "feedback@codecorelab.com"
 MAIL_TO = "chengaoshen2002@gmail.com"
 
 [[kv_namespaces]]

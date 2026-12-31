@@ -58,7 +58,7 @@ test("PDF pages are laid out at the sheet's width, not narrowed by a scrollbar (
   const sheet = await sheetOf(page, await paginated(page, proseHtml()));
   const outside = await sheet.evaluate(({ height, margin }) => {
     const blocks = document.querySelectorAll(
-      ".ProseMirror > :not(.textus-page-spacer)",
+      ".ProseMirror > :not(.folio-page-spacer)",
     );
     return Array.from(blocks).flatMap((block, i) => {
       const { top, bottom } = block.getBoundingClientRect();

@@ -31,7 +31,7 @@ for (const [device, use, ai] of [
       const list = page.locator(".settings-phone-list");
       await expect(list.getByRole("heading")).toHaveText(
         ai
-          ? ["外观", "编辑", "文件", "Textus AI", "高级"]
+          ? ["外观", "编辑", "文件", "Folio AI", "高级"]
           : ["外观", "编辑", "文件", "高级"],
       );
       // A group's rows are the pages' own names, without the group's.

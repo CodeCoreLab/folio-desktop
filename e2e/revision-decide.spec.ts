@@ -72,7 +72,7 @@ async function typeAfter(page: Page, needle: string, text: string) {
 async function propose(page: Page, path?: string) {
   await openApp(page, {
     settings: { language: "en", autosave: false },
-    storage: { "textus-agent-panel-open": "1" },
+    storage: { "folio-agent-panel-open": "1" },
   });
   if (path)
     await page.evaluate(
@@ -146,7 +146,7 @@ test("an edit while a rewrite streams in is kept, and the rewrite still lands ar
 }) => {
   await openApp(page, {
     settings: { language: "en" },
-    storage: { "textus-agent-panel-open": "1" },
+    storage: { "folio-agent-panel-open": "1" },
   });
   await pasteMarkdown(page, NOTE_DOC);
   // By sentences, as the backend streams a polish: two changes, each
@@ -179,7 +179,7 @@ test("a rewrite stopped mid-stream keeps the changes that completed, as the back
 }) => {
   await openApp(page, {
     settings: { language: "en" },
-    storage: { "textus-agent-panel-open": "1" },
+    storage: { "folio-agent-panel-open": "1" },
   });
   const { markdown, calls } = edits("note-cut-last");
   await pasteMarkdown(page, markdown);
@@ -235,7 +235,7 @@ test("a rewrite whose settled call names less than its draft did lands without a
   await openApp(page, {
     animations: true,
     settings: { language: "en" },
-    storage: { "textus-agent-panel-open": "1" },
+    storage: { "folio-agent-panel-open": "1" },
   });
   await pasteMarkdown(page, edits("many-paragraphs").markdown);
   // Settled, the call names only the first paragraph, while the draft's

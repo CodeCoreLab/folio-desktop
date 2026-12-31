@@ -1,5 +1,5 @@
 /**
- * textus-ext-stats: how often plugins, themes and skills are installed.
+ * folio-ext-stats: how often plugins, themes and skills are installed.
  * The app downloads through /api/ext/download, which adds one to a daily
  * total and redirects to the package; /api/ext/stats gives the totals the
  * catalogs show. Only daily totals are kept: no address, no identifier.

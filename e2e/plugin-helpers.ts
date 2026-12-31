@@ -5,7 +5,7 @@ import JSZip from "jszip";
 import { pluginsCheckout } from "../vite.dev-plugins";
 import { openApp } from "./helpers";
 
-/** Whether the textus-plugins checkout the dev server serves has plugin
+/** Whether the folio-plugins checkout the dev server serves has plugin
  *  `id`; unpublished ones exist only locally, so their tests skip in CI. */
 export function hasPlugin(id: string): boolean {
   const root = pluginsCheckout();
@@ -13,7 +13,7 @@ export function hasPlugin(id: string): boolean {
 }
 
 /** Whether the app runs `id`: a plugin made for the next version of
- *  Textus is set aside until the version bump. */
+ *  Folio is set aside until the version bump. */
 export async function pluginRuns(page: Page, id: string): Promise<boolean> {
   const status = await page.waitForFunction(async (id) => {
     const path = "/src/panels/plugins/store/plugin-records.ts";
@@ -64,7 +64,7 @@ export async function pluginsAtStart(page: Page, options: PluginsAtStart) {
   await page.addInitScript((o) => {
     if (window.top !== window) return;
     const w = window;
-    // Installed from the catalog (the textus-plugins checkout the dev
+    // Installed from the catalog (the folio-plugins checkout the dev
     // server serves), on, with these grants.
     w.__devCatalogInstalled = Object.keys(o.plugins);
     w.__devPluginState = {
@@ -87,7 +87,7 @@ export async function openWithPlugins(
   options: PluginsAtStart & { language?: string },
 ) {
   await pluginsAtStart(page, options);
-  // A plugin's settings live under Textus's settings' `plugins`.
+  // A plugin's settings live under Folio's settings' `plugins`.
   await openApp(page, {
     settings: {
       language: options.language ?? "en",

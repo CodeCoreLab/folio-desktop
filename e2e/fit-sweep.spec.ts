@@ -109,7 +109,7 @@ for (const language of ["zh", "en", "de", "ru", "ja"])
         await page.evaluate(
           (p) =>
             window.dispatchEvent(
-              new CustomEvent("textus:open-settings-page", {
+              new CustomEvent("folio:open-settings-page", {
                 detail: { page: p },
               }),
             ),
@@ -254,7 +254,7 @@ for (const [os, platform] of [
           await page.setViewportSize({ width, height: 760 });
           await page.evaluate(
             (patch) => {
-              const key = "catvinci-settings";
+              const key = "codecorelab-settings";
               const next = JSON.stringify({
                 ...JSON.parse(localStorage.getItem(key) ?? "{}"),
                 ...patch,

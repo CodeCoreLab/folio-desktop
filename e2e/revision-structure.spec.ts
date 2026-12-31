@@ -36,7 +36,7 @@ test("a whole-document rewrite shows its structure and saves as proposed", async
 }) => {
   await openApp(page, {
     settings: { language: "en", autosave: false },
-    storage: { "textus-agent-panel-open": "1" },
+    storage: { "folio-agent-panel-open": "1" },
   });
   await page.evaluate((text) => {
     const w = window;

@@ -624,7 +624,7 @@ test.describe("on a touch screen", () => {
     await table.locator("td", { hasText: "c1" }).tap();
     await page.evaluate(() =>
       window.dispatchEvent(
-        new CustomEvent("textus:table-action", { detail: "row-above" }),
+        new CustomEvent("folio:table-action", { detail: "row-above" }),
       ),
     );
     await expect(table.locator("tr")).toHaveCount(5);

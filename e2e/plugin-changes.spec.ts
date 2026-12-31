@@ -5,7 +5,7 @@ import { hasPlugin, openWithPlugins } from "./plugin-helpers";
 // A plugin with an update says on its page what the new version changed,
 // before it is installed (#929).
 
-const ID = "catvinci.vim";
+const ID = "codecorelab.vim";
 
 /** The plugin's page, 0.0.1 installed, its README in the catalog `readme`;
  *  null: it can't be fetched. */

@@ -8,8 +8,8 @@ import { pickAppearance } from "./appearance-nav";
 import { misfits } from "./fit";
 
 // With more plugin icons than the rail has room for, they scroll between
-// Textus's own and Settings, neither pushed away; one dragged above the
-// line is pinned among Textus's own.
+// Folio's own and Settings, neither pushed away; one dragged above the
+// line is pinned among Folio's own.
 
 const root = pluginsCheckout();
 
@@ -21,7 +21,7 @@ test("plugin icons scroll under the line; one dragged above it is pinned", async
   const plugins = Object.fromEntries(
     readdirSync(dir).map((id) => [
       id,
-      JSON.parse(readFileSync(join(dir, id, "textus-plugin.json"), "utf8"))
+      JSON.parse(readFileSync(join(dir, id, "folio-plugin.json"), "utf8"))
         .permissions ?? [],
     ]),
   );

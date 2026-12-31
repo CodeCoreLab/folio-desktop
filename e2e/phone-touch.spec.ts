@@ -153,8 +153,8 @@ for (const { name, device } of TOUCH_DEVICES)
           __devFs: { "/proj/a.md": "# A\n", "/proj/notes/n.md": "# N\n" },
           __devPickFolder: "/proj",
           __devInvokeResults: {
-            "plugin:textus-files|pick_folder": { url: "file:///proj" },
-            "plugin:textus-files|begin_access": { path: "/proj" },
+            "plugin:folio-files|pick_folder": { url: "file:///proj" },
+            "plugin:folio-files|begin_access": { path: "/proj" },
           },
         });
       });
@@ -288,7 +288,7 @@ test.describe("a phone's Extensions page", () => {
     await page.getByRole("button", { name: "Extensions" }).tap();
     await expect(page.locator(".settings-group-actions").first()).toBeVisible();
     // With a catalog, Available's sort and its Hide.
-    if (hasPlugin("catvinci.abc"))
+    if (hasPlugin("codecorelab.abc"))
       await expect(page.getByRole("button", { name: "Hide" })).toBeVisible();
     // Each control's centre, from its title's. Controls too wide to fit
     // beside the title wrap onto a line of their own under it (by design;

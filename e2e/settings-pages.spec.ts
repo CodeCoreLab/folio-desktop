@@ -68,7 +68,7 @@ test("every page draws, in the one tab, without an error", async ({ page }) => {
     await page.evaluate(
       (page) =>
         window.dispatchEvent(
-          new CustomEvent("textus:open-settings-page", { detail: { page } }),
+          new CustomEvent("folio:open-settings-page", { detail: { page } }),
         ),
       id,
     );
@@ -155,7 +155,7 @@ test("installed themes show as the store's do", async ({ page }) => {
   });
   await page.evaluate(() =>
     window.dispatchEvent(
-      new CustomEvent("textus:open-settings-page", {
+      new CustomEvent("folio:open-settings-page", {
         detail: { page: "look-themes" },
       }),
     ),
@@ -174,7 +174,7 @@ test("light or dark picked cross-fades the window where the engine can; the syst
   await openApp(page, { settings: { menuBarShown: false }, animations: true });
   await page.evaluate(() =>
     window.dispatchEvent(
-      new CustomEvent("textus:open-settings-page", {
+      new CustomEvent("folio:open-settings-page", {
         detail: { page: "look-basic" },
       }),
     ),
@@ -224,7 +224,7 @@ test("light or dark picked cross-fades the window where the engine can; the syst
 async function openAppearance(page: Page) {
   await page.evaluate(() =>
     window.dispatchEvent(
-      new CustomEvent("textus:open-settings-page", {
+      new CustomEvent("folio:open-settings-page", {
         detail: { page: "look-basic" },
       }),
     ),
@@ -388,7 +388,7 @@ test("a number field is − / value / + in the Tab order; a typed value settles 
   const stored = () =>
     page.evaluate(
       () =>
-        JSON.parse(localStorage.getItem("catvinci-settings")!)
+        JSON.parse(localStorage.getItem("codecorelab-settings")!)
           .docLetterSpacingBy as number,
     );
   const label = () =>
@@ -430,10 +430,10 @@ test("first-line indent sets in the document's paragraphs, not a list's", async 
 test("a settings page stays where it was scrolled as a stylesheet comes in", async ({
   page,
 }) => {
-  await openApp(page, { settings: { textusAi: true } });
+  await openApp(page, { settings: { folioAi: true } });
   await page.evaluate(() =>
     window.dispatchEvent(
-      new CustomEvent("textus:open-settings-page", {
+      new CustomEvent("folio:open-settings-page", {
         detail: { page: "providers" },
       }),
     ),
@@ -471,13 +471,13 @@ test("a settings page stays where it was scrolled as a stylesheet comes in", asy
 test("custom endpoints are added, each with its name and model, and removed", async ({
   page,
 }) => {
-  await openApp(page, { settings: { textusAi: true } });
+  await openApp(page, { settings: { folioAi: true } });
   await page.evaluate(() => {
     window.__devInvokeResults = {
       fetch_custom_models: ["gpt-6.1-sol", "gpt-6.1-luna"],
     };
     window.dispatchEvent(
-      new CustomEvent("textus:open-settings-page", {
+      new CustomEvent("folio:open-settings-page", {
         detail: { page: "providers" },
       }),
     );
@@ -522,7 +522,7 @@ test("custom endpoints are added, each with its name and model, and removed", as
     page.evaluate(
       (id) =>
         window.dispatchEvent(
-          new CustomEvent("textus:open-settings-page", {
+          new CustomEvent("folio:open-settings-page", {
             detail: { page: id },
           }),
         ),
@@ -544,7 +544,7 @@ test("custom endpoints are added, each with its name and model, and removed", as
   await expect(chatProvider).not.toContainText("中转 B");
 });
 
-test("Textus AI's switch heads Models; off, the AI pages stay in view, dimmed and searchable; Connect… selects the provider on the same page", async ({
+test("Folio AI's switch heads Models; off, the AI pages stay in view, dimmed and searchable; Connect… selects the provider on the same page", async ({
   page,
 }) => {
   await open(page);
@@ -553,14 +553,14 @@ test("Textus AI's switch heads Models; off, the AI pages stay in view, dimmed an
     page.evaluate(
       (id) =>
         window.dispatchEvent(
-          new CustomEvent("textus:open-settings-page", {
+          new CustomEvent("folio:open-settings-page", {
             detail: { page: id },
           }),
         ),
       id,
     );
   await openPage("models");
-  const master = page.getByRole("switch", { name: "Textus AI", exact: true });
+  const master = page.getByRole("switch", { name: "Folio AI", exact: true });
   await expect(master).toBeChecked();
   // A provider that is not connected has a quiet Connect… on its row.
   await page.getByRole("button", { name: "连接…" }).first().click();
@@ -585,7 +585,7 @@ test("Textus AI's switch heads Models; off, the AI pages stay in view, dimmed an
     "",
   );
   await expect(
-    page.getByText("Textus AI 已关闭，下面的设置暂时不可用", { exact: false }),
+    page.getByText("Folio AI 已关闭，下面的设置暂时不可用", { exact: false }),
   ).toBeVisible();
   // Their rows are in the search.
   await page.locator(".settings-nav-panel input").first().fill("语法检查");
@@ -606,7 +606,7 @@ test("Shortcuts: a search finds a command by name and by key; groups fold, Fixed
   await emit(page, "menu-settings");
   await page.evaluate(() =>
     window.dispatchEvent(
-      new CustomEvent("textus:open-settings-page", {
+      new CustomEvent("folio:open-settings-page", {
         detail: { page: "shortcuts" },
       }),
     ),
@@ -658,7 +658,7 @@ test("Memory & projects and Skills are two pages; a moved switch is searched and
   await open(page);
   await emit(page, "menu-settings");
   const nav = page.locator(".sidebar");
-  await nav.getByText("Textus AI", { exact: true }).click();
+  await nav.getByText("Folio AI", { exact: true }).click();
   await nav.getByRole("button", { name: "记忆与项目" }).click();
   await expect(tabs(page).nth(1)).toHaveText("设置：记忆与项目");
   const titles = page.locator(".settings-tab-page .settings-group-title");
@@ -805,7 +805,7 @@ test("changing what one tilde reads as redraws an edited document, its text kept
   await emit(page, "menu-settings");
   await page.evaluate(() =>
     window.dispatchEvent(
-      new CustomEvent("textus:open-settings-page", {
+      new CustomEvent("folio:open-settings-page", {
         detail: { page: "edit-text" },
       }),
     ),
@@ -843,7 +843,7 @@ test("one newline in a paragraph breaks the line once the setting says so, its t
   await emit(page, "menu-settings");
   await page.evaluate(() =>
     window.dispatchEvent(
-      new CustomEvent("textus:open-settings-page", {
+      new CustomEvent("folio:open-settings-page", {
         detail: { page: "edit-text" },
       }),
     ),
@@ -860,9 +860,9 @@ test("one newline in a paragraph breaks the line once the setting says so, its t
 test("Make your theme opens the theme workshop in a tab of its own, filled, with the AI on or off", async ({
   page,
 }) => {
-  for (const textusAi of [true, false]) {
+  for (const folioAi of [true, false]) {
     await page.setViewportSize({ width: 1200, height: 760 });
-    await openApp(page, { settings: { menuBarShown: false, textusAi } });
+    await openApp(page, { settings: { menuBarShown: false, folioAi } });
     await emit(page, "menu-settings");
     await pickAppearance(page, "主题");
     await page.getByText("制作你的主题").first().click();
@@ -881,7 +881,7 @@ test("the margin views are offered as the document behind Settings has room for,
   await emit(page, "menu-settings");
   await page.evaluate(() =>
     window.dispatchEvent(
-      new CustomEvent("textus:open-settings-page", {
+      new CustomEvent("folio:open-settings-page", {
         detail: { page: "chat" },
       }),
     ),

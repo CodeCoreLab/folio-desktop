@@ -11,13 +11,13 @@ import { pluginsCheckout } from "../../vite.dev-plugins";
 // has been still a while. Asserts nothing about the numbers.
 
 const BLOCKS: [plugin: string, fence: string][] = [
-  ["catvinci.function-plot", "```function-plot\ny = x^2\n```"],
+  ["codecorelab.function-plot", "```function-plot\ny = x^2\n```"],
   [
-    "catvinci.echarts",
+    "codecorelab.echarts",
     '```echarts\n{"xAxis":{"type":"category","data":["a","b","c"]},"yAxis":{"type":"value"},"series":[{"type":"bar","data":[1,3,2]}]}\n```',
   ],
   [
-    "catvinci.database",
+    "codecorelab.database",
     "```base\nviews:\n  - type: table\n    name: Table\n```",
   ],
 ];
@@ -25,7 +25,7 @@ const BLOCKS: [plugin: string, fence: string][] = [
 const permissions = (id: string): string[] =>
   JSON.parse(
     readFileSync(
-      join(pluginsCheckout()!, "plugins", id, "textus-plugin.json"),
+      join(pluginsCheckout()!, "plugins", id, "folio-plugin.json"),
       "utf8",
     ),
   ).permissions ?? [];

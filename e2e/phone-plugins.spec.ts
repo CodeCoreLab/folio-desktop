@@ -13,7 +13,7 @@ test.use(PHONE);
 const permissions = (id: string): string[] =>
   JSON.parse(
     readFileSync(
-      join(pluginsCheckout()!, "plugins", id, "textus-plugin.json"),
+      join(pluginsCheckout()!, "plugins", id, "folio-plugin.json"),
       "utf8",
     ),
   ).permissions ?? [];
@@ -40,12 +40,12 @@ test("WakaTime sends what it queued as soon as the app goes to the background", 
   page,
 }) => {
   test.skip(
-    !hasPlugin("catvinci.wakatime"),
-    "needs the textus-plugins checkout",
+    !hasPlugin("codecorelab.wakatime"),
+    "needs the folio-plugins checkout",
   );
   const path = "/w/notes/a.md";
   await openWithPlugins(page, {
-    plugins: { "catvinci.wakatime": permissions("catvinci.wakatime") },
+    plugins: { "codecorelab.wakatime": permissions("codecorelab.wakatime") },
     files: { [path]: "# Notes\n\nSome words.\n" },
   });
   await mockInvoke(page, {
@@ -60,7 +60,7 @@ test("WakaTime sends what it queued as soon as the app goes to the background", 
     .poll(() =>
       page.evaluate(() => {
         const stores = window.__devPluginStore;
-        const queue = stores?.["catvinci.wakatime|global|"]?.kv.queue;
+        const queue = stores?.["codecorelab.wakatime|global|"]?.kv.queue;
         return Array.isArray(queue) ? queue.length : 0;
       }),
     )

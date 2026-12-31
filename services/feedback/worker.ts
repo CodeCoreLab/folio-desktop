@@ -1,6 +1,6 @@
 /**
- * textus-feedback: Help › Report a Problem's reports, filed as GitHub
- * issues by the Textus Feedback GitHub App, so no one needs a GitHub
+ * folio-feedback: Help › Report a Problem's reports, filed as GitHub
+ * issues by the Folio Feedback GitHub App, so no one needs a GitHub
  * account to send one. A contact left with a report is mailed to the team,
  * never put in the issue. See README.md.
  */
@@ -16,7 +16,7 @@ interface Env {
   MAIL: SendEmail;
   MAIL_FROM: string;
   MAIL_TO: string;
-  /** A request with this in `x-textus-test` files nothing: for checking the
+  /** A request with this in `x-folio-test` files nothing: for checking the
    *  Worker without a public issue. */
   TEST_KEY?: string;
 }
@@ -39,7 +39,7 @@ export default {
     const report = readReport(parsed);
     if (typeof report === "string") return reply(400, { error: report });
 
-    const test = request.headers.get("x-textus-test");
+    const test = request.headers.get("x-folio-test");
     if (env.TEST_KEY && test === env.TEST_KEY) {
       const url = `https://github.com/${env.REPO}/issues/0`;
       if (report.contact) await mailContact(env, report, url);
@@ -101,7 +101,7 @@ function github(env: Env, token: string, path: string, body?: unknown) {
     headers: {
       authorization: `Bearer ${token}`,
       accept: "application/vnd.github+json",
-      "user-agent": "textus-feedback",
+      "user-agent": "folio-feedback",
       "x-github-api-version": "2022-11-28",
     },
     body: body ? JSON.stringify(body) : undefined,
@@ -120,7 +120,7 @@ async function installationToken(env: Env): Promise<string> {
       headers: {
         authorization: `Bearer ${jwt}`,
         accept: "application/vnd.github+json",
-        "user-agent": "textus-feedback",
+        "user-agent": "folio-feedback",
       },
     },
   );
@@ -160,9 +160,9 @@ function base64url(data: string | Uint8Array): string {
 }
 
 async function mailContact(env: Env, report: Report, url: string) {
-  const subject = `Textus report: a contact for ${url.split("/").pop()}`;
+  const subject = `Folio report: a contact for ${url.split("/").pop()}`;
   const raw = [
-    `From: Textus Feedback <${env.MAIL_FROM}>`,
+    `From: Folio Feedback <${env.MAIL_FROM}>`,
     `To: ${env.MAIL_TO}`,
     `Subject: ${subject}`,
     "MIME-Version: 1.0",

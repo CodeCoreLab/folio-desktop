@@ -167,8 +167,8 @@ for (const { name, device } of DEVICES)
             },
             __devPickFolder: "/proj",
             __devInvokeResults: {
-              "plugin:textus-files|pick_folder": { url: "file:///proj" },
-              "plugin:textus-files|begin_access": { path: "/proj" },
+              "plugin:folio-files|pick_folder": { url: "file:///proj" },
+              "plugin:folio-files|begin_access": { path: "/proj" },
             },
           });
         });
@@ -231,7 +231,7 @@ for (const { name, device } of DEVICES)
         if (!phone) {
           await page.evaluate(() =>
             window.dispatchEvent(
-              new CustomEvent("textus:open-settings-page", {
+              new CustomEvent("folio:open-settings-page", {
                 detail: { page: "general" },
               }),
             ),
@@ -263,7 +263,7 @@ for (const { name, device } of DEVICES)
         } else
           await page.evaluate(() =>
             window.dispatchEvent(
-              new CustomEvent("textus:open-settings-page", {
+              new CustomEvent("folio:open-settings-page", {
                 detail: { page: "common" },
               }),
             ),

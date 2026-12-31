@@ -4,7 +4,7 @@
  * test. A file is named <panel>__<theme>__<width>.png, so two runs diff by
  * name. The text is fixed (the English sample of the website's shots, a
  * fixed disk, a canned AI conversation): the same pictures every run.
- * Env: SHOTS_OUT (default test-results/panel-shots), TEXTUS_PLUGINS_DIR.
+ * Env: SHOTS_OUT (default test-results/panel-shots), FOLIO_PLUGINS_DIR.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -47,8 +47,8 @@ const SETTINGS_PAGES = [
   "about",
 ];
 
-/** What a device does not have, by design: Textus AI is off on iOS
- *  (capabilities.ts: hasTextusAi) and its settings pages go with it; the
+/** What a device does not have, by design: Folio AI is off on iOS
+ *  (capabilities.ts: hasFolioAi) and its settings pages go with it; the
  *  phone's Settings has no Shortcuts page and its sidebar no Plugins
  *  panel (they are under Settings > Extensions). */
 const NOT_ON: Record<string, string[]> = {
@@ -87,7 +87,7 @@ const disk = Object.fromEntries([
 ]);
 
 /** Three installed themes with no screenshot, for the sample on their
- *  cards: Textus's own variables; a Typora theme with a dark design; and
+ *  cards: Folio's own variables; a Typora theme with a dark design; and
  *  one that sets none of the values (it shows the look in use). */
 const SAMPLE_THEMES = [
   { id: "own", name: "Own Variables", hasDark: false },
@@ -177,7 +177,7 @@ for (const [width, device] of Object.entries(WIDTHS))
               addTabShowsStartPage: true,
               menuBarShown: false,
             },
-            storage: { "textus-sidebar-open": "0" },
+            storage: { "folio-sidebar-open": "0" },
           });
           await page.addStyleTag({
             content: ".shots-traffic-lights{display:none}",
@@ -218,7 +218,7 @@ for (const [width, device] of Object.entries(WIDTHS))
             await page.evaluate(
               (id) =>
                 window.dispatchEvent(
-                  new CustomEvent("textus:open-settings-page", {
+                  new CustomEvent("folio:open-settings-page", {
                     detail: { page: id },
                   }),
                 ),
@@ -345,7 +345,7 @@ for (const [width, device] of Object.entries(WIDTHS))
         // The AI's proposal and comment, in its panel and in the margin.
         await freshWindow(async (surface, page) => {
           // The window bar's button, or the menu's item where a phone has none.
-          const button = page.getByRole("button", { name: "Textus AI" });
+          const button = page.getByRole("button", { name: "Folio AI" });
           if (await button.count()) await button.first().click();
           else await emit(page, "menu-toggle-agent-panel");
           await canned(page, {

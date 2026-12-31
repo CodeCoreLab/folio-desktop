@@ -33,9 +33,9 @@ function facesOf(page: Page, sentence: string, mark: string) {
   );
 }
 
-const WIDE = /^Textus Text Punct/;
-/** A punctuation face, the interface's or a text's (not "Textus No Punct"). */
-const ANY_PUNCT = /^Textus (Text )?Punct/;
+const WIDE = /^Folio Text Punct/;
+/** A punctuation face, the interface's or a text's (not "Folio No Punct"). */
+const ANY_PUNCT = /^Folio (Text )?Punct/;
 
 for (const theme of ["default", "paper"]) {
   test(`marks follow their sentence, not the document (${theme})`, async ({
@@ -78,7 +78,7 @@ test("a Chinese quotation in an English document is wide", async ({ page }) => {
   );
   for (const mark of ["“", "”"])
     expect(await facesOf(page, "欢迎光临", mark)).toEqual([
-      "Textus Text Punct SC",
+      "Folio Text Punct SC",
     ]);
   for (const face of await facesOf(page, "欢迎光临", "—"))
     expect(face).not.toMatch(ANY_PUNCT);
@@ -92,7 +92,7 @@ test("a Japanese document's marks take the Japanese face", async ({ page }) => {
   );
   for (const mark of ["“", "”", "…"])
     expect(await facesOf(page, "どこで", mark), mark).toEqual([
-      "Textus Text Punct JP",
+      "Folio Text Punct JP",
     ]);
   for (const face of await facesOf(page, "where were", "“"))
     expect(face).not.toMatch(ANY_PUNCT);

@@ -112,7 +112,7 @@
 | 草稿恢复                               | 关闭开关、持续输入、切换文档、关闭窗口 | 同左，另覆盖慢磁盘与强制结束进程     |
 | 显示                                   | 浅色/深色、多种主题、缩放与小窗口      | 同左，并覆盖 Windows 125% / 150% DPI |
 
-修改已提交，[0.8.11 正式版](https://github.com/CatVinci-Studio/Levis/releases/tag/v0.8.11)已公开，Homebrew 已同步。未修改用户文档。
+修改已提交，[0.8.11 正式版](https://github.com/CodeCoreLab/Levis/releases/tag/v0.8.11)已公开，Homebrew 已同步。未修改用户文档。
 
 ## 0.8.11 设计与主题更新
 
@@ -126,8 +126,8 @@
 
 ## 发布验收记录
 
-- [三平台 CI](https://github.com/CatVinci-Studio/Levis/actions/runs/33918033953)：通过。
-- [0.8.11 发布流程](https://github.com/CatVinci-Studio/Levis/actions/runs/33918043182)：通过；三个安装包构建任务、公开发布与 Homebrew 更新全部成功。
+- [三平台 CI](https://github.com/CodeCoreLab/Levis/actions/runs/33918033953)：通过。
+- [0.8.11 发布流程](https://github.com/CodeCoreLab/Levis/actions/runs/33918043182)：通过；三个安装包构建任务、公开发布与 Homebrew 更新全部成功。
 - 发布源码标签保持在 `079bc6b`。首次打包发现 Windows 自动 CRLF 转换导致格式检查失败，已修正检出环境，按原标签重建。新增 `.gitattributes` 保证后续跨平台检出的换行一致。
 - 自动更新清单覆盖 macOS ARM64、Windows x64、Linux x64；对应下载文件与签名字段齐全。
 - Homebrew 的“应用未签名”旧提示已移除；macOS 安装包已完成公证。

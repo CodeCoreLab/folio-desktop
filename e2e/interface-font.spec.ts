@@ -22,7 +22,7 @@ test("a font chosen for the interface is the window's, not the document's", asyn
   await emit(page, "menu-settings");
   await page.evaluate(() =>
     window.dispatchEvent(
-      new CustomEvent("textus:open-settings-page", {
+      new CustomEvent("folio:open-settings-page", {
         detail: { page: "look-basic" },
       }),
     ),

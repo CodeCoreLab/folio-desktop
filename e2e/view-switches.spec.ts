@@ -12,7 +12,7 @@ const editor = (page: Page) =>
   page.locator('[data-active-tab="true"] .ProseMirror');
 const saved = (page: Page, key: string) =>
   page.evaluate(
-    (key) => JSON.parse(localStorage.getItem("catvinci-settings")!)[key],
+    (key) => JSON.parse(localStorage.getItem("codecorelab-settings")!)[key],
     key,
   );
 /** The window's own background, as it is painted. */

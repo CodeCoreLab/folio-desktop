@@ -11,8 +11,8 @@ import { catalog, pluginFile, pluginsCheckout } from "../../vite.dev-plugins";
 
 // The official plugins in the real-WebKit runner: the host serves files
 // only, so the catalog the dev server would serve (/dev-plugins/) is
-// written into the built frontend, from the textus-plugins checkout
-// (TEXTUS_PLUGINS_DIR or a sibling).
+// written into the built frontend, from the folio-plugins checkout
+// (FOLIO_PLUGINS_DIR or a sibling).
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const DIST =
@@ -32,7 +32,7 @@ function copy(from: string, to: string) {
 /** Writes `ids`' files and the catalog into the runner's frontend. */
 export function servePlugins(ids: string[], dist = DIST) {
   const root = pluginsCheckout();
-  if (!root) throw new Error("No textus-plugins checkout.");
+  if (!root) throw new Error("No folio-plugins checkout.");
   const out = join(dist, "dev-plugins");
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, "index.json"), JSON.stringify(catalog(root)));
@@ -71,7 +71,7 @@ export function permissions(id: string): string[] {
   const root = pluginsCheckout()!;
   return (
     JSON.parse(
-      readFileSync(join(root, "plugins", id, "textus-plugin.json"), "utf8"),
+      readFileSync(join(root, "plugins", id, "folio-plugin.json"), "utf8"),
     ).permissions ?? []
   );
 }

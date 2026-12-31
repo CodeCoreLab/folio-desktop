@@ -103,7 +103,7 @@ export async function replaceAll(args: {
     // keys (engine/controls/edit-in-focus.ts): a window off screen never
     // has the focus they look for first.
     window.dispatchEvent(
-      new CustomEvent("textus:edit-action", { detail: step }),
+      new CustomEvent("folio:edit-action", { detail: step }),
     );
     await until(
       () => (step === "undo" ? highlights() > 0 : highlights() === 0),

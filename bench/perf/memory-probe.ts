@@ -111,6 +111,6 @@ export function pageMemory(): PageMemory {
     dom: document.getElementsByTagName("*").length,
     heapMB: heap ? Math.round(heap.usedJSHeapSize / 1048576) : null,
     editors,
-    holders: g.__textusMemory?.() ?? {},
+    holders: g.__folioMemory?.() ?? {},
   };
 }

@@ -1,4 +1,4 @@
-# textus-ext-stats
+# folio-ext-stats
 
 How often plugins, themes and skills are installed, for the market to show.
 Served at `https://textus.md/api/ext/`.
@@ -9,13 +9,13 @@ Served at `https://textus.md/api/ext/`.
   (the first time on this device), `reinstall` or `update`. A theme may name its
   stylesheet with `file` (default `theme.css`). The package's address is
   built from the catalogs' own patterns (a plugin's release, a skill on the
-  `catalog` release, a theme's stylesheet in textus-themes), never taken from
+  `catalog` release, a theme's stylesheet in folio-themes), never taken from
   the request. The app still checks what it downloaded.
 - `GET stats` - per kind and id: `installs` (first installs, ever),
   `installs30`, `updates30` and `updates30ByVersion`. Cached
   for an hour; the plugin and theme catalogs read it once a day.
 
-Only a request whose `User-Agent` starts with `Textus` counts; anyone else is
+Only a request whose `User-Agent` starts with `Folio` counts; anyone else is
 still redirected. Nothing about the sender is kept: no address, no
 identifier, no row per request - only daily totals by
 `(day, kind, id, version, event)` in D1 (`DB`). When it can't be reached,
@@ -28,11 +28,11 @@ SQLite with the migration.
 
 From this folder, with `CLOUDFLARE_ACCOUNT_ID` set:
 
-1. `npx wrangler@4 d1 create textus-ext-stats`, and put the `database_id` it
+1. `npx wrangler@4 d1 create folio-ext-stats`, and put the `database_id` it
    prints in `wrangler.toml` in place of the placeholder.
-2. `npx wrangler@4 d1 migrations apply textus-ext-stats --remote`.
-3. `npx wrangler@4 deploy` (the route `textus.md/api/ext/*`).
+2. `npx wrangler@4 d1 migrations apply folio-ext-stats --remote`.
+3. `npx wrangler@4 deploy` (the route `folio.md/api/ext/*`).
 
-To try it locally: `npx wrangler@4 d1 migrations apply textus-ext-stats
+To try it locally: `npx wrangler@4 d1 migrations apply folio-ext-stats
 --local`, then `npx wrangler@4 dev` and
-`curl -A Textus/1.3.0 -i 'http://localhost:8787/api/ext/download?kind=skill&id=tighten&version=1.0.0&event=install'`.
+`curl -A Folio/1.3.0 -i 'http://localhost:8787/api/ext/download?kind=skill&id=tighten&version=1.0.0&event=install'`.

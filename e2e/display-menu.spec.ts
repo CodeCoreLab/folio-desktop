@@ -26,7 +26,7 @@ test("the word count, pressed, changes the document's text size, and Settings sh
   // The same setting, in its row.
   await page.evaluate(() =>
     window.dispatchEvent(
-      new CustomEvent("textus:open-settings-page", {
+      new CustomEvent("folio:open-settings-page", {
         detail: { page: "look-basic" },
       }),
     ),

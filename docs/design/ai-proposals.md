@@ -51,7 +51,7 @@ to it replaces it (`replace_selection`), more text goes right after it
 
 ### Pictures: `generate_image`
 
-With an image model set (Settings › Textus AI › Models › Models in use › Images; it follows
+With an image model set (Settings › Folio AI › Models › Models in use › Images; it follows
 the chat's provider by default), Write also gets `generate_image`, whose call is a
 proposal too: an insertion of one Markdown image, or the `replace` of a
 picture already in the document. The tool starts the picture in the
@@ -69,7 +69,7 @@ Reject lets the picture go in the backend too. A call that made no picture
 refusal like any other: no preview, and its card is the service's reason.
 
 New text with pictures writes each one into its text as a line of its own
-(`![alt](textus-picture:16:9 description)`); the backend starts the picture
+(`![alt](folio-picture:16:9 description)`); the backend starts the picture
 the moment that line has streamed in (`images/inline.rs`) and tells the
 frontend (`StreamEvent::Picture`), which draws the line as its frame
 (`withBegunPictures`). The text and its pictures are one proposal.
@@ -224,7 +224,7 @@ typed in between stays.
 
 ## Revision views
 
-The review bar's view menu (and **Settings › Textus AI › Chat & writing**) picks how pending
+The review bar's view menu (and **Settings › Folio AI › Chat & writing**) picks how pending
 revisions are drawn, as Word's markup views:
 
 | View                                        | Original    | New text                    |
@@ -488,8 +488,8 @@ the answer to a per-window store (`useMarginAvailable`).
 A saved document's proposals that are neither accepted nor rejected are
 written down 0.4 s after they settle, and offered again when the document
 opens: in the app's data folder, under `pending/`, named by a hash of the
-path - never in the user's folder (one an older Textus kept in a
-project's `.textus/pending/` moves there once). The
+path - never in the user's folder (one an older Folio kept in a
+project's `.folio/pending/` moves there once). The
 file goes once the last of them is decided.
 
 - **What is kept** is each proposal as it was made, with the writer's

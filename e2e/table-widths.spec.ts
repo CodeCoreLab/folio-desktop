@@ -14,7 +14,7 @@ const column = (page: Page, index: number) =>
 const width = async (page: Page, index: number) =>
   Math.round((await column(page, index).boundingBox())!.width);
 const stored = (page: Page) =>
-  page.evaluate(() => localStorage.getItem("textus-table-widths") ?? "");
+  page.evaluate(() => localStorage.getItem("folio-table-widths") ?? "");
 
 /** The first column's right edge dragged by `by` pixels. */
 async function dragEdge(page: Page, by: number) {

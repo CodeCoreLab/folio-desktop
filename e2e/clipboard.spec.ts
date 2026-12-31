@@ -198,7 +198,7 @@ async function caretAt(page: Page, n: number, select = 0) {
 test("a URL pasted inside a link's text joins it instead of splitting it", async ({
   page,
 }) => {
-  await pasteMarkdown(page, "Before [Textus](https://t.example) after.");
+  await pasteMarkdown(page, "Before [Folio](https://t.example) after.");
   // "Before [Tex|tus" - the caret on the link shows its Markdown, and the
   // URL goes into it as text.
   await caretAt(page, 11);
@@ -213,14 +213,14 @@ test("a URL pasted inside a link's text joins it instead of splitting it", async
 test("a URL pasted over a link's URL only changes where it points", async ({
   page,
 }) => {
-  await pasteMarkdown(page, "Before [Textus](https://old.example) after.");
-  // "Before [Textus](|https://old.example|)", in the link's Markdown.
+  await pasteMarkdown(page, "Before [Folio](https://old.example) after.");
+  // "Before [Folio](|https://old.example|)", in the link's Markdown.
   await caretAt(page, 16, 19);
   await pasteHere(page, "https://new.example");
   await page.keyboard.press(END);
   await expect(page.locator(`${editor} a`)).toHaveCount(1);
   expect(await sourceOf(page)).toBe(
-    "Before [Textus](https://new.example) after.",
+    "Before [Folio](https://new.example) after.",
   );
 });
 
@@ -235,7 +235,7 @@ async function clipboardNow(page: Page) {
   });
 }
 
-const LINKED = "See [Textus](https://textus.md) and **bold** text.";
+const LINKED = "See [Folio](https://textus.md) and **bold** text.";
 
 test("a copy's plain text is its Markdown source, and code copied inside a code block is the code alone", async ({
   page,
@@ -293,7 +293,7 @@ test("Copy as Plain Text gives the words as they read; an old copy setting chang
         .then((c) => c["text/plain"])
         .catch(() => ""),
     )
-    .toBe("See Textus (https://textus.md) and bold text.");
+    .toBe("See Folio (https://textus.md) and bold text.");
   // Beside it, the same selection as HTML code.
   await first.click({ button: "right" });
   await page.locator(".context-menu-group", { hasText: "Copy As" }).click();
@@ -308,7 +308,7 @@ test("Copy as Plain Text gives the words as they read; an old copy setting chang
         .catch(() => ""),
     )
     .toMatch(
-      /^<p>See <a href="https:\/\/textus\.md">Textus<\/a> and <strong>bold<\/strong> text\.<\/p>$/,
+      /^<p>See <a href="https:\/\/folio\.md">Folio<\/a> and <strong>bold<\/strong> text\.<\/p>$/,
     );
 });
 

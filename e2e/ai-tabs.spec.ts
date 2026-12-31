@@ -9,7 +9,7 @@ import {
 } from "./helpers";
 import { openPath } from "./plugin-helpers";
 
-// Textus AI's conversations are tabs: the AI button opens one in an island
+// Folio AI's conversations are tabs: the AI button opens one in an island
 // of its own on the right; they drag like any tab; the button collapses
 // them only from an island of AI tabs alone.
 
@@ -25,14 +25,14 @@ async function open(page: Page) {
 }
 
 const aiButton = (page: Page) =>
-  page.getByRole("button", { name: "Textus AI" }).first();
+  page.getByRole("button", { name: "Folio AI" }).first();
 
 test("the AI button opens a conversation tab in an island on the right", async ({
   page,
 }) => {
   await open(page);
   await aiButton(page).click();
-  await expect(tabs(page)).toHaveText(["未命名", "Textus AI"]);
+  await expect(tabs(page)).toHaveText(["未命名", "Folio AI"]);
   await expect(islands(page)).toHaveCount(2);
   await expect(conversation(page)).toHaveCount(1);
   const [doc, ai] = await Promise.all(
@@ -61,7 +61,7 @@ test("a conversation keeps its turns when the document in front is closed and an
   const doc = tabs(page).filter({ hasText: "未命名" });
   await doc.hover();
   await doc.locator(".tab-pill-close").click();
-  await expect(tabs(page)).toHaveText(["Textus AI"]);
+  await expect(tabs(page)).toHaveText(["Folio AI"]);
   await kept();
   await emit(page, "menu-new-file");
   await expect(doc).toHaveCount(1);
@@ -69,7 +69,7 @@ test("a conversation keeps its turns when the document in front is closed and an
   // With no document, the island's own menu still starts a new one.
   await doc.hover();
   await doc.locator(".tab-pill-close").click();
-  await expect(tabs(page)).toHaveText(["Textus AI"]);
+  await expect(tabs(page)).toHaveText(["Folio AI"]);
   const paper = await page.locator(".ai-tab").boundingBox();
   await page.mouse.click(paper!.x + paper!.width / 2, paper!.y + 40, {
     button: "right",
@@ -90,12 +90,12 @@ test("hiding the AI with the last document closed shows the start page, not an e
   await openApp(page, { settings: { menuBarShown: false } });
   await openPath(page, "/w/a.md");
   await aiButton(page).click();
-  await expect(tabs(page)).toHaveText(["a.md", "Textus AI"]);
+  await expect(tabs(page)).toHaveText(["a.md", "Folio AI"]);
   // The document goes; the conversation stays.
   const doc = tabs(page).filter({ hasText: "a.md" });
   await doc.hover();
   await doc.locator(".tab-pill-close").click();
-  await expect(tabs(page)).toHaveText(["Textus AI"]);
+  await expect(tabs(page)).toHaveText(["Folio AI"]);
   // The AI's tabs were the window's last: put away, they leave the start
   // page, not a window with no tab in use (which took the whole window down).
   await page.keyboard.press("ControlOrMeta+Shift+KeyL");
@@ -233,7 +233,7 @@ test("pressed again in front of its own island, it collapses; again, it comes ba
     page.locator('[data-active-tab="true"] .ProseMirror'),
   ).toBeVisible();
   await aiButton(page).click();
-  await expect(tabs(page)).toHaveText(["未命名", "Textus AI"]);
+  await expect(tabs(page)).toHaveText(["未命名", "Folio AI"]);
   await expect(conversation(page)).toHaveCount(1);
 });
 
@@ -255,11 +255,11 @@ test("dragged into the document's island, it stays there and the button leaves i
   await restedOn(page);
   await page.mouse.up();
   await expect(islands(page)).toHaveCount(1);
-  await expect(tabs(page)).toHaveText(["未命名", "Textus AI"]);
+  await expect(tabs(page)).toHaveText(["未命名", "Folio AI"]);
   await expect(conversation(page)).toHaveCount(1);
   // In front of an island it shares: the button does nothing.
   await aiButton(page).click();
-  await expect(tabs(page)).toHaveText(["未命名", "Textus AI"]);
+  await expect(tabs(page)).toHaveText(["未命名", "Folio AI"]);
 });
 
 test("Zen shows the tab in use alone, and the split comes back after", async ({
@@ -355,7 +355,7 @@ test("the window's other tabs stay with the document when the AI opens", async (
     "未命名",
     "设置：常用",
   ]);
-  await expect(rows.last().locator(".tab-pill")).toHaveText(["Textus AI"]);
+  await expect(rows.last().locator(".tab-pill")).toHaveText(["Folio AI"]);
 });
 
 test("with Alt held, a tab's drag moves its whole island", async ({ page }) => {
@@ -377,7 +377,7 @@ test("with Alt held, a tab's drag moves its whole island", async ({ page }) => {
   await restedOn(page);
   await page.mouse.up();
   await page.keyboard.up("Alt");
-  await expect(rows.first().locator(".tab-pill")).toHaveText(["Textus AI"]);
+  await expect(rows.first().locator(".tab-pill")).toHaveText(["Folio AI"]);
   await expect(rows.last().locator(".tab-pill")).toHaveText([
     "未命名",
     "设置：常用",
@@ -468,7 +468,7 @@ test("let go in the middle of the document's island, it joins it; near its edge,
   };
   await drag(0.5);
   await expect(islands(page)).toHaveCount(1);
-  await expect(tabs(page)).toHaveText(["未命名", "Textus AI"]);
+  await expect(tabs(page)).toHaveText(["未命名", "Folio AI"]);
   // Near its top the room for a new island opens above; held over that
   // room it stays, and once the pointer leaves it upwards the island comes
   // back, the pointer over its row: let go there, the tab stays in it.
@@ -506,7 +506,7 @@ test("let go in the middle of the document's island, it joins it; near its edge,
   await expect(islands(page)).toHaveCount(2);
   await expect(
     page.locator(".island-row").first().locator(".tab-pill"),
-  ).toHaveText(["Textus AI"]);
+  ).toHaveText(["Folio AI"]);
 });
 
 test("in a window already split, the AI opens as a column of its own at the right of all of it", async ({
@@ -550,7 +550,7 @@ test("an unsaved document in front keeps the folder's conversation; + opens anot
   // A new, unsaved document in front: the conversation stays.
   await emit(page, "menu-new-file");
   await expect(tabs(page)).toHaveCount(4);
-  const ai = tabs(page).filter({ hasText: "Textus AI" });
+  const ai = tabs(page).filter({ hasText: "Folio AI" });
   await ai.click();
   await expect(turns).toContainText("第三章写了什么？");
   // The tab row's +, over a conversation, is New Conversation: a second
@@ -563,7 +563,7 @@ test("an unsaved document in front keeps the folder's conversation; + opens anot
   ).toHaveCount(0);
   const add = page
     .locator(".tab-bar", {
-      has: page.locator('[aria-selected="true"]', { hasText: "Textus AI" }),
+      has: page.locator('[aria-selected="true"]', { hasText: "Folio AI" }),
     })
     .locator(".tab-bar-add");
   await add.hover();
@@ -594,7 +594,7 @@ test("with the title on a row of its own, one document is a clean sheet under it
   const formats = (await page.getByRole("toolbar").boundingBox())!;
   expect(formats.y).toBeGreaterThanOrEqual(titleRow.y + titleRow.height);
   await aiButton(page).click();
-  await expect(tabs(page)).toHaveText(["未命名", "Textus AI"]);
+  await expect(tabs(page)).toHaveText(["未命名", "Folio AI"]);
   const bar = (await page.locator(".window-bar").boundingBox())!;
   await expect(page.locator(".window-bar-title")).toBeVisible();
   for (const tab of await tabs(page).all())
@@ -636,7 +636,7 @@ test("however many tabs, the bar keeps bare room before its controls to move the
   expect(await grabbed()).toBe(true);
   // The AI's own row now ends at the controls: its room moves there.
   await aiButton(page).click();
-  await expect(tabs(page).last()).toHaveText("Textus AI");
+  await expect(tabs(page).last()).toHaveText("Folio AI");
   expect(await grabbed()).toBe(true);
   // The sidebar's row at the window's top, its name shown, moves it too,
   // all of it.
@@ -718,7 +718,7 @@ test("Memory opens from the tab's right-click and closes with its × or Esc", as
   await fromMenu();
 });
 
-// An Android phone: iOS goes without Textus AI.
+// An Android phone: iOS goes without Folio AI.
 test.describe("on a phone", () => {
   test.use({
     userAgent:
@@ -740,7 +740,7 @@ test.describe("on a phone", () => {
     await aiButton(page).click();
     await expect(
       page.locator(".tab-pill.active, .tab-pill[aria-selected=true]"),
-    ).toHaveText(/Textus AI/);
+    ).toHaveText(/Folio AI/);
     await expect(tabs(page)).toHaveCount(3);
     await aiButton(page).click();
     await expect(tabs(page)).toHaveCount(2);

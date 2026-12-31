@@ -6,7 +6,7 @@ const report = {
   area: "panes",
   severity: "major",
   description: "Dropping a tab on the edge does nothing\nSteps: ...",
-  details: "Textus 1.3.0-beta.6\nmacOS 26.1",
+  details: "Folio 1.3.0-beta.6\nmacOS 26.1",
   contact: "me@example.com",
   version: "1.3.0-beta.6",
   language: "zh",

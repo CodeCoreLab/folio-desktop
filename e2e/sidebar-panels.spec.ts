@@ -44,14 +44,14 @@ test("a plugin in the list opens its page in a tab named for it", async ({
 test("the plugins offered come by category, a computer-only one marked so", async ({
   page,
 }) => {
-  test.skip(!hasPlugin("catvinci.zotero"), "No textus-plugins checkout");
+  test.skip(!hasPlugin("codecorelab.zotero"), "No folio-plugins checkout");
   // As the official manifests say it from their next release.
   await page.addInitScript(() =>
     Object.assign(window, {
       __devCatalogManifests: {
-        "catvinci.tags": { category: "notes" },
+        "codecorelab.tags": { category: "notes" },
         // No line: the mark stands alone.
-        "catvinci.zotero": { category: "sync", description: undefined },
+        "codecorelab.zotero": { category: "sync", description: undefined },
       },
     }),
   );
@@ -76,8 +76,8 @@ test("the plugins offered come by category, a computer-only one marked so", asyn
   for (const { id, text } of listed)
     if (id) under[id] = heading;
     else headings.push((heading = text));
-  expect(under["catvinci.tags"]).toBe("Notes & organizing");
-  expect(under["catvinci.zotero"]).toBe("Sync & services");
+  expect(under["codecorelab.tags"]).toBe("Notes & organizing");
+  expect(under["codecorelab.zotero"]).toBe("Sync & services");
   const order = [
     "Notes & organizing",
     "Editing & input",
@@ -92,10 +92,10 @@ test("the plugins offered come by category, a computer-only one marked so", asyn
   expect(headings).toEqual(order.filter((h) => headings.includes(h)));
   const mark = (id: string) =>
     available.locator(`[data-plugin="${id}"]`).getByText("Computer only");
-  await expect(mark("catvinci.zotero")).toBeVisible();
-  await expect(mark("catvinci.tags")).toHaveCount(0);
+  await expect(mark("codecorelab.zotero")).toBeVisible();
+  await expect(mark("codecorelab.tags")).toHaveCount(0);
   await expect(
-    available.locator('[data-plugin="catvinci.zotero"] .plugins-panel-line'),
+    available.locator('[data-plugin="codecorelab.zotero"] .plugins-panel-line'),
   ).toHaveCount(0);
 });
 
@@ -134,7 +134,7 @@ test("too narrow for the islands at their least, the sidebar steps aside, then t
   const sidebar = page.locator(".sidebar");
   await emit(page, "menu-toggle-sidebar");
   await expect(sidebar).not.toHaveClass(/sidebar-collapsed/);
-  await page.getByRole("button", { name: "Textus AI" }).first().click();
+  await page.getByRole("button", { name: "Folio AI" }).first().click();
   await expect(page.locator("section.island")).toHaveCount(2);
   await page.setViewportSize({ width: 780, height: 760 });
   await expect(sidebar).toHaveClass(/sidebar-collapsed/);
@@ -157,10 +157,10 @@ test("too narrow for the islands at their least, the sidebar steps aside, then t
   // Opening the AI where it leaves too little room puts nothing away, and
   // splits nothing: it joins the document's island as a tab.
   await page.setViewportSize({ width: 1200, height: 760 });
-  await page.getByRole("button", { name: "Textus AI" }).first().click();
+  await page.getByRole("button", { name: "Folio AI" }).first().click();
   await expect(page.locator("section.island")).toHaveCount(1);
   await page.setViewportSize({ width: 800, height: 760 });
-  await page.getByRole("button", { name: "Textus AI" }).first().click();
+  await page.getByRole("button", { name: "Folio AI" }).first().click();
   await expect(page.locator(".tab-pill")).toHaveCount(2);
   await expect(page.locator("section.island")).toHaveCount(1);
   await settled(page);
@@ -469,7 +469,7 @@ test("the AI's edge stepped past what the window can show stops there, and steps
 }) => {
   await page.setViewportSize({ width: 1100, height: 760 });
   await openApp(page);
-  await page.getByRole("button", { name: "Textus AI" }).first().click();
+  await page.getByRole("button", { name: "Folio AI" }).first().click();
   await expect(page.locator("section.island")).toHaveCount(2);
   const ai = () =>
     page.evaluate(() =>
@@ -884,7 +884,7 @@ test("the sidebar stepping aside and back leaves the rows of tabs in place, not 
   await open(page);
   await pasteMarkdown(page, "# 第三章");
   await emit(page, "menu-toggle-sidebar");
-  await page.getByRole("button", { name: "Textus AI" }).first().click();
+  await page.getByRole("button", { name: "Folio AI" }).first().click();
   await expect(page.locator("section.island")).toHaveCount(2);
   const rows = page.locator(".tab-bar, .tab-pill[data-tab]");
   const before = await rows.elementHandles();

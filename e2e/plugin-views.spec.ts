@@ -19,12 +19,12 @@ import {
 // drawn - none left showing that its page couldn't be made.
 
 const FILES: [plugin: string, file: string][] = [
-  ["catvinci.kanban", "board.md"],
-  ["catvinci.canvas", "map.canvas"],
-  ["catvinci.pdf-viewer", "doc.pdf"],
-  ["catvinci.image-viewer", "pic.png"],
-  ["catvinci.word-reader", "letter.docx"],
-  ["catvinci.database", "tasks.base"],
+  ["codecorelab.kanban", "board.md"],
+  ["codecorelab.canvas", "map.canvas"],
+  ["codecorelab.pdf-viewer", "doc.pdf"],
+  ["codecorelab.image-viewer", "pic.png"],
+  ["codecorelab.word-reader", "letter.docx"],
+  ["codecorelab.database", "tasks.base"],
 ];
 
 /** The height a block's page last told its frame, "" before it has. */
@@ -35,7 +35,7 @@ const toldHeight = (frame: Element) =>
 const permissions = (id: string): string[] =>
   JSON.parse(
     readFileSync(
-      join(pluginsCheckout()!, "plugins", id, "textus-plugin.json"),
+      join(pluginsCheckout()!, "plugins", id, "folio-plugin.json"),
       "utf8",
     ),
   ).permissions ?? [];
@@ -112,7 +112,7 @@ test("each official plugin's file opens in a tab of its own, drawn", async ({
 test("an Obsidian Excalidraw note is drawn and edited, saved as it was kept", async ({
   page,
 }) => {
-  test.skip(!hasPlugin("catvinci.excalidraw"), "no plugins checkout");
+  test.skip(!hasPlugin("codecorelab.excalidraw"), "no plugins checkout");
   const scene = {
     type: "excalidraw",
     version: 2,
@@ -137,7 +137,7 @@ test("an Obsidian Excalidraw note is drawn and edited, saved as it was kept", as
   };
   const path = "/work/notes/sketch.excalidraw.md";
   await openWithPlugins(page, {
-    plugins: { "catvinci.excalidraw": permissions("catvinci.excalidraw") },
+    plugins: { "codecorelab.excalidraw": permissions("codecorelab.excalidraw") },
     folder: {
       [path]: [
         "---",
@@ -218,7 +218,7 @@ test("a plugin's code language is coloured in the editor and source mode, by any
     name: "Cisco",
     version: "0.1.0",
     publisher: "example",
-    engines: { textus: ">=1.4.6" },
+    engines: { folio: ">=1.4.6" },
     contributes: {
       codeLanguages: [{ id: "cisco", aliases: ["ios"], path: "cisco.json" }],
     },
@@ -279,9 +279,9 @@ test("a plugin's code language is coloured in the editor and source mode, by any
 test("a plugin's page is in the UI's language, and changes with it; a board's list moves by its head", async ({
   page,
 }) => {
-  test.skip(!hasPlugin("catvinci.kanban"), "no plugins checkout");
+  test.skip(!hasPlugin("codecorelab.kanban"), "no plugins checkout");
   await openWithPlugins(page, {
-    plugins: { "catvinci.kanban": permissions("catvinci.kanban") },
+    plugins: { "codecorelab.kanban": permissions("codecorelab.kanban") },
     folder: {
       "/work/notes/board.md":
         "---\nkanban-plugin: board\n---\n\n## Todo\n\n- [ ] Outline\n\n## Done\n\n- [x] Title\n",
@@ -293,7 +293,7 @@ test("a plugin's page is in the UI's language, and changes with it; a board's li
   );
   await expect(frame.locator("html")).toHaveAttribute("lang", "en");
   await page.evaluate(() => {
-    const key = "catvinci-settings";
+    const key = "codecorelab-settings";
     const next = JSON.stringify({
       ...JSON.parse(localStorage.getItem(key) ?? "{}"),
       language: "de",
@@ -319,9 +319,9 @@ test("a plugin's page is in the UI's language, and changes with it; a board's li
 test("a plugin's sidebar list keeps a short count beside its label", async ({
   page,
 }) => {
-  test.skip(!hasPlugin("catvinci.tags"), "no plugins checkout");
+  test.skip(!hasPlugin("codecorelab.tags"), "no plugins checkout");
   await openWithPlugins(page, {
-    plugins: { "catvinci.tags": permissions("catvinci.tags") },
+    plugins: { "codecorelab.tags": permissions("codecorelab.tags") },
     folder: {
       "/work/notes/a.md": "# A\n\n#planning-notes and #project\n",
       "/work/notes/b.md": "# B\n\n#project\n",
@@ -343,14 +343,14 @@ test("a plugin's sidebar list keeps a short count beside its label", async ({
   const said = (lang: string) =>
     JSON.parse(
       readFileSync(
-        join(pluginsCheckout()!, "plugins/catvinci.tags/textus-plugin.json"),
+        join(pluginsCheckout()!, "plugins/codecorelab.tags/folio-plugin.json"),
         "utf8",
       ),
     ).l10n[lang].filter;
   const field = page.locator(".plugin-list input");
   await expect(field).toHaveAttribute("placeholder", said("en"));
   await page.evaluate(() => {
-    const key = "catvinci-settings";
+    const key = "codecorelab-settings";
     const next = JSON.stringify({
       ...JSON.parse(localStorage.getItem(key) ?? "{}"),
       language: "de",
@@ -364,10 +364,10 @@ test("a plugin's sidebar list keeps a short count beside its label", async ({
 test("a plugin's page asked for beside, with no room for it, opens as a tab and nothing is said", async ({
   page,
 }) => {
-  test.skip(!hasPlugin("catvinci.mdx"), "no plugins checkout");
+  test.skip(!hasPlugin("codecorelab.mdx"), "no plugins checkout");
   await page.setViewportSize({ width: 360, height: 700 });
   await openWithPlugins(page, {
-    plugins: { "catvinci.mdx": permissions("catvinci.mdx") },
+    plugins: { "codecorelab.mdx": permissions("codecorelab.mdx") },
     folder: { "/work/notes/page.mdx": "# Hello\n\nSome words.\n" },
   });
   await openPath(page, "/work/notes/page.mdx");
@@ -388,10 +388,10 @@ test("a plugin's page asked for beside, with no room for it, opens as a tab and 
 test("a plugin's block is on the page as a table is, its edge shown only while pointed at", async ({
   page,
 }) => {
-  test.skip(!hasPlugin("catvinci.function-plot"), "no plugins checkout");
+  test.skip(!hasPlugin("codecorelab.function-plot"), "no plugins checkout");
   await openWithPlugins(page, {
     plugins: {
-      "catvinci.function-plot": permissions("catvinci.function-plot"),
+      "codecorelab.function-plot": permissions("codecorelab.function-plot"),
     },
     folder: {
       "/work/notes/plot.md": "# Plot\n\n```function-plot\ny = x^2\n```\n",
@@ -410,10 +410,10 @@ test("a plugin's block is on the page as a table is, its edge shown only while p
 test("a plugin's block opened again starts at its page's height, not growing to it", async ({
   page,
 }) => {
-  test.skip(!hasPlugin("catvinci.function-plot"), "no plugins checkout");
+  test.skip(!hasPlugin("codecorelab.function-plot"), "no plugins checkout");
   await openWithPlugins(page, {
     plugins: {
-      "catvinci.function-plot": permissions("catvinci.function-plot"),
+      "codecorelab.function-plot": permissions("codecorelab.function-plot"),
     },
     folder: {
       "/work/notes/plot.md": "# Plot\n\n```function-plot\ny = x^2\n```\n",
@@ -465,9 +465,9 @@ test("a plugin's block opened again starts at its page's height, not growing to 
 test("a block whose plugin asks for no frame, a base, shows no edge when pointed at, only its source button", async ({
   page,
 }) => {
-  test.skip(!hasPlugin("catvinci.database"), "no plugins checkout");
+  test.skip(!hasPlugin("codecorelab.database"), "no plugins checkout");
   await openWithPlugins(page, {
-    plugins: { "catvinci.database": permissions("catvinci.database") },
+    plugins: { "codecorelab.database": permissions("codecorelab.database") },
     folder: {
       "/work/notes/Plan.md":
         "# Plan\n\n```base\nviews:\n  - type: table\n    name: Table\n```\n",
@@ -485,9 +485,9 @@ test("a block whose plugin asks for no frame, a base, shows no edge when pointed
 test("a block's page keeps its size through a theme change, hears no other change of the window, and keeps the theme through a reload", async ({
   page,
 }) => {
-  test.skip(!hasPlugin("catvinci.tasks"), "no plugins checkout");
+  test.skip(!hasPlugin("codecorelab.tasks"), "no plugins checkout");
   await openWithPlugins(page, {
-    plugins: { "catvinci.tasks": permissions("catvinci.tasks") },
+    plugins: { "codecorelab.tasks": permissions("codecorelab.tasks") },
     folder: {
       "/work/notes/Plan.md":
         "# Plan\n\n```tasks\nnot done\n```\n\n- [ ] Post the letter\n",
@@ -516,7 +516,7 @@ test("a block's page keeps its size through a theme change, hears no other chang
   await inside.evaluate((html) => {
     window.__rewrites = 0;
     new MutationObserver(() => window.__rewrites++).observe(
-      html.ownerDocument.getElementById("textus-theme")!,
+      html.ownerDocument.getElementById("folio-theme")!,
       { childList: true, characterData: true, subtree: true },
     );
   });
@@ -565,7 +565,7 @@ test("a plugin's tab that asks to zoom is told the zoom by Cmd +/-, its page lef
     version: "0.1.0",
     publisher: "example",
     main: "host.js",
-    engines: { textus: ">=1.4.6" },
+    engines: { folio: ">=1.4.6" },
     contributes: {
       customEditors: [
         {
@@ -578,10 +578,10 @@ test("a plugin's tab that asks to zoom is told the zoom by Cmd +/-, its page lef
     },
   };
   const host = `exports.activate = function () {
-    textus.views.registerFileEditor("example.zoomer.page", {
+    folio.views.registerFileEditor("example.zoomer.page", {
       resolve: function (document, webview) {
         webview.html = '<p id="zoom"></p><script>' +
-          'var api = acquireTextusApi();' +
+          'var api = acquireFolioApi();' +
           'var show = function () { document.getElementById("zoom").textContent = String(api.view.zoom); };' +
           'if (api.onDidChangeView) api.onDidChangeView(show); show();' +
           '</scr' + 'ipt>';
@@ -626,10 +626,10 @@ test("a plugin's tab that asks to zoom is told the zoom by Cmd +/-, its page lef
 test("a block's page is at the document's zoom from its first paint, and a pinch draws it scaled whole", async ({
   page,
 }) => {
-  test.skip(!hasPlugin("catvinci.function-plot"), "no plugins checkout");
+  test.skip(!hasPlugin("codecorelab.function-plot"), "no plugins checkout");
   await openWithPlugins(page, {
     plugins: {
-      "catvinci.function-plot": permissions("catvinci.function-plot"),
+      "codecorelab.function-plot": permissions("codecorelab.function-plot"),
     },
     folder: {
       "/work/notes/plot.md":
@@ -741,9 +741,9 @@ test("a block's page is at the document's zoom from its first paint, and a pinch
 test("a database's column heads centre their icon on their name, a Chinese one too", async ({
   page,
 }) => {
-  test.skip(!hasPlugin("catvinci.database"), "no plugins checkout");
+  test.skip(!hasPlugin("codecorelab.database"), "no plugins checkout");
   await openWithPlugins(page, {
-    plugins: { "catvinci.database": permissions("catvinci.database") },
+    plugins: { "codecorelab.database": permissions("codecorelab.database") },
     folder: {
       "/work/notes/Plan.md":
         "# Plan\n\n```base\nfilters:\n  and:\n    - file.inFolder(this.file.folder)\n    - file.path != this.file.path\nviews:\n  - type: table\n    name: Table\n    order: [file.name, due]\n```\n",
@@ -780,10 +780,10 @@ test.describe("on a touch screen", () => {
   test("a drawing's source button shows once the block is tapped, not over it all the time", async ({
     page,
   }) => {
-    test.skip(!hasPlugin("catvinci.function-plot"), "no plugins checkout");
+    test.skip(!hasPlugin("codecorelab.function-plot"), "no plugins checkout");
     await openWithPlugins(page, {
       plugins: {
-        "catvinci.function-plot": permissions("catvinci.function-plot"),
+        "codecorelab.function-plot": permissions("codecorelab.function-plot"),
       },
       folder: {
         "/work/notes/plot.md": "# Plot\n\n```function-plot\ny = x^2\n```\n",
@@ -832,7 +832,7 @@ test("a plugin reads the document and hears it change in Source Mode and Source 
     name: "Reader",
     version: "0.1.0",
     publisher: "example",
-    engines: { textus: ">=1.3.12" },
+    engines: { folio: ">=1.3.12" },
     main: "host.js",
     activationEvents: ["onStartupFinished"],
     permissions: ["editor.read"],
@@ -840,8 +840,8 @@ test("a plugin reads the document and hears it change in Source Mode and Source 
   // Each change it hears, with the path and text it then reads.
   const host = `exports.activate = function (ctx) {
     var seen = [];
-    textus.editor.onDidChange(async function () {
-      seen.push({ path: await textus.editor.getPath(), text: await textus.editor.getText() });
+    folio.editor.onDidChange(async function () {
+      seen.push({ path: await folio.editor.getPath(), text: await folio.editor.getText() });
       await ctx.storage.global.set("seen", seen);
     });
   };`;
@@ -919,7 +919,7 @@ test("a plugin reads the document and hears it change in Source Mode and Source 
 test("Git marks the blocks changed since the last commit in the margin", async ({
   page,
 }) => {
-  test.skip(!hasPlugin("catvinci.git"), "no plugins checkout");
+  test.skip(!hasPlugin("codecorelab.git"), "no plugins checkout");
   await page.addInitScript(() => {
     window.__devInvokeResults = {
       plugin_git_status: {
@@ -941,7 +941,7 @@ test("Git marks the blocks changed since the last commit in the margin", async (
     };
   });
   await openWithPlugins(page, {
-    plugins: { "catvinci.git": permissions("catvinci.git") },
+    plugins: { "codecorelab.git": permissions("codecorelab.git") },
     folder: {
       "/work/notes/a.md": "# A\n\nKept paragraph.\n\nNew paragraph.\n",
     },
@@ -961,10 +961,10 @@ test("Git marks the blocks changed since the last commit in the margin", async (
 test("a plugin's slip is underlined, explained on the slip card, and fixed from it", async ({
   page,
 }) => {
-  test.skip(!hasPlugin("catvinci.markdown-lint"), "no plugins checkout");
+  test.skip(!hasPlugin("codecorelab.markdown-lint"), "no plugins checkout");
   await openWithPlugins(page, {
     plugins: {
-      "catvinci.markdown-lint": permissions("catvinci.markdown-lint"),
+      "codecorelab.markdown-lint": permissions("codecorelab.markdown-lint"),
     },
     folder: { "/work/notes/a.md": "# A\n\n## Notes:\n\nText\n" },
   });
@@ -991,11 +991,11 @@ test("a plugin's slip is underlined, explained on the slip card, and fixed from 
 test("a slip picked from the list off screen is scrolled to, its card staying open until the page is scrolled", async ({
   page,
 }) => {
-  test.skip(!hasPlugin("catvinci.markdown-lint"), "no plugins checkout");
+  test.skip(!hasPlugin("codecorelab.markdown-lint"), "no plugins checkout");
   const lines = Array.from({ length: 80 }, (_, i) => `Line ${i}.`);
   await openWithPlugins(page, {
     plugins: {
-      "catvinci.markdown-lint": permissions("catvinci.markdown-lint"),
+      "codecorelab.markdown-lint": permissions("codecorelab.markdown-lint"),
     },
     folder: {
       "/work/notes/a.md": `# A\n\n## Notes:\n\n${lines.join("\n\n")}\n`,
@@ -1075,19 +1075,19 @@ test("a database shown as another plugin's view: the timeline's rows in date ord
   page,
 }) => {
   test.skip(
-    !hasPlugin("catvinci.database") || !hasPlugin("catvinci.timeline"),
+    !hasPlugin("codecorelab.database") || !hasPlugin("codecorelab.timeline"),
     "no plugins checkout",
   );
   await openWithPlugins(page, {
     plugins: {
-      "catvinci.database": permissions("catvinci.database"),
-      "catvinci.timeline": permissions("catvinci.timeline"),
+      "codecorelab.database": permissions("codecorelab.database"),
+      "codecorelab.timeline": permissions("codecorelab.timeline"),
     },
     folder: {
       "/work/notes/launch.md": "---\ndue: 2026-11-20\n---\n\nLaunch day\n",
       "/work/notes/plan.md": "---\ndue: 2026-11-01\n---\n\nThe plan\n",
       "/work/notes/tasks.base":
-        "views:\n  - type: catvinci.timeline#timeline\n    name: Timeline\n",
+        "views:\n  - type: codecorelab.timeline#timeline\n    name: Timeline\n",
     },
   });
   await page.evaluate(() => {
@@ -1106,9 +1106,9 @@ test("a database shown as another plugin's view: the timeline's rows in date ord
 test("a folder a plugin opens as one document: one row in the sidebar, its text in a tab named after it", async ({
   page,
 }) => {
-  test.skip(!hasPlugin("catvinci.textbundle"), "no plugins checkout");
+  test.skip(!hasPlugin("codecorelab.textbundle"), "no plugins checkout");
   await openWithPlugins(page, {
-    plugins: { "catvinci.textbundle": [] },
+    plugins: { "codecorelab.textbundle": [] },
     folder: {
       "/work/Trip.textbundle/text.md": "# Trip\n\nThe road north.\n",
       "/work/Trip.textbundle/info.json": "{}",
@@ -1116,7 +1116,7 @@ test("a folder a plugin opens as one document: one row in the sidebar, its text 
     },
   });
   test.skip(
-    !(await pluginRuns(page, "catvinci.textbundle")),
+    !(await pluginRuns(page, "codecorelab.textbundle")),
     "made for the next version",
   );
   await page.evaluate(() => {
@@ -1162,7 +1162,7 @@ async function withIconTheme(page: Page) {
     name: "Test Icons",
     version: "1.0.0",
     publisher: "local",
-    engines: { textus: ">=1.4.0" },
+    engines: { folio: ">=1.4.0" },
     permissions: [],
     contributes: {
       fileIconThemes: [{ id: "test", label: "Test Icons", path: "theme.json" }],
@@ -1263,17 +1263,17 @@ test("a block's page that asks for a width is drawn that wide, narrower than the
     version: "0.1.0",
     publisher: "example",
     main: "host.js",
-    engines: { textus: ">=1.4.11" },
+    engines: { folio: ">=1.4.11" },
     contributes: {
       codeBlocks: [{ language: "wide", frame: "none" }],
     },
   };
   // The fence's source is the width its content asks for (0: none).
   const host = `exports.activate = function () {
-    textus.views.registerCodeBlock("wide", {
+    folio.views.registerCodeBlock("wide", {
       render: function (block, webview) {
         webview.html = '<div style="height:60px"></div><script>' +
-          'var api = acquireTextusApi();' +
+          'var api = acquireFolioApi();' +
           'if (api.setContentWidth) api.setContentWidth(' + Number(block.source.trim()) + ');' +
           '</scr' + 'ipt>';
       },
@@ -1356,10 +1356,10 @@ test("a block's page that asks for a width is drawn that wide, narrower than the
 test("a sidebar list's search and its panel's buttons share one row", async ({
   page,
 }) => {
-  const id = "catvinci.clipboard-history";
+  const id = "codecorelab.clipboard-history";
   test.skip(!hasPlugin(id), "no plugins checkout");
   await openWithPlugins(page, { plugins: { [id]: permissions(id) } });
-  test.skip(!(await pluginRuns(page, id)), "made for a later Textus");
+  test.skip(!(await pluginRuns(page, id)), "made for a later Folio");
   await page.locator(`[data-rail-id="${id}.panel"]`).click();
   const sidebar = page.getByRole("complementary", { name: "Sidebar" });
   const search = sidebar.getByRole("searchbox", {

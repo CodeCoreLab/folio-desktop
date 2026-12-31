@@ -41,10 +41,10 @@ for (const device of DEVICES)
   test.describe(`on ${device.name}`, () => {
     test.use(device.device);
 
-    test("names Textus AI nowhere, as iOS goes without it", async ({
+    test("names Folio AI nowhere, as iOS goes without it", async ({
       page,
     }) => {
-      await openApp(page, { settings: { language: "en", textusAi: true } });
+      await openApp(page, { settings: { language: "en", folioAi: true } });
       const naming = () =>
         page.evaluate(() =>
           [...document.querySelectorAll<HTMLElement>("body *")]
@@ -67,16 +67,16 @@ for (const device of DEVICES)
       expect(await naming()).toEqual([]);
     });
 
-    test("its plugins store lists nothing that needs Textus AI, nor a README's tools for it", async ({
+    test("its plugins store lists nothing that needs Folio AI, nor a README's tools for it", async ({
       page,
     }) => {
-      test.skip(!hasPlugin("catvinci.abc"), "No textus-plugins checkout");
+      test.skip(!hasPlugin("codecorelab.abc"), "No folio-plugins checkout");
       // As the official manifests say it from their next release.
       await page.addInitScript(() =>
         Object.assign(window, {
           __devCatalogManifests: {
-            "catvinci.keenable": { needsTextusAi: true },
-            "catvinci.openverse": { needsTextusAi: true },
+            "codecorelab.keenable": { needsFolioAi: true },
+            "codecorelab.openverse": { needsFolioAi: true },
           },
         }),
       );
@@ -106,21 +106,21 @@ for (const device of DEVICES)
         );
       // The catalog read: a plugin that does without is there.
       await search.fill("Sheet Music");
-      await expect(card("catvinci.abc")).toBeVisible();
+      await expect(card("codecorelab.abc")).toBeVisible();
       for (const [name, id] of [
-        ["Keenable", "catvinci.keenable"],
-        ["Openverse", "catvinci.openverse"],
+        ["Keenable", "codecorelab.keenable"],
+        ["Openverse", "codecorelab.openverse"],
       ]) {
         await search.fill(name);
         await expect(card(id)).toHaveCount(0);
       }
       await search.fill("Sheet Music");
-      await card("catvinci.abc")
+      await card("codecorelab.abc")
         .locator(phone ? ".plugin-card-open" : ".plugins-panel-open")
         .tap();
       const readme = page.locator(".plugin-readme");
       await expect(readme).toContainText("ABC notation");
-      await expect(readme).not.toContainText("Tools for Textus AI");
+      await expect(readme).not.toContainText("Tools for Folio AI");
     });
 
     test("draws the document at the text size saved in Settings", async ({
@@ -191,11 +191,11 @@ test.describe("on a phone with its keyboard up", () => {
     await page.locator(".ProseMirror:visible").tap();
     // The app says how much of the screen the keyboard covers.
     await page.evaluate(() => {
-      (window as { __textusNative?: unknown }).__textusNative = {
+      (window as { __folioNative?: unknown }).__folioNative = {
         ...{ top: 47, right: 0, bottom: 34, left: 0, fontScale: 1 },
         ...{ keyboard: 300, hardwareKeyboard: false },
       };
-      dispatchEvent(new Event("textus-native"));
+      dispatchEvent(new Event("folio-native"));
     });
     await page.keyboard.type("A first line");
     await page.locator(".tab-bar-add").first().tap();
@@ -248,11 +248,11 @@ test.describe("a tablet's menu and sidebar", () => {
     await expect(page.locator(".tab-pill")).toHaveCount(2);
     // With it connected, a tab tapped to the front takes the keys.
     await page.evaluate(() => {
-      (window as { __textusNative?: unknown }).__textusNative = {
+      (window as { __folioNative?: unknown }).__folioNative = {
         ...{ top: 24, right: 0, bottom: 20, left: 0, fontScale: 1 },
         ...{ keyboard: 0, hardwareKeyboard: true },
       };
-      dispatchEvent(new Event("textus-native"));
+      dispatchEvent(new Event("folio-native"));
       (document.activeElement as HTMLElement | null)?.blur();
     });
     await page.locator(".tab-pill").first().tap();

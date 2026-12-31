@@ -12,7 +12,7 @@ function settingsScript(settings: Record<string, unknown> = {}) {
     onboardingShown: true,
     ...settings,
   };
-  return `if (window.top === window) localStorage.setItem("catvinci-settings", ${JSON.stringify(JSON.stringify(all))});`;
+  return `if (window.top === window) localStorage.setItem("codecorelab-settings", ${JSON.stringify(JSON.stringify(all))});`;
 }
 
 /** Starts the host with the app, and waits for its first editor. */

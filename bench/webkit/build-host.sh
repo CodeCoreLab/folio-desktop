@@ -4,7 +4,7 @@
 set -e
 cd "$(dirname "$0")/../.."
 out=node_modules/.cache/webkit-host
-bin=$out/textus-webkit-host
+bin=$out/folio-webkit-host
 src=bench/webkit/host/main.swift
 mkdir -p "$out"
 if [ ! -x "$bin" ] || [ "$src" -nt "$bin" ]; then

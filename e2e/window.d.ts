@@ -6,7 +6,7 @@
 // the call that sets it.
 interface Window {
   __held: Range;
-  /** How often a plugin page's #textus-theme was rewritten. */
+  /** How often a plugin page's #folio-theme was rewritten. */
   __rewrites: number;
   /** Ends a pinch a spec began. */
   __pinchEnd: () => void;

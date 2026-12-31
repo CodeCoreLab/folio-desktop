@@ -3,7 +3,7 @@ import { openApp } from "./helpers";
 import { openPath } from "./plugin-helpers";
 
 // An outside agent a plugin brings (contributes.agents) has its button at
-// the window bar's end, beside Textus AI's: a press starts a conversation
+// the window bar's end, beside Folio AI's: a press starts a conversation
 // with it, in a tab of its own.
 
 const ICON =
@@ -14,7 +14,7 @@ const manifest = {
   name: "Example Agent",
   version: "0.1.0",
   publisher: "example",
-  engines: { textus: ">=1.3.12" },
+  engines: { folio: ">=1.3.12" },
   icon: "icon.svg",
   main: "host.js",
   permissions: ["agents"],
@@ -63,14 +63,14 @@ test("an outside agent's button starts a conversation with it, each press a new 
   await openPath(page, "/work/a.md");
   const agent = page.getByRole("button", { name: "Coder" });
   await expect(agent).toBeVisible();
-  // Before Textus AI's own button.
-  const ai = page.getByRole("button", { name: "Textus AI" }).first();
+  // Before Folio AI's own button.
+  const ai = page.getByRole("button", { name: "Folio AI" }).first();
   expect((await agent.boundingBox())!.x).toBeLessThan(
     (await ai.boundingBox())!.x,
   );
   await agent.click();
   await expect(page.locator(".ai-tab")).toBeVisible();
-  // Named for who answers; Textus AI's own button isn't lit beside it.
+  // Named for who answers; Folio AI's own button isn't lit beside it.
   const coder = page.locator(".tab-pill", { hasText: "Coder" });
   await expect(coder).toHaveCount(1);
   await expect(ai).toHaveAttribute("aria-pressed", "false");
@@ -104,7 +104,7 @@ test("an outside agent's button starts a conversation with it, each press a new 
   // Listed in Settings' External tools, Manage opening its plugin's page.
   await page.evaluate(() =>
     window.dispatchEvent(
-      new CustomEvent("textus:open-settings-page", { detail: { page: "mcp" } }),
+      new CustomEvent("folio:open-settings-page", { detail: { page: "mcp" } }),
     ),
   );
   const row = page.locator(".settings-row", { hasText: "Coder" });

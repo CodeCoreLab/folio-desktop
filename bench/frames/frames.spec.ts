@@ -28,7 +28,7 @@ async function open(page: Page, width = 1200) {
 }
 
 const aiButton = (page: Page) =>
-  page.getByRole("button", { name: "Textus AI" }).first();
+  page.getByRole("button", { name: "Folio AI" }).first();
 
 /** The islands on screen now, named sheet0, row0, sheet1… for a recording. */
 async function islandsNow(page: Page) {

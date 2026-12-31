@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { openApp } from "./helpers";
 
-// A change Textus AI kept as a revision for a file it didn't have open
+// A change Folio AI kept as a revision for a file it didn't have open
 // (file-revisions.ts): opening the file shows it as revisions in the text,
 // its tab counts them; a file edited since keeps the change apart, marked
 // a conflict, never dropped.

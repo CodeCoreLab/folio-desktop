@@ -128,7 +128,7 @@ for (const lang of LANGS) {
         },
       });
       // The AI's conversation, opened as a person opens it.
-      await page.getByRole("button", { name: "Textus AI" }).first().click();
+      await page.getByRole("button", { name: "Folio AI" }).first().click();
       await canned(page, {
         ai_agent_message: aiExchange(s),
       });
@@ -246,8 +246,8 @@ for (const lang of LANGS) {
         settings: { zoom: TOUR_ZOOM },
         // Its outline open in the sidebar, as a long document is written.
         storage: {
-          "textus-sidebar-open": "1",
-          "textus-sidebar-tab": "outline",
+          "folio-sidebar-open": "1",
+          "folio-sidebar-tab": "outline",
         },
       });
       const doc = page.locator('[data-active-tab="true"] .milkdown');
@@ -274,7 +274,7 @@ for (const lang of LANGS) {
       await caretAtEnd(page);
       await emit(page, "menu-settings");
       await page
-        .locator(".settings-nav-item", { hasText: "Textus AI" })
+        .locator(".settings-nav-item", { hasText: "Folio AI" })
         .click();
       await shoot(page, browser, lang, "settings");
     });
@@ -290,9 +290,9 @@ for (const lang of LANGS) {
         file: { path: fileIn(s.folder, titles[0]), content: "" },
         plugins: {
           plugins: {
-            "catvinci.graph": ["files.read", "editor.read"],
-            "catvinci.split-panes": [],
-            "catvinci.quick-preview": ["editor.read", "files.read"],
+            "codecorelab.graph": ["files.read", "editor.read"],
+            "codecorelab.split-panes": [],
+            "codecorelab.quick-preview": ["editor.read", "files.read"],
           },
           folder,
         },
@@ -306,10 +306,10 @@ for (const lang of LANGS) {
       const editor = page.locator('[data-active-tab="true"] .ProseMirror');
       await expect(editor.locator("h1")).toContainText(titles[0]);
       // The whole folder's graph in a tab, then beside the note.
-      await emit(page, "menu-plugin-command", "catvinci.graph.open");
+      await emit(page, "menu-plugin-command", "codecorelab.graph.open");
       await expect(tabFrame(page).locator("canvas")).toBeVisible();
       await page.locator(".tab-bar [role='tab']").first().click();
-      await emit(page, "menu-plugin-command", "catvinci.split-panes.right");
+      await emit(page, "menu-plugin-command", "codecorelab.split-panes.right");
       await expect(page.locator(".split-divider")).toBeVisible();
       const graph = page.frameLocator(".plugin-webview-frame");
       // Read: the notes and the ones they name but don't have yet.

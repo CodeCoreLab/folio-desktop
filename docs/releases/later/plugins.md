@@ -1,11 +1,11 @@
 ### New
 
-- Plugins, none of which comes with Textus: **Settings › Extensions › Plugins › Get plugins** lists the ones you can install, with who made each - Official for CatVinci Studio's - and downloads one when you install it, checking that it is the package listed. Installing it turns it on, after asking for the permissions it needs in plain words: reading the document in front, suggesting edits, reading or changing files in the open folder, the clipboard, a website.
-- Each installed plugin is a card - its name, what it does, who made it, its switch - that opens a page of its own: its settings, drawn like Textus's own, what it needs, what it adds, its permissions (each can be taken back), and Uninstall. An update the list has shows on its card. One switch turns every plugin off.
-- A plugin can say a Textus setting it needs on - Quick Notes, background mode - and offers to turn it on.
-- A plugin runs sealed off from Textus and your files: it can do only what you allowed, and an edit it makes to a document is a suggestion you accept or reject, like Textus AI's. A plugin that stops answering or keeps failing is turned off, and Textus says which and why.
+- Plugins, none of which comes with Folio: **Settings › Extensions › Plugins › Get plugins** lists the ones you can install, with who made each - Official for CodeCoreLab's - and downloads one when you install it, checking that it is the package listed. Installing it turns it on, after asking for the permissions it needs in plain words: reading the document in front, suggesting edits, reading or changing files in the open folder, the clipboard, a website.
+- Each installed plugin is a card - its name, what it does, who made it, its switch - that opens a page of its own: its settings, drawn like Folio's own, what it needs, what it adds, its permissions (each can be taken back), and Uninstall. An update the list has shows on its card. One switch turns every plugin off.
+- A plugin can say a Folio setting it needs on - Quick Notes, background mode - and offers to turn it on.
+- A plugin runs sealed off from Folio and your files: it can do only what you allowed, and an edit it makes to a document is a suggestion you accept or reject, like Folio AI's. A plugin that stops answering or keeps failing is turned off, and Folio says which and why.
 - Plugins can add commands with their own shortcuts, items in the editor's right-click menu, in a new Plugins menu and in background mode's tray or menu-bar menu (there with every window closed), sidebar tabs, settings, a status in the window bar, and tabs of their own - a file type they open, or a view.
-- Install a plugin from a file (.textusplugin), or load a plugin folder you are writing; Reload picks up your changes. docs/dev/plugins/guide.md is the guide.
+- Install a plugin from a file (.folioplugin), or load a plugin folder you are writing; Reload picks up your changes. docs/dev/plugins/guide.md is the guide.
 - A plugin can take the editor's keys, with your permission, and move, select and edit with them, each change its own undo step.
 - Thirteen official plugins to install:
   - PDF Viewer: PDFs in a tab, pages drawn as you reach them, text to select and copy.

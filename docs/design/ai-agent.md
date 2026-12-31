@@ -21,7 +21,7 @@ editor, the frontend channel - only at its edge (`agent/mod.rs`'s step and
 
 Every request - a chat message and each of Research's commands
 ([ai-paper.md](ai-paper.md)) - opens one `agent::Session`
-(`agent/session.rs`) before it runs: Textus AI on, the provider from the
+(`agent/session.rs`) before it runs: Folio AI on, the provider from the
 catalog, its model from `route::agent_provider`, its own web search, the
 user's workspace and guidance, and the pictures' run. What it opens it
 from is one `agent::AgentRequest` - provider, model, document, project,
@@ -62,7 +62,7 @@ description is in `tools/offered.rs`; the rules around it in
 `agent/prompt.rs`.
 
 1.2.0-rc.6 tried the other way - edits written in the reply as
-`<textus-edit>` tags, since a tool call's arguments don't stream on every
+`<folio-edit>` tags, since a tool call's arguments don't stream on every
 provider (ChatGPT's parallel calls, MiniMax M3 send them whole). Measured
 in the app, with its tools offered beside the edits, DeepSeek wrote no edit
 in five runs of six: it reached for a tool to hand the edit in and took

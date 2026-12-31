@@ -87,14 +87,14 @@ export function issueFor(report: Report): Issue {
   const body = [
     quiet(report.description),
     "",
-    "<details><summary>Textus</summary>",
+    "<details><summary>Folio</summary>",
     "",
     "```",
     fenced(quiet(report.details)),
     "```",
     "</details>",
     "",
-    `_Sent from Textus ${report.version} (${report.language}) with Help › Report a Problem${report.contact ? "; the sender left a way to reach them, kept private" : ""}._`,
+    `_Sent from Folio ${report.version} (${report.language}) with Help › Report a Problem${report.contact ? "; the sender left a way to reach them, kept private" : ""}._`,
   ].join("\n");
   return { title, body, labels };
 }

@@ -6,9 +6,9 @@ import { misfits } from "./fit";
 // Create › Theme without the AI: a starting theme, its type adjusted beside a
 // page that shows it, then installed as a theme and put in use.
 
-async function openWorkshop(page: Page, textusAi: boolean) {
+async function openWorkshop(page: Page, folioAi: boolean) {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await openApp(page, { settings: { menuBarShown: false, textusAi } });
+  await openApp(page, { settings: { menuBarShown: false, folioAi } });
   await emit(page, "menu-settings");
   await pickAppearance(page, "主题");
   await page.getByText("制作你的主题").first().click();
@@ -24,7 +24,7 @@ async function setNumber(page: Page, name: string, value: string) {
 
 const installedCss = (page: Page) =>
   page.evaluate(
-    () => document.getElementById("textus-custom-theme")?.textContent ?? "",
+    () => document.getElementById("folio-custom-theme")?.textContent ?? "",
   );
 
 test("the workshop makes a theme from size and font, with the AI off", async ({
@@ -68,12 +68,12 @@ test("the workshop makes a theme from size and font, with the AI off", async ({
   await expect
     .poll(() =>
       page.evaluate(
-        () => document.getElementById("textus-custom-theme")?.textContent ?? "",
+        () => document.getElementById("folio-custom-theme")?.textContent ?? "",
       ),
     )
     .toContain("--doc-font-size: 20px");
   const saved = await page.evaluate(
-    () => document.getElementById("textus-custom-theme")?.textContent ?? "",
+    () => document.getElementById("folio-custom-theme")?.textContent ?? "",
   );
   expect(saved).toContain(`--doc-font: "${chosen}"`);
   // ...and it is listed with the installed themes.
@@ -161,7 +161,7 @@ test("the reader's own CSS for code fonts wins over a workshop theme's, in sourc
   await openApp(page, {
     settings: {
       menuBarShown: false,
-      textusAi: false,
+      folioAi: false,
       customCss: '#write, code, .source-view { font-family: "Reader Mono"; }',
     },
   });
@@ -344,7 +344,7 @@ test("the workshop scrolls as one page, its bar at the tab's edge", async ({
 });
 
 test.describe("on an Android phone", () => {
-  // Android offers Textus AI, so Create and its workshop: Settings' page.
+  // Android offers Folio AI, so Create and its workshop: Settings' page.
   test.use({
     ...PHONE,
     userAgent:
@@ -354,7 +354,7 @@ test.describe("on an Android phone", () => {
   test("the workshop in Settings is one column the screen's width, and scrolls", async ({
     page,
   }) => {
-    await openApp(page, { settings: { textusAi: false } });
+    await openApp(page, { settings: { folioAi: false } });
     await page.getByRole("button", { name: "菜单", exact: true }).tap();
     await page.getByRole("menuitem", { name: /设置/ }).tap();
     await page

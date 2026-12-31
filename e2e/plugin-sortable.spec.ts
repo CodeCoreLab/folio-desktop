@@ -10,13 +10,13 @@ import {
   tabFrame,
 } from "./plugin-helpers";
 
-// A plugin page's sortable (`textus.drag.sortable`), by a board's card:
+// A plugin page's sortable (`folio.drag.sortable`), by a board's card:
 // one dashed place while it moves, Escape puts it back, let go it moves.
 
 const permissions = (id: string): string[] =>
   JSON.parse(
     readFileSync(
-      join(pluginsCheckout()!, "plugins", id, "textus-plugin.json"),
+      join(pluginsCheckout()!, "plugins", id, "folio-plugin.json"),
       "utf8",
     ),
   ).permissions ?? [];
@@ -30,9 +30,9 @@ const board = (page: Page) =>
 test("a board's card dragged to another list: one place while it moves, Escape puts it back, let go it moves there", async ({
   page,
 }) => {
-  test.skip(!hasPlugin("catvinci.kanban"), "no plugins checkout");
+  test.skip(!hasPlugin("codecorelab.kanban"), "no plugins checkout");
   await openWithPlugins(page, {
-    plugins: { "catvinci.kanban": permissions("catvinci.kanban") },
+    plugins: { "codecorelab.kanban": permissions("codecorelab.kanban") },
     folder: { "/work/notes/board.md": BOARD },
   });
   await openPath(page, "/work/notes/board.md");

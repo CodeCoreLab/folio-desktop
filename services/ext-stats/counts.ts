@@ -7,7 +7,7 @@ const GITHUB = {
   themes:
     "https://raw.githubusercontent.com/CatVinci-Studio/textus-themes/main/themes/",
 };
-/** Textus's own site, which passes the same files on (via=site; older
+/** Folio's own site, which passes the same files on (via=site; older
  *  versions of the app go to GitHub). */
 const SITE = {
   plugins: "https://textus.md/plugin-release/",
@@ -96,7 +96,7 @@ export function readCount(fields: Fields): Count | null {
 /** Only the app counts: it names itself in its User-Agent, a crawler
  *  following a link doesn't. */
 export function fromApp(userAgent: string | null): boolean {
-  return /^Textus(?:\/|$)/.test(userAgent ?? "");
+  return /^Folio(?:\/|$)/.test(userAgent ?? "");
 }
 
 /** One summed row of the daily table. */

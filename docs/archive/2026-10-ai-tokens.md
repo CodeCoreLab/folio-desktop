@@ -233,7 +233,7 @@ Looked at and left alone:
 ## Done since
 
 Each item measured with `live_token_usage` before and after, and checked
-with the live eval (Sonnet 5.5, `TEXTUS_EVAL_JUDGE=0`) on the same cases.
+with the live eval (Sonnet 5.5, `FOLIO_EVAL_JUDGE=0`) on the same cases.
 
 - **Item 7, the prefix across mode switches and memories.** Write and
   Revise get the same tool list (one propose_edit; in Write, the mode
@@ -267,7 +267,7 @@ with the live eval (Sonnet 5.5, `TEXTUS_EVAL_JUDGE=0`) on the same cases.
   requests to 14, $0.181 to $0.165, cache reads 170k to 127k tokens.
   Quality, Sonnet 5.5 with the Opus judge on 10 edit cases: 9/10 checks
   and judge mean 4.62 before, 10/10 and 4.56 after. The 30-case probe on
-  Doubao (`TEXTUS_EVAL_PROVIDER=doubao`): 27/30 before and after (different
+  Doubao (`FOLIO_EVAL_PROVIDER=doubao`): 27/30 before and after (different
   cases failing), 72 requests to 58.
 - **Items 4-6, each rule once, a slimmer skill index, the app guide on
   demand.** The tool instructions no longer repeat propose_edit's action
