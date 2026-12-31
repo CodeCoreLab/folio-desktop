@@ -46,7 +46,7 @@ jobs:
             args: ""
             artifact: folio-windows-amd64
           - name: macOS universal
-            os: macos-26
+            os: macos-15
             args: "--target universal-apple-darwin"
             artifact: folio-macos-universal
           - name: Linux amd64
@@ -68,7 +68,7 @@ jobs:
           cache: npm
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.os == 'macos-26' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+          targets: ${{ startsWith(matrix.os, 'macos') && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
       - uses: swatinem/rust-cache@v2
         with:
           workspaces: "./src-tauri -> target"
