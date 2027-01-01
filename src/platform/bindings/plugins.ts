@@ -708,6 +708,11 @@ export type FolderDocumentContribution = {
 	documents: string[],
 };
 
+export type FolioRun = {
+	command: string,
+	args: Value[],
+};
+
 /**  The hover cards a plugin gives. */
 export type HoverKind = "document" | "link" | "citation";
 
@@ -1319,11 +1324,6 @@ export type TextFileContribution_Deserialize = {
 export type TextFileContribution_Serialize = {
 	extensions: string[],
 	language: string | null,
-};
-
-export type FolioRun = {
-	command: string,
-	args: Value[],
 };
 
 /**  One plugin command in the menu, as the window sends it. */

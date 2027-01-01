@@ -1540,6 +1540,82 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
+name = "folio"
+version = "1.6.0"
+dependencies = [
+ "ai",
+ "aicompat",
+ "base64 0.22.1",
+ "block2",
+ "calamine",
+ "chrono",
+ "codepage",
+ "dispatch2",
+ "dom_query 0.28.0",
+ "drag",
+ "encoding_rs",
+ "export",
+ "files",
+ "flate2",
+ "fontdb",
+ "futures-util",
+ "gtk",
+ "ignore",
+ "image",
+ "libc",
+ "libloading",
+ "lopdf",
+ "notify",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-core-foundation",
+ "objc2-foundation",
+ "objc2-pdf-kit",
+ "objc2-user-notifications",
+ "objc2-web-kit",
+ "pdf-extract",
+ "percent-encoding",
+ "plugins",
+ "pulldown-cmark",
+ "quick-xml 0.41.0",
+ "regex",
+ "regress",
+ "reqwest 0.12.28",
+ "reqwest 0.13.5",
+ "russh-sftp",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "specta",
+ "specta-typescript",
+ "tar",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-deep-link",
+ "tauri-plugin-dialog",
+ "tauri-plugin-oauth",
+ "tauri-plugin-opener",
+ "tauri-plugin-process",
+ "tauri-plugin-single-instance",
+ "tauri-plugin-folio-files",
+ "tauri-plugin-updater",
+ "tauri-specta",
+ "tempfile",
+ "tokio",
+ "trash",
+ "unicode-normalization",
+ "unicode-segmentation",
+ "uuid",
+ "webkit2gtk",
+ "webview2-com",
+ "windows 0.62.2",
+ "windows-registry",
+ "zbus",
+ "zip",
+]
+
+[[package]]
 name = "fontconfig-parser"
 version = "0.5.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5384,6 +5460,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "tauri-plugin-folio-files"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "tauri",
+ "tauri-plugin",
+]
+
+[[package]]
 name = "tauri-plugin-fs"
 version = "2.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5469,15 +5554,6 @@ dependencies = [
  "tracing",
  "windows-sys 0.61.2",
  "zbus",
-]
-
-[[package]]
-name = "tauri-plugin-folio-files"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "tauri",
- "tauri-plugin",
 ]
 
 [[package]]
@@ -5651,82 +5727,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5fed54709c5b3a53d09bb1c113ea4f5ceafd1e772ddcb0030a82e1d56c087b08"
 dependencies = [
  "new_debug_unreachable",
-]
-
-[[package]]
-name = "folio"
-version = "1.6.0"
-dependencies = [
- "ai",
- "aicompat",
- "base64 0.22.1",
- "block2",
- "calamine",
- "chrono",
- "codepage",
- "dispatch2",
- "dom_query 0.28.0",
- "drag",
- "encoding_rs",
- "export",
- "files",
- "flate2",
- "fontdb",
- "futures-util",
- "gtk",
- "ignore",
- "image",
- "libc",
- "libloading",
- "lopdf",
- "notify",
- "objc2",
- "objc2-app-kit",
- "objc2-core-foundation",
- "objc2-foundation",
- "objc2-pdf-kit",
- "objc2-user-notifications",
- "objc2-web-kit",
- "pdf-extract",
- "percent-encoding",
- "plugins",
- "pulldown-cmark",
- "quick-xml 0.41.0",
- "regex",
- "regress",
- "reqwest 0.12.28",
- "reqwest 0.13.5",
- "russh-sftp",
- "semver",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "specta",
- "specta-typescript",
- "tar",
- "tauri",
- "tauri-build",
- "tauri-plugin-deep-link",
- "tauri-plugin-dialog",
- "tauri-plugin-oauth",
- "tauri-plugin-opener",
- "tauri-plugin-process",
- "tauri-plugin-single-instance",
- "tauri-plugin-folio-files",
- "tauri-plugin-updater",
- "tauri-specta",
- "tempfile",
- "tokio",
- "trash",
- "unicode-normalization",
- "unicode-segmentation",
- "uuid",
- "webkit2gtk",
- "webview2-com",
- "windows 0.62.2",
- "windows-registry",
- "zbus",
- "zip",
 ]
 
 [[package]]
