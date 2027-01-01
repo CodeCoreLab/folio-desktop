@@ -1411,7 +1411,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   updateDownloading: "アップデートをダウンロード中…",
   updateFailed: "アップデートに失敗しました：",
   updateViaPackageManager: `${APP_NAME} はパッケージマネージャーでインストールされています。そちらで更新してください。`,
-  updatePortable: `これはポータブル版の ${APP_NAME} です。folio.md から新しいバージョンをダウンロードし、このフォルダーに上書きで展開してください。`,
+  updatePortable: `これはポータブル版の ${APP_NAME} です。textus.md から新しいバージョンをダウンロードし、このフォルダーに上書きで展開してください。`,
   cliCommandLabel: "Folio CLI をインストール",
   cliCommandInstalled: "インストール済み",
   cliCommandNotInstalled: "未インストール",
@@ -1547,8 +1547,7 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   tutorialEditorTask: "やること：`- [ ] 折り返し電話`",
   tutorialAiTitle: "Folio AI",
   tutorialAiBody: "右上のきらめきボタンをクリックして Folio AI を開きます。",
-  tutorialAiBodyPhone:
-    "右上のきらめきボタンをタップして Folio AI を開きます。",
+  tutorialAiBodyPhone: "右上のきらめきボタンをタップして Folio AI を開きます。",
   tutorialSignInTitle: "AI にログイン",
   tutorialSignInBody:
     "「ログイン」をクリックし、アカウントか API キーで入ります；ログインすると案内が続きます。",

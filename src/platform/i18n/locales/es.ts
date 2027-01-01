@@ -714,8 +714,7 @@ para usar una.
     "La carpeta que muestra el árbol no se puede mover a la papelera.",
   errorNoTrash: "Aquí no hay papelera a la que mover archivos.",
   errorOutsideDocuments: "Está fuera de la carpeta de Folio.",
-  errorPluginBadPackage:
-    "No es un paquete de plugin que Folio pueda instalar.",
+  errorPluginBadPackage: "No es un paquete de plugin que Folio pueda instalar.",
   errorPictureTooLarge:
     "La imagen es demasiado grande para enviarla, incluso reducida.",
   errorPictureUnreadable: "Folio no pudo leer esa imagen.",
@@ -723,8 +722,7 @@ para usar una.
     "Folio aún no puede leer imágenes HEIC o AVIF aquí. Guárdala como JPEG o PNG y adjunta esa.",
   errorArchiveTooLarge:
     "Ese archivo comprimido es demasiado grande para descomprimirlo.",
-  errorSecretsFile:
-    "Este archivo guarda las claves de Folio; no se abre aquí.",
+  errorSecretsFile: "Este archivo guarda las claves de Folio; no se abre aquí.",
   errorHttpsOnly: "Solo una página https:// se abre en una pestaña.",
   errorSkillTooLong: "Esa habilidad es demasiado larga para guardarla.",
   errorNotSkill:
@@ -1533,7 +1531,7 @@ para usar una.
   updateDownloading: "Descargando la actualización…",
   updateFailed: "No se pudo actualizar:",
   updateViaPackageManager: `${APP_NAME} se instaló con tu gestor de paquetes. Actualízalo desde ahí.`,
-  updatePortable: `Esta es la versión portátil de ${APP_NAME}: descarga la nueva versión de folio.md y descomprímela sobre esta carpeta.`,
+  updatePortable: `Esta es la versión portátil de ${APP_NAME}: descarga la nueva versión de textus.md y descomprímela sobre esta carpeta.`,
   cliCommandLabel: "Instalar Folio CLI",
   cliCommandInstalled: "Instalado",
   cliCommandNotInstalled: "No instalado",

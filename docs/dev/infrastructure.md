@@ -11,16 +11,16 @@ it.
 
 All under the [CodeCoreLab](https://github.com/CodeCoreLab) organization.
 
-| Repository                                                                      | What it is                                                                                     |
-| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [Folio](https://github.com/CodeCoreLab/folio-desktop)                             | The app. `main` is the only branch; every version is a tag on it (Levis 0.9.8 is `v0.9.8`)     |
-| [folio-plugins](https://github.com/CatVinci-Studio/textus-plugins)             | The official plugins and the market's catalog; merging to `main` publishes them                |
-| [folio-plugin-sample](https://github.com/CodeCoreLab/folio-plugin-sample) | A plugin to copy when starting one                                                             |
-| [folio-themes](https://github.com/CatVinci-Studio/textus-themes)               | The theme gallery: themes shared through issue #1, reviewed with `/approve`                    |
+| Repository                                                                  | What it is                                                                                    |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| [Folio](https://github.com/CodeCoreLab/folio-desktop)                       | The app. `main` is the only branch; every version is a tag on it (Levis 0.9.8 is `v0.9.8`)    |
+| [folio-plugins](https://github.com/CatVinci-Studio/textus-plugins)          | The official plugins and the market's catalog; merging to `main` publishes them               |
+| [folio-plugin-sample](https://github.com/CodeCoreLab/folio-plugin-sample)   | A plugin to copy when starting one                                                            |
+| [folio-themes](https://github.com/CatVinci-Studio/textus-themes)            | The theme gallery: themes shared through issue #1, reviewed with `/approve`                   |
 | [homebrew-tap](https://github.com/CodeCoreLab/homebrew-tap)                 | Retired: its `tap_migrations.json` moves old tap installs to Homebrew's official `folio` cask |
-| [arch-repo](https://github.com/CodeCoreLab/arch-repo)                       | The signed `[codecorelab]` pacman repository that serves `folio-bin`                             |
-| [folio-website](https://github.com/CodeCoreLab/folio-website)             | folio.md                                                                                      |
-| [codecorelab-homepage](https://github.com/CodeCoreLab/codecorelab-homepage)       | codecorelab.com                                                                                   |
+| [arch-repo](https://github.com/CodeCoreLab/arch-repo)                       | The signed `[codecorelab]` pacman repository that serves `folio-bin`                          |
+| [folio-website](https://github.com/CodeCoreLab/folio-website)               | textus.md                                                                                     |
+| [codecorelab-homepage](https://github.com/CodeCoreLab/codecorelab-homepage) | catvinci.com                                                                                  |
 
 ## Automation
 
@@ -62,7 +62,7 @@ Elsewhere:
 Both sites are Cloudflare Pages projects that deploy on every push to their
 repository's `main`:
 
-- **folio.md** - project `folio-homepage`. Its Functions also
+- **textus.md** - project `folio-homepage`. Its Functions also
   serve `/download/` from the R2 bucket `folio-downloads` (filled by
   `release.yml`'s `mirror-downloads` job, and `folio-beta.json` by its
   `update-beta-manifest` job),
@@ -74,14 +74,14 @@ repository's `main`:
   (`scripts/mirror-keys.mjs`; the files are listed in
   [releasing.md](releasing.md#installers)). Keep existing keys as they are:
   the site reads them.
-- **codecorelab.com** - project `codecorelab-homepage`. A Worker handles the Join
-  us form, and another forwards mail for studio@codecorelab.com.
+- **catvinci.com** - project `codecorelab-homepage`. A Worker handles the Join
+  us form, and another forwards mail for studio@catvinci.com.
 
 ### Playground
 
-**folio.md/playground/** is not part of the website's Pages
+**textus.md/playground/** is not part of the website's Pages
 project: it is the Cloudflare Worker `folio-playground`, static assets only,
-on the route `folio.md/playground*` (zone codecorelab.com). Its
+on the route `textus.md/playground*` (zone catvinci.com). Its
 configuration is `wrangler.playground.jsonc`; `npm run build:playground`
 writes the page into `dist-playground/playground/`, and the Worker serves
 `dist-playground/` as the site root, so the files keep their `/playground/`
@@ -101,7 +101,7 @@ Worker's versions and assets, not touch routes or DNS. To roll it, create a
 new token with the same permission in **My Profile › API Tokens**, put it in
 the secret, run the workflow by hand, then delete the old token.
 
-DNS for codecorelab.com is managed in Cloudflare, by the owner only. Moving a
+DNS for catvinci.com is managed in Cloudflare, by the owner only. Moving a
 custom domain between projects has to be done in the dashboard: doing it
 through the API leaves the DNS record behind and takes the site down.
 

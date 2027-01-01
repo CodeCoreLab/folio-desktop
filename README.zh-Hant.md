@@ -100,7 +100,7 @@
 | **快速預覽** | **知識庫** |
 | <img src="docs/images/readme/zh-hant/plugin-preview.webp" alt="停在連結上，卡片顯示那篇筆記" width="420" /> | <img src="docs/images/readme/zh-hant/plugin-database.webp" alt="像 Notion 一樣的頁面：條目列成表格，每個條目是一篇帶屬性的筆記" width="420" /> |
 
-更多外掛程式和主題：[folio.md/extensions](https://textus.md/zh-hant/extensions/)。
+更多外掛程式和主題：[textus.md/extensions](https://textus.md/zh-hant/extensions/)。
 
 ## 致謝
 
@@ -110,7 +110,7 @@
 
 ## 社群
 
-加入 Discord、QQ 群或微信群：[folio.md/community](https://textus.md/zh-hant/community/)。歡迎在 [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues) 回報問題、提出建議；想參與開發，請先看 [CONTRIBUTING.md](CONTRIBUTING.md)。
+加入 Discord、QQ 群或微信群：[textus.md/community](https://textus.md/zh-hant/community/)。歡迎在 [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues) 回報問題、提出建議；想參與開發，請先看 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 常見問題
 

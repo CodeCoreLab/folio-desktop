@@ -99,7 +99,7 @@
 | **クイックプレビュー** | **ナレッジベース** |
 | <img src="docs/images/readme/ja/plugin-preview.webp" alt="リンクにポインタを置くと、リンク先のノートがカードで表示される" width="420" /> | <img src="docs/images/readme/ja/plugin-database.webp" alt="Notionのようなページ。項目が表に並び、一つ一つがプロパティを持つノートになっている" width="420" /> |
 
-ほかのプラグインとテーマ：[folio.md/extensions](https://textus.md/ja/extensions/)。
+ほかのプラグインとテーマ：[textus.md/extensions](https://textus.md/ja/extensions/)。
 
 ## 謝辞
 
@@ -109,7 +109,7 @@
 
 ## コミュニティ
 
-Discord、QQ、WeChatで参加できます：[folio.md/community](https://textus.md/ja/community/)。不具合の報告や要望は [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues) へどうぞ。コードで貢献するなら、まず [CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
+Discord、QQ、WeChatで参加できます：[textus.md/community](https://textus.md/ja/community/)。不具合の報告や要望は [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues) へどうぞ。コードで貢献するなら、まず [CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
 
 ## よくある質問
 

@@ -1,8 +1,22 @@
 # Licensing and attribution
 
-Folio is a fork of [Folio](https://github.com/CodeCoreLab/folio-desktop) by CodeCoreLab, used under the [MIT License](LICENSE). The MIT License covers the code in this repository, including the upstream code and Folio's changes.
+Folio's code is open source under the [MIT License](LICENSE): use it, change it and share it, for any purpose, as that license says.
 
-- "Folio", the feather logo, and the folio.md website belong to CodeCoreLab. This fork uses neither the Folio name nor its logo as its own identity; Folio's name and icons come from CodeCoreLab.
-- Folio is an independent project and is not made, sponsored, or endorsed by CodeCoreLab.
-- When redistributing a modified build, keep this repository's MIT copyright notice and state that it is based on Folio and Folio.
-- Upstream plugin and theme catalog services hosted at folio.md remain the property of their operators; Folio links to them only where the plugin catalog expects them.
+Folio is a fork of [Textus](https://github.com/CatVinci-Studio/Textus), made by CatVinci Studio and released under the MIT License. This repository contains upstream Textus code and Folio's changes to it; the MIT License covers both, and the license file keeps the upstream copyright notice.
+
+The name "Textus", the Textus logo (the quill icon) and the textus.md website belong to CatVinci Studio. The MIT License covers the code, not the name or the logo. Folio uses neither as its own identity: its name and icons come from CodeCoreLab.
+
+So a version you build and share from this code:
+
+- has its own name and icon, not "Textus" or the quill;
+- doesn't present itself as Textus, or as made or endorsed by CatVinci Studio;
+- may say where it comes from: "based on Folio, which is based on Textus" is welcome.
+
+These are fine without asking:
+
+- building Folio from source for yourself;
+- packaging an unchanged release for a package manager, under the name Folio;
+- naming Textus or Folio when you write about it, compare it or teach it;
+- a plugin or theme for Folio that says it is for Folio ("… for Folio").
+
+For anything else about the Textus name or logo, ask CatVinci Studio at studio@catvinci.com.

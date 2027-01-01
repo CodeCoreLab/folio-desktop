@@ -99,7 +99,7 @@ MIT 라이선스로 공개된 무료 오픈 소스입니다.
 | **빠른 미리보기** | **지식 베이스** |
 | <img src="docs/images/readme/ko/plugin-preview.webp" alt="링크 위에 멈추면 그 노트가 카드로 보인다" width="420" /> | <img src="docs/images/readme/ko/plugin-database.webp" alt="Notion 같은 페이지. 항목이 표로 나열되고, 각 항목은 속성을 가진 노트다" width="420" /> |
 
-더 많은 플러그인과 테마: [folio.md/extensions](https://textus.md/ko/extensions/).
+더 많은 플러그인과 테마: [textus.md/extensions](https://textus.md/ko/extensions/).
 
 ## 감사의 말
 
@@ -109,7 +109,7 @@ MIT 라이선스로 공개된 무료 오픈 소스입니다.
 
 ## 커뮤니티
 
-Discord, QQ, WeChat에서 함께하세요: [folio.md/community](https://textus.md/ko/community/). 버그 제보와 기능 제안은 [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues)에 남겨 주세요. 코드로 기여하려면 [CONTRIBUTING.md](CONTRIBUTING.md)부터 읽어 주세요.
+Discord, QQ, WeChat에서 함께하세요: [textus.md/community](https://textus.md/ko/community/). 버그 제보와 기능 제안은 [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues)에 남겨 주세요. 코드로 기여하려면 [CONTRIBUTING.md](CONTRIBUTING.md)부터 읽어 주세요.
 
 ## 자주 묻는 질문
 

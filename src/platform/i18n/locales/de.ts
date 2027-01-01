@@ -1490,7 +1490,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   updateDownloading: "Update wird geladen…",
   updateFailed: "Update fehlgeschlagen:",
   updateViaPackageManager: `${APP_NAME} wurde über deinen Paketmanager installiert. Aktualisiere es dort.`,
-  updatePortable: `Dies ist das portable ${APP_NAME}: Lade die neue Version von folio.md und entpacke sie über diesen Ordner.`,
+  updatePortable: `Dies ist das portable ${APP_NAME}: Lade die neue Version von textus.md und entpacke sie über diesen Ordner.`,
   cliCommandLabel: "Folio CLI installieren",
   cliCommandInstalled: "Installiert",
   cliCommandNotInstalled: "Nicht installiert",
@@ -2204,8 +2204,7 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
     "Git wird hier nicht verwendet: Dem Repository wird nicht vertraut.",
   playgroundInApp: "In der App verfügbar",
   playgroundDownload: "Folio herunterladen",
-  playgroundInAppNotice:
-    "Das geht in der Folio-App, nicht in der Online-Demo.",
+  playgroundInAppNotice: "Das geht in der Folio-App, nicht in der Online-Demo.",
   playgroundResetSamples: "Beispiele zurücksetzen…",
   playgroundResetConfirm:
     "Die Beispieldateien wiederherstellen? Ihre Änderungen und hinzugefügten Dateien gehen verloren.",

@@ -1545,7 +1545,7 @@ utiliser une.
   updateDownloading: "Téléchargement de la mise à jour…",
   updateFailed: "Échec de la mise à jour\u00a0:",
   updateViaPackageManager: `${APP_NAME} a été installé par votre gestionnaire de paquets. Mettez-le à jour depuis celui-ci.`,
-  updatePortable: `Ceci est la version portable de ${APP_NAME} : téléchargez la nouvelle version sur folio.md et décompressez-la dans ce dossier.`,
+  updatePortable: `Ceci est la version portable de ${APP_NAME} : téléchargez la nouvelle version sur textus.md et décompressez-la dans ce dossier.`,
   cliCommandLabel: "Installer Folio CLI",
   cliCommandInstalled: "Installée",
   cliCommandNotInstalled: "Non installée",
@@ -2154,8 +2154,7 @@ utiliser une.
   pluginStatusBroken: "Illisible : {reason}",
   pluginStatusDesktopOnly:
     "Fonctionne uniquement sur ordinateur, pas sur iPhone ni iPad.",
-  pluginStatusIncompatible:
-    "Conçue pour une autre version de Folio ({range}).",
+  pluginStatusIncompatible: "Conçue pour une autre version de Folio ({range}).",
   pluginStatusFailed: "Désactivée : {reason}",
   pluginStatusAllOff: "Les extensions sont désactivées.",
   pluginDevTag: "développement",

@@ -102,7 +102,7 @@ For advanced use, connect MCP servers, or bring Claude Code and Codex into the A
 | **Quick Preview** | **Knowledge Base** |
 | <img src="docs/images/readme/en/plugin-preview.webp" alt="Resting on a link shows that note in a card" width="420" /> | <img src="docs/images/readme/en/plugin-database.webp" alt="A Notion-style page: its entries as a table, each a note with its properties" width="420" /> |
 
-More plugins and themes: [folio.md/extensions](https://textus.md/extensions/).
+More plugins and themes: [textus.md/extensions](https://textus.md/extensions/).
 
 ## Thanks
 
@@ -112,7 +112,7 @@ Thanks to LINUX DO for giving developers a place to share technical knowledge an
 
 ## Community
 
-Join us on Discord, QQ or WeChat: [folio.md/community](https://textus.md/community/). Bug reports and feature requests are welcome in [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues). To contribute code, start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Join us on Discord, QQ or WeChat: [textus.md/community](https://textus.md/community/). Bug reports and feature requests are welcome in [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues). To contribute code, start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Questions
 

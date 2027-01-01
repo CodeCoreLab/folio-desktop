@@ -99,7 +99,7 @@
 | **Быстрый просмотр** | **База знаний** |
 | <img src="docs/images/readme/ru/plugin-preview.webp" alt="Если задержать курсор на ссылке, заметка появится в карточке" width="420" /> | <img src="docs/images/readme/ru/plugin-database.webp" alt="Страница в духе Notion: записи в виде таблицы, каждая — заметка со своими свойствами" width="420" /> |
 
-Больше плагинов и тем: [folio.md/extensions](https://textus.md/ru/extensions/).
+Больше плагинов и тем: [textus.md/extensions](https://textus.md/ru/extensions/).
 
 ## Благодарности
 
@@ -109,7 +109,7 @@
 
 ## Сообщество
 
-Присоединяйтесь к нам в Discord, QQ или WeChat: [folio.md/community](https://textus.md/ru/community/). Сообщения об ошибках и пожелания ждём в [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues). Чтобы помочь с кодом, начните с [CONTRIBUTING.md](CONTRIBUTING.md) (на английском).
+Присоединяйтесь к нам в Discord, QQ или WeChat: [textus.md/community](https://textus.md/ru/community/). Сообщения об ошибках и пожелания ждём в [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues). Чтобы помочь с кодом, начните с [CONTRIBUTING.md](CONTRIBUTING.md) (на английском).
 
 ## Вопросы и ответы
 

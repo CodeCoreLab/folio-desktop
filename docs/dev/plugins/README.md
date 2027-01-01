@@ -1,7 +1,7 @@
 # Plugin documentation
 
 Everything for writing a Folio plugin, in the order you need it. The
-same pages are at [folio.md/developers](https://textus.md/developers/),
+same pages are at [textus.md/developers](https://textus.md/developers/),
 made from these files.
 
 | Page                             | For                                                                   |

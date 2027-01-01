@@ -100,7 +100,7 @@
 | **浮动卡片** | **知识库** |
 | <img src="docs/images/readme/zh/plugin-preview.webp" alt="停在链接上，卡片显示那篇笔记" width="420" /> | <img src="docs/images/readme/zh/plugin-database.webp" alt="像 Notion 一样的页面：条目列成表格，每个条目是一篇带属性的笔记" width="420" /> |
 
-更多插件和主题：[folio.md/extensions](https://textus.md/zh/extensions/)。
+更多插件和主题：[textus.md/extensions](https://textus.md/zh/extensions/)。
 
 ## 致谢
 
@@ -110,7 +110,7 @@
 
 ## 社区
 
-加入 Discord、QQ 群或微信群：[folio.md/community](https://textus.md/zh/community/)。欢迎在 [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues) 报告问题、提出建议；想参与开发，请先看 [CONTRIBUTING.md](CONTRIBUTING.md)。
+加入 Discord、QQ 群或微信群：[textus.md/community](https://textus.md/zh/community/)。欢迎在 [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues) 报告问题、提出建议；想参与开发，请先看 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 常见问题
 

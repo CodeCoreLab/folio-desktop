@@ -31,7 +31,7 @@ From this folder, with `CLOUDFLARE_ACCOUNT_ID` set:
 1. `npx wrangler@4 d1 create folio-ext-stats`, and put the `database_id` it
    prints in `wrangler.toml` in place of the placeholder.
 2. `npx wrangler@4 d1 migrations apply folio-ext-stats --remote`.
-3. `npx wrangler@4 deploy` (the route `folio.md/api/ext/*`).
+3. `npx wrangler@4 deploy` (the route `textus.md/api/ext/*`).
 
 To try it locally: `npx wrangler@4 d1 migrations apply folio-ext-stats
 --local`, then `npx wrangler@4 dev` and

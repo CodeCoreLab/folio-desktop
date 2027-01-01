@@ -1546,7 +1546,7 @@ export default {
   updateDownloading: "Загрузка обновления…",
   updateFailed: "Не удалось обновить:",
   updateViaPackageManager: `${APP_NAME} установлен через менеджер пакетов. Обновите его там.`,
-  updatePortable: `Это портативная версия ${APP_NAME}: скачайте новую версию с folio.md и распакуйте её поверх этой папки.`,
+  updatePortable: `Это портативная версия ${APP_NAME}: скачайте новую версию с textus.md и распакуйте её поверх этой папки.`,
   cliCommandLabel: "Установить Folio CLI",
   cliCommandInstalled: "Установлена",
   cliCommandNotInstalled: "Не установлена",
@@ -2260,8 +2260,7 @@ export default {
   gitTrustRefused: "Git здесь не используется: репозиторию не доверяют.",
   playgroundInApp: "Доступно в приложении",
   playgroundDownload: "Скачать Folio",
-  playgroundInAppNotice:
-    "Это работает в приложении Folio, а не в онлайн-демо.",
+  playgroundInAppNotice: "Это работает в приложении Folio, а не в онлайн-демо.",
   playgroundResetSamples: "Сбросить примеры…",
   playgroundResetConfirm:
     "Вернуть файлы примеров в исходный вид? Ваши правки и добавленные файлы пропадут.",

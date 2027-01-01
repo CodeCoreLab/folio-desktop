@@ -99,7 +99,7 @@ Für Fortgeschrittene: MCP-Server anbinden oder Claude Code und Codex als Agente
 | **Schnellvorschau** | **Wissensdatenbank** |
 | <img src="docs/images/readme/de/plugin-preview.webp" alt="Verweilt der Zeiger auf einem Link, zeigt eine Karte die Notiz" width="420" /> | <img src="docs/images/readme/de/plugin-database.webp" alt="Eine Seite wie in Notion: ihre Einträge als Tabelle, jeder eine Notiz mit ihren Eigenschaften" width="420" /> |
 
-Weitere Plugins und Themes: [folio.md/extensions](https://textus.md/de/extensions/).
+Weitere Plugins und Themes: [textus.md/extensions](https://textus.md/de/extensions/).
 
 ## Danksagung
 
@@ -109,7 +109,7 @@ Danke an LINUX DO für einen Ort, an dem Entwickler Wissen und Open-Source-Arbei
 
 ## Community
 
-Komm zu uns auf Discord, QQ oder WeChat: [folio.md/community](https://textus.md/de/community/). Fehlerberichte und Wünsche sind in den [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues) willkommen. Wenn du Code beitragen möchtest, fang mit [CONTRIBUTING.md](CONTRIBUTING.md) (auf Englisch) an.
+Komm zu uns auf Discord, QQ oder WeChat: [textus.md/community](https://textus.md/de/community/). Fehlerberichte und Wünsche sind in den [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues) willkommen. Wenn du Code beitragen möchtest, fang mit [CONTRIBUTING.md](CONTRIBUTING.md) (auf Englisch) an.
 
 ## Gut zu wissen
 
