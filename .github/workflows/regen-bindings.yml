@@ -40,6 +40,14 @@ jobs:
         run: |
           git --no-pager diff --stat
           git --no-pager diff --binary > bindings.diff
+          echo "===== BEGIN DIFF ====="
+          git --no-pager diff
+          echo "===== END DIFF ====="
+      - name: Does the committed lock file resolve as it is?
+        working-directory: src-tauri
+        run: |
+          git checkout -- Cargo.lock
+          cargo metadata --locked --format-version 1 > /dev/null && echo "LOCKED_OK" || echo "LOCKED_FAIL"
       - uses: actions/upload-artifact@v7
         with:
           name: bindings-diff
