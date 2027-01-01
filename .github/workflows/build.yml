@@ -114,7 +114,16 @@ jobs:
         env:
           APPLE_SIGNING_IDENTITY: ${{ startsWith(matrix.os, 'macos') && '-' || '' }}
         run: npm run tauri build -- ${{ matrix.args }}
+      # bundle_dmg.sh sometimes fails to eject its own disk image on a hosted
+      # runner ("Resource busy"); the app bundle is already built and signed,
+      # so make the DMG again on its own.
+      - name: Make the disk image again if it failed
+        if: startsWith(matrix.os, 'macos') && failure()
+        env:
+          APPLE_SIGNING_IDENTITY: "-"
+        run: npm run tauri build -- ${{ matrix.args }} --bundles dmg
       - name: Upload artifacts
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact }}
