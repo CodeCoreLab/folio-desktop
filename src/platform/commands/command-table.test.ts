@@ -8,6 +8,7 @@ import BEFORE from "./menu-1.4.11.json";
 const SHORTCUTS_SINCE: Record<string, string> = {
   toggleReadOnly: "mod+shift+r",
   toggleAppearance: "mod+shift+d",
+  formatCodeBlock: "mod+shift+f",
 };
 
 /** 1.4.11's rebindable keys (its shortcut-defaults.ts), `ctrl` standing

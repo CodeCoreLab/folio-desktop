@@ -79,6 +79,7 @@ pub(crate) fn handler() -> impl Fn(tauri::ipc::Invoke<tauri::Wry>) -> bool + Sen
         crate::disk::disk_follow,
         crate::disk::disk_window_back,
         commands::picture_size::picture_size,
+        commands::format::format_code,
         read_binary_file_base64,
         write_text_file,
         create_text_file,

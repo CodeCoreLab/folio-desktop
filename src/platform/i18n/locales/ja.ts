@@ -1141,6 +1141,10 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   singleNewlineBreak: "改行する",
   codeBlockCopy: "コピー",
   codeBlockCopied: "コピーしました",
+  codeBlockFormat: "整形",
+  codeBlockFormatNeedsLanguage:
+    "先にコードブロックの言語を指定してください（JavaScript、JSON など）。",
+  menuFormatCodeBlock: "コードブロックを整形",
   autoCloseMarksLabel: "** と ` を補完",
   autoCloseBracketsLabel: "()、[]、「」を補完",
   plainTextMenuLabel: "コンテキストメニューにほかのコピー/ペースト方法を表示",

@@ -347,6 +347,14 @@
           "document": true
         },
         {
+          "id": "format-code-block",
+          "label": "menuFormatCodeBlock",
+          "en": "Format Code Block",
+          "setting": "formatCodeBlock",
+          "defaultKeys": "mod+shift+f",
+          "document": true
+        },
+        {
           "id": "insert-block:table",
           "label": "menuTable",
           "en": "Table",

@@ -19,6 +19,7 @@ pub mod excerpt;
 pub mod extract;
 pub mod folder;
 pub mod fonts;
+pub mod format;
 pub mod frontmatter;
 pub mod fs;
 pub mod host;

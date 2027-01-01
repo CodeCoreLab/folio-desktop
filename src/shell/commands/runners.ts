@@ -22,6 +22,7 @@ import {
   EDIT_ACTION_EVENT,
   FIND_NEXT_EVENT,
   INSERT_BLOCK_EVENT,
+  FORMAT_CODE_BLOCK_EVENT,
   INSERT_LINK_EVENT,
   SHOW_REPLACE_EVENT,
   TOGGLE_BLOCK_EVENT,
@@ -229,6 +230,7 @@ export const RUNNERS: Record<string, Runner> = {
   // Format
   "toggle-mark:": (_, mark) => sendAppEvent(TOGGLE_MARK_EVENT, mark),
   "insert-link": () => sendAppEvent(INSERT_LINK_EVENT),
+  "format-code-block": () => sendAppEvent(FORMAT_CODE_BLOCK_EVENT),
   "insert-block:": (_, kind) =>
     afterComposition(() => sendAppEvent(INSERT_BLOCK_EVENT, kind)),
   "toggle-block:": (_, kind) => sendAppEvent(TOGGLE_BLOCK_EVENT, kind),

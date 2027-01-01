@@ -1268,6 +1268,10 @@ export default {
   singleNewlineBreak: "Перенос строки",
   codeBlockCopy: "Копировать",
   codeBlockCopied: "Скопировано",
+  codeBlockFormat: "Форматировать",
+  codeBlockFormatNeedsLanguage:
+    "Сначала укажите язык блока кода (JavaScript, JSON и т. д.).",
+  menuFormatCodeBlock: "Форматировать блок кода",
   autoCloseMarksLabel: "Закрывать ** и `",
   autoCloseBracketsLabel: "Закрывать (), [] и «»",
   plainTextMenuLabel: "Другие способы копирования и вставки в контекстном меню",

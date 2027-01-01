@@ -22,6 +22,7 @@ export type ShortcutAction =
   | "toggleTypewriterMode"
   | "toggleReadOnly"
   | "toggleAppearance"
+  | "formatCodeBlock"
   | "findReplace"
   | "searchFiles"
   | "showFiles"

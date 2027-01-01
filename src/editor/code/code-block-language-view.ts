@@ -4,6 +4,7 @@ import type { Node as ProseNode } from "@milkdown/kit/prose/model";
 import { TextSelection } from "@milkdown/kit/prose/state";
 import type { Decoration } from "@milkdown/kit/prose/view";
 import { copyButton, widgetButton } from "../widget-button";
+import { formatCodeBlockAt } from "./format-code-block";
 import { LINE_NUMBERS_SPEC } from "./code-line-numbers-plugin";
 import { mountLanguagePicker } from "./code-language-picker";
 import { fitGutter } from "./gutter-fit";
@@ -65,6 +66,8 @@ export function createCodeBlockView(
     selectAll: string;
     language: string;
     languageSearch: string;
+    format: string;
+    formatNeedsLanguage: string;
   },
 ) {
   return $view(
@@ -97,7 +100,13 @@ export function createCodeBlockView(
         );
         view.focus();
       });
-      actions.append(picker, copy, selectAll);
+      // Formats the block with the formatter its language has.
+      const format = widgetButton("block-pill", labels().format, () => {
+        void formatCodeBlockAt(view, {
+          needsLanguage: labels().formatNeedsLanguage,
+        });
+      });
+      actions.append(picker, format, copy, selectAll);
 
       // Mounted on first hover or focus: a long document has many blocks.
       let languagePicker: ReturnType<typeof mountLanguagePicker> | null = null;

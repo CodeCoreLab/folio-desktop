@@ -1128,6 +1128,10 @@ ${AI_NAME}에게 주는 글쓰기 지침으로, 모든 문서에 적용됩니다
   singleNewlineBreak: "줄바꿈",
   codeBlockCopy: "복사",
   codeBlockCopied: "복사됨",
+  codeBlockFormat: "서식 정리",
+  codeBlockFormatNeedsLanguage:
+    "먼저 코드 블록의 언어를 지정하세요(JavaScript, JSON 등).",
+  menuFormatCodeBlock: "코드 블록 서식 정리",
   autoCloseMarksLabel: "** 와 ` 짝 맞추기",
   autoCloseBracketsLabel: "(), [], “” 짝 맞추기",
   plainTextMenuLabel: "컨텍스트 메뉴에 더 많은 복사/붙여넣기 방법 표시",

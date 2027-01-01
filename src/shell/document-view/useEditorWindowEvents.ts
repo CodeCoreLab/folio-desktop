@@ -40,6 +40,8 @@ import { useLatest } from "../../platform/utils/hooks/useLatest";
 import type { Settings } from "../../platform/prefs/SettingsContext";
 import { aiFeatures } from "../../platform/prefs/ai-features";
 import { useWindowEvent } from "../../platform/utils/hooks/useWindowEvent";
+import { resolveStrings } from "../../platform/i18n/strings";
+import { formatCodeBlockAt } from "../../editor/code/format-code-block";
 import {
   TRIGGER_COMPLETION_EVENT,
   TRIGGER_GRAMMAR_CHECK_EVENT,
@@ -56,6 +58,7 @@ import {
   SHOW_REPLACE_EVENT,
   FIND_NEXT_EVENT,
   INSERT_LINK_EVENT,
+  FORMAT_CODE_BLOCK_EVENT,
   TABLE_ACTION_EVENT,
   IMAGE_ACTION_EVENT,
   EDITOR_MORE_EVENT,
@@ -154,7 +157,7 @@ function useFindKeys(events: Events) {
 /** Formatting from the native Format menu, the heading shortcuts and the
  *  iPhone keyboard toolbar: each as its key or the right-click menu does it. */
 function useFormatEvents(events: Events) {
-  const { run, openTableDialog, isOnScreen } = events;
+  const { run, settings, openTableDialog, isOnScreen } = events;
   // Native Format menu clicks and the heading shortcuts ("paragraph" for
   // body text): the same commands as the right-click Insert submenu.
   useWindowEvent(INSERT_BLOCK_EVENT, (e) => {
@@ -214,6 +217,19 @@ function useFormatEvents(events: Events) {
       const view = ctx.get(editorViewCtx);
       insertLink(view);
       view.focus();
+    });
+  });
+
+  // Format › Format Code Block: the block at the caret, through the
+  // formatter its language has (the code block's own button does the same).
+  useWindowEvent(FORMAT_CODE_BLOCK_EVENT, () => {
+    if (!isOnScreen()) return;
+    run((ctx) => {
+      const view = ctx.get(editorViewCtx);
+      void formatCodeBlockAt(view, {
+        needsLanguage: resolveStrings(settings.language)
+          .codeBlockFormatNeedsLanguage,
+      });
     });
   });
 }

@@ -74,6 +74,8 @@ registerBlockType({
         selectAll: t.selectAll,
         language: t.codeBlockLanguage,
         languageSearch: t.codeBlockLanguageSearch,
+        format: t.codeBlockFormat,
+        formatNeedsLanguage: t.codeBlockFormatNeedsLanguage,
       };
     }),
     createCodeLineNumbersPlugin({

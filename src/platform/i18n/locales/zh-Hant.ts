@@ -1072,6 +1072,10 @@ export default {
   singleNewlineBreak: "換行",
   codeBlockCopy: "複製",
   codeBlockCopied: "已複製",
+  codeBlockFormat: "格式化",
+  codeBlockFormatNeedsLanguage:
+    "請先為程式碼區塊選擇語言（JavaScript、JSON 等）。",
+  menuFormatCodeBlock: "格式化程式碼區塊",
   autoCloseMarksLabel: "補全 ** 和 `",
   autoCloseBracketsLabel: "補全 ()、[] 和 「」",
   plainTextMenuLabel: "選單中顯示更多複製貼上方式",

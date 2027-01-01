@@ -1265,6 +1265,10 @@ utiliser une.
   singleNewlineBreak: "Saut de ligne",
   codeBlockCopy: "Copier",
   codeBlockCopied: "Copié",
+  codeBlockFormat: "Formater",
+  codeBlockFormatNeedsLanguage:
+    "Indiquez d'abord le langage du bloc de code (JavaScript, JSON, …).",
+  menuFormatCodeBlock: "Formater le bloc de code",
   autoCloseMarksLabel: "Fermer ** et `",
   autoCloseBracketsLabel: "Fermer (), [] et « »",
   plainTextMenuLabel:

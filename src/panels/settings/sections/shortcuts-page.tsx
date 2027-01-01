@@ -91,6 +91,7 @@ export function ShortcutsPage({
       rows: (
         [
           "commandPalette",
+          "formatCodeBlock",
           "findReplace",
           "searchFiles",
           "showFiles",

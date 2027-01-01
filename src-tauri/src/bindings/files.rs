@@ -22,6 +22,7 @@ pub(super) fn group() -> Group {
                 crate::disk::disk_follow,
                 crate::disk::disk_window_back,
                 crate::commands::picture_size::picture_size,
+                crate::commands::format::format_code,
                 crate::commands::fs::read_text_file,
                 crate::commands::fs::read_binary_file_base64,
                 crate::commands::fs::write_text_file,

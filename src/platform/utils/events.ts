@@ -11,6 +11,8 @@ export const SHOW_REPLACE_EVENT = "folio:show-replace";
 export const FIND_NEXT_EVENT = "folio:find-next";
 /** Format › Link: a link around the selection. */
 export const INSERT_LINK_EVENT = "folio:insert-link";
+/** Format › Format Code Block: the code block at the caret, formatted. */
+export const FORMAT_CODE_BLOCK_EVENT = "folio:format-code-block";
 /// detail: Markdown put in at the caret of the document on screen (an AI
 /// reply's Insert at Cursor).
 export const INSERT_MARKDOWN_EVENT = "folio:insert-markdown";
@@ -133,6 +135,7 @@ interface AppEvents {
   [SHOW_REPLACE_EVENT]: undefined;
   [FIND_NEXT_EVENT]: undefined;
   [INSERT_LINK_EVENT]: undefined;
+  [FORMAT_CODE_BLOCK_EVENT]: undefined;
   [INSERT_MARKDOWN_EVENT]: string;
   [SHOW_SIDEBAR_TAB_EVENT]: string;
   [CLOSE_FIND_REPLACE_EVENT]: undefined;

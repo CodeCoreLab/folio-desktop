@@ -1214,6 +1214,10 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   singleNewlineBreak: "Zeilenumbruch",
   codeBlockCopy: "Kopieren",
   codeBlockCopied: "Kopiert",
+  codeBlockFormat: "Formatieren",
+  codeBlockFormatNeedsLanguage:
+    "Gib dem Codeblock zuerst eine Sprache (JavaScript, JSON, …).",
+  menuFormatCodeBlock: "Codeblock formatieren",
   autoCloseMarksLabel: "** und ` schließen",
   autoCloseBracketsLabel: "(), [] und „“ schließen",
   plainTextMenuLabel: "Weitere Arten zu kopieren und einzufügen im Kontextmenü",

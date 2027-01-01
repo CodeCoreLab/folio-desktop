@@ -149,6 +149,12 @@ export const fs = {
     path: string,
   ): Promise<{ width: number; height: number } | null> =>
     volumeOf(path).pictureSize(path),
+  /** A code block's text formatted as `language`: JSON here, else a
+   *  formatter installed on this computer (prettier, ruff, rustfmt,
+   *  gofmt, clang-format, black). Rejects with the formatter's own
+   *  message. */
+  formatCode: (language: string, text: string): Promise<string> =>
+    backend.files.format_code(language, text),
   fileMtimeMs: (path: string): Promise<number | null> =>
     volumeOf(path).mtime(path),
   readTextFile: (path: string): Promise<string> =>

@@ -1252,6 +1252,10 @@ para usar una.
   singleNewlineBreak: "Salto de línea",
   codeBlockCopy: "Copiar",
   codeBlockCopied: "Copiado",
+  codeBlockFormat: "Formatear",
+  codeBlockFormatNeedsLanguage:
+    "Indica primero el lenguaje del bloque de código (JavaScript, JSON, …).",
+  menuFormatCodeBlock: "Formatear bloque de código",
   autoCloseMarksLabel: "Cerrar ** y `",
   autoCloseBracketsLabel: "Cerrar (), [] y «»",
   plainTextMenuLabel: "Más formas de copiar y pegar en el menú contextual",

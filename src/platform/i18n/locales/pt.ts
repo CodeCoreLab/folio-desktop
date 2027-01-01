@@ -1238,6 +1238,10 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   singleNewlineBreak: "Quebra de linha",
   codeBlockCopy: "Copiar",
   codeBlockCopied: "Copiado",
+  codeBlockFormat: "Formatar",
+  codeBlockFormatNeedsLanguage:
+    "Informe primeiro a linguagem do bloco de código (JavaScript, JSON, …).",
+  menuFormatCodeBlock: "Formatar bloco de código",
   autoCloseMarksLabel: "Fechar ** e `",
   autoCloseBracketsLabel: "Fechar (), [] e “”",
   plainTextMenuLabel: "Mais formas de copiar e colar no menu de contexto",

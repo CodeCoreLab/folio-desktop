@@ -76,6 +76,11 @@ export const commands = {
 	 *  photo); None for what can't be read this way (SVG, a missing file).
 	 */
 	picture_size: (path: string) => __TAURI_INVOKE<PictureSize | null>("picture_size", { path }),
+	/**
+	 *  Formats `text` as `language`. Err is the formatter's own message, or why
+	 *  it couldn't run.
+	 */
+	format_code: (language: string, text: string) => __TAURI_INVOKE<string>("format_code", { language, text }),
 	read_text_file: (path: string) => __TAURI_INVOKE<string>("read_text_file", { path }),
 	/**
 	 *  Reads a file as base64, to inline a CSS theme's local `url(...)` assets: a

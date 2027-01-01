@@ -54,6 +54,7 @@ export type NativeMenuId =
   | "replace"
   | "find-next"
   | "insert-link"
+  | "format-code-block"
   | "copy-as-plain-text"
   | "copy-as-html"
   | "paste-as-plain-text"

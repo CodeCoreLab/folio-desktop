@@ -1178,6 +1178,10 @@ type /name in a conversation to use one.
   singleNewlineBreak: "Line break",
   codeBlockCopy: "Copy",
   codeBlockCopied: "Copied",
+  codeBlockFormat: "Format",
+  codeBlockFormatNeedsLanguage:
+    "Give the code block a language first (JavaScript, JSON, …).",
+  menuFormatCodeBlock: "Format Code Block",
   autoCloseMarksLabel: "Close ** and `",
   autoCloseBracketsLabel: "Close (), [] and “”",
   plainTextMenuLabel: "More ways to copy and paste in the context menu",
