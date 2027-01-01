@@ -169,7 +169,9 @@ export function installTauriStandIn(disk?: Record<string, string>): void {
         // Settings live in localStorage when the page booted without the file store.
         let local: Record<string, unknown> = {};
         try {
-          local = JSON.parse(localStorage.getItem("codecorelab-settings") ?? "{}");
+          local = JSON.parse(
+            localStorage.getItem("codecorelab-settings") ?? "{}",
+          );
         } catch {
           // Nothing saved.
         }
@@ -702,6 +704,24 @@ export function installTauriStandIn(disk?: Record<string, string>): void {
       case "open_paths":
         emitSoon("open-paths-as-tabs", args.paths);
         return Promise.resolve(null);
+      // Code blocks in the browser: JSON is formatted as the app formats
+      // it, anything else is left as it was (no formatter is installed
+      // here).
+      case "format_code": {
+        const language = String(args.language ?? "")
+          .trim()
+          .toLowerCase();
+        const text = String(args.text ?? "");
+        if (!["json", "jsonc", "json5"].includes(language))
+          return Promise.resolve(text);
+        try {
+          return Promise.resolve(JSON.stringify(JSON.parse(text), null, 2));
+        } catch (err) {
+          return Promise.reject(
+            new Error(err instanceof Error ? err.message : String(err)),
+          );
+        }
+      }
     }
     // A file is no folder to list, as on disk.
     const single = w.__devFiles as Record<string, string> | undefined;
