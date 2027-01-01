@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://textus.md"><strong>公式サイト</strong></a> ·
+  <a href="https://github.com/CodeCoreLab/folio-desktop"><strong>GitHub</strong></a> ·
   <a href="https://github.com/CodeCoreLab/folio-desktop/releases/latest"><strong>ダウンロード</strong></a>
 </p>
 
@@ -30,8 +30,7 @@
 <p align="center">
   <a href="https://github.com/CodeCoreLab/folio-desktop/releases/latest"><img alt="version" src="https://img.shields.io/github/v/release/CodeCoreLab/folio-desktop"></a>
   <a href="./LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-yellow"></a>
-  <a href="https://github.com/CodeCoreLab/folio-desktop/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CodeCoreLab/folio-desktop/ci.yml?branch=main&label=CI"></a>
-  <a href="https://textus.md/discord"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white"></a>
+  <a href="https://github.com/CodeCoreLab/folio-desktop/actions/workflows/build.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CodeCoreLab/folio-desktop/build.yml?branch=main&label=CI"></a>
   <a href="https://github.com/jaywcjlove/awesome-mac"><img alt="Awesome Mac" src="https://img.shields.io/badge/Awesome-Mac-FC60A8?logo=awesomelists&logoColor=white"></a>
 </p>
 
@@ -48,16 +47,12 @@
 
 無料のオープンソース。MITライセンスで公開しています。
 
-| プラットフォーム          | ダウンロード                                                                                            | その他のインストール方法                                                             |
-| ----------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| macOS · Appleシリコン | [.dmgをダウンロード](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                         | Homebrew：`brew install --cask folio`                                    |
-| macOS · Intel     | [.dmgをダウンロード](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                         | Homebrew：`brew install --cask folio`                                    |
-| Windows · x64     | [.exeをダウンロード](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                         | —                                                                        |
-| Linux · x64       | [.AppImageをダウンロード](https://github.com/CodeCoreLab/folio-desktop/releases/latest) · .deb · .rpm もあり | Arch Linux：[`[codecorelab]` リポジトリ](https://github.com/CodeCoreLab/arch-repo) |
-| Android · arm64   | [.apkをダウンロード](https://github.com/CodeCoreLab/folio-desktop/releases/latest) | — |
-| iPhone · iPad | [App Store](https://apps.apple.com/app/id6823757066) | — |
-
-ベータ版：**設定 › について** で **アップデートチャンネル** を **ベータ版** にします。
+| プラットフォーム | ダウンロード |
+| --- | --- |
+| macOS · Appleシリコン | [.dmgをダウンロード](https://github.com/CodeCoreLab/folio-desktop/releases/latest) |
+| macOS · Intel | [.dmgをダウンロード](https://github.com/CodeCoreLab/folio-desktop/releases/latest) |
+| Windows · x64 | [.exeをダウンロード](https://github.com/CodeCoreLab/folio-desktop/releases/latest) |
+| Linux · x64 | [.AppImageをダウンロード](https://github.com/CodeCoreLab/folio-desktop/releases/latest) · .deb |
 
 ## なぜFolioか
 
@@ -99,7 +94,7 @@
 | **クイックプレビュー** | **ナレッジベース** |
 | <img src="docs/images/readme/ja/plugin-preview.webp" alt="リンクにポインタを置くと、リンク先のノートがカードで表示される" width="420" /> | <img src="docs/images/readme/ja/plugin-database.webp" alt="Notionのようなページ。項目が表に並び、一つ一つがプロパティを持つノートになっている" width="420" /> |
 
-ほかのプラグインとテーマ：[textus.md/extensions](https://textus.md/ja/extensions/)。
+ほかのプラグインとテーマ：[CatVinci-Studio/Textus](https://github.com/CatVinci-Studio/Textus)。
 
 ## 謝辞
 
@@ -109,7 +104,7 @@
 
 ## コミュニティ
 
-Discord、QQ、WeChatで参加できます：[textus.md/community](https://textus.md/ja/community/)。不具合の報告や要望は [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues) へどうぞ。コードで貢献するなら、まず [CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
+不具合の報告や要望は [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues) へどうぞ。コードで貢献するなら、まず [CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。
 
 ## よくある質問
 

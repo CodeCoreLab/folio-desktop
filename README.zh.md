@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://textus.md"><strong>官网</strong></a> ·
+  <a href="https://github.com/CodeCoreLab/folio-desktop"><strong>GitHub</strong></a> ·
   <a href="https://github.com/CodeCoreLab/folio-desktop/releases/latest"><strong>下载</strong></a>
 </p>
 
@@ -30,9 +30,7 @@
 <p align="center">
   <a href="https://github.com/CodeCoreLab/folio-desktop/releases/latest"><img alt="version" src="https://img.shields.io/github/v/release/CodeCoreLab/folio-desktop"></a>
   <a href="./LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-yellow"></a>
-  <a href="https://github.com/CodeCoreLab/folio-desktop/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CodeCoreLab/folio-desktop/ci.yml?branch=main&label=CI"></a>
-  <a href="https://textus.md/qq"><img alt="QQ" src="https://img.shields.io/badge/QQ-1128285004-12B7F5?logo=qq&logoColor=white"></a>
-  <a href="https://textus.md/wechat"><img alt="WeChat" src="https://img.shields.io/badge/WeChat-group-07C160?logo=wechat&logoColor=white"></a>
+  <a href="https://github.com/CodeCoreLab/folio-desktop/actions/workflows/build.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CodeCoreLab/folio-desktop/build.yml?branch=main&label=CI"></a>
   <a href="https://github.com/jaywcjlove/awesome-mac"><img alt="Awesome Mac" src="https://img.shields.io/badge/Awesome-Mac-FC60A8?logo=awesomelists&logoColor=white"></a>
 </p>
 
@@ -49,16 +47,12 @@
 
 免费开源，采用 MIT 协议。
 
-| 平台               | 下载                                                                                         | 其他安装方式                                                                 |
-| ---------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
-| macOS · Apple 芯片 | [下载 .dmg](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                       | Homebrew：`brew install --cask folio`                                  |
-| macOS · Intel    | [下载 .dmg](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                       | Homebrew：`brew install --cask folio`                                  |
-| Windows · x64    | [下载 .exe](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                       | —                                                                      |
-| Linux · x64      | [下载 .AppImage](https://github.com/CodeCoreLab/folio-desktop/releases/latest) · 另有 .deb · .rpm | Arch Linux：[`[codecorelab]` 软件源](https://github.com/CodeCoreLab/arch-repo) |
-| Android · arm64  | [下载 .apk](https://github.com/CodeCoreLab/folio-desktop/releases/latest) | — |
-| iPhone · iPad | [App Store](https://apps.apple.com/app/id6823757066) | — |
-
-测试版：在 **设置 › 关于** 中把 **更新通道** 改为 **测试版**。
+| 平台 | 下载 |
+| --- | --- |
+| macOS · Apple 芯片 | [下载 .dmg](https://github.com/CodeCoreLab/folio-desktop/releases/latest) |
+| macOS · Intel | [下载 .dmg](https://github.com/CodeCoreLab/folio-desktop/releases/latest) |
+| Windows · x64 | [下载 .exe](https://github.com/CodeCoreLab/folio-desktop/releases/latest) |
+| Linux · x64 | [下载 .AppImage](https://github.com/CodeCoreLab/folio-desktop/releases/latest) · .deb |
 
 ## 为什么选择 Folio
 
@@ -100,7 +94,7 @@
 | **浮动卡片** | **知识库** |
 | <img src="docs/images/readme/zh/plugin-preview.webp" alt="停在链接上，卡片显示那篇笔记" width="420" /> | <img src="docs/images/readme/zh/plugin-database.webp" alt="像 Notion 一样的页面：条目列成表格，每个条目是一篇带属性的笔记" width="420" /> |
 
-更多插件和主题：[textus.md/extensions](https://textus.md/zh/extensions/)。
+更多插件和主题：[CatVinci-Studio/Textus](https://github.com/CatVinci-Studio/Textus)。
 
 ## 致谢
 
@@ -110,7 +104,7 @@
 
 ## 社区
 
-加入 Discord、QQ 群或微信群：[textus.md/community](https://textus.md/zh/community/)。欢迎在 [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues) 报告问题、提出建议；想参与开发，请先看 [CONTRIBUTING.md](CONTRIBUTING.md)。
+欢迎在 [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues) 报告问题、提出建议；想参与开发，请先看 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 常见问题
 
@@ -124,7 +118,7 @@
 <details>
 <summary><strong>支持哪些平台？</strong></summary>
 
-macOS、Windows、Linux，以及 Android 与 iOS（公测）。
+macOS、Windows、Linux。
 
 </details>
 

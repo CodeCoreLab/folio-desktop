@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://textus.md"><strong>웹사이트</strong></a> ·
+  <a href="https://github.com/CodeCoreLab/folio-desktop"><strong>GitHub</strong></a> ·
   <a href="https://github.com/CodeCoreLab/folio-desktop/releases/latest"><strong>다운로드</strong></a>
 </p>
 
@@ -30,8 +30,7 @@
 <p align="center">
   <a href="https://github.com/CodeCoreLab/folio-desktop/releases/latest"><img alt="version" src="https://img.shields.io/github/v/release/CodeCoreLab/folio-desktop"></a>
   <a href="./LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-yellow"></a>
-  <a href="https://github.com/CodeCoreLab/folio-desktop/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CodeCoreLab/folio-desktop/ci.yml?branch=main&label=CI"></a>
-  <a href="https://textus.md/discord"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white"></a>
+  <a href="https://github.com/CodeCoreLab/folio-desktop/actions/workflows/build.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CodeCoreLab/folio-desktop/build.yml?branch=main&label=CI"></a>
   <a href="https://github.com/jaywcjlove/awesome-mac"><img alt="Awesome Mac" src="https://img.shields.io/badge/Awesome-Mac-FC60A8?logo=awesomelists&logoColor=white"></a>
 </p>
 
@@ -48,16 +47,12 @@
 
 MIT 라이선스로 공개된 무료 오픈 소스입니다.
 
-| 플랫폼               | 다운로드                                                                                          | 다른 설치 방법                                                                 |
-| ----------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| macOS · Apple 실리콘 | [.dmg 다운로드](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                         | Homebrew: `brew install --cask folio`                                   |
-| macOS · Intel     | [.dmg 다운로드](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                         | Homebrew: `brew install --cask folio`                                   |
-| Windows · x64     | [.exe 다운로드](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                         | —                                                                        |
-| Linux · x64       | [.AppImage 다운로드](https://github.com/CodeCoreLab/folio-desktop/releases/latest) · 또는 .deb · .rpm | Arch Linux: [`[codecorelab]` 저장소](https://github.com/CodeCoreLab/arch-repo) |
-| Android · arm64   | [.apk 다운로드](https://github.com/CodeCoreLab/folio-desktop/releases/latest) | — |
-| iPhone · iPad | [App Store](https://apps.apple.com/app/id6823757066) | — |
-
-베타: **설정 › 정보**에서 **업데이트 채널**을 **베타**로 바꾸세요.
+| 플랫폼 | 다운로드 |
+| --- | --- |
+| macOS · Apple 실리콘 | [.dmg 다운로드](https://github.com/CodeCoreLab/folio-desktop/releases/latest) |
+| macOS · Intel | [.dmg 다운로드](https://github.com/CodeCoreLab/folio-desktop/releases/latest) |
+| Windows · x64 | [.exe 다운로드](https://github.com/CodeCoreLab/folio-desktop/releases/latest) |
+| Linux · x64 | [.AppImage 다운로드](https://github.com/CodeCoreLab/folio-desktop/releases/latest) · .deb |
 
 ## 왜 Folio인가
 
@@ -99,7 +94,7 @@ MIT 라이선스로 공개된 무료 오픈 소스입니다.
 | **빠른 미리보기** | **지식 베이스** |
 | <img src="docs/images/readme/ko/plugin-preview.webp" alt="링크 위에 멈추면 그 노트가 카드로 보인다" width="420" /> | <img src="docs/images/readme/ko/plugin-database.webp" alt="Notion 같은 페이지. 항목이 표로 나열되고, 각 항목은 속성을 가진 노트다" width="420" /> |
 
-더 많은 플러그인과 테마: [textus.md/extensions](https://textus.md/ko/extensions/).
+더 많은 플러그인과 테마: [CatVinci-Studio/Textus](https://github.com/CatVinci-Studio/Textus).
 
 ## 감사의 말
 
@@ -109,7 +104,7 @@ MIT 라이선스로 공개된 무료 오픈 소스입니다.
 
 ## 커뮤니티
 
-Discord, QQ, WeChat에서 함께하세요: [textus.md/community](https://textus.md/ko/community/). 버그 제보와 기능 제안은 [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues)에 남겨 주세요. 코드로 기여하려면 [CONTRIBUTING.md](CONTRIBUTING.md)부터 읽어 주세요.
+버그 제보와 기능 제안은 [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues)에 남겨 주세요. 코드로 기여하려면 [CONTRIBUTING.md](CONTRIBUTING.md)부터 읽어 주세요.
 
 ## 자주 묻는 질문
 

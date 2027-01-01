@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://textus.md"><strong>Website</strong></a> ·
+  <a href="https://github.com/CodeCoreLab/folio-desktop"><strong>GitHub</strong></a> ·
   <a href="https://github.com/CodeCoreLab/folio-desktop/releases/latest"><strong>Download</strong></a>
 </p>
 
@@ -33,8 +33,7 @@
 <p align="center">
   <a href="https://github.com/CodeCoreLab/folio-desktop/releases/latest"><img alt="version" src="https://img.shields.io/github/v/release/CodeCoreLab/folio-desktop"></a>
   <a href="./LICENSE"><img alt="license" src="https://img.shields.io/badge/license-MIT-yellow"></a>
-  <a href="https://github.com/CodeCoreLab/folio-desktop/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CodeCoreLab/folio-desktop/ci.yml?branch=main&label=CI"></a>
-  <a href="https://textus.md/discord"><img alt="Discord" src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white"></a>
+  <a href="https://github.com/CodeCoreLab/folio-desktop/actions/workflows/build.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/CodeCoreLab/folio-desktop/build.yml?branch=main&label=CI"></a>
   <a href="https://github.com/jaywcjlove/awesome-mac"><img alt="Awesome Mac" src="https://img.shields.io/badge/Awesome-Mac-FC60A8?logo=awesomelists&logoColor=white"></a>
 </p>
 
@@ -51,16 +50,12 @@
 
 Free and open source, under the MIT license.
 
-| Platform              | Download                                                                                              | Other ways to install                                                               |
-| --------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| macOS · Apple Silicon | [Download .dmg](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                            | Homebrew: `brew install --cask folio`                                              |
-| macOS · Intel         | [Download .dmg](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                            | Homebrew: `brew install --cask folio`                                              |
-| Windows · x64         | [Download .exe](https://github.com/CodeCoreLab/folio-desktop/releases/latest)                            | —                                                                                   |
-| Linux · x64           | [Download .AppImage](https://github.com/CodeCoreLab/folio-desktop/releases/latest) · Also as .deb · .rpm | Arch Linux: the [`[codecorelab]` repository](https://github.com/CodeCoreLab/arch-repo) |
-| Android · arm64       | [Download .apk](https://github.com/CodeCoreLab/folio-desktop/releases/latest) | — |
-| iPhone · iPad | [App Store](https://apps.apple.com/app/id6823757066) | — |
-
-Beta: in **Settings › About**, set **Update channel** to **Beta**.
+| Platform | Download |
+| --- | --- |
+| macOS · Apple Silicon | [Download .dmg](https://github.com/CodeCoreLab/folio-desktop/releases/latest) |
+| macOS · Intel | [Download .dmg](https://github.com/CodeCoreLab/folio-desktop/releases/latest) |
+| Windows · x64 | [Download .exe](https://github.com/CodeCoreLab/folio-desktop/releases/latest) |
+| Linux · x64 | [Download .AppImage](https://github.com/CodeCoreLab/folio-desktop/releases/latest) · .deb |
 
 ## Why Folio
 
@@ -102,7 +97,7 @@ For advanced use, connect MCP servers, or bring Claude Code and Codex into the A
 | **Quick Preview** | **Knowledge Base** |
 | <img src="docs/images/readme/en/plugin-preview.webp" alt="Resting on a link shows that note in a card" width="420" /> | <img src="docs/images/readme/en/plugin-database.webp" alt="A Notion-style page: its entries as a table, each a note with its properties" width="420" /> |
 
-More plugins and themes: [textus.md/extensions](https://textus.md/extensions/).
+More plugins and themes: [CatVinci-Studio/Textus](https://github.com/CatVinci-Studio/Textus).
 
 ## Thanks
 
@@ -112,7 +107,7 @@ Thanks to LINUX DO for giving developers a place to share technical knowledge an
 
 ## Community
 
-Join us on Discord, QQ or WeChat: [textus.md/community](https://textus.md/community/). Bug reports and feature requests are welcome in [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues). To contribute code, start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports and feature requests are welcome in [GitHub Issues](https://github.com/CodeCoreLab/folio-desktop/issues). To contribute code, start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Questions
 
@@ -126,7 +121,7 @@ Yes, and it always will be. It is open source under the MIT license, with no acc
 <details>
 <summary><strong>Which platforms does it run on?</strong></summary>
 
-macOS (Apple Silicon and Intel), Windows and Linux, plus Android and iOS (public beta).
+macOS (Apple Silicon and Intel), Windows and Linux.
 
 </details>
 
