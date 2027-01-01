@@ -53,9 +53,10 @@
   }
 }
 
-/* The zoom, pressed to undo it, and the file's encoding, pressed to
-   convert it: the count's capsule, as a button. */
-.document-corner :is(.zoom-readout, .encoding-badge) {
+/* The zoom, pressed to undo it, the file's encoding, pressed to convert
+   it, and its line endings, pressed to change them: the count's capsule,
+   as a button. */
+.document-corner :is(.zoom-readout, .encoding-badge, .eol-badge) {
   padding: 2px 8px;
   border: none;
   border-radius: var(--shape-pill);
@@ -97,7 +98,7 @@
 
 @media (any-hover: hover) {
   .document-corner
-    :is(.zoom-readout, .encoding-badge, .view-mode-button):hover {
+    :is(.zoom-readout, .encoding-badge, .eol-badge, .view-mode-button):hover {
     background: var(--ui-hover);
   }
 }
@@ -138,6 +139,7 @@
     .zoom-readout,
     .slip-count,
     .encoding-badge,
+    .eol-badge,
     .view-mode-button
   ) {
   position: relative;

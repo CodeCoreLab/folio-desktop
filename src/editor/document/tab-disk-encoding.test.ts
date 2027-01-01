@@ -42,6 +42,7 @@ it("keeps a GBK file's encoding on the tab and writes it back in it", async () =
   expect(kept).toEqual({
     version: "v1",
     crlf: true,
+    cr: false,
     bom: false,
     encoding: "gb18030",
   });
@@ -72,7 +73,7 @@ it("converted, a tab is unsaved and its next save writes plain UTF-8", async () 
 });
 
 it("Save As writes UTF-8, keeping only a UTF-8 file's own BOM", () => {
-  const at = { version: "v1", crlf: true, bom: true };
+  const at = { version: "v1", crlf: true, cr: false, bom: true };
   expect(asUtf8({ ...at, encoding: "utf16le" })).toEqual({
     ...at,
     bom: false,

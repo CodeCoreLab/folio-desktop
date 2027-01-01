@@ -21,6 +21,8 @@ import { usePhoneLayout } from "../../ui/controls/usePhoneLayout";
 import { SlipCount } from "./SlipCount";
 import { ZoomReadout } from "./ZoomReadout";
 import { EncodingBadge } from "./EncodingBadge";
+import { EolBadge } from "./EolBadge";
+import type { LineEnding } from "../../editor/document/file-format";
 import { ViewModeButton } from "./ViewModeButton";
 import type { ViewModeChoice } from "../../ui/registry/menu/command-state";
 import { useSettings } from "../../platform/prefs/SettingsContext";
@@ -52,6 +54,7 @@ function DocumentCorner({
   tab,
   onViewMode,
   onConvert,
+  onEol,
   lang,
   style,
   frame,
@@ -61,6 +64,8 @@ function DocumentCorner({
   onViewMode: (mode: ViewModeChoice) => void;
   /** Convert to UTF-8, pressed on the encoding. */
   onConvert: () => void;
+  /** End the file's lines another way, chosen on its line endings. */
+  onEol: (eol: LineEnding) => void;
   lang: Lang;
   style?: CSSProperties;
   frame: string;
@@ -99,6 +104,7 @@ function DocumentCorner({
     >
       <SlipCount tabId={tabId} t={t} />
       <ZoomReadout tabId={tabId} t={t} />
+      <EolBadge disk={disk} onChoose={onEol} t={t} />
       <EncodingBadge disk={disk} onConvert={onConvert} t={t} />
       {large && (
         <Tooltip text={t.largeDocHint}>
@@ -173,6 +179,7 @@ export function DocumentCorners({
   fronts,
   onViewMode,
   onConvert,
+  onEol,
   lang,
   t,
 }: {
@@ -181,6 +188,8 @@ export function DocumentCorners({
   onViewMode: (mode: ViewModeChoice, tabId: string) => void;
   /** A tab's file to be written as UTF-8 from its next save. */
   onConvert: (tab: DocTab) => void;
+  /** A tab's file to end its lines another way from its next save. */
+  onEol: (tab: DocTab, eol: LineEnding) => void;
   lang: Lang;
   t: Strings;
 }) {
@@ -192,6 +201,7 @@ export function DocumentCorners({
           tab={tab}
           onViewMode={(mode) => onViewMode(mode, tab.id)}
           onConvert={() => onConvert(tab)}
+          onEol={(eol) => onEol(tab, eol)}
           lang={lang}
           style={style}
           frame={cornerKey(frame)}

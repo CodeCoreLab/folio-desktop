@@ -726,6 +726,8 @@ ${AI_NAME}への執筆の指示です。すべての文書に適用されます�
   wordCount: { other: "{n} 文字" },
   encodingConvertToUtf8: "UTF-8 に変換",
   encodingSavedIn: "{encoding} で保存",
+  eolBadgeTitle: "改行コード：{eol}",
+  eolSwitchNote: "次回の保存でこの改行コードで書き込みます",
   slipCount: { other: "{n} 件の問題" },
   wordCountDetail: "{characters} 文字（空白を除く） · {words} 語",
   zoomBackTo100: "100% に戻す",

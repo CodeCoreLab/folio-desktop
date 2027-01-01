@@ -8,6 +8,7 @@ import { useChangedFiles } from "../../panels/ai/chat/file-changes";
 import { useAiFileMarks } from "../../panels/ai/revision/file-revisions";
 import { plural } from "../../platform/i18n/plural";
 import { DocumentCorners } from "./DocumentCorner";
+import type { LineEnding } from "../../editor/document/file-format";
 import type { ViewModeChoice } from "../../ui/registry/menu/command-state";
 import { DocumentViews } from "./DocumentViews";
 import type { Lang } from "../../platform/i18n/langs";
@@ -73,6 +74,7 @@ export function DocumentIslands({
   onPin,
   onKeep,
   onConvert,
+  onEol,
   previewTab,
   onChange,
   typewriter,
@@ -101,6 +103,8 @@ export function DocumentIslands({
   onKeep: (tabId: string) => void;
   /** A tab's file to be written as UTF-8 from its next save. */
   onConvert: (tab: DocTab) => void;
+  /** A tab's file to end its lines another way from its next save. */
+  onEol: (tab: DocTab, eol: LineEnding) => void;
   previewTab: TabBarProps["previewTab"];
   /** Told, before paint, whether the top row has tabs: the window bar's
    *  then (App's data-tabs). */
@@ -300,6 +304,7 @@ export function DocumentIslands({
             }))}
             onViewMode={onViewMode}
             onConvert={onConvert}
+            onEol={onEol}
             lang={lang}
             t={t}
           />

@@ -807,6 +807,8 @@ utiliser une.
   wordCount: { one: "{n} mot", many: "{n} mots", other: "{n} mots" },
   encodingConvertToUtf8: "Convertir en UTF-8",
   encodingSavedIn: "Enregistré en {encoding}",
+  eolBadgeTitle: "Fins de ligne : {eol}",
+  eolSwitchNote: "Le prochain enregistrement écrira le fichier ainsi",
   slipCount: {
     one: "{n} problème",
     many: "{n} problèmes",

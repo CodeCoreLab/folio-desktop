@@ -813,6 +813,8 @@ export default {
   },
   encodingConvertToUtf8: "Преобразовать в UTF-8",
   encodingSavedIn: "Сохранено в {encoding}",
+  eolBadgeTitle: "Концы строк: {eol}",
+  eolSwitchNote: "Следующее сохранение запишет файл так",
   slipCount: {
     one: "{n} проблема",
     few: "{n} проблемы",

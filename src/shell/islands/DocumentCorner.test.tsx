@@ -17,9 +17,11 @@ vi.mock("../../platform/prefs/SettingsContext", () => ({
 function Page({
   tab: more,
   onViewMode = () => {},
+  onEol = () => {},
 }: {
   tab?: object;
   onViewMode?: (mode: string, tabId: string) => void;
+  onEol?: (tab: unknown, eol: string) => void;
 }) {
   const end = useDocEndRef("t1");
   const tab = {
@@ -35,6 +37,7 @@ function Page({
         fronts={[{ tab, frame: "f" }]}
         onViewMode={onViewMode}
         onConvert={() => {}}
+        onEol={onEol}
         lang="en"
         t={en}
       />
@@ -107,5 +110,29 @@ describe("the editing view, in the page's corner", () => {
     platform.phone = true;
     render(<Page />);
     expect(button()).toBeNull();
+  });
+});
+
+describe("the file's line endings, in the page's corner", () => {
+  afterEach(cleanup);
+  const disk = { version: "v1", crlf: true, cr: false, bom: false };
+
+  it("are shown, and another is chosen for the document's next save", () => {
+    const onEol = vi.fn();
+    render(<Page tab={{ disk }} onEol={onEol} />);
+    fireEvent.click(screen.getByRole("button", { name: "CRLF" }));
+    expect(
+      screen
+        .getAllByRole("menuitemradio")
+        .map((row) => row.getAttribute("aria-checked")),
+    ).toEqual(["false", "true", "false"]);
+    fireEvent.click(screen.getByRole("menuitemradio", { name: "CR" }));
+    expect(onEol).toHaveBeenCalledOnce();
+    expect(onEol.mock.calls[0][1]).toBe("cr");
+  });
+
+  it("are not shown for a document that is not on disk yet", () => {
+    render(<Page />);
+    expect(screen.queryByRole("button", { name: "LF" })).toBeNull();
   });
 });

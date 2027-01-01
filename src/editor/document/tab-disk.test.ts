@@ -18,13 +18,13 @@ vi.mock("../../platform/ipc", () => ({
   ownNotes: { read: async () => null },
 }));
 
-import { readDocument, writeDocument } from "./tab-disk";
+import { readDocument, switchedToEol, writeDocument } from "./tab-disk";
 
 describe("a tab's file", () => {
   it("is read as the editor's text, its line endings and BOM kept on the tab", async () => {
     expect(await readDocument("/a.md")).toEqual({
       content: "one\ntwo\n",
-      disk: { version: "v1", crlf: true, bom: true },
+      disk: { version: "v1", crlf: true, cr: false, bom: true },
     });
   });
 
@@ -45,7 +45,23 @@ describe("a tab's file", () => {
     expect(saved).toEqual({
       kind: "saved",
       path: "/a.md",
-      disk: { version: "v2", crlf: true, bom: true },
+      disk: { version: "v2", crlf: true, cr: false, bom: true },
     });
+  });
+
+  it("switches line endings for the next save, and marks the tab unsaved", async () => {
+    const { content, disk: kept } = await readDocument("/a.md");
+    // Its own endings are no switch.
+    expect(switchedToEol({ content, disk: kept }, "crlf")).toBeNull();
+    const switched = switchedToEol({ content, disk: kept }, "cr")!;
+    expect(switched.disk).toMatchObject({ crlf: false, cr: true, bom: true });
+    expect(switched.savedContent).not.toBe(content);
+    disk.written.length = 0;
+    await writeDocument("/a.md", content, switched.disk, "v1");
+    expect(disk.written).toEqual([["/a.md", "﻿one\rtwo\r", "v1"]]);
+    // An empty document is unsaved too.
+    expect(
+      switchedToEol({ content: "", disk: kept }, "lf")!.savedContent,
+    ).not.toBe("");
   });
 });

@@ -1,7 +1,12 @@
 import type { TabDisk } from "../../platform/bindings/window";
 import type { DiskState, Version } from "../../platform/bindings/files";
 import { fs } from "../../platform/ipc";
-import { detectFormat, toEditorText, toFileText } from "./file-format";
+import {
+  detectFormat,
+  toEditorText,
+  toFileText,
+  type LineEnding,
+} from "./file-format";
 import { openedText } from "./tracked-file";
 
 /*
@@ -14,7 +19,22 @@ import { openedText } from "./tracked-file";
 export type { TabDisk };
 
 /** How a file the tab didn't read is written: "\n", no BOM, UTF-8. */
-const NEW_FILE = { crlf: false, bom: false, encoding: "utf8" } as const;
+const NEW_FILE = {
+  crlf: false,
+  cr: false,
+  bom: false,
+  encoding: "utf8",
+} as const;
+
+/** Line endings as a tab keeps them: `crlf` or `cr`, never both. */
+export const endingsOf = (eol: LineEnding): { crlf: boolean; cr: boolean } => ({
+  crlf: eol === "crlf",
+  cr: eol === "cr",
+});
+
+/** How a tab's file ends its lines; "\n" unless its disk says otherwise. */
+export const eolOf = (disk: TabDisk | null | undefined): LineEnding =>
+  disk?.cr ? "cr" : disk?.crlf ? "crlf" : "lf";
 
 /** A document's text as the editor holds it ("\n" line breaks, no BOM)
  *  and what its tab keeps of the file. */
@@ -22,9 +42,10 @@ export async function readDocument(
   path: string,
 ): Promise<{ content: string; disk: TabDisk }> {
   const { text, version, encoding } = await fs.readDocument(path);
+  const { eol, bom } = detectFormat(text);
   return {
     content: await openedText(path, toEditorText(text)),
-    disk: { version, ...detectFormat(text), encoding },
+    disk: { version, ...endingsOf(eol), bom, encoding },
   };
 }
 
@@ -49,12 +70,13 @@ export async function writeDocument(
   format: TabDisk | null,
   expect: Version | null,
 ): Promise<WriteResult> {
-  const { crlf, bom } = format ?? NEW_FILE;
+  const bom = format?.bom ?? NEW_FILE.bom;
+  const eol = eolOf(format);
   // A tab kept before the encoding was carried read its file as UTF-8.
   const encoding = format?.encoding ?? NEW_FILE.encoding;
   const written = await fs.writeDocument(
     path,
-    toFileText(content, { crlf, bom }),
+    toFileText(content, { eol, bom }),
     expect,
     encoding,
   );
@@ -65,7 +87,7 @@ export async function writeDocument(
         // As written: a far folder's provider writes only UTF-8.
         disk: {
           version: written.version,
-          crlf,
+          ...endingsOf(eol),
           bom,
           encoding: written.encoding,
         },
@@ -104,6 +126,21 @@ export function convertedToUtf8(tab: {
   if (!notPlainUtf8(tab.disk)) return null;
   return {
     disk: { ...tab.disk, encoding: "utf8", bom: false },
+    // Any text but the tab's own: dirty, so Save and autosave write it.
+    savedContent: tab.content ? "" : "\n",
+  };
+}
+
+/** What a tab becomes asked to end its lines another way: written so by
+ *  its next save, and unsaved till then though its text is the same. */
+export function switchedToEol(
+  tab: { content: string; disk: TabDisk | null },
+  eol: LineEnding,
+): { disk: TabDisk; savedContent: string } | null {
+  const disk = tab.disk;
+  if (!disk || eolOf(disk) === eol) return null;
+  return {
+    disk: { ...disk, ...endingsOf(eol) },
     // Any text but the tab's own: dirty, so Save and autosave write it.
     savedContent: tab.content ? "" : "\n",
   };

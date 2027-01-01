@@ -753,6 +753,8 @@ type /name in a conversation to use one.
   wordCount: { one: "{n} word", other: "{n} words" },
   encodingConvertToUtf8: "Convert to UTF-8",
   encodingSavedIn: "Saved in {encoding}",
+  eolBadgeTitle: "Line endings: {eol}",
+  eolSwitchNote: "The next save writes the file this way",
   slipCount: { one: "{n} problem", other: "{n} problems" },
   wordCountDetail: "{words} words · {characters} characters (no spaces)",
   zoomBackTo100: "Back to 100%",

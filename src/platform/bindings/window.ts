@@ -290,6 +290,10 @@ export type TabDisk = TabDisk_Serialize | TabDisk_Deserialize;
 export type TabDisk_Deserialize = {
 	version: Version,
 	crlf: boolean,
+	/**
+	 *  Old Mac line endings ("\r"); never set together with `crlf`.
+	 */
+	cr?: boolean,
 	bom: boolean,
 	/**
 	 *  The bytes' encoding, written back in it; tabs kept before it was
@@ -305,6 +309,10 @@ export type TabDisk_Deserialize = {
 export type TabDisk_Serialize = {
 	version: Version,
 	crlf: boolean,
+	/**
+	 *  Old Mac line endings ("\r"); never set together with `crlf`.
+	 */
+	cr: boolean,
 	bom: boolean,
 	/**
 	 *  The bytes' encoding, written back in it; tabs kept before it was

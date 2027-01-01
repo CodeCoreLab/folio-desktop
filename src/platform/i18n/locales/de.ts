@@ -774,6 +774,8 @@ Skills liegen im Ordner skills/ neben dieser Datei, je Skill eine
   wordCount: { one: "{n} Wort", other: "{n} Wörter" },
   encodingConvertToUtf8: "In UTF-8 umwandeln",
   encodingSavedIn: "Gespeichert in {encoding}",
+  eolBadgeTitle: "Zeilenenden: {eol}",
+  eolSwitchNote: "Beim nächsten Speichern wird die Datei so geschrieben",
   slipCount: { one: "{n} Problem", other: "{n} Probleme" },
   wordCountDetail: "{words} Wörter · {characters} Zeichen (ohne Leerzeichen)",
   zoomBackTo100: "Zurück auf 100 %",

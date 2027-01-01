@@ -804,6 +804,8 @@ para usar una.
   },
   encodingConvertToUtf8: "Convertir a UTF-8",
   encodingSavedIn: "Guardado en {encoding}",
+  eolBadgeTitle: "Finales de línea: {eol}",
+  eolSwitchNote: "El próximo guardado escribirá el archivo así",
   slipCount: {
     one: "{n} problema",
     many: "{n} problemas",

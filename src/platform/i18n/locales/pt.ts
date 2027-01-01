@@ -791,6 +791,8 @@ Habilidades ficam na pasta skills/ ao lado deste arquivo, um arquivo
   },
   encodingConvertToUtf8: "Converter para UTF-8",
   encodingSavedIn: "Salvo em {encoding}",
+  eolBadgeTitle: "Finais de linha: {eol}",
+  eolSwitchNote: "O próximo salvamento gravará o arquivo assim",
   slipCount: {
     one: "{n} problema",
     many: "{n} problemas",

@@ -43,6 +43,9 @@ pub struct DetachedTab {
 pub struct TabDisk {
     version: crate::disk::version::Version,
     crlf: bool,
+    /// Old Mac line endings ("\r"); never set together with `crlf`.
+    #[serde(default)]
+    cr: bool,
     bom: bool,
     /// The bytes' encoding, written back in it; tabs kept before it was
     /// carried are UTF-8.

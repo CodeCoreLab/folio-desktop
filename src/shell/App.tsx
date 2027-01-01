@@ -39,7 +39,7 @@ import "../panels/plugins/plugins.css";
 import "./App.css";
 import { ReportProblemHost } from "./report/report-open";
 import { lazyModule } from "../platform/lazy/lazy-module";
-import { convertedToUtf8 } from "../editor/document/tab-disk";
+import { convertedToUtf8, switchedToEol } from "../editor/document/tab-disk";
 import { lazyComponent } from "../platform/lazy/lazy-component";
 import { viewModeNow } from "../ui/registry/menu/command-state";
 import { usePanelsReport } from "../panels/plugins/panels-state";
@@ -233,6 +233,10 @@ function App() {
             onConvert={(tab) => {
               const converted = convertedToUtf8(tab);
               if (converted) shell.tabState.updateTab(tab.id, converted);
+            }}
+            onEol={(tab, eol) => {
+              const switched = switchedToEol(tab, eol);
+              if (switched) shell.tabState.updateTab(tab.id, switched);
             }}
             previewTab={dragHoverPreview}
             onChange={handleChange}

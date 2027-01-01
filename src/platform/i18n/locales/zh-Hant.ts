@@ -672,6 +672,8 @@ export default {
   wordCount: { other: "{n} 字" },
   encodingConvertToUtf8: "轉換為 UTF-8",
   encodingSavedIn: "以 {encoding} 儲存",
+  eolBadgeTitle: "行尾：{eol}",
+  eolSwitchNote: "下次儲存時以此行尾寫入",
   slipCount: { other: "{n} 個問題" },
   wordCountDetail: "{words} 字 · {characters} 個字元（不含空格）",
   zoomBackTo100: "回到 100%",
